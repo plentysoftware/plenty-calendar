@@ -354,7 +354,7 @@ class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
             val menu = androidx.appcompat.widget.PopupMenu(this, anchor)
             if (mShouldFilterBeVisible) menu.menu.add(0, 1, 0, R.string.filter_events_by_type)
             if (config.caldavSync) menu.menu.add(0, 2, 1, R.string.refresh_caldav_calendars)
-            if (config.storedView != MONTHLY_DAILY_VIEW) menu.menu.add(0, 3, 2, R.string.print)
+            if (config.storedView != MONTHLY_DAILY_VIEW) menu.menu.add(0, 3, 2, org.fossify.commons.R.string.print)
             menu.menu.add(0, 4, 3, R.string.manage_holidays)
             menu.menu.add(0, 5, 4, R.string.add_birthdays)
             menu.menu.add(0, 6, 5, R.string.add_anniversaries)
@@ -404,7 +404,7 @@ class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
     }
 
     override fun onBackPressedCompat(): Boolean {
-        return if (binding.plentyTop.isSearching) {
+        return if (plentyTop.isSearching) {
             closeSearch()
             true
         } else {
