@@ -1,0 +1,79 @@
+package family.plenty.calendar
+
+import android.content.Context
+import family.plenty.connect.Connect
+import family.plenty.connect.ConnectPush
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.buildJsonArray
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
+import org.fossify.calendar.extensions.eventsDB
+import org.fossify.calendar.extensions.eventsHelper
+import org.fossify.calendar.helpers.REMINDER_OFF
+import org.fossify.commons.helpers.ensureBackgroundThread
+import java.util.concurrent.atomic.AtomicBoolean
+
+/**
+ * Sends this phone's own calendars and their events to Plenty Connect (only what changed), so the household
+ * server has them; its web page shows and downloads them. Calendars from accounts (DAVx⁵, Google) sync
+ * through their own apps, and calendar links are fetched by each phone, so neither is sent.
+ */
+object CalendarSync {
+    const val CALENDARS = "calendars"
+    const val EVENTS = "events"
+    private const val EVERY = 15 * 60 * 1000L
+    private val running = AtomicBoolean(false)
+
+    fun maybeSync(context: Context, force: Boolean = false, done: ((String?) -> Unit)? = null) {
+        val app = context.applicationContext
+        val client = Connect.client(app)
+        if (!client.isJoined || (!force && System.currentTimeMillis() - Connect.lastSync(app) < EVERY) || !running.compareAndSet(false, true)) {
+            done?.invoke(null)
+            return
+        }
+        ensureBackgroundThread {
+            val problem = try {
+                if (Connect.sends(app, EVENTS)) {
+                    val links = CalendarLinks.all(app).map { it.calendarId }.toSet()
+                    val calendars = app.eventsHelper.getCalendarsSync().filter { !it.isSyncedCalendar() && it.id !in links }
+                    val push = ConnectPush(app, client)
+                    push.push(CALENDARS, calendars.associate { c ->
+                        c.id.toString() to buildJsonObject {
+                            put("name", c.title)
+                            put("color", String.format("#%06X", c.color and 0xFFFFFF))
+                            put("kind", "own")
+                        }
+                    })
+                    val ids = calendars.mapNotNull { it.id }
+                    val events = if (ids.isEmpty()) emptyList() else app.eventsDB.getAllEventsWithCalendarIds(ids)
+                    push.push(EVENTS, events.filter { it.id != null }.associate { e ->
+                        e.id.toString() to buildJsonObject {
+                            put("calendar", e.calendarId.toString())
+                            put("title", e.title)
+                            put("start", e.startTS * 1000)
+                            put("end", e.endTS * 1000)
+                            put("allDay", e.getIsAllDay())
+                            put("tz", e.timeZone)
+                            put("location", e.location)
+                            put("notes", e.description)
+                            put("repeatInterval", e.repeatInterval)
+                            put("repeatRule", e.repeatRule)
+                            put("repeatLimit", e.repeatLimit)
+                            put("reminders", buildJsonArray {
+                                listOf(e.reminder1Minutes, e.reminder2Minutes, e.reminder3Minutes).filter { it != REMINDER_OFF }.forEach { add(JsonPrimitive(it)) }
+                            })
+                        }
+                    })
+                }
+                Connect.setLastSync(app, System.currentTimeMillis())
+                null
+            } catch (e: Exception) {
+                e.message ?: e.javaClass.simpleName
+            } finally {
+                running.set(false)
+            }
+            Connect.setLastProblem(app, problem)
+            done?.invoke(problem)
+        }
+    }
+}

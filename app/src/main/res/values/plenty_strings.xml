@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plenty Calendar's own wording. Plain words, Restock style. -->
+<resources>
+    <string name="cs_settings_desc">Calendar links, syncing, and how Plenty Calendar looks.</string>
+    <string name="cs_accounts">Accounts and sync</string>
+    <string name="cs_accounts_desc">Where your calendars are kept in step: your own server, DAVx⁵ and other accounts.</string>
+    <string name="cs_options">Calendar options</string>
+    <string name="cs_options_value">Views, reminders, weeks, widgets and more</string>
+    <string name="cs_feedback">Send feedback</string>
+    <string name="cs_feedback_value">Report a problem or suggest an idea</string>
+    <string name="cs_about">About</string>
+    <string name="cs_about_desc">Version, licence and where Plenty Calendar comes from.</string>
+    <string name="cs_version">Version</string>
+    <string name="cs_licence">Licence</string>
+    <string name="cs_licence_value">GPL-3.0: free and open source</string>
+    <string name="cs_source">Source code</string>
+    <string name="cs_built_on">Built on Fossify</string>
+    <string name="cs_built_on_value">Fossify Calendar, by the Fossify team</string>
+    <string name="cs_sync_events">Calendars and events on this phone</string>
+    <string name="cs_davx_note">DAVx⁵ keeps calendars in step with Nextcloud and other CalDAV servers. Once it\'s set up, turn on its calendars here under Calendar options, Phone calendars (CalDAV).</string>
+    <string name="cs_open_davx">Open DAVx⁵</string>
+    <string name="cs_get_davx">Get DAVx⁵ (free on F-Droid)</string>
+    <string name="cs_phone_calendars">Show account calendars</string>
+    <string name="cs_phone_calendars_info">Calendars from DAVx⁵, Google and other accounts are kept on the phone by those apps. Pick which ones Plenty Calendar shows in Calendar options.</string>
+    <string name="cs_other_accounts">Other accounts</string>
+    <string name="cs_add_account">Add an account</string>
+
+    <!-- Calendar links (like ICSx⁵) -->
+    <string name="cl_links">Calendar links</string>
+    <string name="cl_links_desc">Calendars from a web address: school terms, sport, public holidays, work rosters. They stay up to date on their own.</string>
+    <string name="cl_none">None yet</string>
+    <plurals name="cl_count">
+        <item quantity="one">%d link</item>
+        <item quantity="other">%d links</item>
+    </plurals>
+    <string name="cl_add">Add a calendar link</string>
+    <string name="cl_address">Calendar link (web address)</string>
+    <string name="cl_name">Name (optional)</string>
+    <string name="cl_next">Next</string>
+    <string name="cl_colour">Pick its colour</string>
+    <string name="cl_bad_address">That doesn\'t look like a web address. It should start with https:// or webcal://</string>
+    <string name="cl_added">Calendar link added</string>
+    <string name="cl_refresh_all">Refresh them all now</string>
+    <string name="cl_refresh_now">Refresh now</string>
+    <string name="cl_refreshing">Fetching…</string>
+    <string name="cl_refreshed">Up to date</string>
+    <string name="cl_note">Links are fetched when you open Plenty Calendar and they\'re due. Their events can\'t be changed here: they come from the link.</string>
+    <string name="cl_not_yet">Not fetched yet</string>
+    <string name="cl_status">%1$d events · fetched %2$s</string>
+    <string name="cl_problem">Couldn\'t fetch: %1$s</string>
+    <string name="cl_last">Last fetched</string>
+    <string name="cl_every">Fetch it</string>
+    <string name="cl_every_info">How often to check the link for changes. Most calendars change rarely, so daily is plenty.</string>
+    <string name="cl_hourly">Every hour</string>
+    <string name="cl_daily">Every day</string>
+    <string name="cl_weekly">Every week</string>
+    <string name="cl_remove">Remove this link</string>
+    <string name="cl_remove_confirm">Remove %1$s? Its calendar and all its events go too. You can add the link again any time.</string>
+    <string name="cl_not_a_calendar">That address didn\'t give a calendar. Check the link is an .ics or webcal link.</string>
+    <string name="cl_cant_fetch">Couldn\'t fetch the link. Check the address and that the phone is online.</string>
+</resources>

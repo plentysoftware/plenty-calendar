@@ -253,6 +253,9 @@ class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
 
     override fun onResume() {
         super.onResume()
+        // Plenty: fetch calendar links that are due, and send changes to Plenty Connect
+        family.plenty.calendar.CalendarLinks.refreshDue(this) { runOnUiThread { if (!isDestroyed) refreshViewPager() } }
+        family.plenty.calendar.CalendarSync.maybeSync(this)
         if (mStoredTextColor != getProperTextColor() || mStoredBackgroundColor != getProperBackgroundColor() || mStoredPrimaryColor != getProperPrimaryColor()
             || mStoredDayCode != Formatter.getTodayCode() || mStoredDimPastEvents != config.dimPastEvents || mStoredDimCompletedTasks != config.dimCompletedTasks
             || mStoredHighlightWeekends != config.highlightWeekends || mStoredHighlightWeekendsColor != config.highlightWeekendsColor
@@ -1310,7 +1313,7 @@ class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
 
     private fun launchSettings() {
         hideKeyboard()
-        startActivity(Intent(applicationContext, SettingsActivity::class.java))
+        startActivity(Intent(applicationContext, family.plenty.calendar.CalendarSettingsActivity::class.java))
     }
 
     private fun launchAbout() {
