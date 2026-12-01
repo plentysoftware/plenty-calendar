@@ -664,10 +664,13 @@ class TaskActivity : SimpleActivity() {
                         occurrenceTS = mTaskOccurrenceTS
                     )
 
-                    DELETE_ALL_OCCURRENCES -> eventsHelper.deleteEvent(
-                        id = mTask.id!!,
-                        deleteFromCalDAV = false
-                    )
+                    DELETE_ALL_OCCURRENCES -> {
+                        family.plenty.calendar.CalendarBin.keep(this, listOf(mTask.id!!))
+                        eventsHelper.deleteEvent(
+                            id = mTask.id!!,
+                            deleteFromCalDAV = false
+                        )
+                    }
                 }
 
                 runOnUiThread {

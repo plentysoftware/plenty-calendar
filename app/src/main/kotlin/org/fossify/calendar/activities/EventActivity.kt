@@ -1546,10 +1546,13 @@ class EventActivity : SimpleActivity() {
                         occurrenceTS = mEventOccurrenceTS
                     )
 
-                    DELETE_ALL_OCCURRENCES -> eventsHelper.deleteEvent(
-                        id = mEvent.id!!,
-                        deleteFromCalDAV = true
-                    )
+                    DELETE_ALL_OCCURRENCES -> {
+                        family.plenty.calendar.CalendarBin.keep(this, listOf(mEvent.id!!))
+                        eventsHelper.deleteEvent(
+                            id = mEvent.id!!,
+                            deleteFromCalDAV = true
+                        )
+                    }
                 }
 
                 runOnUiThread {

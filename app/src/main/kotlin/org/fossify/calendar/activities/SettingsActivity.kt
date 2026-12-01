@@ -347,6 +347,7 @@ class SettingsActivity : SimpleActivity() {
         settingsHourFormatHolder.setOnClickListener {
             settingsHourFormat.toggle()
             config.use24HourFormat = settingsHourFormat.isChecked
+            family.plenty.theme.PlentyRegion.setHoursChoice(this@SettingsActivity, if (settingsHourFormat.isChecked) family.plenty.theme.PlentyRegion.H24 else family.plenty.theme.PlentyRegion.H12)
         }
     }
 
@@ -503,6 +504,8 @@ class SettingsActivity : SimpleActivity() {
             RadioGroupDialog(this@SettingsActivity, items, config.firstDayOfWeek) { any ->
                 val firstDayOfWeek = any as Int
                 config.firstDayOfWeek = firstDayOfWeek
+                // Plenty: the same choice as Settings > Language and region
+                family.plenty.theme.PlentyRegion.setWeekChoice(this@SettingsActivity, org.fossify.commons.helpers.getJavaDayOfWeekFromISO(firstDayOfWeek).toString())
                 settingsStartWeekOn.text = getDayOfWeekString(firstDayOfWeek)
             }
         }

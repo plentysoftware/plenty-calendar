@@ -9,6 +9,7 @@ class App : FossifyApp() {
         super.onCreate()
         // Plenty: Settings > Move your data
         family.plenty.share.PlentyData.app = family.plenty.calendar.CalendarData
+        family.plenty.calendar.CalendarBin.register()
         if (!hasDummyAlarm()) {
             AppStartupWorker.start(this)
         }
