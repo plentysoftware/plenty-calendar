@@ -57,6 +57,8 @@ room = [
     "androidx-room-runtime",
 ]
 [plugins]
+# Puts Kotlin 2.4 on the build (the same as plenty-apps); AGP 9 compiles Kotlin with it
+kotlinSerialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 android = { id = "com.android.application", version.ref = "gradlePlugins-agp" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "detekt" }
