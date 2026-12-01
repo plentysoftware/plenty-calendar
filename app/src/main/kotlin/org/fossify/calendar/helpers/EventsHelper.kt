@@ -383,7 +383,7 @@ class EventsHelper(val context: Context) {
         }
     }
 
-    private fun deleteEventsAndTasksWithCalendarId(calendarId: Long) {
+    fun deleteEventsAndTasksWithCalendarId(calendarId: Long) {
         val eventIds = eventsDB.getEventAndTasksIdsByCalendar(calendarId).toMutableList()
         deleteEvents(eventIds, true)
     }
