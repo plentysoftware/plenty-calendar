@@ -1,10 +1,37 @@
-<p align="center"><img src="docs/icon.svg" width="112" height="112" alt="Plenty Calendar icon"></p>
-<h1 align="center">Plenty Calendar</h1>
-<p align="center"><b>All your calendars, in one place.</b></p>
-<p align="center">Free · Open source · No ads · No account · No tracking</p>
-<p align="center"><a href="https://github.com/d-plenty/plenty-calendar/releases"><img alt="Latest version" src="https://img.shields.io/github/v/release/d-plenty/plenty-calendar?include_prereleases&label=version&color=0B6E4F"></a> <img alt="Licence GPL-3.0" src="https://img.shields.io/badge/licence-GPL--3.0-0F1F3A"> <img alt="Android 8 and newer" src="https://img.shields.io/badge/Android-8%2B-0F1F3A"></p>
+<p align="center">
+  <img src="docs/icon.svg" width="112" alt="Plenty Calendar icon">
+</p>
 
----
+<h1 align="center">Plenty Calendar</h1>
+
+<p align="center">
+  <strong>All your calendars, in one place.</strong><br>
+  All your calendars in one place, kept private. Free and open source, for Android.
+</p>
+
+<p align="center">
+  <a href="https://github.com/d-plenty/plenty-calendar/releases"><img alt="Testing version" src="https://img.shields.io/github/v/release/d-plenty/plenty-calendar?include_prereleases&label=testing&color=ffcd00"></a>
+  <img alt="Android 8.0 or newer" src="https://img.shields.io/badge/Android-8.0%2B-0B6E4F">
+  <img alt="Licence: GPL-3.0" src="https://img.shields.io/badge/licence-GPL--3.0-0F1F3A">
+  <img alt="No account, no ads, no tracking" src="https://img.shields.io/badge/no%20account%20·%20no%20ads%20·%20no%20tracking-grey">
+</p>
+
+<p align="center">
+  <a href="https://github.com/d-plenty/plenty-calendar/releases/latest"><img alt="Download the APK from GitHub" src="docs/badge-download-apk.svg" height="54"></a>
+  <a href="https://d-plenty.github.io/plenty-fdroid/calendar/#install"><img alt="Get it on F-Droid from the Plenty Apps repo" src="docs/badge-fdroid.svg" height="54"></a>
+  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/d-plenty/plenty-calendar"><img alt="Get it on Obtainium" src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" height="62"></a>
+</p>
+
+<p align="center">
+  <a href="#install">Get it</a> ·
+  <a href="#what-it-does">What it does</a> ·
+  <a href="#build">Build it</a> ·
+  <a href="#privacy">Privacy</a> ·
+  <a href="SECURITY.md">Security</a> ·
+  <a href="https://d-plenty.github.io/plenty-fdroid/calendar/">Website</a> ·
+  <a href="#part-of-plenty-apps">All Plenty apps</a>
+</p>
+
 
 Plenty Calendar brings together the calendars on your phone, the ones you share with your household and calendar links you subscribe to, with no account and nothing sent anywhere you didn't choose.
 
@@ -58,25 +85,14 @@ No ads, no account, no analytics, no tracking. Your data stays on your phone, an
 
 ## Part of Plenty Apps
 
-<img src="https://d-plenty.github.io/plenty-fdroid/brand/plenty-apps-icon.svg" width="56" align="left" alt="Plenty Apps logo">
+<p align="center"><a href="https://d-plenty.github.io/plenty-fdroid/"><img src="https://d-plenty.github.io/plenty-fdroid/brand/plenty-apps-logo.svg" width="300" alt="Plenty Apps"></a></p>
 
-**[Plenty Apps](https://d-plenty.github.io/plenty-fdroid/)** is a family of free, open-source, local-first Android apps. Private by design, open for
-anyone to check, and built to keep working for years without anyone's cloud.
-<br clear="left">
+<p align="center">A family of free, open-source, local-first Android apps. Private by design, open for anyone to
+check, and built to keep working for years without anyone's cloud.</p>
 
-| | App | |
-|---|---|---|
-| <img src="https://d-plenty.github.io/plenty-fdroid/brand/icons/talk.svg" width="40" alt=""> | [**Plenty Talk**](https://d-plenty.github.io/plenty-fdroid/talk/) | Calls, texts and contacts in one app. |
-| <img src="https://d-plenty.github.io/plenty-fdroid/brand/icons/phone.svg" width="40" alt=""> | [**Plenty Phone**](https://d-plenty.github.io/plenty-fdroid/phone/) | Your calls and contacts, simply. |
-| <img src="https://d-plenty.github.io/plenty-fdroid/brand/icons/messages.svg" width="40" alt=""> | [**Plenty Messages**](https://d-plenty.github.io/plenty-fdroid/messages/) | Texts and picture messages, kept private. |
-| <img src="https://d-plenty.github.io/plenty-fdroid/brand/icons/contacts.svg" width="40" alt=""> | [**Plenty Contacts**](https://d-plenty.github.io/plenty-fdroid/contacts/) | Everyone you know, in one place. |
-| <img src="https://d-plenty.github.io/plenty-fdroid/brand/icons/notes.svg" width="40" alt=""> | [**Plenty Notes**](https://d-plenty.github.io/plenty-fdroid/notes/) | Notes that are just files. |
-| <img src="https://d-plenty.github.io/plenty-fdroid/brand/icons/to-do.svg" width="40" alt=""> | [**Plenty To Do**](https://d-plenty.github.io/plenty-fdroid/to-do/) | To-do lists that stay on your phone. |
-| <img src="https://d-plenty.github.io/plenty-fdroid/brand/icons/maps.svg" width="40" alt=""> | [**Plenty Maps**](https://d-plenty.github.io/plenty-fdroid/maps/) | Plenty to explore. |
-| <img src="https://d-plenty.github.io/plenty-fdroid/brand/icons/connect.svg" width="40" alt=""> | [**Plenty Connect**](https://d-plenty.github.io/plenty-fdroid/connect/) | The household server they can all sync with (optional). |
+<p align="center"><a href="https://d-plenty.github.io/plenty-fdroid/talk/"><img src="https://d-plenty.github.io/plenty-fdroid/brand/icons/talk.svg" width="52" alt="Plenty Talk" title="Plenty Talk"></a> <a href="https://d-plenty.github.io/plenty-fdroid/phone/"><img src="https://d-plenty.github.io/plenty-fdroid/brand/icons/phone.svg" width="52" alt="Plenty Phone" title="Plenty Phone"></a> <a href="https://d-plenty.github.io/plenty-fdroid/messages/"><img src="https://d-plenty.github.io/plenty-fdroid/brand/icons/messages.svg" width="52" alt="Plenty Messages" title="Plenty Messages"></a> <a href="https://d-plenty.github.io/plenty-fdroid/contacts/"><img src="https://d-plenty.github.io/plenty-fdroid/brand/icons/contacts.svg" width="52" alt="Plenty Contacts" title="Plenty Contacts"></a> <a href="https://d-plenty.github.io/plenty-fdroid/notes/"><img src="https://d-plenty.github.io/plenty-fdroid/brand/icons/notes.svg" width="52" alt="Plenty Notes" title="Plenty Notes"></a> <a href="https://d-plenty.github.io/plenty-fdroid/to-do/"><img src="https://d-plenty.github.io/plenty-fdroid/brand/icons/to-do.svg" width="52" alt="Plenty To Do" title="Plenty To Do"></a> <a href="https://d-plenty.github.io/plenty-fdroid/maps/"><img src="https://d-plenty.github.io/plenty-fdroid/brand/icons/maps.svg" width="52" alt="Plenty Maps" title="Plenty Maps"></a> <a href="https://d-plenty.github.io/plenty-fdroid/connect/"><img src="https://d-plenty.github.io/plenty-fdroid/brand/icons/connect.svg" width="52" alt="Plenty Connect" title="Plenty Connect"></a></p>
 
-All built on [plenty-apps](https://github.com/d-plenty/plenty-apps), the shared code that gives them one look, the same settings and
-Plenty Connect sync.
+<p align="center"><a href="https://d-plenty.github.io/plenty-fdroid/">See all the apps</a> · <a href="https://github.com/d-plenty/plenty-apps">The shared code</a></p>
 
 ## Licence
 

@@ -35,17 +35,21 @@ object CalendarSync {
             val problem = try {
                 if (Connect.sends(app, EVENTS)) {
                     val links = CalendarLinks.all(app).map { it.calendarId }.toSet()
-                    val calendars = app.eventsHelper.getCalendarsSync().filter { !it.isSyncedCalendar() && it.id !in links }
+                    val mirrors = HouseholdCalendars.mirrorIds(app)
+                    val shared = HouseholdCalendars.shared(app)
+                    val calendars = app.eventsHelper.getCalendarsSync().filter { !it.isSyncedCalendar() && it.id !in links && it.id !in mirrors }
                     val push = ConnectPush(app, client)
+                    fun shareOfCalendar(id: Long?) = if (id != null && id in shared) "household:view" else "private"
                     push.push(CALENDARS, calendars.associate { c ->
                         c.id.toString() to buildJsonObject {
                             put("name", c.title)
                             put("color", String.format("#%06X", c.color and 0xFFFFFF))
                             put("kind", "own")
                         }
-                    })
+                    }) { local -> shareOfCalendar(local.toLongOrNull()) }
                     val ids = calendars.mapNotNull { it.id }
                     val events = if (ids.isEmpty()) emptyList() else app.eventsDB.getAllEventsWithCalendarIds(ids)
+                    val calendarOf = events.associate { it.id.toString() to it.calendarId }
                     push.push(EVENTS, events.filter { it.id != null }.associate { e ->
                         e.id.toString() to buildJsonObject {
                             put("calendar", e.calendarId.toString())
@@ -63,7 +67,9 @@ object CalendarSync {
                                 listOf(e.reminder1Minutes, e.reminder2Minutes, e.reminder3Minutes).filter { it != REMINDER_OFF }.forEach { add(JsonPrimitive(it)) }
                             })
                         }
-                    })
+                    }) { local -> shareOfCalendar(calendarOf[local]) }
+                    // and other people's household calendars, down to this phone
+                    HouseholdCalendars.pull(app, client)
                 }
                 Connect.setLastSync(app, System.currentTimeMillis())
                 null

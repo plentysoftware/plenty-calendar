@@ -175,6 +175,8 @@ class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
         appLaunched(org.fossify.calendar.BuildConfig.APPLICATION_ID)
+        // first open: welcome, privacy, bring in a backup, join the household server
+        family.plenty.welcome.PlentyWelcome.maybeShow(this)
         plentyTop = family.plenty.ui.PlentyTopBar(this)
         binding.mainTop.addView(plentyTop)
         setupOptionsMenu()
