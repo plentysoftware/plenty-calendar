@@ -320,7 +320,8 @@ class SettingsActivity : SimpleActivity() {
 
     private fun setupLanguage() = binding.apply {
         settingsLanguage.text = Locale.getDefault().displayLanguage
-        settingsLanguageHolder.beVisibleIf(isTiramisuPlus())
+        // Plenty: the apps are in English; Settings > Language and region covers dates and times
+        settingsLanguageHolder.beVisibleIf(false)
         settingsLanguageHolder.setOnClickListener {
             launchChangeAppLanguageIntent()
         }
