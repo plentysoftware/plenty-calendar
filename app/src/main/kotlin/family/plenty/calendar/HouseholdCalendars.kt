@@ -78,8 +78,10 @@ object HouseholdCalendars {
                     // calendar links are fetched by each phone itself
                     if (data["kind"]?.jsonPrimitive?.contentOrNull == "link") continue
                     val name = data["name"]?.jsonPrimitive?.contentOrNull ?: "Calendar"
-                    val colour = parseColour(data["color"]?.jsonPrimitive?.contentOrNull)
-                    val title = "$name · Household"
+                    // Home Assistant's calendars (the server reads them): named so, in the Home Assistant colour
+                    val fromHa = data["kind"]?.jsonPrimitive?.contentOrNull == "ha"
+                    val colour = if (fromHa) family.plenty.theme.PlentyTheme.haColour(context) else parseColour(data["color"]?.jsonPrimitive?.contentOrNull)
+                    val title = if (fromHa) "$name · Home Assistant" else "$name · Household"
                     val existing = local?.let { id -> helper.getCalendarsSync().firstOrNull { it.id == id } }
                     m[ch.id] = helper.insertOrUpdateCalendarSync(existing?.apply { this.title = title; color = colour } ?: CalendarEntity(null, title, colour))
                 } else {
