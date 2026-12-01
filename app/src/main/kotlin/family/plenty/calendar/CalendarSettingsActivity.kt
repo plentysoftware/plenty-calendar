@@ -83,51 +83,40 @@ class CalendarSettingsActivity : SimpleActivity() {
             },
             redraw = { screen.draw() },
         )
-        id == SharedPages.MAKE_IT_YOURS -> SharedPages.makeItYours(this)
-        id == SharedPages.ACCESSIBILITY -> SharedPages.accessibility(this)
-        id == SharedPages.PRIVACY -> SharedPages.privacy(this, redraw = { screen.draw() })
-        id == SharedPages.ADVANCED -> SharedPages.advanced(this)
         id == HOUSEHOLD -> household()
-        else -> null
+        else -> SharedPages.shared(this, id) { screen.draw() }
     }
 
-    private fun main() = SettingsPage(
-        PlentySettingsScreen.MAIN, s(org.fossify.commons.R.string.settings), org.fossify.commons.R.drawable.plenty_ic_home, s(R.string.cs_settings_desc), listOf(
-            SettingsSection(
-                s(R.string.csl_calendars), listOf(
-                    SettingsRow.Page(s(R.string.cl_links), org.fossify.commons.R.drawable.plenty_ic_globe, LINKS, summary = {
-                        CalendarLinks.all(this).size.let { if (it == 0) s(R.string.cl_none) else resources.getQuantityString(R.plurals.cl_count, it, it) }
-                    }),
-                    SettingsRow.Page(s(R.string.ch_household), org.fossify.commons.R.drawable.plenty_ic_home, HOUSEHOLD, summary = {
-                        HouseholdCalendars.shared(this).size.takeIf { it > 0 }?.let { resources.getQuantityString(R.plurals.ch_sharing, it, it) }
-                    }),
-                    SettingsRow.Action(s(R.string.cs_options)) {
-                        startActivity(Intent(this, SettingsActivity::class.java))
-                    },
-                )
+    private fun main(): SettingsPage {
+        SharedPages.issuesUrl = "$REPO/issues"
+        SharedPages.usesHomeAssistant = true
+        return SharedPages.main(
+            context = this,
+            icon = org.fossify.commons.R.drawable.plenty_ic_home,
+            description = s(R.string.cs_settings_desc),
+            appSections = listOf(
+                SettingsSection(
+                    s(R.string.csl_calendars), listOf(
+                        SettingsRow.Page(s(R.string.cl_links), org.fossify.commons.R.drawable.plenty_ic_globe, LINKS, summary = {
+                            CalendarLinks.all(this).size.let { if (it == 0) s(R.string.cl_none) else resources.getQuantityString(R.plurals.cl_count, it, it) }
+                        }),
+                        SettingsRow.Page(s(R.string.ch_household), org.fossify.commons.R.drawable.plenty_ic_home, HOUSEHOLD, summary = {
+                            HouseholdCalendars.shared(this).size.takeIf { it > 0 }?.let { resources.getQuantityString(R.plurals.ch_sharing, it, it) }
+                        }),
+                        SettingsRow.Action(s(R.string.cs_options), icon = org.fossify.commons.R.drawable.plenty_ic_bell) {
+                            startActivity(Intent(this, SettingsActivity::class.java))
+                        },
+                        family.plenty.ui.DefaultAppGuide.row(this, family.plenty.ui.DefaultAppGuide.CALENDAR),
+                    )
+                ),
             ),
-            SettingsSection(
-                s(R.string.csl_look), listOf(
-                    SettingsRow.Page(s(org.fossify.commons.R.string.plenty_make_it_yours), org.fossify.commons.R.drawable.plenty_ic_palette, SharedPages.MAKE_IT_YOURS),
-                    SettingsRow.Page(s(org.fossify.commons.R.string.plenty_accessibility), org.fossify.commons.R.drawable.plenty_ic_accessibility, SharedPages.ACCESSIBILITY),
-                )
+            syncRows = listOf(
+                SettingsRow.Page(s(R.string.cs_accounts), org.fossify.commons.R.drawable.plenty_ic_person, ACCOUNTS),
             ),
-            SettingsSection(
-                s(R.string.csl_data), listOf(
-                    SettingsRow.Page(s(R.string.cs_accounts), org.fossify.commons.R.drawable.plenty_ic_sync, ACCOUNTS),
-                    family.plenty.share.PlentyTransferActivity.row(this),
-                    SettingsRow.Page(s(org.fossify.commons.R.string.plenty_privacy), org.fossify.commons.R.drawable.plenty_ic_lock, SharedPages.PRIVACY),
-                    SettingsRow.Page(s(org.fossify.commons.R.string.plenty_advanced), org.fossify.commons.R.drawable.plenty_ic_key, SharedPages.ADVANCED),
-                )
-            ),
-            SettingsSection(
-                s(R.string.csl_help), listOf(
-                    SettingsRow.Action(s(R.string.cs_feedback)) { openLink(it, "$REPO/issues") },
-                    SettingsRow.Page(s(R.string.cs_about), org.fossify.commons.R.drawable.plenty_ic_about, ABOUT),
-                )
-            ),
+            helpUrl = "$REPO#readme",
+            aboutPage = ABOUT,
         )
-    )
+    }
 
     // ------------------------------------------------------------------ household calendars
 
