@@ -74,7 +74,7 @@ class CalendarSettingsActivity : SimpleActivity() {
     }
 
     private fun main() = SettingsPage(
-        PlentySettingsScreen.MAIN, s(R.string.settings), org.fossify.commons.R.drawable.plenty_ic_home, s(R.string.cs_settings_desc), listOf(
+        PlentySettingsScreen.MAIN, s(org.fossify.commons.R.string.settings), org.fossify.commons.R.drawable.plenty_ic_home, s(R.string.cs_settings_desc), listOf(
             SettingsSection(
                 null, listOf(
                     SettingsRow.Page(s(R.string.cl_links), org.fossify.commons.R.drawable.plenty_ic_globe, LINKS, summary = {
