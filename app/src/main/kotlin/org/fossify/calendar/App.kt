@@ -7,6 +7,8 @@ import org.fossify.commons.FossifyApp
 class App : FossifyApp() {
     override fun onCreate() {
         super.onCreate()
+        // Plenty: Settings > Move your data
+        family.plenty.share.PlentyData.app = family.plenty.calendar.CalendarData
         if (!hasDummyAlarm()) {
             AppStartupWorker.start(this)
         }

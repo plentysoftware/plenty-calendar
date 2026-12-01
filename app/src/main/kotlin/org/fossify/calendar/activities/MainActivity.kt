@@ -84,6 +84,7 @@ import org.fossify.calendar.models.ListSectionDay
 import org.fossify.commons.dialogs.ConfirmationDialog
 import org.fossify.commons.dialogs.RadioGroupDialog
 import org.fossify.commons.extensions.adjustAlpha
+import org.fossify.commons.extensions.setStatusBarAppearance
 import org.fossify.commons.extensions.appLaunched
 import org.fossify.commons.extensions.applyColorFilter
 import org.fossify.commons.extensions.areDigitsOnly
@@ -138,7 +139,9 @@ import java.text.SimpleDateFormat
 import java.util.Locale
 
 class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
-    override var isSearchBarEnabled = true
+    override var isSearchBarEnabled = false
+    // Plenty: the top bar, with search, Today and the view chips
+    private lateinit var plentyTop: family.plenty.ui.PlentyTopBar
 
     private var showCalDAVRefreshToast = false
     private var mShouldFilterBeVisible = false
@@ -172,6 +175,8 @@ class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
         appLaunched(org.fossify.calendar.BuildConfig.APPLICATION_ID)
+        plentyTop = family.plenty.ui.PlentyTopBar(this)
+        binding.mainTop.addView(plentyTop)
         setupOptionsMenu()
         refreshMenuItems()
         setupEdgeToEdge(
@@ -280,7 +285,8 @@ class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
         }
 
         binding.apply {
-            mainMenu.updateColors()
+            plentyTop.colour()
+            window.setStatusBarAppearance(family.plenty.theme.PlentyTheme.shownBarColor(this@MainActivity))
             storeStateVariables()
             updateWidgets()
             updateTextColors(calendarCoordinator)
@@ -296,7 +302,7 @@ class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
             checkSwipeRefreshAvailability()
             checkShortcuts()
 
-            if (!mainMenu.isSearchOpen) {
+            if (!plentyTop.isSearching) {
                 refreshMenuItems()
             }
         }
@@ -328,54 +334,77 @@ class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
 
         shouldGoToTodayBeVisible =
             getCurrentFragment()?.shouldGoToTodayBeVisible() ?: false
-        binding.mainMenu.requireToolbar().menu.apply {
-            goToTodayButton = findItem(R.id.go_to_today)
-            findItem(R.id.print).isVisible = config.storedView != MONTHLY_DAILY_VIEW
-            findItem(R.id.filter).isVisible = mShouldFilterBeVisible
-            findItem(R.id.go_to_today).isVisible =
-                shouldGoToTodayBeVisible && !binding.mainMenu.isSearchOpen
-            findItem(R.id.go_to_date).isVisible = config.storedView != EVENTS_LIST_VIEW
-            findItem(R.id.refresh_caldav_calendars).isVisible = config.caldavSync
-            findItem(R.id.more_apps_from_us).isVisible =
-                resources.getBoolean(org.fossify.commons.R.bool.is_google_play_build)
-        }
+        drawTopBar()
     }
 
-    private fun setupOptionsMenu() = binding.apply {
-        mainMenu.requireToolbar().inflateMenu(R.menu.menu_main)
-        mainMenu.toggleHideOnScroll(false)
-        mainMenu.setupMenu()
-
-        mainMenu.onSearchTextChangedListener = { text ->
-            searchQueryChanged(text)
+    /** The top bar: title and today's date, the view chips, and Today, Go to date, Filter, settings and More. */
+    private fun drawTopBar() {
+        val top = plentyTop
+        top.setTitle(getString(R.string.app_launcher_name).removePrefix("Plenty ").ifEmpty { getString(R.string.app_launcher_name) })
+        top.setSubtitle(java.text.SimpleDateFormat("EEEE d MMMM yyyy", java.util.Locale.getDefault()).format(java.util.Date()))
+        top.clearActions()
+        if (shouldGoToTodayBeVisible && !top.isSearching) {
+            top.addAction(R.drawable.ic_today_vector, getString(R.string.go_to_today)) { goToToday() }
         }
-
-        mainMenu.requireToolbar().setOnMenuItemClickListener { menuItem ->
-            if (fabExtendedOverlay.isVisible()) {
-                hideExtendedFab()
+        if (config.storedView != EVENTS_LIST_VIEW) {
+            top.addAction(R.drawable.ic_calendar_vector, getString(R.string.go_to_date)) { showGoToDateDialog() }
+        }
+        top.addAction(org.fossify.commons.R.drawable.ic_settings_cog_vector, getString(org.fossify.commons.R.string.settings)) { launchSettings() }
+        top.addAction(org.fossify.commons.R.drawable.ic_three_dots_vector, getString(R.string.plenty_more)) { anchor ->
+            val menu = androidx.appcompat.widget.PopupMenu(this, anchor)
+            if (mShouldFilterBeVisible) menu.menu.add(0, 1, 0, R.string.filter_events_by_type)
+            if (config.caldavSync) menu.menu.add(0, 2, 1, R.string.refresh_caldav_calendars)
+            if (config.storedView != MONTHLY_DAILY_VIEW) menu.menu.add(0, 3, 2, R.string.print)
+            menu.menu.add(0, 4, 3, R.string.manage_holidays)
+            menu.menu.add(0, 5, 4, R.string.add_birthdays)
+            menu.menu.add(0, 6, 5, R.string.add_anniversaries)
+            menu.setOnMenuItemClickListener {
+                when (it.itemId) {
+                    1 -> showFilterDialog()
+                    2 -> refreshCalDAVCalendars(true)
+                    3 -> printView()
+                    4 -> manageHolidays()
+                    5 -> tryAddBirthdays()
+                    6 -> tryAddAnniversaries()
+                }
+                true
             }
-
-            when (menuItem.itemId) {
-                R.id.change_view -> showViewDialog()
-                R.id.go_to_today -> goToToday()
-                R.id.go_to_date -> showGoToDateDialog()
-                R.id.print -> printView()
-                R.id.filter -> showFilterDialog()
-                R.id.refresh_caldav_calendars -> refreshCalDAVCalendars(true)
-                R.id.manage_holidays -> manageHolidays()
-                R.id.add_birthdays -> tryAddBirthdays()
-                R.id.add_anniversaries -> tryAddAnniversaries()
-                R.id.more_apps_from_us -> launchMoreAppsFromUsIntent()
-                R.id.settings -> launchSettings()
-                R.id.about -> launchAbout()
-                else -> return@setOnMenuItemClickListener false
+            menu.show()
+        }
+        if (!top.isSearching) {
+            val views = listOf(
+                MONTHLY_DAILY_VIEW.toString() to getString(R.string.plenty_view_month),
+                WEEKLY_VIEW.toString() to getString(R.string.plenty_view_week),
+                DAILY_VIEW.toString() to getString(R.string.plenty_view_day),
+                EVENTS_LIST_VIEW.toString() to getString(R.string.plenty_view_agenda),
+                YEARLY_VIEW.toString() to getString(R.string.plenty_view_year),
+            )
+            val shown = if (config.storedView == MONTHLY_VIEW) MONTHLY_DAILY_VIEW else config.storedView
+            top.setChips(views, shown.toString()) { picked ->
+                val view = picked.toInt()
+                if (view != config.storedView) {
+                    resetSearchState()
+                    updateView(view)
+                    shouldGoToTodayBeVisible = false
+                    refreshMenuItems()
+                }
             }
-            return@setOnMenuItemClickListener true
+        } else {
+            top.slot.removeAllViews()
+        }
+        top.colour()
+    }
+
+    private fun setupOptionsMenu() {
+        plentyTop.enableSearch(getString(org.fossify.commons.R.string.search)) { text ->
+            if (text.isEmpty()) resetSearchState()
+            searchQueryChanged(text)
+            drawTopBar()
         }
     }
 
     override fun onBackPressedCompat(): Boolean {
-        return if (binding.mainMenu.isSearchOpen) {
+        return if (binding.plentyTop.isSearching) {
             closeSearch()
             true
         } else {
@@ -438,7 +467,11 @@ class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
     }
 
     private fun closeSearch() {
-        binding.mainMenu.closeSearch()
+        plentyTop.clearSearch()
+        resetSearchState()
+    }
+
+    private fun resetSearchState() {
         minFetchedSearchTS = 0L
         maxFetchedSearchTS = 0L
         searchResultEvents.clear()
@@ -632,7 +665,7 @@ class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
     }
 
     private fun resetActionBarTitle() {
-        binding.mainMenu.updateHintText(getString(org.fossify.commons.R.string.search))
+        plentyTop.searchField?.hint = getString(org.fossify.commons.R.string.search)
     }
 
     private fun showFilterDialog() {
@@ -649,9 +682,7 @@ class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
 
     fun toggleGoToTodayVisibility(beVisible: Boolean) {
         shouldGoToTodayBeVisible = beVisible
-        if (goToTodayButton?.isVisible != beVisible) {
-            refreshMenuItems()
-        }
+        drawTopBar()
     }
 
     private fun updateCalDAVEvents() {
@@ -1084,10 +1115,8 @@ class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
         config.storedView = view
         checkSwipeRefreshAvailability()
         updateViewPager(dateCode)
-        if (goToTodayButton?.isVisible == true) {
-            shouldGoToTodayBeVisible = false
-            refreshMenuItems()
-        }
+        shouldGoToTodayBeVisible = false
+        refreshMenuItems()
     }
 
     private fun getDateCodeToDisplay(newView: Int): String? {
@@ -1143,7 +1172,6 @@ class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
         supportFragmentManager.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE)
         supportFragmentManager.executePendingTransactions()
         supportFragmentManager.beginTransaction().replace(R.id.fragments_holder, fragment).commitNow()
-        binding.mainMenu.toggleForceArrowBackIcon(false)
     }
 
     private fun fixDayCode(dayCode: String? = null): String? = when {
@@ -1292,15 +1320,11 @@ class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
         if (supportFragmentManager.backStackEntryCount > 0) {
             showBackNavigationArrow()
         } else {
-            binding.mainMenu.toggleForceArrowBackIcon(false)
-        }
+            }
     }
 
     private fun showBackNavigationArrow() {
-        binding.mainMenu.toggleForceArrowBackIcon(true)
-        binding.mainMenu.onNavigateBackClickListener = {
-            onBackPressedCompat()
-        }
+        // Plenty: the phone's back gesture goes back a level (no arrow in the top bar)
     }
 
     private fun refreshViewPager() {
@@ -1432,7 +1456,7 @@ class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
     }
 
     private fun showSearchResultEvents(events: ArrayList<Event>, updateStatus: Int) {
-        val currentSearchQuery = binding.mainMenu.getCurrentQuery()
+        val currentSearchQuery = plentyTop.searchField?.text?.toString().orEmpty()
         val filtered = try {
             events.filter {
                 it.title.contains(currentSearchQuery, true)

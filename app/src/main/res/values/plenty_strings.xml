@@ -58,4 +58,13 @@
     <string name="cl_remove_confirm">Remove %1$s? Its calendar and all its events go too. You can add the link again any time.</string>
     <string name="cl_not_a_calendar">That address didn\'t give a calendar. Check the link is an .ics or webcal link.</string>
     <string name="cl_cant_fetch">Couldn\'t fetch the link. Check the address and that the phone is online.</string>
+
+    <!-- 0.2.0: the top bar -->
+    <string name="plenty_more">More</string>
+    <string name="cs_not_ics">That file isn\'t a calendar (.ics) file.</string>
+    <string name="plenty_view_month">Month</string>
+    <string name="plenty_view_week">Week</string>
+    <string name="plenty_view_day">Day</string>
+    <string name="plenty_view_agenda">Agenda</string>
+    <string name="plenty_view_year">Year</string>
 </resources>
