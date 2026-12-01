@@ -64,10 +64,11 @@ object HouseholdCalendars {
         ConnectPull(context, client, "calendar_household").pull(listOf(CalendarSync.CALENDARS, CalendarSync.EVENTS)) { changes ->
             for (ch in changes) {
                 if (ch.owner == me) continue
+                val data = ch.data
                 val visibleToHousehold = ch.share.startsWith("household") || ch.share.startsWith("people:")
                 if (ch.collection == CalendarSync.CALENDARS) {
                     val local = m[ch.id]
-                    if (ch.deleted || !visibleToHousehold || ch.data == null) {
+                    if (ch.deleted || !visibleToHousehold || data == null) {
                         if (local != null) {
                             helper.getCalendarsSync().firstOrNull { it.id == local }?.let { helper.deleteCalendars(arrayListOf(it), deleteEvents = true) }
                             m.remove(ch.id)
@@ -75,23 +76,23 @@ object HouseholdCalendars {
                         continue
                     }
                     // calendar links are fetched by each phone itself
-                    if (ch.data["kind"]?.jsonPrimitive?.contentOrNull == "link") continue
-                    val name = ch.data["name"]?.jsonPrimitive?.contentOrNull ?: "Calendar"
-                    val colour = parseColour(ch.data["color"]?.jsonPrimitive?.contentOrNull)
+                    if (data["kind"]?.jsonPrimitive?.contentOrNull == "link") continue
+                    val name = data["name"]?.jsonPrimitive?.contentOrNull ?: "Calendar"
+                    val colour = parseColour(data["color"]?.jsonPrimitive?.contentOrNull)
                     val title = "$name · Household"
                     val existing = local?.let { id -> helper.getCalendarsSync().firstOrNull { it.id == id } }
                     m[ch.id] = helper.insertOrUpdateCalendarSync(existing?.apply { this.title = title; color = colour } ?: CalendarEntity(null, title, colour))
                 } else {
                     val importId = IMPORT_PREFIX + ch.id
                     val old = context.eventsDB.getEventIdWithImportId(importId)
-                    if (ch.deleted || ch.data == null) {
+                    if (ch.deleted || data == null) {
                         if (old != null) helper.deleteEvent(old, deleteFromCalDAV = false, updateWidgets = false)
                         continue
                     }
                     // the event's calendar is a record from the same phone: "<phone>.<its calendar id>"
-                    val calendarRecord = ch.id.substringBefore('.') + "." + (ch.data["calendar"]?.jsonPrimitive?.contentOrNull ?: "")
+                    val calendarRecord = ch.id.substringBefore('.') + "." + (data["calendar"]?.jsonPrimitive?.contentOrNull ?: "")
                     val calendar = m[calendarRecord] ?: continue
-                    val e = toEvent(ch.data, calendar, importId)
+                    val e = toEvent(data, calendar, importId)
                     e.id = old
                     helper.insertEvent(e, addToCalDAV = false, showToasts = false, enableCalendar = true, updateWidgets = false)
                 }
