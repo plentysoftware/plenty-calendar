@@ -131,11 +131,15 @@ object CalendarLinks {
     private fun download(url: String, file: File) {
         var address = url
         repeat(5) {
+            // https only, or http to an address on your own network; a redirect can't drop to plain http.
+            if (!family.plenty.PlentyNet.safeToUse(address)) {
+                throw IllegalStateException("Calendar links have to start with https:// (or be on your own network), so nobody along the way can read or change them")
+            }
             val connection = URL(address).openConnection() as HttpURLConnection
             connection.connectTimeout = 15_000
             connection.readTimeout = 20_000
             connection.instanceFollowRedirects = false
-            connection.setRequestProperty("User-Agent", "PlentyCalendar/0.1 (calendar link)")
+            connection.setRequestProperty("User-Agent", "PlentyCalendar (calendar link)")
             try {
                 val code = connection.responseCode
                 if (code in 300..399) {

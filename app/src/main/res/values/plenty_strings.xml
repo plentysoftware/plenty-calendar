@@ -67,4 +67,18 @@
     <string name="plenty_view_day">Day</string>
     <string name="plenty_view_agenda">Agenda</string>
     <string name="plenty_view_year">Year</string>
+    <string name="csl_calendars">Calendars</string>
+    <string name="csl_look">Look and feel</string>
+    <string name="csl_data">Sync, privacy and your data</string>
+    <string name="csl_help">Help</string>
+    <string name="ch_household">Household calendars</string>
+    <string name="ch_household_desc">Share your calendars with everyone on your Plenty Connect server, and see the ones they share.</string>
+    <string name="ch_share_label">Share with the household</string>
+    <string name="ch_none_own">You don\'t have any calendars of your own on this phone yet.</string>
+    <string name="ch_note">Calendars shared by others show up here as their own calendars, named "… · Household". They\'re kept up to date from the server; change them on the phone they belong to. Others can see your shared calendars but not change them.</string>
+    <string name="ch_not_joined">Join your Plenty Connect server first: household calendars are shared through it.</string>
+    <plurals name="ch_sharing">
+        <item quantity="one">Sharing %d</item>
+        <item quantity="other">Sharing %d</item>
+    </plurals>
 </resources>

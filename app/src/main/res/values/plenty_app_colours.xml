@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="calendar_icon_background">#FF2E2A6B</color>
+    <color name="plenty_default_bar">#FF2E2A6B</color>
+    <color name="plenty_default_accent">#FFFF6B5B</color>
+</resources>
