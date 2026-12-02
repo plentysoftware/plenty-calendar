@@ -42,11 +42,11 @@ Plenty Calendar brings together the calendars on your phone, the ones you share 
 - **Five views**: Month, Week, Day, Agenda and Year, one tap away at the top.
 - **Every calendar**: This phone, DAVx⁵ and other accounts, side by side in their own colours.
 - **Calendar links**: Subscribe to read-only calendar links (school terms, sport, public holidays), built in, no extra app needed.
-- **Household calendars**: Share calendars with your household through Plenty Connect.
+- **Household calendars**: Share calendars with your household through Plenty Connect, and see the household's own calendars in your own colour. Add and change events in the ones you can change.
 - **Home Assistant**: Home Assistant's calendars through Plenty Connect, two-way where Home Assistant can change them.
 - **Reminders**: Up to three reminders per event, and repeating events.
 - **Import and export**: Standard .ics files, to move calendars in or out, password-protected if you like.
-- **Plenty Connect**: sync and back up with your household's own server, over an encrypted link. Scan its QR code once and every Plenty app on the phone joins; an app installed later says Welcome back and joins with a tap. Syncs every 15 minutes (or as often as you pick, for every Plenty app) and a few seconds after you change something. The household's calendars show here, each in your own colour, and you can add and change events in the ones shared with you to change.
+- **Plenty Connect**: sync and back up with your household's own server, over an encrypted link. Scan its QR code once and every Plenty app on the phone can join; an app installed later says Welcome back and joins with a tap. Syncs every 15 minutes (or as often as you pick) and a few seconds after you change something.
 - **Move your data**: back up to a folder you pick, or send it to another phone by QR code over Wi-Fi.
 - **Make it yours** and **Accessibility**: its own colours or the Plenty Apps family colours, any colour from a wheel, corners, spacing, date format, light, dark or true black, text size, contrast and more.
 - **Privacy and security**: App lock (fingerprint, PIN or pattern) and Hide from screenshots.
