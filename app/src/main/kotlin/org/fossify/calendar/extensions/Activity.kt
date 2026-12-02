@@ -33,7 +33,14 @@ fun BaseSimpleActivity.shareEvents(ids: List<Long>) {
         getFileOutputStream(file.toFileDirItem(this), true) {
             IcsExporter(this).exportEvents(it, events, false) { result ->
                 if (result == IcsExporter.ExportResult.EXPORT_OK) {
-                    sharePathIntent(file.absolutePath, BuildConfig.APPLICATION_ID)
+                    // Plenty: as a QR code any phone's camera can read (or over Wi-Fi, Bluetooth or another app)
+                    val text = try {
+                        file.readText()
+                    } catch (_: Exception) {
+                        ""
+                    }
+                    val title = events.singleOrNull()?.title ?: getString(org.fossify.calendar.R.string.co_bin_all)
+                    runOnUiThread { family.plenty.share.SendOnce(this, title, text, family.plenty.share.PlentyFileProvider.file(this, file.name).apply { writeText(text) }, "text/calendar") }
                 }
             }
         }

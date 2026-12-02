@@ -1531,6 +1531,7 @@ class EventActivity : SimpleActivity() {
         if (mEvent.id == null) {
             return
         }
+        if (!canChange(mEvent.calendarId, null)) return
 
         DeleteEventDialog(this, arrayListOf(mEvent.id!!), mEvent.repeatInterval > 0) {
             ensureBackgroundThread {
@@ -1576,7 +1577,22 @@ class EventActivity : SimpleActivity() {
         }
     }
 
+    /** Someone else's household calendar, or one Home Assistant can only read, can't be changed here: says so. */
+    private fun canChange(from: Long?, to: Long?): Boolean {
+        val why = family.plenty.calendar.HouseholdCalendars.whyNot(this, from, to) ?: return true
+        family.plenty.ui.PlentyDialogs.show(this, getString(R.string.ch_cant_change), why, getString(org.fossify.commons.R.string.ok), {})
+        return false
+    }
+
     private fun saveCurrentEvent() {
+        val from = if (mEvent.id == null || intent.getBooleanExtra(IS_DUPLICATE_INTENT, false)) null else mEvent.calendarId
+        ensureBackgroundThread {
+            val ok = family.plenty.calendar.HouseholdCalendars.whyNot(this, from, mCalendarId) == null
+            runOnUiThread { if (!ok) canChange(from, mCalendarId) else saveCurrentEventNow() }
+        }
+    }
+
+    private fun saveCurrentEventNow() {
         if (config.wasAlarmWarningShown || (mReminder1Minutes == REMINDER_OFF && mReminder2Minutes == REMINDER_OFF && mReminder3Minutes == REMINDER_OFF)) {
             ensureBackgroundThread {
                 saveEvent()
