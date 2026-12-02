@@ -25,6 +25,24 @@ object CalendarSync {
     private val running = AtomicBoolean(false)
     private val again = AtomicBoolean(false)
 
+    /** An event as the server keeps it ([calendar]: its calendar's record id, or this phone's own calendar id). */
+    fun eventData(e: org.fossify.calendar.models.Event, calendar: String) = buildJsonObject {
+        put("calendar", calendar)
+        put("title", e.title)
+        put("start", e.startTS * 1000)
+        put("end", e.endTS * 1000)
+        put("allDay", e.getIsAllDay())
+        put("tz", e.timeZone)
+        put("location", e.location)
+        put("notes", e.description)
+        put("repeatInterval", e.repeatInterval)
+        put("repeatRule", e.repeatRule)
+        put("repeatLimit", e.repeatLimit)
+        put("reminders", buildJsonArray {
+            listOf(e.reminder1Minutes, e.reminder2Minutes, e.reminder3Minutes).filter { it != REMINDER_OFF }.forEach { add(JsonPrimitive(it)) }
+        })
+    }
+
     fun maybeSync(context: Context, force: Boolean = false, done: ((String?) -> Unit)? = null) {
         val app = context.applicationContext
         val client = Connect.client(app)
@@ -58,26 +76,17 @@ object CalendarSync {
                     val events = if (ids.isEmpty()) emptyList() else app.eventsDB.getAllEventsWithCalendarIds(ids)
                     val calendarOf = events.associate { it.id.toString() to it.calendarId }
                     push.push(EVENTS, events.filter { it.id != null }.associate { e ->
-                        e.id.toString() to buildJsonObject {
-                            put("calendar", e.calendarId.toString())
-                            put("title", e.title)
-                            put("start", e.startTS * 1000)
-                            put("end", e.endTS * 1000)
-                            put("allDay", e.getIsAllDay())
-                            put("tz", e.timeZone)
-                            put("location", e.location)
-                            put("notes", e.description)
-                            put("repeatInterval", e.repeatInterval)
-                            put("repeatRule", e.repeatRule)
-                            put("repeatLimit", e.repeatLimit)
-                            put("reminders", buildJsonArray {
-                                listOf(e.reminder1Minutes, e.reminder2Minutes, e.reminder3Minutes).filter { it != REMINDER_OFF }.forEach { add(JsonPrimitive(it)) }
-                            })
-                        }
+                        e.id.toString() to eventData(e, e.calendarId.toString())
                     }) { local -> shareOfCalendar(calendarOf[local]) }
-                    // what was changed here in Home Assistant calendars it can change, back to Home Assistant
+                    try {
+                        HouseholdCalendars.learnAdmin(app, client.hello())
+                    } catch (_: Exception) {
+                    }
+                    // what was changed here in Home Assistant calendars it can change, back to Home Assistant,
+                    // and in the household's calendars you can change, back to the server
                     val haProblem = try {
                         HouseholdCalendars.sendHaChanges(app, client)
+                        HouseholdCalendars.sendHouseChanges(app, client)
                         null
                     } catch (e: Exception) {
                         e
