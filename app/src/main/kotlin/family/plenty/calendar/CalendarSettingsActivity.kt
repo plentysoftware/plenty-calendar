@@ -133,6 +133,7 @@ class CalendarSettingsActivity : SimpleActivity() {
             syncRows = listOf<SettingsRow>(
                 SettingsRow.Page(s(R.string.cs_accounts), org.fossify.commons.R.drawable.plenty_ic_person, ACCOUNTS),
             ) + options.dataRows(),
+            dataPage = CalendarOptions.DATA,
             helpUrl = "$REPO#readme",
             aboutPage = ABOUT,
         )

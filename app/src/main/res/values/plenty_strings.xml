@@ -154,8 +154,8 @@
     <string name="co_widget_colours">Widget colours</string>
     <string name="co_widget_colours_info">Text and background colours of the widgets.</string>
     <string name="co_widget_opens">The list widget opens</string>
-    <string name="co_data">Your calendar data</string>
-    <string name="co_data_desc">Save events as an .ics file any calendar app can open, bring one in, and automatic backups.</string>
+    <string name="co_data">Your data</string>
+    <string name="co_data_desc">Your calendars are yours: copy them, move them, or bring them back, including .ics files any calendar app can open.</string>
     <string name="co_ics">Calendar files (.ics)</string>
     <string name="co_export">Save events to a file</string>
     <string name="co_export_info">Pick which calendars, then where to save. You can protect the file with a password.</string>

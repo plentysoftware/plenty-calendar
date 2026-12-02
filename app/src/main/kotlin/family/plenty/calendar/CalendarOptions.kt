@@ -77,7 +77,6 @@ class CalendarOptions(private val activity: SimpleActivity, private val redraw: 
         SettingsRow.Page(s(R.string.co_caldav), org.fossify.commons.R.drawable.plenty_ic_sync, CALDAV, summary = {
             s(if (config.caldavSync) org.fossify.commons.R.string.plenty_on else org.fossify.commons.R.string.plenty_off)
         }),
-        SettingsRow.Page(s(R.string.co_data), org.fossify.commons.R.drawable.plenty_ic_data, DATA),
     )
 
     fun page(id: String): SettingsPage? = when (id) {
@@ -370,6 +369,7 @@ class CalendarOptions(private val activity: SimpleActivity, private val redraw: 
 
     private fun data() = SettingsPage(
         DATA, s(R.string.co_data), org.fossify.commons.R.drawable.plenty_ic_data, s(R.string.co_data_desc), listOf(
+            family.plenty.settings.SharedPages.moveSection(activity),
             SettingsSection(
                 s(R.string.co_ics), listOf(
                     SettingsRow.Action(s(R.string.co_export), s(R.string.co_export_info)) { exportEvents() },
