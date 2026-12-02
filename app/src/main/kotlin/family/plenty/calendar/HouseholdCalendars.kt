@@ -199,7 +199,8 @@ object HouseholdCalendars {
                 })
                 results.add { known.remove(importId) }
             }
-            for (e in events.filter { !it.importId.startsWith(IMPORT_PREFIX) || !known.has(it.importId) }) {
+            // new here: only events made on this phone (ones that came from the server already have a record)
+            for (e in events.filter { !it.importId.startsWith(IMPORT_PREFIX) }) {
                 val eid = e.id ?: continue
                 val id = "ev_" + java.util.UUID.randomUUID().toString().replace("-", "").take(18)
                 changes.add(eventChange(id, 0, cap, e))
