@@ -75,6 +75,13 @@
     <string name="ch_household_desc">Share your calendars with everyone on your Plenty Connect server, and see the ones they share.</string>
     <string name="ch_share_label">Share with the household</string>
     <string name="ch_none_own">You don\'t have any calendars of your own on this phone yet.</string>
+    <string name="ch_cant_change">Can\'t change this here</string>
+    <string name="ch_theirs_read_only">This calendar belongs to someone else in your household. Change it on their phone.</string>
+    <string name="ch_ha_read_only">Home Assistant can only read this calendar, so it can\'t be changed from here. Change it where it comes from (for example the Google or holiday calendar in Home Assistant).</string>
+    <string name="ch_ha_label">From Home Assistant</string>
+    <string name="ch_ha_two_way">Two-way</string>
+    <string name="ch_ha_view_only">View only</string>
+    <string name="ch_ha_info">What you add, change or delete here goes to Home Assistant, as far as Home Assistant lets that calendar be changed. Local Calendar and CalDAV calendars can usually be changed; holiday, Google and many others can only be read, which Home Assistant decides, not Plenty. Changes go on the next sync, usually straight away.</string>
     <string name="ch_note">Calendars shared by others show up here as their own calendars, named "… · Household". They\'re kept up to date from the server; change them on the phone they belong to. Others can see your shared calendars but not change them.</string>
     <string name="ch_not_joined">Join your Plenty Connect server first: household calendars are shared through it.</string>
     <plurals name="ch_sharing">

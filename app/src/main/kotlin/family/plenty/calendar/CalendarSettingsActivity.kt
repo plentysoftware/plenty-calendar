@@ -156,8 +156,9 @@ class CalendarSettingsActivity : SimpleActivity() {
             )
         }
         return SettingsPage(
-            HOUSEHOLD, s(R.string.ch_household), org.fossify.commons.R.drawable.plenty_ic_home, s(R.string.ch_household_desc), listOf(
+            HOUSEHOLD, s(R.string.ch_household), org.fossify.commons.R.drawable.plenty_ic_home, s(R.string.ch_household_desc), listOfNotNull(
                 SettingsSection(s(R.string.ch_share_label), rows.ifEmpty { listOf(SettingsRow.Note(s(R.string.ch_none_own))) }),
+                SettingsSection(s(R.string.ch_ha_label), haRows()).takeIf { it.rows.isNotEmpty() },
                 SettingsSection(
                     null, listOf(
                         SettingsRow.Note(s(if (joined) R.string.ch_note else R.string.ch_not_joined)),
@@ -165,6 +166,17 @@ class CalendarSettingsActivity : SimpleActivity() {
                     )
                 ),
             )
+        )
+    }
+
+    /** Home Assistant's calendars shown here, and whether each can be changed from this phone. */
+    private fun haRows(): List<SettingsRow> = HouseholdCalendars.haCaps(this).mapNotNull { (id, caps) ->
+        val title = calendars.firstOrNull { it.id == id }?.title?.removeSuffix(" · Home Assistant") ?: return@mapNotNull null
+        SettingsRow.Action(
+            title = title,
+            info = s(R.string.ch_ha_info),
+            value = { s(if (caps.any) R.string.ch_ha_two_way else R.string.ch_ha_view_only) },
+            onClick = { a -> family.plenty.ui.PlentyDialogs.show(a, title, s(if (caps.any) R.string.ch_ha_info else R.string.ch_ha_read_only), s(org.fossify.commons.R.string.ok), {}) },
         )
     }
 

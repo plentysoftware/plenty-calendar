@@ -23,11 +23,18 @@ object CalendarSync {
     const val EVENTS = "events"
     private const val EVERY = 15 * 60 * 1000L
     private val running = AtomicBoolean(false)
+    private val again = AtomicBoolean(false)
 
     fun maybeSync(context: Context, force: Boolean = false, done: ((String?) -> Unit)? = null) {
         val app = context.applicationContext
         val client = Connect.client(app)
-        if (!client.isJoined || (!force && System.currentTimeMillis() - Connect.lastSync(app) < EVERY) || !running.compareAndSet(false, true)) {
+        if (!client.isJoined || (!force && System.currentTimeMillis() - Connect.lastSync(app) < EVERY)) {
+            done?.invoke(null)
+            return
+        }
+        if (!running.compareAndSet(false, true)) {
+            // one is running already: go again when it's done, so a change made now isn't left for 15 minutes
+            if (force) again.set(true)
             done?.invoke(null)
             return
         }
@@ -68,8 +75,16 @@ object CalendarSync {
                             })
                         }
                     }) { local -> shareOfCalendar(calendarOf[local]) }
+                    // what was changed here in Home Assistant calendars it can change, back to Home Assistant
+                    val haProblem = try {
+                        HouseholdCalendars.sendHaChanges(app, client)
+                        null
+                    } catch (e: Exception) {
+                        e
+                    }
                     // and other people's household calendars, down to this phone
                     HouseholdCalendars.pull(app, client)
+                    haProblem?.let { throw it }
                 }
                 Connect.setLastSync(app, System.currentTimeMillis())
                 null
@@ -80,6 +95,7 @@ object CalendarSync {
             }
             Connect.setLastProblem(app, problem)
             done?.invoke(problem)
+            if (again.getAndSet(false)) maybeSync(app, force = true)
         }
     }
 }
