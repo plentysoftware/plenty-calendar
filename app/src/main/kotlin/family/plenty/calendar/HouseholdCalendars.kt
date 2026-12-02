@@ -140,10 +140,12 @@ object HouseholdCalendars {
         val calendars = context.eventsHelper.getCalendarsSync().mapNotNull { it.id }.toSet()
         val seen = seen(context)
         var problem: Exception? = null
-        fun tryIt(block: () -> Unit) = try {
-            block()
-        } catch (e: Exception) {
-            if (problem == null) problem = e
+        fun tryIt(block: () -> Unit) {
+            try {
+                block()
+            } catch (e: Exception) {
+                if (problem == null) problem = e
+            }
         }
         for ((local, cap) in caps) {
             if (local !in calendars) continue // the calendar was removed here: never take that as "delete everything"

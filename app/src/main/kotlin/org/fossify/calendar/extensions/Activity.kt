@@ -39,7 +39,7 @@ fun BaseSimpleActivity.shareEvents(ids: List<Long>) {
                     } catch (_: Exception) {
                         ""
                     }
-                    val title = events.singleOrNull()?.title ?: getString(org.fossify.calendar.R.string.co_bin_all)
+                    val title = events.singleOrNull()?.title ?: resources.getQuantityString(org.fossify.calendar.R.plurals.co_bin_events, events.size, events.size)
                     runOnUiThread { family.plenty.share.SendOnce(this, title, text, family.plenty.share.PlentyFileProvider.file(this, file.name).apply { writeText(text) }, "text/calendar") }
                 }
             }
