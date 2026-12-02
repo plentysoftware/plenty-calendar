@@ -19,7 +19,6 @@ import family.plenty.settings.SharedPages
 import family.plenty.theme.PlentyTheme
 import org.fossify.calendar.BuildConfig
 import org.fossify.calendar.R
-import org.fossify.calendar.activities.SettingsActivity
 import org.fossify.calendar.activities.SimpleActivity
 import org.fossify.commons.dialogs.ConfirmationDialog
 import org.fossify.commons.extensions.getAlertDialogBuilder
@@ -28,11 +27,19 @@ import org.fossify.commons.extensions.setupDialogStuff
 import org.fossify.commons.extensions.toast
 
 /**
- * Plenty Calendar's settings, Restock style: calendar links, accounts and sync, Make it yours and
- * Accessibility, with Fossify Calendar's own detailed settings one tap away under "Calendar options".
+ * Plenty Calendar's settings, the same layout as every Plenty app: calendar links, household calendars, new
+ * events, views, reminders, widgets, accounts and phone calendars, your data, then the shared pages.
  */
 class CalendarSettingsActivity : SimpleActivity() {
     private lateinit var screen: PlentySettingsScreen
+    private val options by lazy { CalendarOptions(this) { if (!isDestroyed) screen.draw() } }
+
+    private val saveIcs = registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.CreateDocument("text/calendar")) { uri ->
+        if (uri != null) options.exportTo(uri)
+    }
+    private val openIcs = registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) options.importFrom(uri)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -40,6 +47,20 @@ class CalendarSettingsActivity : SimpleActivity() {
             if (SharedPages.changesLook(row, this)) recreate()
         }
         screen.onCreate()
+        options.pickExport = { name ->
+            try {
+                saveIcs.launch(name)
+            } catch (_: Exception) {
+                toast(org.fossify.commons.R.string.system_service_disabled)
+            }
+        }
+        options.importEvents = {
+            try {
+                openIcs.launch(arrayOf("text/calendar", "application/octet-stream", "*/*"))
+            } catch (_: Exception) {
+                toast(org.fossify.commons.R.string.system_service_disabled)
+            }
+        }
     }
 
     override fun onResume() {
@@ -84,6 +105,7 @@ class CalendarSettingsActivity : SimpleActivity() {
             redraw = { screen.draw() },
         )
         id == HOUSEHOLD -> household()
+        options.page(id) != null -> options.page(id)
         else -> SharedPages.shared(this, id) { screen.draw() }
     }
 
@@ -103,16 +125,14 @@ class CalendarSettingsActivity : SimpleActivity() {
                         SettingsRow.Page(s(R.string.ch_household), org.fossify.commons.R.drawable.plenty_ic_home, HOUSEHOLD, summary = {
                             HouseholdCalendars.shared(this).size.takeIf { it > 0 }?.let { resources.getQuantityString(R.plurals.ch_sharing, it, it) }
                         }),
-                        SettingsRow.Action(s(R.string.cs_options), icon = org.fossify.commons.R.drawable.plenty_ic_bell) {
-                            startActivity(Intent(this, SettingsActivity::class.java))
-                        },
+                    ) + options.mainRows() + listOf(
                         family.plenty.ui.DefaultAppGuide.row(this, family.plenty.ui.DefaultAppGuide.CALENDAR),
                     )
                 ),
             ),
-            syncRows = listOf(
+            syncRows = listOf<SettingsRow>(
                 SettingsRow.Page(s(R.string.cs_accounts), org.fossify.commons.R.drawable.plenty_ic_person, ACCOUNTS),
-            ),
+            ) + options.dataRows(),
             helpUrl = "$REPO#readme",
             aboutPage = ABOUT,
         )
@@ -298,9 +318,7 @@ class CalendarSettingsActivity : SimpleActivity() {
                         } else {
                             SettingsRow.Action(s(R.string.cs_get_davx)) { openLink(it, "https://f-droid.org/packages/$DAVX/") }
                         },
-                        SettingsRow.Action(s(R.string.cs_phone_calendars), s(R.string.cs_phone_calendars_info)) {
-                            startActivity(Intent(this, SettingsActivity::class.java))
-                        },
+                        SettingsRow.Page(s(R.string.cs_phone_calendars), org.fossify.commons.R.drawable.plenty_ic_sync, CalendarOptions.CALDAV),
                     )
                 ),
                 SettingsSection(

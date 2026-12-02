@@ -18,6 +18,7 @@ object CalendarBin {
 
     fun register() {
         PlentyBin.restorers[KIND] = { c, e -> restore(c, e) }
+        PlentyBin.restorers[KIND_ALL] = { c, e -> restoreAll(c, e) }
     }
 
     /** Call on a background thread, just before deleting [ids]. */
@@ -32,8 +33,26 @@ object CalendarBin {
         }
     }
 
+    /** Every event at once ("Delete every event"): one entry in the bin that brings them all back. */
+    fun keepAll(context: Context, ids: List<Long>) {
+        val events = ids.mapNotNull { id -> try { context.eventsDB.getEventOrTaskWithId(id) } catch (_: Exception) { null } }
+        if (events.isEmpty()) return
+        PlentyBin.put(context, KIND_ALL, context.getString(org.fossify.calendar.R.string.co_bin_all), context.resources.getQuantityString(org.fossify.calendar.R.plurals.co_bin_events, events.size, events.size), Gson().toJson(events))
+    }
+
+    const val KIND_ALL = "events"
+
+    fun restoreAll(context: Context, e: PlentyBin.Entry): Boolean {
+        val events = Gson().fromJson(e.data, Array<Event>::class.java) ?: return false
+        return events.map { restoreOne(context, it.copy()) }.all { it }
+    }
+
     fun restore(context: Context, e: PlentyBin.Entry): Boolean {
         val event = Gson().fromJson(e.data, Event::class.java)?.copy() ?: return false
+        return restoreOne(context, event)
+    }
+
+    private fun restoreOne(context: Context, event: Event): Boolean {
         event.id = null
         // a new copy in the calendar account, not a pointer to the deleted one
         if (event.source.startsWith("Caldav")) event.importId = ""

@@ -1,6 +1,7 @@
 package org.fossify.calendar.fragments
 
 import android.graphics.drawable.ColorDrawable
+import org.fossify.commons.extensions.getProperAccentText
 import android.os.Bundle
 import android.os.Handler
 import android.view.LayoutInflater
@@ -71,7 +72,7 @@ class EventListFragment : MyFragmentHolder(), RefreshRecyclerViewListener {
         binding.root.background = ColorDrawable(requireContext().getProperBackgroundColor())
         binding.calendarEventsListHolder.id = (System.currentTimeMillis() % 100000).toInt()
         binding.calendarEmptyListPlaceholder2.apply {
-            setTextColor(context.getProperPrimaryColor())
+            setTextColor(context.getProperAccentText())
             underlineText()
             setOnClickListener {
                 activity?.hideKeyboard()

@@ -145,7 +145,7 @@
             android:configChanges="orientation"
             android:exported="false"
             android:label="@string/customize_colors"
-            android:parentActivityName=".activities.SettingsActivity" />
+            android:parentActivityName="family.plenty.calendar.CalendarSettingsActivity" />
 
         <activity
             android:name="org.fossify.calendar.activities.EventActivity"
@@ -197,29 +197,22 @@
         <activity
             android:name="family.plenty.calendar.CalendarSettingsActivity"
             android:configChanges="orientation"
-            android:exported="false"
-            android:label="@string/settings"
-            android:parentActivityName=".activities.MainActivity" />
-
-        <activity
-            android:name=".activities.SettingsActivity"
-            android:configChanges="orientation"
             android:exported="true"
             android:label="@string/settings"
             android:parentActivityName=".activities.MainActivity">
-
             <intent-filter>
                 <action android:name="android.intent.action.APPLICATION_PREFERENCES" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
+
         <activity
             android:name=".activities.ManageCalendarsActivity"
             android:configChanges="orientation"
             android:exported="false"
             android:label="@string/event_types"
-            android:parentActivityName=".activities.SettingsActivity" />
+            android:parentActivityName="family.plenty.calendar.CalendarSettingsActivity" />
 
         <activity
             android:name=".activities.SnoozeReminderActivity"
