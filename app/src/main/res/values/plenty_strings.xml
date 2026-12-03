@@ -187,8 +187,8 @@
     <string name="co_ics">Calendar files (.ics)</string>
     <string name="co_export">Save events to a file</string>
     <string name="co_export_info">Pick which calendars, then where to save. You can protect the file with a password.</string>
-    <string name="co_import">Bring in events from a file</string>
-    <string name="co_import_info">An .ics file from any calendar app, or one saved here (it asks for the password if it has one).</string>
+    <string name="co_import">Bring in calendar files</string>
+    <string name="co_import_info">One .ics file or many at once, from any calendar app (or saved here). Each becomes its own calendar, named after the file, and you see what will come in first.</string>
     <string name="co_auto_backups">Automatic backups</string>
     <string name="co_auto_backups_on">Back up events automatically</string>
     <string name="co_auto_backups_info">Saves every event to a folder you pick, every day.</string>
@@ -233,4 +233,33 @@
     <string name="cs_hide_all">Hide all</string>
     <string name="cs_where_kept_label">Where it\'s kept and who sees it</string>
     <string name="cs_tap_to_change">Tap to change</string>
+    <!-- bringing in calendar files -->
+    <plurals name="ci_title">
+        <item quantity="one">Bring in %d file</item>
+        <item quantity="other">Bring in %d files</item>
+    </plurals>
+    <plurals name="ci_events">
+        <item quantity="one">%d event</item>
+        <item quantity="other">%d events</item>
+    </plurals>
+    <plurals name="ci_done">
+        <item quantity="one">Brought in %d file</item>
+        <item quantity="other">Brought in %d files</item>
+    </plurals>
+    <string name="ci_intro">Each file becomes its own calendar, named after the file. Tap a file to rename it, put it into a calendar you already have, or leave it out.</string>
+    <string name="ci_imported">Imported</string>
+    <string name="ci_unreadable">Couldn\'t be read</string>
+    <string name="ci_skipped">Left out</string>
+    <string name="ci_into_existing">Into %1$s</string>
+    <string name="ci_into_new">New calendar: %1$s</string>
+    <string name="ci_new_kept">Where the new calendars are kept</string>
+    <string name="ci_bring_in">Bring in</string>
+    <string name="ci_rename">Rename the new calendar</string>
+    <string name="ci_rename_info">It becomes a new calendar with this name.</string>
+    <string name="ci_name_hint">Calendar name</string>
+    <string name="ci_existing">Put into a calendar I have</string>
+    <string name="ci_existing_info">Its events go into one of your calendars instead of a new one.</string>
+    <string name="ci_skip">Leave this file out</string>
+    <string name="ci_include">Bring this file in after all</string>
+    <string name="ci_some_failed">Brought in, but %1$d files had events that couldn\'t be read.</string>
 </resources>

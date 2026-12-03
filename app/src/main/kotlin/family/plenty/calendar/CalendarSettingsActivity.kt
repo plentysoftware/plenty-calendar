@@ -37,8 +37,9 @@ class CalendarSettingsActivity : SimpleActivity() {
     private val saveIcs = registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.CreateDocument("text/calendar")) { uri ->
         if (uri != null) options.exportTo(uri)
     }
-    private val openIcs = registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenDocument()) { uri ->
-        if (uri != null) options.importFrom(uri)
+    // one calendar file, or many at once: each becomes its own calendar (see CalendarImport)
+    private val openIcs = registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenMultipleDocuments()) { uris ->
+        if (uris.isNotEmpty()) CalendarImport(this) { }.start(uris)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
