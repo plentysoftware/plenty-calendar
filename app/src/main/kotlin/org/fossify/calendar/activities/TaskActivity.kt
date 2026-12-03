@@ -665,7 +665,7 @@ class TaskActivity : SimpleActivity() {
                     )
 
                     DELETE_ALL_OCCURRENCES -> {
-                        family.plenty.calendar.CalendarBin.keep(this, listOf(mTask.id!!))
+                        org.plentysoftware.calendar.CalendarBin.keep(this, listOf(mTask.id!!))
                         eventsHelper.deleteEvent(
                             id = mTask.id!!,
                             deleteFromCalDAV = false

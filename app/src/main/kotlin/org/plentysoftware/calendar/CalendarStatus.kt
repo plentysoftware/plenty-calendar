@@ -1,8 +1,8 @@
-package family.plenty.calendar
+package org.plentysoftware.calendar
 
 import android.content.Context
-import family.plenty.connect.Connect
-import family.plenty.share.Sharing
+import org.plentysoftware.connect.Connect
+import org.plentysoftware.share.Sharing
 import org.fossify.calendar.R
 import org.fossify.calendar.models.CalendarEntity
 

@@ -1,4 +1,4 @@
-package family.plenty.calendar
+package org.plentysoftware.calendar
 
 import java.security.MessageDigest
 import java.util.Base64

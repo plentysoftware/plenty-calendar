@@ -1,9 +1,9 @@
-package family.plenty.calendar
+package org.plentysoftware.calendar
 
 import android.content.Context
-import family.plenty.connect.ConnectClient
-import family.plenty.connect.ConnectPull
-import family.plenty.share.Sharing
+import org.plentysoftware.connect.ConnectClient
+import org.plentysoftware.connect.ConnectPull
+import org.plentysoftware.share.Sharing
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.booleanOrNull
@@ -210,7 +210,7 @@ object HouseholdCalendars {
     fun changed(context: Context, calendarId: Long?) {
         if (pulling) return
         if (calendarId != null && calendarId in localOnly(context)) return
-        family.plenty.connect.ConnectSync.soon(context, 3)
+        org.plentysoftware.connect.ConnectSync.soon(context, 3)
     }
 
     // ------------------------------------------------------------ events, both ways
@@ -456,7 +456,7 @@ object HouseholdCalendars {
                     val name = data["name"]?.jsonPrimitive?.contentOrNull ?: "Calendar"
                     // Home Assistant's calendars (the server reads them): named so, in the Home Assistant colour
                     val fromHa = data["kind"]?.jsonPrimitive?.contentOrNull == "ha"
-                    val colour = if (fromHa) family.plenty.theme.PlentyTheme.haColour(context) else parseColour(data["color"]?.jsonPrimitive?.contentOrNull)
+                    val colour = if (fromHa) org.plentysoftware.theme.PlentyTheme.haColour(context) else parseColour(data["color"]?.jsonPrimitive?.contentOrNull)
                     val title = when {
                         fromHa -> "$name · Home Assistant"
                         isLink && ch.owner == "household" -> "$name · " + context.getString(R.string.cs_the_household_name)

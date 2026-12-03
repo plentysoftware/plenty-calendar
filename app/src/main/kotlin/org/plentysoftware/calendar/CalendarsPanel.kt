@@ -1,4 +1,4 @@
-package family.plenty.calendar
+package org.plentysoftware.calendar
 
 import android.app.Activity
 import android.app.Dialog
@@ -10,7 +10,7 @@ import android.view.ViewGroup
 import android.view.WindowManager
 import android.widget.LinearLayout
 import android.widget.ScrollView
-import family.plenty.ui.PlentyUi
+import org.plentysoftware.ui.PlentyUi
 import org.fossify.calendar.R
 import org.fossify.calendar.dialogs.EditCalendarDialog
 import org.fossify.calendar.extensions.config
@@ -95,7 +95,7 @@ object CalendarsPanel {
             }.apply { (layoutParams as LinearLayout.LayoutParams).topMargin = PlentyUi.dp(a, 20) })
             addView(CalendarRows.button(a, a.getString(R.string.ch_household), filled = false) {
                 dialog.dismiss()
-                a.startActivity(Intent(a, CalendarSettingsActivity::class.java).putExtra(family.plenty.settings.PlentySettingsScreen.EXTRA_PAGE, CalendarSettingsActivity.HOUSEHOLD))
+                a.startActivity(Intent(a, CalendarSettingsActivity::class.java).putExtra(org.plentysoftware.settings.PlentySettingsScreen.EXTRA_PAGE, CalendarSettingsActivity.HOUSEHOLD))
             })
         }
         dialog.setContentView(ScrollView(a).apply {

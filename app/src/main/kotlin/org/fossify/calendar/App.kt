@@ -8,12 +8,12 @@ class App : FossifyApp() {
     override fun onCreate() {
         super.onCreate()
         // Plenty: Settings > Move your data
-        family.plenty.share.PlentyData.app = family.plenty.calendar.CalendarData
-        family.plenty.calendar.CalendarBin.register()
+        org.plentysoftware.share.PlentyData.app = org.plentysoftware.calendar.CalendarData
+        org.plentysoftware.calendar.CalendarBin.register()
         // Plenty Connect: background sync at the phone's interval (the same for every Plenty app), soon after changes
-        family.plenty.connect.ConnectSync.register(this) { c, force, done -> family.plenty.calendar.CalendarSync.maybeSync(c, force, done) }
-        family.plenty.connect.Connect.onLeft = { c -> family.plenty.calendar.HouseholdCalendars.forget(c, family.plenty.connect.Connect.client(c)) }
-        family.plenty.welcome.PlentyWelcome.connectKinds = listOf(family.plenty.calendar.CalendarSync.EVENTS to getString(R.string.cs_sync_events))
+        org.plentysoftware.connect.ConnectSync.register(this) { c, force, done -> org.plentysoftware.calendar.CalendarSync.maybeSync(c, force, done) }
+        org.plentysoftware.connect.Connect.onLeft = { c -> org.plentysoftware.calendar.HouseholdCalendars.forget(c, org.plentysoftware.connect.Connect.client(c)) }
+        org.plentysoftware.welcome.PlentyWelcome.connectKinds = listOf(org.plentysoftware.calendar.CalendarSync.EVENTS to getString(R.string.cs_sync_events))
         if (!hasDummyAlarm()) {
             AppStartupWorker.start(this)
         }

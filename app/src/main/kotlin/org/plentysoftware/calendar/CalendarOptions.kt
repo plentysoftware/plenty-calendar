@@ -1,11 +1,11 @@
-package family.plenty.calendar
+package org.plentysoftware.calendar
 
 import android.content.Intent
 import android.media.AudioManager
-import family.plenty.settings.SettingsPage
-import family.plenty.settings.SettingsRow
-import family.plenty.settings.SettingsSection
-import family.plenty.share.PlentyProtect
+import org.plentysoftware.settings.SettingsPage
+import org.plentysoftware.settings.SettingsRow
+import org.plentysoftware.settings.SettingsSection
+import org.plentysoftware.share.PlentyProtect
 import org.fossify.calendar.R
 import org.fossify.calendar.activities.ManageCalendarsActivity
 import org.fossify.calendar.activities.SimpleActivity
@@ -367,7 +367,7 @@ class CalendarOptions(private val activity: SimpleActivity, private val redraw: 
 
     private fun data() = SettingsPage(
         DATA, s(R.string.co_data), org.fossify.commons.R.drawable.plenty_ic_data, s(R.string.co_data_desc), listOf(
-            family.plenty.settings.SharedPages.moveSection(activity),
+            org.plentysoftware.settings.SharedPages.moveSection(activity),
             SettingsSection(
                 s(R.string.co_ics), listOf(
                     SettingsRow.Action(s(R.string.co_export), s(R.string.co_export_info)) { exportEvents() },
@@ -396,12 +396,12 @@ class CalendarOptions(private val activity: SimpleActivity, private val redraw: 
             SettingsSection(
                 null, listOf(
                     SettingsRow.Action(s(R.string.co_delete_all), s(R.string.co_delete_all_info), danger = true) { a ->
-                        family.plenty.ui.PlentyDialogs.show(a, s(R.string.co_delete_all), s(R.string.co_delete_all_sure), s(R.string.co_delete_all), {
+                        org.plentysoftware.ui.PlentyDialogs.show(a, s(R.string.co_delete_all), s(R.string.co_delete_all_sure), s(R.string.co_delete_all), {
                             ensureBackgroundThread {
                                 val ids = activity.eventsDB.getEventIds()
                                 CalendarBin.keepAll(activity, ids)
                                 activity.eventsHelper.deleteAllEvents()
-                                activity.runOnUiThread { family.plenty.bin.PlentyBin.tellIfPending(activity) }
+                                activity.runOnUiThread { org.plentysoftware.bin.PlentyBin.tellIfPending(activity) }
                             }
                         }, s(org.fossify.commons.R.string.cancel))
                     },

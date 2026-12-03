@@ -1413,7 +1413,7 @@ class EventActivity : SimpleActivity() {
             val calendar =
                 calendarsDB.getCalendarWithId(mCalendarId) ?: return@ensureBackgroundThread
             // Plenty: what the calendar is ("Synced", "Emily's · you can edit", "On this phone only"…)
-            mCalendarStatus = family.plenty.calendar.CalendarStatus.of(this, family.plenty.calendar.CalendarStatus.Facts(this), calendar)
+            mCalendarStatus = org.plentysoftware.calendar.CalendarStatus.of(this, org.plentysoftware.calendar.CalendarStatus.Facts(this), calendar)
             runOnUiThread {
                 updateCalendarInfo(calendar)
                 updateReminderTypeImages()
@@ -1550,7 +1550,7 @@ class EventActivity : SimpleActivity() {
                     )
 
                     DELETE_ALL_OCCURRENCES -> {
-                        family.plenty.calendar.CalendarBin.keep(this, listOf(mEvent.id!!))
+                        org.plentysoftware.calendar.CalendarBin.keep(this, listOf(mEvent.id!!))
                         eventsHelper.deleteEvent(
                             id = mEvent.id!!,
                             deleteFromCalDAV = true
@@ -1581,15 +1581,15 @@ class EventActivity : SimpleActivity() {
 
     /** Someone else's household calendar, or one Home Assistant can only read, can't be changed here: says so. */
     private fun canChange(from: Long?, to: Long?): Boolean {
-        val why = family.plenty.calendar.HouseholdCalendars.whyNot(this, from, to) ?: return true
-        family.plenty.ui.PlentyDialogs.show(this, getString(R.string.ch_cant_change), why, getString(org.fossify.commons.R.string.ok), {})
+        val why = org.plentysoftware.calendar.HouseholdCalendars.whyNot(this, from, to) ?: return true
+        org.plentysoftware.ui.PlentyDialogs.show(this, getString(R.string.ch_cant_change), why, getString(org.fossify.commons.R.string.ok), {})
         return false
     }
 
     private fun saveCurrentEvent() {
         val from = if (mEvent.id == null || intent.getBooleanExtra(IS_DUPLICATE_INTENT, false)) null else mEvent.calendarId
         ensureBackgroundThread {
-            val ok = family.plenty.calendar.HouseholdCalendars.whyNot(this, from, mCalendarId) == null
+            val ok = org.plentysoftware.calendar.HouseholdCalendars.whyNot(this, from, mCalendarId) == null
             runOnUiThread { if (!ok) canChange(from, mCalendarId) else saveCurrentEventNow() }
         }
     }

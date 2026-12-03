@@ -915,7 +915,7 @@ fun Context.handleEventDeleting(eventIds: List<Long>, timestamps: List<Long>, ac
         }
 
         DELETE_ALL_OCCURRENCES -> {
-            family.plenty.calendar.CalendarBin.keep(this, eventIds)
+            org.plentysoftware.calendar.CalendarBin.keep(this, eventIds)
             eventsHelper.deleteEvents(eventIds.toMutableList(), true)
         }
     }

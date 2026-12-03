@@ -1,10 +1,10 @@
-package family.plenty.calendar
+package org.plentysoftware.calendar
 
 import android.content.Context
 import android.content.Intent
-import family.plenty.share.PlentyDataSource
-import family.plenty.share.PlentyExport
-import family.plenty.share.PlentyFileProvider
+import org.plentysoftware.share.PlentyDataSource
+import org.plentysoftware.share.PlentyExport
+import org.plentysoftware.share.PlentyFileProvider
 import org.fossify.calendar.R
 import org.fossify.calendar.activities.MainActivity
 import org.fossify.calendar.extensions.eventsHelper

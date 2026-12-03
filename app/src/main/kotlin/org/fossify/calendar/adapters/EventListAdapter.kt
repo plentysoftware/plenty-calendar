@@ -219,7 +219,7 @@ class EventListAdapter(
 
             ensureBackgroundThread {
                 val nonRepeatingEventIDs = eventsToDelete.filter { !it.isRepeatable }.map { it.id }.toMutableList()
-                family.plenty.calendar.CalendarBin.keep(activity, nonRepeatingEventIDs)
+                org.plentysoftware.calendar.CalendarBin.keep(activity, nonRepeatingEventIDs)
                 activity.eventsHelper.deleteEvents(nonRepeatingEventIDs, true)
 
                 val repeatingEventIDs = eventsToDelete.filter { it.isRepeatable }.map { it.id }

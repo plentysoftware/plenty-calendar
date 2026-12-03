@@ -154,7 +154,7 @@ class DayEventsAdapter(activity: SimpleActivity, val events: ArrayList<Event>, r
 
             ensureBackgroundThread {
                 val nonRepeatingEventIDs = eventsToDelete.asSequence().filter { it.repeatInterval == 0 }.mapNotNull { it.id }.toMutableList()
-                family.plenty.calendar.CalendarBin.keep(activity, nonRepeatingEventIDs)
+                org.plentysoftware.calendar.CalendarBin.keep(activity, nonRepeatingEventIDs)
                 activity.eventsHelper.deleteEvents(nonRepeatingEventIDs, true)
 
                 val repeatingEventIDs = eventsToDelete.asSequence().filter { it.repeatInterval != 0 }.mapNotNull { it.id }.toList()

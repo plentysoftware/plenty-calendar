@@ -1,8 +1,8 @@
-package family.plenty.calendar
+package org.plentysoftware.calendar
 
 import android.content.Context
-import family.plenty.connect.Connect
-import family.plenty.connect.ConnectPush
+import org.plentysoftware.connect.Connect
+import org.plentysoftware.connect.ConnectPush
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject

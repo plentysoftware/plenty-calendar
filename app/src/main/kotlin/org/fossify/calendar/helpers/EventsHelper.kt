@@ -159,7 +159,7 @@ class EventsHelper(val context: Context) {
         event.id = eventsDB.insertOrUpdate(event)
         ensureCalendarVisibility(event, enableCalendar)
         if (updateWidgets) context.updateWidgets()
-        family.plenty.calendar.HouseholdCalendars.changed(context, event.calendarId)
+        org.plentysoftware.calendar.HouseholdCalendars.changed(context, event.calendarId)
         context.scheduleNextEventReminder(event, showToasts)
 
         if (addToCalDAV && config.caldavSync && event.source != SOURCE_SIMPLE_CALENDAR && event.source != SOURCE_IMPORTED_ICS) {
@@ -219,7 +219,7 @@ class EventsHelper(val context: Context) {
             eventsDB.insertOrUpdate(event)
         }
         ensureCalendarVisibility(event, enableCalendar)
-        family.plenty.calendar.HouseholdCalendars.changed(context, event.calendarId)
+        org.plentysoftware.calendar.HouseholdCalendars.changed(context, event.calendarId)
         if (updateWidgets) context.updateWidgets()
         context.scheduleNextEventReminder(event, showToasts)
         if (updateAtCalDAV && event.source != SOURCE_SIMPLE_CALENDAR && config.caldavSync) {
@@ -372,7 +372,7 @@ class EventsHelper(val context: Context) {
             deleteChildEvents(it as MutableList<Long>, deleteFromCalDAV, updateWidgets)
             if (updateWidgets) context.updateWidgets()
         }
-        family.plenty.calendar.HouseholdCalendars.changed(context, null)
+        org.plentysoftware.calendar.HouseholdCalendars.changed(context, null)
     }
 
     private fun deleteChildEvents(

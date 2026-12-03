@@ -1,4 +1,4 @@
-package family.plenty.calendar
+package org.plentysoftware.calendar
 
 import org.fossify.calendar.extensions.eventsHelper
 import android.app.Activity
@@ -8,16 +8,16 @@ import android.os.Bundle
 import android.text.format.DateUtils
 import android.widget.EditText
 import android.widget.LinearLayout
-import family.plenty.connect.Connect
-import family.plenty.settings.ColourDialog
-import family.plenty.settings.ConnectPage
-import family.plenty.settings.PlentySettingsScreen
-import family.plenty.settings.SettingsPage
-import family.plenty.settings.SettingsRow
-import family.plenty.settings.SettingsSection
-import family.plenty.settings.SharedPages
-import family.plenty.theme.PlentyTheme
-import family.plenty.ui.choose
+import org.plentysoftware.connect.Connect
+import org.plentysoftware.settings.ColourDialog
+import org.plentysoftware.settings.ConnectPage
+import org.plentysoftware.settings.PlentySettingsScreen
+import org.plentysoftware.settings.SettingsPage
+import org.plentysoftware.settings.SettingsRow
+import org.plentysoftware.settings.SettingsSection
+import org.plentysoftware.settings.SharedPages
+import org.plentysoftware.theme.PlentyTheme
+import org.plentysoftware.ui.choose
 import org.fossify.calendar.BuildConfig
 import org.fossify.calendar.R
 import org.fossify.calendar.activities.SimpleActivity
@@ -134,7 +134,7 @@ class CalendarSettingsActivity : SimpleActivity() {
                             HouseholdCalendars.sharedCount(this, calendars).takeIf { it > 0 }?.let { resources.getQuantityString(R.plurals.ch_sharing, it, it) }
                         }),
                     ) + options.mainRows() + listOf(
-                        family.plenty.ui.DefaultAppGuide.row(this, family.plenty.ui.DefaultAppGuide.CALENDAR),
+                        org.plentysoftware.ui.DefaultAppGuide.row(this, org.plentysoftware.ui.DefaultAppGuide.CALENDAR),
                     )
                 ),
             ),
@@ -153,7 +153,7 @@ class CalendarSettingsActivity : SimpleActivity() {
         val mirrors = HouseholdCalendars.mirrorIds(this)
         val links = CalendarLinks.all(this).map { it.calendarId }.toSet()
         val own = calendars.filter { !it.isSyncedCalendar() && it.id !in mirrors && it.id !in links }
-        val joined = family.plenty.connect.Connect.client(this).isJoined
+        val joined = org.plentysoftware.connect.Connect.client(this).isJoined
         val local = HouseholdCalendars.localOnly(this)
         // each of your calendars: where it's kept and who sees it (tap to change, or for its link)
         val rows: List<SettingsRow> = own.map { c ->
@@ -162,7 +162,7 @@ class CalendarSettingsActivity : SimpleActivity() {
                 value = {
                     when {
                         c.id in local -> s(org.fossify.commons.R.string.plenty_share_on_phone)
-                        family.plenty.share.Sharing.isShared(HouseholdCalendars.shareOf(this, c.id!!)) -> family.plenty.share.Sharing.label(this, HouseholdCalendars.shareOf(this, c.id!!))
+                        org.plentysoftware.share.Sharing.isShared(HouseholdCalendars.shareOf(this, c.id!!)) -> org.plentysoftware.share.Sharing.label(this, HouseholdCalendars.shareOf(this, c.id!!))
                         else -> s(org.fossify.commons.R.string.plenty_share_only_you)
                     }
                 },
@@ -199,7 +199,7 @@ class CalendarSettingsActivity : SimpleActivity() {
             title = title,
             info = s(R.string.ch_ha_info),
             value = { s(if (caps.any) R.string.ch_ha_two_way else R.string.ch_ha_view_only) },
-            onClick = { a -> family.plenty.ui.PlentyDialogs.show(a, title, s(if (caps.any) R.string.ch_ha_info else R.string.ch_ha_read_only), s(org.fossify.commons.R.string.ok), {}) },
+            onClick = { a -> org.plentysoftware.ui.PlentyDialogs.show(a, title, s(if (caps.any) R.string.ch_ha_info else R.string.ch_ha_read_only), s(org.fossify.commons.R.string.ok), {}) },
         )
     }
 
@@ -215,7 +215,7 @@ class CalendarSettingsActivity : SimpleActivity() {
         // the household's links: the server checks them, and they show on everyone's phone it's shared with
         val fromServer = HouseholdCalendars.houseCaps(this).filterValues { it.kind == "link" }.mapNotNull { (local, cap) ->
             calendars.firstOrNull { it.id == local }?.let { cal ->
-                SettingsRow.Action(cal.title, value = { family.plenty.share.Sharing.label(this, cap.share) }, icon = org.fossify.commons.R.drawable.plenty_ic_globe) {
+                SettingsRow.Action(cal.title, value = { org.plentysoftware.share.Sharing.label(this, cap.share) }, icon = org.fossify.commons.R.drawable.plenty_ic_globe) {
                     toast(R.string.cl_server_change)
                 }
             }
@@ -241,7 +241,7 @@ class CalendarSettingsActivity : SimpleActivity() {
         else -> getString(
             R.string.cl_status,
             link.events,
-            family.plenty.ui.PlentyUi.ago(this@CalendarSettingsActivity, link.fetched)
+            org.plentysoftware.ui.PlentyUi.ago(this@CalendarSettingsActivity, link.fetched)
         )
     }
 
@@ -323,9 +323,9 @@ class CalendarSettingsActivity : SimpleActivity() {
                 val title = name.text.toString().trim().ifEmpty { Uri.parse(CalendarLinks.clean(address)).host ?: s(R.string.cl_links) }
                 // on a phone joined to the server, an admin can add it for the household (the server checks it)
                 if (Connect.client(this).isJoined && HouseholdCalendars.isAdmin(this)) {
-                    family.plenty.ui.PlentyDialogs.choose(this, s(R.string.cl_add), null, listOf(
-                        family.plenty.ui.PlentyChoice(s(R.string.cl_for_household), s(R.string.cl_for_household_info)) { addToServer(title, address) },
-                        family.plenty.ui.PlentyChoice(s(R.string.cl_for_phone), s(R.string.cl_for_phone_info)) { addHere(title, address) },
+                    org.plentysoftware.ui.PlentyDialogs.choose(this, s(R.string.cl_add), null, listOf(
+                        org.plentysoftware.ui.PlentyChoice(s(R.string.cl_for_household), s(R.string.cl_for_household_info)) { addToServer(title, address) },
+                        org.plentysoftware.ui.PlentyChoice(s(R.string.cl_for_phone), s(R.string.cl_for_phone_info)) { addHere(title, address) },
                     ))
                 } else addHere(title, address)
             }
@@ -348,7 +348,7 @@ class CalendarSettingsActivity : SimpleActivity() {
             }
             runOnUiThread {
                 toast(problem ?: s(R.string.cl_added_server))
-                if (problem == null) family.plenty.connect.ConnectSync.soon(this, 5)
+                if (problem == null) org.plentysoftware.connect.ConnectSync.soon(this, 5)
             }
         }
     }
@@ -437,6 +437,6 @@ class CalendarSettingsActivity : SimpleActivity() {
         const val ACCOUNTS = "accounts"
         const val ABOUT = "about"
         private const val DAVX = "at.bitfire.davdroid"
-        private const val REPO = "https://github.com/d-plenty/plenty-calendar"
+        private const val REPO = "https://github.com/plentysoftware/plenty-calendar"
     }
 }

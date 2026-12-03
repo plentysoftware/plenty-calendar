@@ -1,4 +1,4 @@
-package family.plenty.calendar
+package org.plentysoftware.calendar
 
 import android.app.Activity
 import android.content.ClipData
@@ -10,13 +10,13 @@ import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
-import family.plenty.connect.Connect
-import family.plenty.share.ShareSheet
-import family.plenty.share.Sharing
-import family.plenty.theme.PlentyTheme
-import family.plenty.ui.PlentyDialogs
-import family.plenty.ui.PlentyUi
-import family.plenty.ui.showPlenty
+import org.plentysoftware.connect.Connect
+import org.plentysoftware.share.ShareSheet
+import org.plentysoftware.share.Sharing
+import org.plentysoftware.theme.PlentyTheme
+import org.plentysoftware.ui.PlentyDialogs
+import org.plentysoftware.ui.PlentyUi
+import org.plentysoftware.ui.showPlenty
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.contentOrNull
@@ -111,7 +111,7 @@ class CalendarSharing(private val activity: Activity, private val calendar: Cale
         if (synced || mirror || linkCal) return
         HouseholdCalendars.setLocalOnly(activity, id, place == ShareSheet.Place.DEVICE)
         HouseholdCalendars.setShare(activity, id, if (place == ShareSheet.Place.FAMILY) share else Sharing.PRIVATE)
-        family.plenty.connect.ConnectSync.soon(activity, 2)
+        org.plentysoftware.connect.ConnectSync.soon(activity, 2)
     }
 
     /**

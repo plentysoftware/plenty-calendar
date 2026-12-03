@@ -28,7 +28,7 @@ class EditCalendarDialog(
 ) {
     private var isNewEvent = calendar == null
     private val binding by activity.viewBinding(DialogCalendarBinding::inflate)
-    private val sharing = family.plenty.calendar.CalendarSharing(activity, calendar)
+    private val sharing = org.plentysoftware.calendar.CalendarSharing(activity, calendar)
 
     init {
         if (calendar == null) {

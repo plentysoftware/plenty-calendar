@@ -1,4 +1,4 @@
-package family.plenty.calendar
+package org.plentysoftware.calendar
 
 import android.app.Activity
 import android.content.res.ColorStateList
@@ -10,8 +10,8 @@ import android.widget.CheckBox
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
-import family.plenty.theme.PlentyTheme
-import family.plenty.ui.PlentyUi
+import org.plentysoftware.theme.PlentyTheme
+import org.plentysoftware.ui.PlentyUi
 import org.fossify.calendar.R
 import org.fossify.commons.extensions.getProperPrimaryColor
 import org.fossify.commons.extensions.getProperTextColor

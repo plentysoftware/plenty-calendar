@@ -1,8 +1,8 @@
-package family.plenty.calendar
+package org.plentysoftware.calendar
 
 import android.content.Context
 import com.google.gson.Gson
-import family.plenty.bin.PlentyBin
+import org.plentysoftware.bin.PlentyBin
 import org.fossify.calendar.extensions.eventsDB
 import org.fossify.calendar.extensions.eventsHelper
 import org.fossify.calendar.models.Event

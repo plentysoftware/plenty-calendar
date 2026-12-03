@@ -142,7 +142,7 @@ import java.util.Locale
 class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
     override var isSearchBarEnabled = false
     // Plenty: the top bar, with search, Today and the view chips
-    private lateinit var plentyTop: family.plenty.ui.PlentyTopBar
+    private lateinit var plentyTop: org.plentysoftware.ui.PlentyTopBar
 
     private var showCalDAVRefreshToast = false
     private var mShouldFilterBeVisible = false
@@ -182,8 +182,8 @@ class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
             if (config.storedView == MONTHLY_DAILY_VIEW) config.storedView = MONTHLY_VIEW
         }
         // first open: welcome, privacy, bring in a backup, join the household server
-        family.plenty.welcome.PlentyWelcome.maybeShow(this)
-        plentyTop = family.plenty.ui.PlentyTopBar(this)
+        org.plentysoftware.welcome.PlentyWelcome.maybeShow(this)
+        plentyTop = org.plentysoftware.ui.PlentyTopBar(this)
         binding.mainTop.addView(plentyTop)
         setupOptionsMenu()
         refreshMenuItems()
@@ -267,12 +267,12 @@ class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
     override fun onResume() {
         super.onResume()
         // Plenty: once, after the welcome, how to make this the app that opens calendar invites
-        if (family.plenty.welcome.PlentyWelcome.done(this)) {
-            family.plenty.ui.DefaultAppGuide.offerOnce(this, family.plenty.ui.DefaultAppGuide.CALENDAR)
+        if (org.plentysoftware.welcome.PlentyWelcome.done(this)) {
+            org.plentysoftware.ui.DefaultAppGuide.offerOnce(this, org.plentysoftware.ui.DefaultAppGuide.CALENDAR)
         }
         // Plenty: fetch calendar links that are due, and send changes to Plenty Connect
-        family.plenty.calendar.CalendarLinks.refreshDue(this) { runOnUiThread { if (!isDestroyed) refreshViewPager() } }
-        family.plenty.calendar.CalendarSync.maybeSync(this)
+        org.plentysoftware.calendar.CalendarLinks.refreshDue(this) { runOnUiThread { if (!isDestroyed) refreshViewPager() } }
+        org.plentysoftware.calendar.CalendarSync.maybeSync(this)
         if (mStoredTextColor != getProperTextColor() || mStoredBackgroundColor != getProperBackgroundColor() || mStoredPrimaryColor != getProperPrimaryColor()
             || mStoredDayCode != Formatter.getTodayCode() || mStoredDimPastEvents != config.dimPastEvents || mStoredDimCompletedTasks != config.dimCompletedTasks
             || mStoredHighlightWeekends != config.highlightWeekends || mStoredHighlightWeekendsColor != config.highlightWeekendsColor
@@ -298,7 +298,7 @@ class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
 
         binding.apply {
             plentyTop.colour()
-            window.setStatusBarAppearance(family.plenty.theme.PlentyTheme.shownBarColor(this@MainActivity))
+            window.setStatusBarAppearance(org.plentysoftware.theme.PlentyTheme.shownBarColor(this@MainActivity))
             storeStateVariables()
             updateWidgets()
             updateTextColors(calendarCoordinator)
@@ -383,7 +383,7 @@ class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
                     5 -> tryAddBirthdays()
                     6 -> tryAddAnniversaries()
                     7 -> org.fossify.calendar.dialogs.EditCalendarDialog(this) { refreshViewPager() }
-                    8 -> family.plenty.settings.PlentySettingsScreen.open(this, family.plenty.calendar.CalendarSettingsActivity::class.java, family.plenty.calendar.CalendarSettingsActivity.HOUSEHOLD)
+                    8 -> org.plentysoftware.settings.PlentySettingsScreen.open(this, org.plentysoftware.calendar.CalendarSettingsActivity::class.java, org.plentysoftware.calendar.CalendarSettingsActivity.HOUSEHOLD)
                     9 -> showGoToDateDialog()
                 }
                 true
@@ -513,7 +513,7 @@ class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
     }
 
     fun showCalendarsPanel() {
-        family.plenty.calendar.CalendarsPanel.show(this) {
+        org.plentysoftware.calendar.CalendarsPanel.show(this) {
             refreshViewPager()
             updateWidgets()
         }
@@ -1409,7 +1409,7 @@ class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
 
     private fun launchSettings() {
         hideKeyboard()
-        startActivity(Intent(applicationContext, family.plenty.calendar.CalendarSettingsActivity::class.java))
+        startActivity(Intent(applicationContext, org.plentysoftware.calendar.CalendarSettingsActivity::class.java))
     }
 
     private fun launchAbout() {

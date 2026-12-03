@@ -1,19 +1,19 @@
-package family.plenty.calendar
+package org.plentysoftware.calendar
 
 import android.net.Uri
 import android.provider.OpenableColumns
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import androidx.appcompat.app.AlertDialog
-import family.plenty.share.PlentyProtect
-import family.plenty.share.ShareSheet
-import family.plenty.share.Sharing
-import family.plenty.ui.PlentyChoice
-import family.plenty.ui.PlentyDialogs
-import family.plenty.ui.PlentyUi
-import family.plenty.ui.ask
-import family.plenty.ui.choose
-import family.plenty.ui.showPlenty
+import org.plentysoftware.share.PlentyProtect
+import org.plentysoftware.share.ShareSheet
+import org.plentysoftware.share.Sharing
+import org.plentysoftware.ui.PlentyChoice
+import org.plentysoftware.ui.PlentyDialogs
+import org.plentysoftware.ui.PlentyUi
+import org.plentysoftware.ui.ask
+import org.plentysoftware.ui.choose
+import org.plentysoftware.ui.showPlenty
 import org.fossify.calendar.R
 import org.fossify.calendar.activities.SimpleActivity
 import org.fossify.calendar.extensions.config
@@ -186,7 +186,7 @@ class CalendarImport(private val activity: SimpleActivity, private val done: () 
                 if (result == IcsImporter.ImportResult.IMPORT_FAIL || result == IcsImporter.ImportResult.IMPORT_PARTIAL) problems++
             }
             clean()
-            family.plenty.connect.ConnectSync.soon(a, 2)
+            org.plentysoftware.connect.ConnectSync.soon(a, 2)
             a.runOnUiThread {
                 a.toast(if (problems == 0) a.resources.getQuantityString(R.plurals.ci_done, todo.size, todo.size) else a.getString(R.string.ci_some_failed, problems))
                 done()

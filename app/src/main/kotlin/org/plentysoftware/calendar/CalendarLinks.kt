@@ -1,4 +1,4 @@
-package family.plenty.calendar
+package org.plentysoftware.calendar
 
 import android.content.Context
 import kotlinx.serialization.Serializable
@@ -135,7 +135,7 @@ object CalendarLinks {
         var address = url
         repeat(5) {
             // https only, or http to an address on your own network; a redirect can't drop to plain http.
-            if (!family.plenty.PlentyNet.safeToUse(address)) {
+            if (!org.plentysoftware.PlentyNet.safeToUse(address)) {
                 throw IllegalStateException("Calendar links have to start with https:// (or be on your own network), so nobody along the way can read or change them")
             }
             val connection = URL(address).openConnection() as HttpURLConnection

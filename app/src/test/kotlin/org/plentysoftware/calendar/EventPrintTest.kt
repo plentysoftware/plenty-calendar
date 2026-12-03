@@ -1,4 +1,4 @@
-package family.plenty.calendar
+package org.plentysoftware.calendar
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
