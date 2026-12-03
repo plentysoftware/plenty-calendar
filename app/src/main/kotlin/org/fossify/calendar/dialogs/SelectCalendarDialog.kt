@@ -1,7 +1,6 @@
 package org.fossify.calendar.dialogs
 
 import android.app.Activity
-import android.content.Intent
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import androidx.appcompat.app.AlertDialog
@@ -10,7 +9,6 @@ import family.plenty.calendar.CalendarStatus
 import family.plenty.ui.PlentyUi
 import family.plenty.ui.showPlenty
 import org.fossify.calendar.R
-import org.fossify.calendar.activities.ManageCalendarsActivity
 import org.fossify.calendar.extensions.eventsHelper
 import org.fossify.calendar.models.CalendarEntity
 import org.fossify.commons.extensions.hideKeyboard
@@ -82,7 +80,8 @@ class SelectCalendarDialog(
         }
         if (showManageCalendars) {
             body.addView(CalendarRows.button(a, a.getString(R.string.cs_your_calendars), filled = false) {
-                a.startActivity(Intent(a, ManageCalendarsActivity::class.java))
+                // Plenty's page for your calendars (each one's sharing, New calendar), in the Plenty look
+                family.plenty.settings.PlentySettingsScreen.open(a, family.plenty.calendar.CalendarSettingsActivity::class.java, family.plenty.calendar.CalendarSettingsActivity.HOUSEHOLD)
                 dialog?.dismiss()
             })
         }
