@@ -358,6 +358,8 @@ class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
         top.addAction(org.fossify.commons.R.drawable.ic_settings_cog_vector, getString(org.fossify.commons.R.string.settings)) { launchSettings() }
         top.addAction(org.fossify.commons.R.drawable.ic_three_dots_vector, getString(R.string.plenty_more)) { anchor ->
             val menu = androidx.appcompat.widget.PopupMenu(this, anchor)
+            menu.menu.add(0, 7, -2, R.string.cs_new_calendar)
+            menu.menu.add(0, 8, -1, R.string.cs_your_calendars)
             if (mShouldFilterBeVisible) menu.menu.add(0, 1, 0, R.string.filter_events_by_type)
             if (config.caldavSync) menu.menu.add(0, 2, 1, R.string.refresh_caldav_calendars)
             if (config.storedView != MONTHLY_DAILY_VIEW) menu.menu.add(0, 3, 2, org.fossify.commons.R.string.print)
@@ -372,6 +374,8 @@ class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
                     4 -> manageHolidays()
                     5 -> tryAddBirthdays()
                     6 -> tryAddAnniversaries()
+                    7 -> org.fossify.calendar.dialogs.EditCalendarDialog(this) { refreshViewPager() }
+                    8 -> startActivity(Intent(this, ManageCalendarsActivity::class.java))
                 }
                 true
             }

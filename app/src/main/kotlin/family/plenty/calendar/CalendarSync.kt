@@ -14,14 +14,14 @@ import org.fossify.commons.helpers.ensureBackgroundThread
 import java.util.concurrent.atomic.AtomicBoolean
 
 /**
- * Sends this phone's own calendars and their events to Plenty Connect (only what changed), so the household
- * server has them; its web page shows and downloads them. Calendars from accounts (DAVx⁵, Google) sync
- * through their own apps, and calendar links are fetched by each phone, so neither is sent.
+ * Your calendars and their events on Plenty Connect (0.7: both ways, see [HouseholdCalendars]). Calendars from
+ * accounts (DAVx⁵, Google) sync through their own apps, calendar links are fetched by each phone, and calendars
+ * kept on this phone only stay here, so none of those are sent.
  */
 object CalendarSync {
     const val CALENDARS = "calendars"
     const val EVENTS = "events"
-    private const val EVERY = 15 * 60 * 1000L
+    private const val EVERY = 60 * 1000L
     private val running = AtomicBoolean(false)
     private val again = AtomicBoolean(false)
 
@@ -59,41 +59,31 @@ object CalendarSync {
         ensureBackgroundThread {
             val problem = try {
                 if (Connect.sends(app, EVENTS)) {
-                    val links = CalendarLinks.all(app).map { it.calendarId }.toSet()
-                    val mirrors = HouseholdCalendars.mirrorIds(app)
-                    val shared = HouseholdCalendars.shared(app)
-                    val calendars = app.eventsHelper.getCalendarsSync().filter { !it.isSyncedCalendar() && it.id !in links && it.id !in mirrors }
-                    val push = ConnectPush(app, client)
-                    fun shareOfCalendar(id: Long?) = if (id != null && id in shared) "household:view" else "private"
-                    push.push(CALENDARS, calendars.associate { c ->
+                    // your calendars (names, colours, who they're shared with); their events go both ways below
+                    val calendars = HouseholdCalendars.ownCalendars(app)
+                    ConnectPush(app, client).push(CALENDARS, calendars.associate { c ->
                         c.id.toString() to buildJsonObject {
                             put("name", c.title)
                             put("color", String.format("#%06X", c.color and 0xFFFFFF))
                             put("kind", "own")
                         }
-                    }) { local -> shareOfCalendar(local.toLongOrNull()) }
-                    val ids = calendars.mapNotNull { it.id }
-                    val events = if (ids.isEmpty()) emptyList() else app.eventsDB.getAllEventsWithCalendarIds(ids)
-                    val calendarOf = events.associate { it.id.toString() to it.calendarId }
-                    push.push(EVENTS, events.filter { it.id != null }.associate { e ->
-                        e.id.toString() to eventData(e, e.calendarId.toString())
-                    }) { local -> shareOfCalendar(calendarOf[local]) }
+                    }) { local -> local.toLongOrNull()?.let { HouseholdCalendars.shareOf(app, it) } ?: "private" }
                     try {
                         HouseholdCalendars.learnAdmin(app, client.hello())
                     } catch (_: Exception) {
                     }
                     // what was changed here in Home Assistant calendars it can change, back to Home Assistant,
-                    // and in the household's calendars you can change, back to the server
-                    val haProblem = try {
+                    // and in every calendar you can edit, to the server
+                    val problem = try {
                         HouseholdCalendars.sendHaChanges(app, client)
-                        HouseholdCalendars.sendHouseChanges(app, client)
                         null
                     } catch (e: Exception) {
                         e
                     }
-                    // and other people's household calendars, down to this phone
+                    HouseholdCalendars.sendEvents(app, client)
+                    // and everything from the server: shared with you, the household's, yours from your other phones
                     HouseholdCalendars.pull(app, client)
-                    haProblem?.let { throw it }
+                    problem?.let { throw it }
                 }
                 Connect.setLastSync(app, System.currentTimeMillis())
                 null
