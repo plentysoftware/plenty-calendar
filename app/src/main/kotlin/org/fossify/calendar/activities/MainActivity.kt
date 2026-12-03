@@ -522,7 +522,7 @@ class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
     private fun setupQuickFilter() {
         // Plenty: the Calendars panel does this now (top bar), so the strip along the bottom stays hidden
         binding.quickCalendarFilter.beGone()
-        if (binding.quickCalendarFilter.isGone) return
+        if (binding.quickCalendarFilter.isGone()) return
         eventsHelper.getCalendars(this, false) {
             val quickFilterCalendars = config.quickFilterCalendars
             binding.quickCalendarFilter.adapter =

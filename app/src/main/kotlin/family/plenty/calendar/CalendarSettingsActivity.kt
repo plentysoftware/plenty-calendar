@@ -17,6 +17,7 @@ import family.plenty.settings.SettingsRow
 import family.plenty.settings.SettingsSection
 import family.plenty.settings.SharedPages
 import family.plenty.theme.PlentyTheme
+import family.plenty.ui.choose
 import org.fossify.calendar.BuildConfig
 import org.fossify.calendar.R
 import org.fossify.calendar.activities.SimpleActivity
@@ -208,10 +209,20 @@ class CalendarSettingsActivity : SimpleActivity() {
         links.forEach { link ->
             rows.add(SettingsRow.Page(link.name, org.fossify.commons.R.drawable.plenty_ic_globe, LINK + link.id, summary = { status(link) }))
         }
-        rows.add(SettingsRow.Action(s(R.string.cl_add)) { addLink() })
+        if (links.isEmpty()) rows.add(SettingsRow.Note(s(R.string.cl_none_here)))
+        // the household's links: the server checks them, and they show on everyone's phone it's shared with
+        val fromServer = HouseholdCalendars.houseCaps(this).filterValues { it.kind == "link" }.mapNotNull { (local, cap) ->
+            calendars.firstOrNull { it.id == local }?.let { cal ->
+                SettingsRow.Action(cal.title, value = { family.plenty.share.Sharing.label(this, cap.share) }, icon = org.fossify.commons.R.drawable.plenty_ic_globe) {
+                    toast(R.string.cl_server_change)
+                }
+            }
+        }
         return SettingsPage(
-            LINKS, s(R.string.cl_links), org.fossify.commons.R.drawable.plenty_ic_globe, s(R.string.cl_links_desc), listOf(
-                SettingsSection(null, rows),
+            LINKS, s(R.string.cl_links), org.fossify.commons.R.drawable.plenty_ic_globe, s(R.string.cl_links_desc), listOfNotNull(
+                fromServer.takeIf { it.isNotEmpty() }?.let { SettingsSection(s(R.string.cl_from_server), it) },
+                SettingsSection(s(R.string.cl_this_phone), rows),
+                SettingsSection(null, listOf(SettingsRow.Action(s(R.string.cl_add)) { addLink() })),
                 SettingsSection(
                     null, listOf(
                         SettingsRow.Action(s(R.string.cl_refresh_all), visible = { links.isNotEmpty() }) { refresh(null) },
@@ -308,18 +319,48 @@ class CalendarSettingsActivity : SimpleActivity() {
                     return@setPositiveButton
                 }
                 val title = name.text.toString().trim().ifEmpty { Uri.parse(CalendarLinks.clean(address)).host ?: s(R.string.cl_links) }
-                ColourDialog(this, s(R.string.cl_colour), PlentyTheme.ACCENT_COLORS, PlentyTheme.ACCENT_COLORS[2]) { colour ->
-                    toast(R.string.cl_refreshing)
-                    CalendarLinks.add(this, title, address, colour, 24) { problem ->
-                        runOnUiThread {
-                            toast(problem ?: s(R.string.cl_added))
-                            if (!isDestroyed) screen.draw()
-                        }
-                    }
-                }
+                // on a phone joined to the server, an admin can add it for the household (the server checks it)
+                if (Connect.client(this).isJoined && HouseholdCalendars.isAdmin(this)) {
+                    family.plenty.ui.PlentyDialogs.choose(this, s(R.string.cl_add), null, listOf(
+                        family.plenty.ui.PlentyChoice(s(R.string.cl_for_household), s(R.string.cl_for_household_info)) { addToServer(title, address) },
+                        family.plenty.ui.PlentyChoice(s(R.string.cl_for_phone), s(R.string.cl_for_phone_info)) { addHere(title, address) },
+                    ))
+                } else addHere(title, address)
             }
             .setNegativeButton(org.fossify.commons.R.string.cancel, null)
             .apply { setupDialogStuff(box, this, titleText = s(R.string.cl_add)) }
+    }
+
+    private fun addToServer(title: String, address: String) {
+        toast(R.string.cl_refreshing)
+        org.fossify.commons.helpers.ensureBackgroundThread {
+            val problem = try {
+                Connect.client(this).call("POST", "/api/v1/web/links", kotlinx.serialization.json.buildJsonObject {
+                    put("url", kotlinx.serialization.json.JsonPrimitive(address))
+                    put("name", kotlinx.serialization.json.JsonPrimitive(title))
+                    put("refresh", kotlinx.serialization.json.JsonPrimitive("daily"))
+                })
+                null
+            } catch (e: Exception) {
+                e.message ?: e.javaClass.simpleName
+            }
+            runOnUiThread {
+                toast(problem ?: s(R.string.cl_added_server))
+                if (problem == null) family.plenty.connect.ConnectSync.soon(this, 5)
+            }
+        }
+    }
+
+    private fun addHere(title: String, address: String) {
+        ColourDialog(this, s(R.string.cl_colour), PlentyTheme.ACCENT_COLORS, PlentyTheme.ACCENT_COLORS[2]) { colour ->
+            toast(R.string.cl_refreshing)
+            CalendarLinks.add(this, title, address, colour, 24) { problem ->
+                runOnUiThread {
+                    toast(problem ?: s(R.string.cl_added))
+                    if (!isDestroyed) screen.draw()
+                }
+            }
+        }
     }
 
     // ------------------------------------------------------------------ accounts

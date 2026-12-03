@@ -262,4 +262,13 @@
     <string name="ci_skip">Leave this file out</string>
     <string name="ci_include">Bring this file in after all</string>
     <string name="ci_some_failed">Brought in, but %1$d files had events that couldn\'t be read.</string>
+    <string name="cl_none_here">None on this phone.</string>
+    <string name="cl_server_change">This link is the household\'s: who sees it, how often it\'s checked and its name are changed on the server\'s web page, or in the Plenty Connect app.</string>
+    <string name="cl_from_server">From the server (the household\'s)</string>
+    <string name="cl_this_phone">Just this phone</string>
+    <string name="cl_for_household">Add for the household</string>
+    <string name="cl_for_household_info">The server checks it, and it shows on everyone\'s phone (you can pick who on the server\'s web page). Recommended.</string>
+    <string name="cl_for_phone">Just this phone</string>
+    <string name="cl_for_phone_info">Only this phone checks it, and only you see it.</string>
+    <string name="cl_added_server">Added for the household. It shows here in a minute or so.</string>
 </resources>
