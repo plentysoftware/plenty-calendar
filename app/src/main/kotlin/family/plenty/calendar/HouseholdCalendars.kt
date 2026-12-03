@@ -85,10 +85,10 @@ object HouseholdCalendars {
         prefs(c).edit().putStringSet(LOCAL_ONLY, now).apply()
     }
 
-    /** How many of your calendars you share. */
-    fun sharedCount(c: Context): Int {
-        val ids = c.eventsHelper.getCalendarsSync().mapNotNull { it.id }.filter { it !in mirrorIds(c) }
-        return ids.count { Sharing.isShared(shareOf(c, it)) }
+    /** How many of these calendars (already read from the database, which can't be read on the main thread) you share. */
+    fun sharedCount(c: Context, calendars: List<CalendarEntity>): Int {
+        val mirrors = mirrorIds(c)
+        return calendars.mapNotNull { it.id }.filter { it !in mirrors }.count { Sharing.isShared(shareOf(c, it)) }
     }
 
     /** This phone's own calendars that go to the server: not other people's, not accounts' (DAVx⁵), not links, not this-phone-only. */
