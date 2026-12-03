@@ -241,7 +241,7 @@ class CalendarSettingsActivity : SimpleActivity() {
         else -> getString(
             R.string.cl_status,
             link.events,
-            DateUtils.getRelativeTimeSpanString(link.fetched, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS)
+            family.plenty.ui.PlentyUi.ago(this@CalendarSettingsActivity, link.fetched)
         )
     }
 
@@ -376,7 +376,7 @@ class CalendarSettingsActivity : SimpleActivity() {
             false
         }
         return SettingsPage(
-            ACCOUNTS, s(R.string.cs_accounts), org.fossify.commons.R.drawable.plenty_ic_sync, s(R.string.cs_accounts_desc), listOf(
+            ACCOUNTS, s(R.string.cs_accounts), org.fossify.commons.R.drawable.plenty_ic_person, s(R.string.cs_accounts_desc), listOf(
                 SettingsSection(
                     s(org.fossify.commons.R.string.plenty_connect_recommended), listOf(
                         SettingsRow.Page(s(org.fossify.commons.R.string.plenty_connect), org.fossify.commons.R.drawable.plenty_ic_sync, ConnectPage.ID, summary = {
