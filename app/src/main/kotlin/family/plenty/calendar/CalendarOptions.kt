@@ -173,11 +173,9 @@ class CalendarOptions(private val activity: SimpleActivity, private val redraw: 
         VIEWS, s(R.string.co_views), org.fossify.commons.R.drawable.plenty_ic_globe, s(R.string.co_views_desc), listOf(
             SettingsSection(
                 null, listOf(
+                    // the Calendars panel (the same as the button on the main screen)
                     SettingsRow.Action(s(R.string.co_calendars_shown), s(R.string.co_calendars_shown_info)) {
-                        activity.startActivity(Intent(activity, ManageCalendarsActivity::class.java))
-                    },
-                    SettingsRow.Action(s(R.string.co_quick_filter), s(R.string.co_quick_filter_info)) {
-                        SelectCalendarsDialog(activity, config.quickFilterCalendars) { config.quickFilterCalendars = it }
+                        CalendarsPanel.show(activity) { }
                     },
                     SettingsRow.Choice(
                         title = s(R.string.co_font_size),

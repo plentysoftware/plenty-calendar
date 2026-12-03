@@ -383,7 +383,7 @@ class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
                     5 -> tryAddBirthdays()
                     6 -> tryAddAnniversaries()
                     7 -> org.fossify.calendar.dialogs.EditCalendarDialog(this) { refreshViewPager() }
-                    8 -> startActivity(Intent(this, ManageCalendarsActivity::class.java))
+                    8 -> family.plenty.settings.PlentySettingsScreen.open(this, family.plenty.calendar.CalendarSettingsActivity::class.java, family.plenty.calendar.CalendarSettingsActivity.HOUSEHOLD)
                     9 -> showGoToDateDialog()
                 }
                 true
