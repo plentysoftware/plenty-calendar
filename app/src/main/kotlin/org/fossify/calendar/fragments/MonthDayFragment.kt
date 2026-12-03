@@ -164,7 +164,7 @@ class MonthDayFragment : Fragment(), MonthlyCalendar, RefreshRecyclerViewListene
     private fun setupButtons() {
         val textColor = requireContext().getProperTextColor()
         // Plenty: the handle under the month: tap it (or swipe down) for the whole month
-        binding.monthDayViewDivider.setOnClickListener { (activity as? org.fossify.calendar.activities.MainActivity)?.setMonthFull(true) }
+        binding.monthDayViewDivider?.setOnClickListener { (activity as? org.fossify.calendar.activities.MainActivity)?.setMonthFull(true) }
         binding.apply {
             monthDaySelectedDayLabel.setTextColor(textColor)
             monthDayNoEventsPlaceholder.setTextColor(textColor)

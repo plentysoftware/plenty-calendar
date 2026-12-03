@@ -12,6 +12,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import family.plenty.theme.PlentyTheme
 import family.plenty.ui.PlentyUi
+import org.fossify.calendar.R
 import org.fossify.commons.extensions.getProperPrimaryColor
 import org.fossify.commons.extensions.getProperTextColor
 
