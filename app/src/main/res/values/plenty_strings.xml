@@ -110,7 +110,7 @@
     <string name="ch_ha_two_way">Two-way</string>
     <string name="ch_ha_view_only">View only</string>
     <string name="ch_ha_info">What you add, change or delete here goes to Home Assistant, as far as Home Assistant lets that calendar be changed. Local Calendar and CalDAV calendars can usually be changed; holiday, Google and many others can only be read, which Home Assistant decides, not Plenty. Changes go on the next sync, usually straight away.</string>
-    <string name="ch_note">Calendars shared with you show up as their own calendars, named after whose they are ("Work · Emily"). If you can edit one, what you add, change or delete goes to everyone it\'s shared with.</string>
+    <string name="ch_note">Calendars shared with you show up as their own calendars, named after whose they are ("Work · Sam"). If you can edit one, what you add, change or delete goes to everyone it\'s shared with.</string>
     <string name="ch_not_joined">Join your Plenty Connect server first: household calendars are shared through it.</string>
     <plurals name="ch_sharing">
         <item quantity="one">Sharing %d</item>
