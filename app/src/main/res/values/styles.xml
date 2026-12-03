@@ -37,4 +37,10 @@
     <style name="DatePickerDarkStyle">
         <item name="android:textColorPrimary">@color/theme_dark_text_color</item>
     </style>
+
+    <!-- Plenty: the Calendars panel slides in from the side -->
+    <style name="PlentySidePanel">
+        <item name="android:windowEnterAnimation">@anim/plenty_panel_in</item>
+        <item name="android:windowExitAnimation">@anim/plenty_panel_out</item>
+    </style>
 </resources>

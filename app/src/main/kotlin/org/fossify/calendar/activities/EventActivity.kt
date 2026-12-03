@@ -1406,10 +1406,14 @@ class EventActivity : SimpleActivity() {
         binding.eventRepetition.text = getRepetitionText(mRepeatInterval)
     }
 
+    private var mCalendarStatus = ""
+
     private fun updateCalendar() {
         ensureBackgroundThread {
             val calendar =
                 calendarsDB.getCalendarWithId(mCalendarId) ?: return@ensureBackgroundThread
+            // Plenty: what the calendar is ("Synced", "Emily's · you can edit", "On this phone only"…)
+            mCalendarStatus = family.plenty.calendar.CalendarStatus.of(this, family.plenty.calendar.CalendarStatus.Facts(this), calendar)
             runOnUiThread {
                 updateCalendarInfo(calendar)
                 updateReminderTypeImages()
@@ -1428,12 +1432,10 @@ class EventActivity : SimpleActivity() {
             calendar.title
         }
 
-        eventCalendarSubtitle.beVisibleIf(!isCaldav || calendar.caldavEmail.isNotEmpty())
-        if (isCaldav) {
-            eventCalendarSubtitle.text = calendar.caldavEmail
-        } else {
-            eventCalendarSubtitle.text = getString(R.string.offline_never_synced)
-        }
+        eventCalendarSubtitle.beVisible()
+        eventCalendarChevron.setColorFilter(getProperTextColor())
+        eventCalendarSubtitle.text = mCalendarStatus.ifEmpty { if (isCaldav) calendar.caldavEmail else "" }
+        eventCalendarHolder.contentDescription = getString(R.string.cs_calendar_row, eventCalendarTitle.text, eventCalendarSubtitle.text)
 
         val canCustomizeColors = if (isCaldav) {
             getEventColors(calendar).isNotEmpty()

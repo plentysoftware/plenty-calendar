@@ -110,6 +110,8 @@ class MonthFragment : Fragment(), MonthlyCalendar {
 
     private fun setupButtons() {
         mTextColor = requireContext().getProperTextColor()
+        // Plenty: the handle under the month: tap it (or swipe up) for the smaller month with the day's events
+        binding.monthHandle.setOnClickListener { (activity as? org.fossify.calendar.activities.MainActivity)?.setMonthFull(false) }
 
         topNavigationBinding.topLeftArrow.apply {
             applyColorFilter(mTextColor)
@@ -158,7 +160,9 @@ class MonthFragment : Fragment(), MonthlyCalendar {
             topValue.setTextColor(resources.getColor(org.fossify.commons.R.color.theme_light_text_color))
             binding.monthViewWrapper.togglePrintMode()
 
+            binding.monthHandle.visibility = View.INVISIBLE
             requireContext().printBitmap(binding.monthCalendarHolder.getViewBitmap())
+            binding.monthHandle.visibility = View.VISIBLE
 
             topLeftArrow.beVisible()
             topRightArrow.beVisible()

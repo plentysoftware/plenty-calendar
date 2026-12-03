@@ -598,9 +598,22 @@
                 android:layout_toEndOf="@+id/event_calendar_image"
                 android:background="?attr/selectableItemBackground">
 
+                <!-- Plenty: a › so it's clear the calendar can be changed -->
+                <ImageView
+                    android:id="@+id/event_calendar_chevron"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:layout_marginEnd="@dimen/activity_margin"
+                    android:alpha="0.6"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_chevron_right_vector" />
+
                 <org.fossify.commons.views.MyTextView
                     android:id="@+id/event_calendar_title"
                     android:layout_width="match_parent"
+                    android:layout_toStartOf="@+id/event_calendar_chevron"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/small_margin"
                     android:ellipsize="end"
@@ -615,6 +628,7 @@
                 <org.fossify.commons.views.MyTextView
                     android:id="@+id/event_calendar_subtitle"
                     android:layout_width="match_parent"
+                    android:layout_toStartOf="@+id/event_calendar_chevron"
                     android:layout_height="wrap_content"
                     android:layout_below="@+id/event_calendar_title"
                     android:layout_marginStart="@dimen/small_margin"

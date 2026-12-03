@@ -10,6 +10,25 @@
         android:id="@+id/month_view_wrapper"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:layout_above="@+id/month_handle"
         android:layout_below="@+id/top_left_arrow" />
+
+    <!-- Plenty: drag up (or tap) for a smaller month with the day's events under it -->
+    <FrameLayout
+        android:id="@+id/month_handle"
+        android:layout_width="match_parent"
+        android:layout_height="24dp"
+        android:layout_alignParentBottom="true"
+        android:background="?attr/selectableItemBackground"
+        android:contentDescription="@string/plenty_month_smaller"
+        android:focusable="true">
+
+        <View
+            android:layout_width="40dp"
+            android:layout_height="5dp"
+            android:layout_gravity="center"
+            android:background="@drawable/plenty_month_handle"
+            android:importantForAccessibility="no" />
+    </FrameLayout>
 
 </RelativeLayout>

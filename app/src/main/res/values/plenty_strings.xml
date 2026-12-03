@@ -66,6 +66,8 @@
     <string name="plenty_view_week">Week</string>
     <string name="plenty_view_day">Day</string>
     <string name="plenty_view_agenda">Agenda</string>
+    <string name="plenty_month_bigger">Show the whole month</string>
+    <string name="plenty_month_smaller">Show a smaller month, with the day\'s events under it</string>
     <string name="plenty_view_year">Year</string>
     <string name="csl_calendars">Calendars</string>
     <string name="csl_look">Look and feel</string>
@@ -199,4 +201,36 @@
         <item quantity="one">%d event</item>
         <item quantity="other">%d events</item>
     </plurals>
+    <!-- 0.8: what each calendar is, the same wherever it's listed -->
+    <string name="cs_the_household_name">Household</string>
+    <string name="cs_other_phone_suffix">your other phone</string>
+    <string name="cs_group_yours">Your calendars</string>
+    <string name="cs_group_shared">Shared with you</string>
+    <string name="cs_group_ha">Home Assistant</string>
+    <string name="cs_group_links">Calendar links</string>
+    <string name="cs_group_accounts">Phone accounts</string>
+    <string name="cs_status_synced">Synced</string>
+    <string name="cs_status_synced_shared">Synced · shared with %1$s</string>
+    <string name="cs_status_not_synced">Not synced yet</string>
+    <string name="cs_status_not_connected">On this phone · not connected to a server</string>
+    <string name="cs_status_phone_only">On this phone only · not backed up</string>
+    <string name="cs_status_other_phone">Yours, from another of your phones</string>
+    <string name="cs_status_theirs_edit">%1$s\'s · you can edit</string>
+    <string name="cs_status_theirs_view">%1$s\'s · view only</string>
+    <string name="cs_status_ha_edit">Home Assistant · you can edit</string>
+    <string name="cs_status_ha_view">Home Assistant · view only</string>
+    <string name="cs_status_link_phone">Calendar link · this phone only · view only</string>
+    <string name="cs_status_link_server">Calendar link · from %1$s · view only</string>
+    <string name="cs_status_account">Synced with %1$s</string>
+    <string name="cs_picked">Picked</string>
+    <string name="cs_shown">Shown</string>
+    <string name="cs_hidden">Hidden</string>
+    <string name="cs_pick_calendar">Which calendar?</string>
+    <string name="cs_calendar_row">Calendar: %1$s, %2$s. Tap to change</string>
+    <string name="cs_calendars">Calendars</string>
+    <string name="cs_calendars_desc">Tick the calendars to show. Hidden ones keep their events; they just aren\'t shown.</string>
+    <string name="cs_show_all">Show all</string>
+    <string name="cs_hide_all">Hide all</string>
+    <string name="cs_where_kept_label">Where it\'s kept and who sees it</string>
+    <string name="cs_tap_to_change">Tap to change</string>
 </resources>
