@@ -1,0 +1,103 @@
+package family.plenty.calendar
+
+import android.content.Context
+import family.plenty.connect.Connect
+import family.plenty.connect.ConnectPush
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.buildJsonArray
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
+import org.fossify.calendar.extensions.eventsDB
+import org.fossify.calendar.extensions.eventsHelper
+import org.fossify.calendar.helpers.REMINDER_OFF
+import org.fossify.commons.helpers.ensureBackgroundThread
+import java.util.concurrent.atomic.AtomicBoolean
+
+/**
+ * Your calendars and their events on Plenty Connect (0.7: both ways, see [HouseholdCalendars]). Calendars from
+ * accounts (DAVx⁵, Google) sync through their own apps, calendar links are fetched by each phone, and calendars
+ * kept on this phone only stay here, so none of those are sent.
+ */
+object CalendarSync {
+    const val CALENDARS = "calendars"
+    const val EVENTS = "events"
+    private const val EVERY = 60 * 1000L
+    private val running = AtomicBoolean(false)
+    private val again = AtomicBoolean(false)
+
+    /** An event as the server keeps it ([calendar]: its calendar's record id, or this phone's own calendar id). */
+    fun eventData(e: org.fossify.calendar.models.Event, calendar: String) = buildJsonObject {
+        put("calendar", calendar)
+        put("title", e.title)
+        put("start", e.startTS * 1000)
+        put("end", e.endTS * 1000)
+        put("allDay", e.getIsAllDay())
+        put("tz", e.timeZone)
+        put("location", e.location)
+        put("notes", e.description)
+        put("repeatInterval", e.repeatInterval)
+        put("repeatRule", e.repeatRule)
+        put("repeatLimit", e.repeatLimit)
+        put("reminders", buildJsonArray {
+            listOf(e.reminder1Minutes, e.reminder2Minutes, e.reminder3Minutes).filter { it != REMINDER_OFF }.forEach { add(JsonPrimitive(it)) }
+        })
+    }
+
+    fun maybeSync(context: Context, force: Boolean = false, done: ((String?) -> Unit)? = null) {
+        val app = context.applicationContext
+        val client = Connect.client(app)
+        if (!client.isJoined || (!force && System.currentTimeMillis() - Connect.lastSync(app) < EVERY)) {
+            done?.invoke(null)
+            return
+        }
+        if (!running.compareAndSet(false, true)) {
+            // one is running already: go again when it's done, so a change made now isn't left for 15 minutes
+            if (force) again.set(true)
+            done?.invoke(null)
+            return
+        }
+        ensureBackgroundThread {
+            val problem = try {
+                if (Connect.sends(app, EVENTS)) {
+                    // your calendars (names, colours, who they're shared with); their events go both ways below
+                    val calendars = HouseholdCalendars.ownCalendars(app)
+                    ConnectPush(app, client).push(CALENDARS, calendars.associate { c ->
+                        c.id.toString() to buildJsonObject {
+                            put("name", c.title)
+                            put("color", String.format("#%06X", c.color and 0xFFFFFF))
+                            put("kind", "own")
+                        }
+                    }) { local -> local.toLongOrNull()?.let { HouseholdCalendars.shareOf(app, it) } ?: "private" }
+                    try {
+                        HouseholdCalendars.learnAdmin(app, client.hello())
+                    } catch (_: Exception) {
+                    }
+                    // what was changed here in Home Assistant calendars it can change, back to Home Assistant,
+                    // and in every calendar you can edit, to the server
+                    val problem = try {
+                        HouseholdCalendars.sendHaChanges(app, client)
+                        null
+                    } catch (e: Exception) {
+                        e
+                    }
+                    HouseholdCalendars.sendEvents(app, client)
+                    // and everything from the server: shared with you, the household's, yours from your other phones
+                    HouseholdCalendars.pull(app, client)
+                    // synced: what's on the server is here now, even if Home Assistant turned a change down
+                    Connect.setLastSync(app, System.currentTimeMillis())
+                    problem?.let { throw it }
+                } else {
+                    Connect.setLastSync(app, System.currentTimeMillis())
+                }
+                null
+            } catch (e: Exception) {
+                e.message ?: e.javaClass.simpleName
+            } finally {
+                running.set(false)
+            }
+            Connect.setLastProblem(app, problem)
+            done?.invoke(problem)
+            if (again.getAndSet(false)) maybeSync(app, force = true)
+        }
+    }
+}
