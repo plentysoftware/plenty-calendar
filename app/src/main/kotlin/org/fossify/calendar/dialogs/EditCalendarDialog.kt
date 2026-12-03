@@ -28,6 +28,7 @@ class EditCalendarDialog(
 ) {
     private var isNewEvent = calendar == null
     private val binding by activity.viewBinding(DialogCalendarBinding::inflate)
+    private val sharing = family.plenty.calendar.CalendarSharing(activity, calendar)
 
     init {
         if (calendar == null) {
@@ -37,6 +38,8 @@ class EditCalendarDialog(
         binding.apply {
             setupColor(typeColor)
             typeTitle.setText(calendar!!.title)
+            // where it's kept, who it's shared with, and a link for any calendar app
+            sharing.addTo(calendarDialogHolder)
             typeColor.setOnClickListener {
                 if (calendar?.caldavCalendarId == 0) {
                     ColorPickerDialog(
@@ -114,6 +117,7 @@ class EditCalendarDialog(
         }
 
         calendar!!.id = activity.eventsHelper.insertOrUpdateCalendarSync(calendar!!)
+        calendar!!.id?.takeIf { it != -1L }?.let { sharing.saved(it) }
 
         if (calendar!!.id != -1L) {
             activity.runOnUiThread {

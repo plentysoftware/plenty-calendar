@@ -66,7 +66,11 @@ class CalendarSettingsActivity : SimpleActivity() {
     override fun onResume() {
         super.onResume()
         screen.onResume()
-        // the calendar list comes from the database, which can't be read on the main thread
+        refreshCalendars()
+    }
+
+    /** The calendar list comes from the database, which can't be read on the main thread. */
+    private fun refreshCalendars() {
         org.fossify.commons.helpers.ensureBackgroundThread {
             val list = try {
                 eventsHelper.getCalendarsSync()
@@ -123,7 +127,7 @@ class CalendarSettingsActivity : SimpleActivity() {
                             CalendarLinks.all(this).size.let { if (it == 0) s(R.string.cl_none) else resources.getQuantityString(R.plurals.cl_count, it, it) }
                         }),
                         SettingsRow.Page(s(R.string.ch_household), org.fossify.commons.R.drawable.plenty_ic_home, HOUSEHOLD, summary = {
-                            HouseholdCalendars.shared(this).size.takeIf { it > 0 }?.let { resources.getQuantityString(R.plurals.ch_sharing, it, it) }
+                            HouseholdCalendars.sharedCount(this).takeIf { it > 0 }?.let { resources.getQuantityString(R.plurals.ch_sharing, it, it) }
                         }),
                     ) + options.mainRows() + listOf(
                         family.plenty.ui.DefaultAppGuide.row(this, family.plenty.ui.DefaultAppGuide.CALENDAR),
@@ -146,19 +150,33 @@ class CalendarSettingsActivity : SimpleActivity() {
         val links = CalendarLinks.all(this).map { it.calendarId }.toSet()
         val own = calendars.filter { !it.isSyncedCalendar() && it.id !in mirrors && it.id !in links }
         val joined = family.plenty.connect.Connect.client(this).isJoined
+        val local = HouseholdCalendars.localOnly(this)
+        // each of your calendars: where it's kept and who sees it (tap to change, or for its link)
         val rows: List<SettingsRow> = own.map { c ->
-            SettingsRow.Toggle(
+            SettingsRow.Action(
                 title = c.title,
-                get = { c.id in HouseholdCalendars.shared(this) },
-                set = { on ->
-                    HouseholdCalendars.setShared(this, c.id!!, on)
-                    CalendarSync.maybeSync(this, force = true)
+                value = {
+                    when {
+                        c.id in local -> s(org.fossify.commons.R.string.plenty_share_on_phone)
+                        family.plenty.share.Sharing.isShared(HouseholdCalendars.shareOf(this, c.id!!)) -> family.plenty.share.Sharing.label(this, HouseholdCalendars.shareOf(this, c.id!!))
+                        else -> s(org.fossify.commons.R.string.plenty_share_only_you)
+                    }
                 },
-            )
+            ) { a -> org.fossify.calendar.dialogs.EditCalendarDialog(a, c.copy()) { refreshCalendars() } }
+        } + SettingsRow.Action(s(R.string.cs_new_calendar), icon = org.fossify.commons.R.drawable.plenty_ic_home) { a ->
+            org.fossify.calendar.dialogs.EditCalendarDialog(a) { refreshCalendars() }
+        }
+        val caps = HouseholdCalendars.houseCaps(this)
+        val shared: List<SettingsRow> = calendars.filter { it.id in mirrors && caps.containsKey(it.id) }.map { c ->
+            val cap = caps[c.id]!!
+            SettingsRow.Action(c.title, value = { s(if (cap.edit) org.fossify.commons.R.string.plenty_share_edit else org.fossify.commons.R.string.plenty_share_view) }) { a ->
+                org.fossify.calendar.dialogs.EditCalendarDialog(a, c.copy()) { refreshCalendars() }
+            }
         }
         return SettingsPage(
             HOUSEHOLD, s(R.string.ch_household), org.fossify.commons.R.drawable.plenty_ic_home, s(R.string.ch_household_desc), listOfNotNull(
-                SettingsSection(s(R.string.ch_share_label), rows.ifEmpty { listOf(SettingsRow.Note(s(R.string.ch_none_own))) }),
+                SettingsSection(s(R.string.ch_share_label), rows),
+                SettingsSection(s(R.string.ch_shared_with_you), shared).takeIf { shared.isNotEmpty() },
                 SettingsSection(s(R.string.ch_ha_label), haRows()).takeIf { it.rows.isNotEmpty() },
                 SettingsSection(
                     null, listOf(

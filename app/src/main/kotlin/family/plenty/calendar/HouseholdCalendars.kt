@@ -3,6 +3,7 @@ package family.plenty.calendar
 import android.content.Context
 import family.plenty.connect.ConnectClient
 import family.plenty.connect.ConnectPull
+import family.plenty.share.Sharing
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.booleanOrNull
@@ -22,27 +23,28 @@ import org.fossify.calendar.models.Event
 import org.json.JSONObject
 
 /**
- * Household calendars: share one of your own calendars with everyone on your Plenty Connect server, and see
- * the ones they share with you. Other people's calendars appear here as their own calendars (named
- * "Their calendar · Household"), kept up to date from the server. Change them on the phone they belong to.
+ * Your calendars on Plenty Connect, both ways (0.7).
  *
- * The household's own calendars (made on the server's web page, or by an admin) come the same way. Where you
- * can change one (it's shared "can change", or you're an admin), what you add, change or delete in it goes back
- * to the server ([sendHouseChanges]) and to everyone else; the last change wins. Each person picks their own
- * colour for it: a colour you choose here stays, and the household's colour is only the starting one.
+ * Each calendar made on this phone is on your account (backed up, and on your other phones), unless you keep it on
+ * this phone only. You can share it with everyone in the household or just some people, each able to edit (add,
+ * change and delete events) or only view; you stay its owner. Calendars shared with you, the household's, your own
+ * from your other phones, and Home Assistant's show here as calendars of their own ("mirrors"), named after whose
+ * they are. Events go both ways in every calendar you can edit; the last change wins (the server keeps the one it
+ * replaced). Changes someone else makes in your calendars come back to this phone.
  *
- * Home Assistant's calendars come the same way (named "… · Home Assistant"). Where Home Assistant can change a
- * calendar (Local Calendar, CalDAV...), what you add, change or delete in it here goes back to Home Assistant on
- * the next sync ([sendHaChanges]); the ones Home Assistant can only read are put back as they were.
+ * Home Assistant's calendars change only as far as Home Assistant allows ([sendHaChanges]).
  */
 object HouseholdCalendars {
     private const val PREFS = "plenty_calendar_household"
     private const val SHARED = "shared"
+    private const val SHARES = "shares"
+    private const val LOCAL_ONLY = "local_only"
     private const val MIRRORS = "mirrors"
     private const val HA_CAPS = "ha_caps"
     private const val HA_SEEN = "ha_seen"
     private const val HOUSE_CAPS = "house_caps"
     private const val HOUSE_SEEN = "house_seen"
+    private const val EVENTS_SEEN = "events_seen"
     private const val SERVER_COLOURS = "server_colours"
 
     /** True while [pull] writes the server's copy, so those writes aren't sent back. */
@@ -53,16 +55,60 @@ object HouseholdCalendars {
 
     private fun prefs(c: Context) = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
-    /** Your own calendars you share with the household (their local ids). */
-    fun shared(c: Context): Set<Long> = prefs(c).getStringSet(SHARED, emptySet())!!.mapNotNull { it.toLongOrNull() }.toSet()
+    // ------------------------------------------------------------ your own calendars: where they're kept, who sees them
 
-    fun setShared(c: Context, id: Long, on: Boolean) {
-        val now = shared(c).toMutableSet()
-        if (on) now.add(id) else now.remove(id)
-        prefs(c).edit().putStringSet(SHARED, now.map { it.toString() }.toSet()).apply()
+    /** Who one of your own calendars is shared with ("private" if nobody). */
+    fun shareOf(c: Context, id: Long): String {
+        shares(c)[id.toString()]?.let { return it }
+        // 0.6 kept a set of calendars shared with the household, view only
+        return if (prefs(c).getStringSet(SHARED, emptySet())!!.contains(id.toString())) "household:view" else Sharing.PRIVATE
     }
 
-    /** The server's calendar record id → this phone's calendar showing it. */
+    private fun shares(c: Context): Map<String, String> {
+        val o = json(c, SHARES)
+        return o.keys().asSequence().associateWith { o.optString(it, Sharing.PRIVATE) }
+    }
+
+    fun setShare(c: Context, id: Long, share: String) {
+        val o = json(c, SHARES)
+        o.put(id.toString(), share)
+        val old = prefs(c).getStringSet(SHARED, emptySet())!!.toMutableSet().apply { remove(id.toString()) }
+        prefs(c).edit().putString(SHARES, o.toString()).putStringSet(SHARED, old).apply()
+    }
+
+    /** Calendars kept on this phone only: never sent to the server. */
+    fun localOnly(c: Context): Set<Long> = prefs(c).getStringSet(LOCAL_ONLY, emptySet())!!.mapNotNull { it.toLongOrNull() }.toSet()
+
+    fun setLocalOnly(c: Context, id: Long, on: Boolean) {
+        val now = prefs(c).getStringSet(LOCAL_ONLY, emptySet())!!.toMutableSet()
+        if (on) now.add(id.toString()) else now.remove(id.toString())
+        prefs(c).edit().putStringSet(LOCAL_ONLY, now).apply()
+    }
+
+    /** How many of your calendars you share. */
+    fun sharedCount(c: Context): Int {
+        val ids = c.eventsHelper.getCalendarsSync().mapNotNull { it.id }.filter { it !in mirrorIds(c) }
+        return ids.count { Sharing.isShared(shareOf(c, it)) }
+    }
+
+    /** This phone's own calendars that go to the server: not other people's, not accounts' (DAVx⁵), not links, not this-phone-only. */
+    fun ownCalendars(c: Context): List<CalendarEntity> {
+        val links = CalendarLinks.all(c).map { it.calendarId }.toSet()
+        val mirrors = mirrorIds(c)
+        val local = localOnly(c)
+        return c.eventsHelper.getCalendarsSync().filter { !it.isSyncedCalendar() && it.id != null && it.id !in links && it.id !in mirrors && it.id !in local }
+    }
+
+    /** The server's record for one of this phone's calendars ("<this phone>.<its id>", as Plenty Connect names them). */
+    fun ownRecord(client: ConnectClient, localId: Long) = prefix(client)?.let { it + localId }
+
+    private fun prefix(client: ConnectClient) = client.deviceId?.take(12)?.let { "$it." }
+
+    /** The server's record id of a calendar shown here: yours from this phone, or a mirror. */
+    fun recordOf(c: Context, client: ConnectClient, localId: Long): String? =
+        mirrors(c).entries.firstOrNull { it.value == localId }?.key ?: if (localId !in localOnly(c)) ownRecord(client, localId) else null
+
+    /** The server's record id → this phone's calendar showing it. */
     private fun mirrors(c: Context): MutableMap<String, Long> {
         val o = try {
             JSONObject(prefs(c).getString(MIRRORS, "{}")!!)
@@ -75,7 +121,7 @@ object HouseholdCalendars {
     private fun saveMirrors(c: Context, m: Map<String, Long>) =
         prefs(c).edit().putString(MIRRORS, JSONObject(m as Map<*, *>).toString()).apply()
 
-    /** Local calendars that only show someone else's (never sent back to the server). */
+    /** Local calendars that show one from the server (someone else's, the household's, yours from another phone). */
     fun mirrorIds(c: Context): Set<Long> = mirrors(c).values.toSet()
 
     // ------------------------------------------------------------ Home Assistant calendars it can change
@@ -112,22 +158,22 @@ object HouseholdCalendars {
 
     private fun fingerprint(e: Event) = listOf(e.startTS, e.endTS, e.getIsAllDay(), e.title, e.location, e.description).joinToString("\u0000").hashCode().toString()
 
-    // ------------------------------------------------------------ the household's calendars you can change
+    // ------------------------------------------------------------ calendars from the server: whose, and can you edit them
 
-    /** A household calendar shown here: its record, who it's shared with, and whether you can change it. */
-    data class HouseCaps(val record: String, val share: String, val edit: Boolean)
+    /** A calendar shown here from the server: its record, who owns it ("" for you), how it's shared, and whether you can edit it. */
+    data class HouseCaps(val record: String, val share: String, val edit: Boolean, val owner: String = "")
 
     fun houseCaps(c: Context): Map<Long, HouseCaps> {
         val o = json(c, HOUSE_CAPS)
         return o.keys().asSequence().mapNotNull { k ->
             val v = o.optJSONObject(k) ?: return@mapNotNull null
-            k.toLongOrNull()?.let { it to HouseCaps(v.optString("r"), v.optString("s"), v.optBoolean("e")) }
+            k.toLongOrNull()?.let { it to HouseCaps(v.optString("r"), v.optString("s"), v.optBoolean("e"), v.optString("o")) }
         }.toMap()
     }
 
     private fun saveHouseCaps(c: Context, local: Long, caps: HouseCaps?) {
         val o = json(c, HOUSE_CAPS)
-        if (caps == null) o.remove(local.toString()) else o.put(local.toString(), JSONObject().put("r", caps.record).put("s", caps.share).put("e", caps.edit))
+        if (caps == null) o.remove(local.toString()) else o.put(local.toString(), JSONObject().put("r", caps.record).put("s", caps.share).put("e", caps.edit).put("o", caps.owner))
         prefs(c).edit().putString(HOUSE_CAPS, o.toString()).apply()
     }
 
@@ -140,8 +186,8 @@ object HouseholdCalendars {
 
     /**
      * Why this change can't be made here, or null if it can. [from] is the event's calendar before (null for a new
-     * event), [to] its calendar after (null when it's being deleted). Someone else's household calendar is changed
-     * on their phone; a Home Assistant calendar only as far as Home Assistant allows.
+     * event), [to] its calendar after (null when it's being deleted). A calendar shared with you to view only can't be
+     * changed; a Home Assistant calendar only as far as Home Assistant allows.
      */
     fun whyNot(c: Context, from: Long?, to: Long?): String? {
         val mirrors = mirrorIds(c)
@@ -157,91 +203,117 @@ object HouseholdCalendars {
         return null
     }
 
-    /** Something was saved or deleted in the calendar with this local id (null: not known). Sends it soon if it's two-way. */
+    /** Something was saved or deleted in the calendar with this local id (null: not known). Sends it a few seconds later. */
     fun changed(context: Context, calendarId: Long?) {
         if (pulling) return
-        val caps = haCaps(context)
-        val house = houseCaps(context)
-        val twoWay = if (calendarId == null) caps.values.any { it.any } || house.values.any { it.edit } else caps[calendarId]?.any == true || house[calendarId]?.edit == true
-        if (twoWay) family.plenty.connect.ConnectSync.soon(context, 3)
-        else family.plenty.connect.ConnectSync.soon(context) // your own calendars: sent a few seconds later
+        if (calendarId != null && calendarId in localOnly(context)) return
+        family.plenty.connect.ConnectSync.soon(context, 3)
+    }
+
+    // ------------------------------------------------------------ events, both ways
+
+    /** Everything about an event that's synced (so a change to any of it is noticed). */
+    private fun fp(e: Event) = listOf(
+        e.startTS, e.endTS, e.getIsAllDay(), e.title, e.location, e.description, e.timeZone, e.repeatInterval, e.repeatRule, e.repeatLimit,
+        e.reminder1Minutes, e.reminder2Minutes, e.reminder3Minutes,
+    ).joinToString("\u0000").hashCode().toString()
+
+    /** A calendar whose events go both ways: [local] here, [record] on the server. */
+    private class Target(val local: Long, val record: String, val own: Boolean, val share: String?, val household: Boolean)
+
+    private fun targets(context: Context, client: ConnectClient): List<Target> {
+        val pre = prefix(client) ?: return emptyList()
+        val own = ownCalendars(context).map { Target(it.id!!, pre + it.id, true, shareOf(context, it.id!!), false) }
+        val mirrorsYouEdit = houseCaps(context).filterValues { it.edit }.map { (local, cap) -> Target(local, cap.record, false, null, cap.owner == "household") }
+        return own + mirrorsYouEdit
+    }
+
+    /** The server's id for an event here, or null if it hasn't one yet (new in someone else's calendar). */
+    private fun ridOf(e: Event, t: Target, pre: String): String? = when {
+        e.importId.startsWith(IMPORT_PREFIX) -> e.importId.removePrefix(IMPORT_PREFIX)
+        t.own && e.id != null -> pre + e.id
+        else -> null
     }
 
     /**
-     * Sends what was added, changed or deleted here in the household's calendars you can change. The last change
-     * wins (the server keeps the one it replaced). Call before [pull], from a background thread.
+     * Sends what was added, changed or deleted here in your calendars and the ones shared with you that you can edit.
+     * Call before [pull], from a background thread.
      */
-    fun sendHouseChanges(context: Context, client: ConnectClient) {
-        val caps = houseCaps(context).filterValues { it.edit }
-        if (caps.isEmpty()) return
+    fun sendEvents(context: Context, client: ConnectClient) {
+        val pre = prefix(client) ?: return
+        val targets = targets(context, client)
+        if (targets.isEmpty()) return
         val calendars = context.eventsHelper.getCalendarsSync().mapNotNull { it.id }.toSet()
-        val seen = json(context, HOUSE_SEEN)
+        val seen = json(context, EVENTS_SEEN)
         val changes = ArrayList<JsonObject>()
-        val after = ArrayList<() -> Unit>()
         val results = ArrayList<(JsonObject) -> Unit>()
-        for ((local, cap) in caps) {
-            if (local !in calendars) continue // removed here: never take that as "delete everything"
-            val known = seen.optJSONObject(cap.record) ?: JSONObject().also { seen.put(cap.record, it) }
-            val events = context.eventsDB.getAllEventsWithCalendarIds(listOf(local))
-            val here = events.filter { it.importId.startsWith(IMPORT_PREFIX) && known.has(it.importId) }.associateBy { it.importId }
-            for (e in here.values) {
-                val k = known.optString(e.importId)
-                if (k.substringBefore('|') == fingerprint(e)) continue
-                val id = e.importId.removePrefix(IMPORT_PREFIX)
-                changes.add(eventChange(id, k.substringAfter('|', "0").toLongOrNull() ?: 0, cap, e))
-                results.add { r -> if (r.ok()) known.put(e.importId, fingerprint(e) + "|" + r.rev()) }
-            }
-            for (importId in known.keys().asSequence().toList()) {
-                if (importId in here) continue
-                val id = importId.removePrefix(IMPORT_PREFIX)
-                changes.add(buildJsonObject {
-                    put("c", CalendarSync.EVENTS); put("id", id); put("base", known.optString(importId).substringAfter('|', "0").toLongOrNull() ?: 0); put("deleted", true)
-                })
-                results.add { known.remove(importId) }
-            }
-            // new here: only events made on this phone (ones that came from the server already have a record)
-            for (e in events.filter { !it.importId.startsWith(IMPORT_PREFIX) }) {
-                val eid = e.id ?: continue
-                val id = "ev_" + java.util.UUID.randomUUID().toString().replace("-", "").take(18)
-                changes.add(eventChange(id, 0, cap, e))
-                results.add { r ->
-                    if (r.ok()) {
-                        val importId = IMPORT_PREFIX + id
-                        after.add {
-                            e.importId = importId
-                            e.id = eid
-                            context.eventsDB.insertOrUpdate(e)
+        val after = ArrayList<() -> Unit>()
+        for (t in targets) {
+            if (t.local !in calendars) continue // removed here: never take that as "delete everything"
+            val known = seen.optJSONObject(t.record) ?: JSONObject().also { seen.put(t.record, it) }
+            val events = context.eventsDB.getAllEventsWithCalendarIds(listOf(t.local))
+            val present = HashSet<String>()
+            for (e in events) {
+                val rid = ridOf(e, t, pre)
+                if (rid == null) {
+                    // new in a calendar shared with you: it gets an id of its own
+                    val eid = e.id ?: continue
+                    val id = "ev_" + java.util.UUID.randomUUID().toString().replace("-", "").take(18)
+                    changes.add(eventChange(id, 0, t, e))
+                    results.add { r ->
+                        if (r.ok()) {
+                            known.put(id, fp(e) + "|" + r.rev())
+                            after.add {
+                                e.importId = IMPORT_PREFIX + id
+                                e.id = eid
+                                context.eventsDB.insertOrUpdate(e)
+                            }
                         }
-                        known.put(importId, fingerprint(e) + "|" + r.rev())
                     }
+                    continue
                 }
+                present.add(rid)
+                val k = known.optString(rid)
+                if (k.isNotEmpty() && k.substringBefore('|') == fp(e)) continue
+                changes.add(eventChange(rid, k.substringAfter('|', "0").toLongOrNull() ?: 0, t, e))
+                results.add { r -> if (r.ok()) known.put(rid, fp(e) + "|" + r.rev()) }
+            }
+            for (rid in known.keys().asSequence().toList()) {
+                if (rid in present) continue
+                changes.add(buildJsonObject {
+                    put("c", CalendarSync.EVENTS); put("id", rid); put("base", known.optString(rid).substringAfter('|', "0").toLongOrNull() ?: 0); put("deleted", true)
+                })
+                results.add { known.remove(rid) }
             }
         }
         if (changes.isEmpty()) return
-        val answer = client.call("POST", "/api/v1/sync", buildJsonObject {
-            put("lastWins", true)
-            put("changes", JsonArray(changes))
-        }) as JsonObject
-        (answer["results"] as? JsonArray)?.forEachIndexed { i, r -> results.getOrNull(i)?.invoke(r as JsonObject) }
+        changes.chunked(400).forEachIndexed { n, batch ->
+            val answer = client.call("POST", "/api/v1/sync", buildJsonObject {
+                put("lastWins", true)
+                put("changes", JsonArray(batch))
+            }) as JsonObject
+            (answer["results"] as? JsonArray)?.forEachIndexed { i, r -> results.getOrNull(n * 400 + i)?.invoke(r as JsonObject) }
+        }
         pulling = true
         try {
             after.forEach { it() }
         } finally {
             pulling = false
         }
-        prefs(context).edit().putString(HOUSE_SEEN, seen.toString()).apply()
+        prefs(context).edit().putString(EVENTS_SEEN, seen.toString()).apply()
     }
 
     private fun JsonObject.ok() = this["ok"]?.jsonPrimitive?.booleanOrNull == true
     private fun JsonObject.rev() = this["rev"]?.jsonPrimitive?.longOrNull ?: 0
 
-    private fun eventChange(id: String, base: Long, cap: HouseCaps, e: Event) = buildJsonObject {
+    private fun eventChange(id: String, base: Long, t: Target, e: Event) = buildJsonObject {
         put("c", CalendarSync.EVENTS)
         put("id", id)
         put("base", base)
-        put("owner", "household") // the household's, when you can change its calendar
-        put("share", cap.share)
-        put("data", CalendarSync.eventData(e, cap.record))
+        if (t.household) put("owner", "household") // the household's, when you can change its calendar
+        // an event is shared the way its calendar is (the server sees to that too)
+        t.share?.let { put("share", it) }
+        put("data", CalendarSync.eventData(e, t.record))
     }
 
     /**
@@ -320,7 +392,7 @@ object HouseholdCalendars {
         })
     }
 
-    /** Gets other people's household calendars from the server. Call from a background thread. */
+    /** Gets calendars and events from the server: shared with you, the household's, and yours from your other phones. Call from a background thread. */
     fun pull(context: Context, client: ConnectClient) {
         pulling = true
         try {
@@ -331,20 +403,31 @@ object HouseholdCalendars {
     }
 
     private fun pullNow(context: Context, client: ConnectClient) {
+        // 0.7 takes everything from the start once: your own events from your other phones, and ones others added
+        if (!prefs(context).getBoolean("pulled_v07", false)) {
+            ConnectPull(context, client, "calendar_household").reset()
+            prefs(context).edit().putBoolean("pulled_v07", true).apply()
+        }
         val me = client.personId
+        val pre = prefix(client) ?: return
+        val names = client.people.toMap()
         val m = mirrors(context)
         val helper = context.eventsHelper
         val seen = seen(context)
-        val houseSeen = json(context, HOUSE_SEEN)
+        val eventsSeen = json(context, EVENTS_SEEN)
         val serverColours = json(context, SERVER_COLOURS)
+        val own = ownCalendars(context).mapNotNull { it.id }.toSet()
+        // "<this phone>.<id>" for one of this phone's calendars: that calendar
+        fun ownLocal(record: String): Long? = if (record.startsWith(pre)) record.removePrefix(pre).toLongOrNull()?.takeIf { it in own } else null
         ConnectPull(context, client, "calendar_household").pull(listOf(CalendarSync.CALENDARS, CalendarSync.EVENTS)) { changes ->
             for (ch in changes) {
-                if (ch.owner == me) continue
                 val data = ch.data
-                val visibleToHousehold = ch.share.startsWith("household") || ch.share.startsWith("people:")
+                val mine = ch.owner == me
                 if (ch.collection == CalendarSync.CALENDARS) {
+                    // this phone's own calendars are made here
+                    if (mine && ch.id.startsWith(pre)) continue
                     val local = m[ch.id]
-                    if (ch.deleted || !visibleToHousehold || data == null) {
+                    if (ch.deleted || data == null) {
                         if (local != null) {
                             helper.getCalendarsSync().firstOrNull { it.id == local }?.let { helper.deleteCalendars(arrayListOf(it), deleteEvents = true) }
                             m.remove(ch.id)
@@ -352,7 +435,7 @@ object HouseholdCalendars {
                             saveHouseCaps(context, local, null)
                         }
                         seen.remove(ch.id)
-                        houseSeen.remove(ch.id)
+                        eventsSeen.remove(ch.id)
                         continue
                     }
                     // calendar links are fetched by each phone itself
@@ -361,18 +444,23 @@ object HouseholdCalendars {
                     // Home Assistant's calendars (the server reads them): named so, in the Home Assistant colour
                     val fromHa = data["kind"]?.jsonPrimitive?.contentOrNull == "ha"
                     val colour = if (fromHa) family.plenty.theme.PlentyTheme.haColour(context) else parseColour(data["color"]?.jsonPrimitive?.contentOrNull)
-                    val title = if (fromHa) "$name · Home Assistant" else "$name · Household"
+                    val title = when {
+                        fromHa -> "$name · Home Assistant"
+                        mine -> name // yours, from another of your phones
+                        ch.owner == "household" -> "$name · Household"
+                        else -> "$name · ${names[ch.owner] ?: context.getString(org.fossify.commons.R.string.plenty_share_someone)}"
+                    }
                     val existing = local?.let { id -> helper.getCalendarsSync().firstOrNull { it.id == id } }
-                    // your own colour for it stays: the household's colour is only where it starts (and follows
-                    // changes on the server until you pick your own)
+                    // your own colour for it stays: the owner's colour is only where it starts (and follows changes on
+                    // the server until you pick your own)
                     val lastServer = serverColours.optInt(ch.id, colour)
                     val keep = existing != null && existing.color != lastServer
                     val id = helper.insertOrUpdateCalendarSync(existing?.apply { this.title = title; if (!keep) color = colour } ?: CalendarEntity(null, title, colour))
                     serverColours.put(ch.id, colour)
                     m[ch.id] = id
-                    // the household's calendars: changeable here if shared "can change", or by admins
-                    if (!fromHa && ch.owner == "household") {
-                        saveHouseCaps(context, id, HouseCaps(ch.id, ch.share, !ch.share.endsWith(":view") || isAdmin(context)))
+                    if (!fromHa) {
+                        val edit = mine || (ch.owner == "household" && isAdmin(context)) || Sharing.canEdit(ch.share, ch.owner, me)
+                        saveHouseCaps(context, id, HouseCaps(ch.id, ch.share, edit, if (mine) "" else ch.owner))
                     } else saveHouseCaps(context, id, null)
                     fun can(k: String) = data[k]?.jsonPrimitive?.booleanOrNull == true
                     val caps = if (fromHa) HaCaps(ch.id, can("canAdd"), can("canChange"), can("canDelete")) else null
@@ -380,27 +468,44 @@ object HouseholdCalendars {
                     // (what's there is first noted by sendHaChanges, from this phone's own copy)
                     if (caps?.any != true) seen.remove(ch.id)
                 } else {
-                    val importId = IMPORT_PREFIX + ch.id
-                    val old = context.eventsDB.getEventIdWithImportId(importId)
+                    val rid = ch.id
+                    // an event made on this phone (its own id after "<this phone>.") or one that came from the server
+                    val ownId = if (rid.startsWith(pre)) rid.removePrefix(pre).toLongOrNull() else null
+                    val importId = IMPORT_PREFIX + rid
+                    val oldId = ownId?.takeIf { context.eventsDB.getEventWithId(it) != null } ?: context.eventsDB.getEventIdWithImportId(importId)
                     if (ch.deleted || data == null) {
-                        if (old != null) helper.deleteEvent(old, deleteFromCalDAV = false, updateWidgets = false)
+                        if (oldId != null) helper.deleteEvent(oldId, deleteFromCalDAV = false, updateWidgets = false)
                         seen.keys().forEach { seen.optJSONObject(it)?.remove(importId) }
+                        eventsSeen.keys().forEach { eventsSeen.optJSONObject(it)?.remove(rid) }
                         continue
                     }
-                    // the event's calendar: a household calendar's own record id, or (from a phone) "<phone>.<its calendar id>"
+                    // its calendar: a record id, or (from 0.6 phones) "<phone>.<its calendar id>" written short
                     val named = data["calendar"]?.jsonPrimitive?.contentOrNull ?: ""
-                    val calendarRecord = if (m.containsKey(named)) named else ch.id.substringBefore('.') + "." + named
-                    val calendar = m[calendarRecord] ?: continue
-                    val e = toEvent(data, calendar, importId)
-                    e.id = old
-                    helper.insertEvent(e, addToCalDAV = false, showToasts = false, enableCalendar = true, updateWidgets = false)
-                    seen.optJSONObject(calendarRecord)?.put(importId, fingerprint(e))
-                    if (m.containsKey(named)) (houseSeen.optJSONObject(named) ?: JSONObject().also { houseSeen.put(named, it) }).put(importId, fingerprint(e) + "|" + ch.rev)
+                    val record = if (m.containsKey(named) || named.contains('.')) named else rid.substringBefore('.') + "." + named
+                    val calendar = m[record] ?: ownLocal(record) ?: continue
+                    val known = eventsSeen.optJSONObject(record) ?: JSONObject().also { eventsSeen.put(record, it) }
+                    val old = oldId?.let { context.eventsDB.getEventWithId(it) }
+                    // changed here and not sent yet: this phone's change goes up next (the last change wins)
+                    val k = known.optString(rid)
+                    if (old != null && k.isNotEmpty() && fp(old) != k.substringBefore('|')) continue
+                    val e = toEvent(data, calendar, if (ownId != null && old != null) old.importId else importId)
+                    if (old != null) {
+                        e.id = old.id
+                        e.source = old.source
+                        e.color = old.color
+                        e.repetitionExceptions = old.repetitionExceptions
+                    }
+                    if (old == null || fp(old) != fp(e) || old.calendarId != e.calendarId) {
+                        helper.insertEvent(e, addToCalDAV = false, showToasts = false, enableCalendar = true, updateWidgets = false)
+                    }
+                    known.put(rid, fp(e) + "|" + ch.rev)
+                    // Home Assistant's two-way calendars keep their own record of what they looked like
+                    seen.optJSONObject(record)?.put(importId, fingerprint(e))
                 }
             }
             saveMirrors(context, m)
             saveSeen(context, seen)
-            prefs(context).edit().putString(HOUSE_SEEN, houseSeen.toString()).putString(SERVER_COLOURS, serverColours.toString()).apply()
+            prefs(context).edit().putString(EVENTS_SEEN, eventsSeen.toString()).putString(SERVER_COLOURS, serverColours.toString()).apply()
         }
     }
 
@@ -415,7 +520,7 @@ object HouseholdCalendars {
             pulling = false
         }
         saveMirrors(context, emptyMap())
-        prefs(context).edit().remove(HA_CAPS).remove(HA_SEEN).remove(HOUSE_CAPS).remove(HOUSE_SEEN).remove(SERVER_COLOURS).apply()
+        prefs(context).edit().remove(HA_CAPS).remove(HA_SEEN).remove(HOUSE_CAPS).remove(HOUSE_SEEN).remove(SERVER_COLOURS).remove(EVENTS_SEEN).apply()
         ConnectPull(context, client, "calendar_household").reset()
     }
 
