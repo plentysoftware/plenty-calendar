@@ -156,7 +156,10 @@ object HouseholdCalendars {
     private fun seen(c: Context): JSONObject = json(c, HA_SEEN)
     private fun saveSeen(c: Context, o: JSONObject) = prefs(c).edit().putString(HA_SEEN, o.toString()).apply()
 
-    private fun fingerprint(e: Event) = listOf(e.startTS, e.endTS, e.getIsAllDay(), e.title, e.location, e.description).joinToString("\u0000").hashCode().toString()
+    private fun haParts(e: Event): List<Any?> = listOf(e.startTS, e.endTS, e.getIsAllDay(), e.title, e.location, e.description)
+    private fun fingerprint(e: Event) = EventPrint.of(haParts(e))
+    /** Whether [stored] (made now, or the shorter way before 0.8.2) is still what [e] looks like. */
+    private fun sameAs(stored: String, e: Event) = EventPrint.matches(stored, haParts(e))
 
     // ------------------------------------------------------------ calendars from the server: whose, and can you edit them
 
@@ -213,10 +216,13 @@ object HouseholdCalendars {
     // ------------------------------------------------------------ events, both ways
 
     /** Everything about an event that's synced (so a change to any of it is noticed). */
-    private fun fp(e: Event) = listOf(
+    private fun fpParts(e: Event): List<Any?> = listOf(
         e.startTS, e.endTS, e.getIsAllDay(), e.title, e.location, e.description, e.timeZone, e.repeatInterval, e.repeatRule, e.repeatLimit,
         e.reminder1Minutes, e.reminder2Minutes, e.reminder3Minutes,
-    ).joinToString("\u0000").hashCode().toString()
+    )
+    private fun fp(e: Event) = EventPrint.of(fpParts(e))
+    /** Whether [stored] (made now, or the shorter way before 0.8.2) is still what [e] looks like. */
+    private fun fpSame(stored: String, e: Event) = EventPrint.matches(stored, fpParts(e))
 
     /** A calendar whose events go both ways: [local] here, [record] on the server. */
     private class Target(val local: Long, val record: String, val own: Boolean, val share: String?, val household: Boolean)
@@ -274,7 +280,10 @@ object HouseholdCalendars {
                 }
                 present.add(rid)
                 val k = known.optString(rid)
-                if (k.isNotEmpty() && k.substringBefore('|') == fp(e)) continue
+                if (k.isNotEmpty() && fpSame(k.substringBefore('|'), e)) {
+                    known.put(rid, fp(e) + "|" + k.substringAfter('|', "0")) // swapped quietly, nothing re-sent
+                    continue
+                }
                 changes.add(eventChange(rid, k.substringAfter('|', "0").toLongOrNull() ?: 0, t, e))
                 results.add { r -> if (r.ok()) known.put(rid, fp(e) + "|" + r.rev()) }
             }
@@ -345,7 +354,10 @@ object HouseholdCalendars {
             }
             val here = events.filter { it.importId.startsWith(IMPORT_PREFIX) && known.has(it.importId) }.associateBy { it.importId }
             for (e in here.values) {
-                if (known.optString(e.importId) == fingerprint(e)) continue
+                if (sameAs(known.optString(e.importId), e)) {
+                    known.put(e.importId, fingerprint(e)) // an older, shorter fingerprint is swapped quietly, nothing re-sent
+                    continue
+                }
                 if (cap.change) tryIt {
                     call(client, "update", cap.record, e.importId.removePrefix(IMPORT_PREFIX), e)
                     known.put(e.importId, fingerprint(e))
@@ -489,7 +501,7 @@ object HouseholdCalendars {
                     val old = oldId?.let { context.eventsDB.getEventWithId(it) }
                     // changed here and not sent yet: this phone's change goes up next (the last change wins)
                     val k = known.optString(rid)
-                    if (old != null && k.isNotEmpty() && fp(old) != k.substringBefore('|')) continue
+                    if (old != null && k.isNotEmpty() && !fpSame(k.substringBefore('|'), old)) continue
                     val e = toEvent(data, calendar, if (ownId != null && old != null) old.importId else importId)
                     if (old != null) {
                         e.id = old.id
