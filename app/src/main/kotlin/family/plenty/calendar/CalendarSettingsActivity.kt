@@ -127,7 +127,7 @@ class CalendarSettingsActivity : SimpleActivity() {
                             CalendarLinks.all(this).size.let { if (it == 0) s(R.string.cl_none) else resources.getQuantityString(R.plurals.cl_count, it, it) }
                         }),
                         SettingsRow.Page(s(R.string.ch_household), org.fossify.commons.R.drawable.plenty_ic_home, HOUSEHOLD, summary = {
-                            HouseholdCalendars.sharedCount(this).takeIf { it > 0 }?.let { resources.getQuantityString(R.plurals.ch_sharing, it, it) }
+                            HouseholdCalendars.sharedCount(this, calendars).takeIf { it > 0 }?.let { resources.getQuantityString(R.plurals.ch_sharing, it, it) }
                         }),
                     ) + options.mainRows() + listOf(
                         family.plenty.ui.DefaultAppGuide.row(this, family.plenty.ui.DefaultAppGuide.CALENDAR),
