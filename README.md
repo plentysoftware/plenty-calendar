@@ -40,9 +40,11 @@ Plenty Calendar brings together the calendars on your phone, the ones you share 
 ## What it does
 
 - **Five views**: Month, Week, Day, Agenda and Year, one tap away at the top.
+- **The whole month**: Every day of the month with its events, swipe to the next month, or tap the handle for a smaller month with the day's events below.
+- **Calendars panel**: Every calendar in one place, saying where each is kept (synced, shared or on this phone only), to show, hide, add or bring in many .ics files at once.
 - **Every calendar**: This phone, DAVx⁵ and other accounts, side by side in their own colours.
 - **Calendar links**: Subscribe to read-only calendar links (school terms, sport, public holidays), built in, no extra app needed.
-- **Household calendars**: Share calendars with your household through Plenty Connect, and see the household's own calendars in your own colour. Add and change events in the ones you can change.
+- **Household calendars**: Share each calendar with the household or just some people (each can change it or only see it) through Plenty Connect, see theirs in your own colour, and give anyone a view-only link for their own calendar app.
 - **Home Assistant**: Home Assistant's calendars through Plenty Connect, two-way where Home Assistant can change them.
 - **Reminders**: Up to three reminders per event, and repeating events.
 - **Import and export**: Standard .ics files, to move calendars in or out, password-protected if you like.
