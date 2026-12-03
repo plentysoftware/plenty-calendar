@@ -62,7 +62,7 @@ class CalendarSharing(private val activity: Activity, private val calendar: Cale
             if (cap != null) holder.addView(note(whose(cap)), lp())
             return
         }
-        shareRow = row(activity.getString(org.fossify.commons.R.string.plenty_share_title)) {
+        val (card, value) = card(activity.getString(R.string.cs_where_kept_label)) {
             ShareSheet.show(activity, activity.getString(org.fossify.commons.R.string.plenty_share_title), share, place,
                 // a calendar already on your account stays there (this phone only is for new ones, or ones already here)
                 allowDevice = isNew || place == ShareSheet.Place.DEVICE) { s, p ->
@@ -71,11 +71,12 @@ class CalendarSharing(private val activity: Activity, private val calendar: Cale
                 draw()
             }
         }
-        holder.addView(shareRow, lp())
+        shareRow = value
+        holder.addView(card, lp())
         shareInfo = note("")
         holder.addView(shareInfo, lp())
         if (!isNew && place != ShareSheet.Place.DEVICE && Connect.client(activity).isJoined) {
-            holder.addView(row(activity.getString(R.string.cs_link_row)) { linkDialog() }, lp())
+            holder.addView(card(activity.getString(R.string.cs_link_row)) { linkDialog() }.first, lp())
             holder.addView(note(activity.getString(R.string.cs_link_row_info)), lp())
         }
         draw()
@@ -95,7 +96,9 @@ class CalendarSharing(private val activity: Activity, private val calendar: Cale
             ShareSheet.Place.FAMILY -> Sharing.label(activity, share)
             else -> activity.getString(org.fossify.commons.R.string.plenty_place_account)
         }
-        shareRow.text = activity.getString(R.string.cs_where_kept, where)
+        shareRow.text = where
+        shareRow.visibility = View.VISIBLE
+        (shareRow.parent?.parent as? View)?.contentDescription = activity.getString(R.string.cs_where_kept, where) + ". " + activity.getString(R.string.cs_tap_to_change)
         shareInfo.text = activity.getString(when (place) {
             ShareSheet.Place.DEVICE -> org.fossify.commons.R.string.plenty_place_device_info
             ShareSheet.Place.FAMILY -> org.fossify.commons.R.string.plenty_place_family_info
@@ -111,19 +114,50 @@ class CalendarSharing(private val activity: Activity, private val calendar: Cale
         family.plenty.connect.ConnectSync.soon(activity, 2)
     }
 
-    private fun row(text: String, onClick: () -> Unit) = TextView(activity).apply {
-        this.text = text
-        textSize = 16f
-        setTextColor(PlentyTheme.textAccent(activity))
-        setTypeface(typeface, android.graphics.Typeface.BOLD)
-        minHeight = dp(48)
-        gravity = Gravity.CENTER_VERTICAL
-        isClickable = true
-        background = android.util.TypedValue().let { tv ->
-            activity.theme.resolveAttribute(android.R.attr.selectableItemBackground, tv, true)
-            androidx.core.content.ContextCompat.getDrawable(activity, tv.resourceId)
+    /**
+     * A card that's plainly something to tap: a small label, the current choice in bold underneath (when there is
+     * one), and a › on the right. Returns the card and the text showing the choice.
+     */
+    private fun card(label: String, onClick: () -> Unit): Pair<LinearLayout, TextView> {
+        val accent = PlentyTheme.textAccent(activity)
+        val value = TextView(activity).apply {
+            textSize = 16f
+            setTextColor(ink)
+            setTypeface(typeface, android.graphics.Typeface.BOLD)
+            visibility = View.GONE
         }
-        setOnClickListener { onClick() }
+        val words = LinearLayout(activity).apply {
+            orientation = LinearLayout.VERTICAL
+            layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+            addView(TextView(activity).apply {
+                text = label
+                textSize = 13f
+                setTextColor(accent)
+            })
+            addView(value)
+        }
+        val box = LinearLayout(activity).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            minimumHeight = dp(56)
+            setPadding(dp(14), dp(10), dp(10), dp(10))
+            background = PlentyUi.rounded(activity, PlentyTheme.mix(accent, PlentyUi.cardColor(activity), 0.92f), 16, stroke = PlentyTheme.mix(accent, PlentyUi.cardColor(activity), 0.55f))
+            isClickable = true
+            isFocusable = true
+            foreground = android.util.TypedValue().let { tv ->
+                activity.theme.resolveAttribute(android.R.attr.selectableItemBackground, tv, true)
+                androidx.core.content.ContextCompat.getDrawable(activity, tv.resourceId)
+            }
+            contentDescription = label
+            addView(words)
+            addView(android.widget.ImageView(activity).apply {
+                setImageResource(org.fossify.commons.R.drawable.ic_chevron_right_vector)
+                setColorFilter(accent)
+                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            })
+            setOnClickListener { onClick() }
+        }
+        return box to value
     }
 
     private fun note(text: String) = TextView(activity).apply {

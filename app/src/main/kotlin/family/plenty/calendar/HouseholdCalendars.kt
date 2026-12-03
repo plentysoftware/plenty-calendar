@@ -161,19 +161,19 @@ object HouseholdCalendars {
     // ------------------------------------------------------------ calendars from the server: whose, and can you edit them
 
     /** A calendar shown here from the server: its record, who owns it ("" for you), how it's shared, and whether you can edit it. */
-    data class HouseCaps(val record: String, val share: String, val edit: Boolean, val owner: String = "")
+    data class HouseCaps(val record: String, val share: String, val edit: Boolean, val owner: String = "", val kind: String = "")
 
     fun houseCaps(c: Context): Map<Long, HouseCaps> {
         val o = json(c, HOUSE_CAPS)
         return o.keys().asSequence().mapNotNull { k ->
             val v = o.optJSONObject(k) ?: return@mapNotNull null
-            k.toLongOrNull()?.let { it to HouseCaps(v.optString("r"), v.optString("s"), v.optBoolean("e"), v.optString("o")) }
+            k.toLongOrNull()?.let { it to HouseCaps(v.optString("r"), v.optString("s"), v.optBoolean("e"), v.optString("o"), v.optString("k")) }
         }.toMap()
     }
 
     private fun saveHouseCaps(c: Context, local: Long, caps: HouseCaps?) {
         val o = json(c, HOUSE_CAPS)
-        if (caps == null) o.remove(local.toString()) else o.put(local.toString(), JSONObject().put("r", caps.record).put("s", caps.share).put("e", caps.edit).put("o", caps.owner))
+        if (caps == null) o.remove(local.toString()) else o.put(local.toString(), JSONObject().put("r", caps.record).put("s", caps.share).put("e", caps.edit).put("o", caps.owner).put("k", caps.kind))
         prefs(c).edit().putString(HOUSE_CAPS, o.toString()).apply()
     }
 
@@ -404,9 +404,10 @@ object HouseholdCalendars {
 
     private fun pullNow(context: Context, client: ConnectClient) {
         // 0.7 takes everything from the start once: your own events from your other phones, and ones others added
-        if (!prefs(context).getBoolean("pulled_v07", false)) {
+        // 0.8 too: the household's calendar links (skipped before) come down
+        if (!prefs(context).getBoolean("pulled_v08", false)) {
             ConnectPull(context, client, "calendar_household").reset()
-            prefs(context).edit().putBoolean("pulled_v07", true).apply()
+            prefs(context).edit().putBoolean("pulled_v07", true).putBoolean("pulled_v08", true).apply()
         }
         val me = client.personId
         val pre = prefix(client) ?: return
@@ -438,16 +439,17 @@ object HouseholdCalendars {
                         eventsSeen.remove(ch.id)
                         continue
                     }
-                    // calendar links are fetched by each phone itself
-                    if (data["kind"]?.jsonPrimitive?.contentOrNull == "link") continue
+                    // a calendar link the server fetches (added on its web page): view only, its events come from the server
+                    val isLink = data["kind"]?.jsonPrimitive?.contentOrNull == "link"
                     val name = data["name"]?.jsonPrimitive?.contentOrNull ?: "Calendar"
                     // Home Assistant's calendars (the server reads them): named so, in the Home Assistant colour
                     val fromHa = data["kind"]?.jsonPrimitive?.contentOrNull == "ha"
                     val colour = if (fromHa) family.plenty.theme.PlentyTheme.haColour(context) else parseColour(data["color"]?.jsonPrimitive?.contentOrNull)
                     val title = when {
                         fromHa -> "$name · Home Assistant"
-                        mine -> name // yours, from another of your phones
-                        ch.owner == "household" -> "$name · Household"
+                        isLink && ch.owner == "household" -> "$name · " + context.getString(R.string.cs_the_household_name)
+                        mine -> "$name · " + context.getString(R.string.cs_other_phone_suffix) // yours, from another of your phones
+                        ch.owner == "household" -> "$name · " + context.getString(R.string.cs_the_household_name)
                         else -> "$name · ${names[ch.owner] ?: context.getString(org.fossify.commons.R.string.plenty_share_someone)}"
                     }
                     val existing = local?.let { id -> helper.getCalendarsSync().firstOrNull { it.id == id } }
@@ -459,8 +461,8 @@ object HouseholdCalendars {
                     serverColours.put(ch.id, colour)
                     m[ch.id] = id
                     if (!fromHa) {
-                        val edit = mine || (ch.owner == "household" && isAdmin(context)) || Sharing.canEdit(ch.share, ch.owner, me)
-                        saveHouseCaps(context, id, HouseCaps(ch.id, ch.share, edit, if (mine) "" else ch.owner))
+                        val edit = !isLink && (mine || (ch.owner == "household" && isAdmin(context)) || Sharing.canEdit(ch.share, ch.owner, me))
+                        saveHouseCaps(context, id, HouseCaps(ch.id, ch.share, edit, if (mine && !isLink) "" else ch.owner, if (isLink) "link" else ""))
                     } else saveHouseCaps(context, id, null)
                     fun can(k: String) = data[k]?.jsonPrimitive?.booleanOrNull == true
                     val caps = if (fromHa) HaCaps(ch.id, can("canAdd"), can("canChange"), can("canDelete")) else null

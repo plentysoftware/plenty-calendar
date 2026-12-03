@@ -11,6 +11,7 @@ import android.provider.ContactsContract.CommonDataKinds
 import android.provider.ContactsContract.Contacts
 import android.provider.ContactsContract.Data
 import android.view.MenuItem
+import android.view.MotionEvent
 import android.widget.Toast
 import androidx.core.graphics.drawable.toDrawable
 import androidx.fragment.app.FragmentManager
@@ -175,6 +176,11 @@ class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
         appLaunched(org.fossify.calendar.BuildConfig.APPLICATION_ID)
+        // 0.8: Month opens as the whole month (with the events in the days) unless you've picked the smaller one
+        if (!uiPrefs.contains("month_full")) {
+            uiPrefs.edit().putBoolean("month_full", true).apply()
+            if (config.storedView == MONTHLY_DAILY_VIEW) config.storedView = MONTHLY_VIEW
+        }
         // first open: welcome, privacy, bring in a backup, join the household server
         family.plenty.welcome.PlentyWelcome.maybeShow(this)
         plentyTop = family.plenty.ui.PlentyTopBar(this)
@@ -352,23 +358,25 @@ class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
         if (shouldGoToTodayBeVisible && !top.isSearching) {
             top.addAction(R.drawable.ic_today_vector, getString(R.string.go_to_today)) { goToToday() }
         }
-        if (config.storedView != EVENTS_LIST_VIEW) {
-            top.addAction(R.drawable.ic_calendar_vector, getString(R.string.go_to_date)) { showGoToDateDialog() }
-        }
+        // Plenty: the Calendars panel (show or hide each calendar), in place of the strip along the bottom
+        top.addAction(org.fossify.commons.R.drawable.plenty_ic_filter, getString(R.string.cs_calendars)) { showCalendarsPanel() }
         top.addAction(org.fossify.commons.R.drawable.ic_settings_cog_vector, getString(org.fossify.commons.R.string.settings)) { launchSettings() }
         top.addAction(org.fossify.commons.R.drawable.ic_three_dots_vector, getString(R.string.plenty_more)) { anchor ->
             val menu = androidx.appcompat.widget.PopupMenu(this, anchor)
-            menu.menu.add(0, 7, -2, R.string.cs_new_calendar)
-            menu.menu.add(0, 8, -1, R.string.cs_your_calendars)
-            if (mShouldFilterBeVisible) menu.menu.add(0, 1, 0, R.string.filter_events_by_type)
-            if (config.caldavSync) menu.menu.add(0, 2, 1, R.string.refresh_caldav_calendars)
-            if (config.storedView != MONTHLY_DAILY_VIEW) menu.menu.add(0, 3, 2, org.fossify.commons.R.string.print)
-            menu.menu.add(0, 4, 3, R.string.manage_holidays)
-            menu.menu.add(0, 5, 4, R.string.add_birthdays)
-            menu.menu.add(0, 6, 5, R.string.add_anniversaries)
+            // (a menu item's order can't be below 0: Android throws, which crashed the app in 0.7)
+            menu.menu.add(0, 7, 0, R.string.cs_new_calendar)
+            menu.menu.add(0, 8, 1, R.string.cs_your_calendars)
+            menu.menu.add(0, 1, 2, R.string.cs_calendars)
+            // (Go to date lives here now, so the top bar has room for Calendars)
+            if (config.storedView != EVENTS_LIST_VIEW) menu.menu.add(0, 9, 3, R.string.go_to_date)
+            if (config.caldavSync) menu.menu.add(0, 2, 3, R.string.refresh_caldav_calendars)
+            if (config.storedView != MONTHLY_DAILY_VIEW) menu.menu.add(0, 3, 4, org.fossify.commons.R.string.print)
+            menu.menu.add(0, 4, 5, R.string.manage_holidays)
+            menu.menu.add(0, 5, 6, R.string.add_birthdays)
+            menu.menu.add(0, 6, 7, R.string.add_anniversaries)
             menu.setOnMenuItemClickListener {
                 when (it.itemId) {
-                    1 -> showFilterDialog()
+                    1 -> showCalendarsPanel()
                     2 -> refreshCalDAVCalendars(true)
                     3 -> printView()
                     4 -> manageHolidays()
@@ -376,6 +384,7 @@ class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
                     6 -> tryAddAnniversaries()
                     7 -> org.fossify.calendar.dialogs.EditCalendarDialog(this) { refreshViewPager() }
                     8 -> startActivity(Intent(this, ManageCalendarsActivity::class.java))
+                    9 -> showGoToDateDialog()
                 }
                 true
             }
@@ -391,7 +400,8 @@ class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
             )
             val shown = if (config.storedView == MONTHLY_VIEW) MONTHLY_DAILY_VIEW else config.storedView
             top.setChips(views, shown.toString()) { picked ->
-                val view = picked.toInt()
+                // Month: the whole month (events in the days) or the smaller month with the day's events, whichever was used last
+                val view = picked.toInt().let { if (it == MONTHLY_DAILY_VIEW && monthFull) MONTHLY_VIEW else it }
                 if (view != config.storedView) {
                     resetSearchState()
                     updateView(view)
@@ -403,6 +413,48 @@ class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
             top.slot.removeAllViews()
         }
         top.colour()
+    }
+
+    // ---- Plenty: the whole month, or a smaller month with the day's events under it (swipe, or tap the handle)
+    private val uiPrefs get() = getSharedPreferences("plenty_calendar_ui", MODE_PRIVATE)
+
+    /** Month opens as the whole month (true, the default) or the smaller month with the day's events. */
+    private val monthFull get() = uiPrefs.getBoolean("month_full", true)
+
+    fun setMonthFull(full: Boolean) {
+        uiPrefs.edit().putBoolean("month_full", full).apply()
+        val want = if (full) MONTHLY_VIEW else MONTHLY_DAILY_VIEW
+        if ((config.storedView == MONTHLY_VIEW || config.storedView == MONTHLY_DAILY_VIEW) && config.storedView != want) {
+            updateView(want)
+            drawTopBar()
+        }
+    }
+
+    private val monthSwipe by lazy {
+        android.view.GestureDetector(this, object : android.view.GestureDetector.SimpleOnGestureListener() {
+            override fun onFling(e1: MotionEvent?, e2: MotionEvent, velocityX: Float, velocityY: Float): Boolean {
+                val start = e1 ?: return false
+                val dy = e2.rawY - start.rawY
+                val dx = e2.rawX - start.rawX
+                val far = resources.displayMetrics.density * 90
+                if (kotlin.math.abs(dy) < far || kotlin.math.abs(dy) < kotlin.math.abs(dx) * 1.5f || kotlin.math.abs(velocityY) < 600) return false
+                val holder = android.graphics.Rect()
+                if (!binding.fragmentsHolder.getGlobalVisibleRect(holder) || !holder.contains(start.rawX.toInt(), start.rawY.toInt())) return false
+                when {
+                    // up, on the whole month: the smaller month with the day's events
+                    config.storedView == MONTHLY_VIEW && dy < 0 -> setMonthFull(false)
+                    // down, starting on the smaller month (not its list of events, which scrolls): the whole month
+                    config.storedView == MONTHLY_DAILY_VIEW && dy > 0 && start.rawY < holder.top + holder.height() * 0.4f -> setMonthFull(true)
+                    else -> return false
+                }
+                return true
+            }
+        })
+    }
+
+    override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
+        if (!plentyTop.isSearching && (config.storedView == MONTHLY_VIEW || config.storedView == MONTHLY_DAILY_VIEW)) monthSwipe.onTouchEvent(ev)
+        return super.dispatchTouchEvent(ev)
     }
 
     private fun setupOptionsMenu() {
@@ -460,7 +512,17 @@ class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
         mStoredDayCode = Formatter.getTodayCode()
     }
 
+    fun showCalendarsPanel() {
+        family.plenty.calendar.CalendarsPanel.show(this) {
+            refreshViewPager()
+            updateWidgets()
+        }
+    }
+
     private fun setupQuickFilter() {
+        // Plenty: the Calendars panel does this now (top bar), so the strip along the bottom stays hidden
+        binding.quickCalendarFilter.beGone()
+        if (binding.quickCalendarFilter.isGone) return
         eventsHelper.getCalendars(this, false) {
             val quickFilterCalendars = config.quickFilterCalendars
             binding.quickCalendarFilter.adapter =

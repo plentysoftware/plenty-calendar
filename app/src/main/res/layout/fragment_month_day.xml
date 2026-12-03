@@ -12,24 +12,34 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         app:layout_constraintBottom_toTopOf="@+id/month_day_list_holder"
-        app:layout_constraintHeight_percent="0.3"
+        app:layout_constraintHeight_percent="0.34"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <include
+    <!-- Plenty: drag down (or tap) to see the whole month, with every event in it -->
+    <FrameLayout
         android:id="@+id/month_day_view_divider"
-        layout="@layout/divider"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/divider_height"
-        android:layout_below="@+id/month_day_view_wrapper"
+        android:layout_height="24dp"
+        android:background="?attr/selectableItemBackground"
+        android:contentDescription="@string/plenty_month_bigger"
+        android:focusable="true"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/month_day_view_wrapper" />
+        app:layout_constraintTop_toBottomOf="@+id/month_day_view_wrapper">
+
+        <View
+            android:layout_width="40dp"
+            android:layout_height="5dp"
+            android:layout_gravity="center"
+            android:background="@drawable/plenty_month_handle"
+            android:importantForAccessibility="no" />
+    </FrameLayout>
 
     <RelativeLayout
         android:id="@+id/month_day_list_holder"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        app:layout_constraintHeight_percent="0.7"
+        app:layout_constraintHeight_percent="0.63"
         app:layout_constraintTop_toBottomOf="@+id/month_day_view_divider">
 
         <org.fossify.commons.views.MyTextView
