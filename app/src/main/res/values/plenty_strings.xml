@@ -100,6 +100,7 @@
     <string name="cs_link_home_only">This link only works at home: your server has no away-from-home address yet. Add one on its web page (Settings, Server address) for the link to work anywhere.</string>
     <string name="ch_household">Sharing calendars</string>
     <string name="ch_shared_with_you">Shared with you</string>
+    <string name="ch_other_phones">Yours, from your other phones</string>
     <string name="ch_household_desc">Where each calendar is kept, who it\'s shared with (each person can edit or only view), and a link for any calendar app.</string>
     <string name="ch_share_label">Your calendars</string>
     <string name="ch_none_own">You don\'t have any calendars of your own on this phone yet.</string>
@@ -189,7 +190,6 @@
     <string name="co_export_info">Pick which calendars, then where to save. You can protect the file with a password.</string>
     <string name="co_import">Bring in calendar files</string>
     <string name="co_import_info">One .ics file or many at once, from any calendar app (or saved here). Each becomes its own calendar, named after the file, and you see what will come in first.</string>
-    <string name="co_auto_backups">Automatic backups</string>
     <string name="co_auto_backups_on">Back up events automatically</string>
     <string name="co_auto_backups_info">Saves every event to a folder you pick, every day.</string>
     <string name="co_auto_backups_manage">Backup folder and name</string>

@@ -55,17 +55,31 @@ class CalendarImport(private val activity: SimpleActivity, private val done: () 
     }
 
     private fun read(uri: Uri) {
+        val out = File(activity.cacheDir, "import_${System.nanoTime()}.ics")
         try {
             val name = fileName(uri)
-            val out = File(activity.cacheDir, "import_${System.nanoTime()}.ics")
-            PlentyProtect.openInput(activity, uri).use { input -> out.outputStream().use { input.copyTo(it) } }
+            // a calendar file bigger than this isn't one (and would run the phone out of memory or storage)
+            PlentyProtect.openInput(activity, uri).use { input ->
+                out.outputStream().use { o ->
+                    val buf = ByteArray(64 * 1024)
+                    var total = 0L
+                    while (true) {
+                        val n = input.read(buf)
+                        if (n < 0) break
+                        total += n
+                        if (total > MAX_BYTES) throw IllegalStateException("too big")
+                        o.write(buf, 0, n)
+                    }
+                }
+            }
             val text = out.readText()
             val events = Regex("BEGIN:VEVENT").findAll(text).count() + Regex("BEGIN:VTODO").findAll(text).count()
             // the calendar's own name inside the file, if it has one; else the file's name
             val inside = Regex("(?m)^X-WR-CALNAME:(.+)$").find(text)?.groupValues?.get(1)?.trim()?.takeIf { it.isNotEmpty() }
             val calendar = (inside ?: name.substringBeforeLast('.')).trim().take(60).ifEmpty { activity.getString(R.string.ci_imported) }
             items.add(Item(out.absolutePath, name, calendar, events, null))
-        } catch (_: Exception) {
+        } catch (_: Throwable) {
+            out.delete()
             items.add(Item("", fileName(uri), "", 0, null, skip = true))
         }
     }
@@ -199,6 +213,9 @@ class CalendarImport(private val activity: SimpleActivity, private val done: () 
     }
 
     companion object {
+        /** The biggest calendar file brought in (bigger isn't a calendar, and wouldn't fit in the phone's memory). */
+        private const val MAX_BYTES = 50L * 1024 * 1024
+
         /** Colours for new calendars brought in from files (each can be changed after). */
         private val PALETTE = intArrayOf(
             0xFF7E57C2.toInt(), 0xFF1E88E5.toInt(), 0xFF26A69A.toInt(), 0xFF43A047.toInt(), 0xFFE53935.toInt(),

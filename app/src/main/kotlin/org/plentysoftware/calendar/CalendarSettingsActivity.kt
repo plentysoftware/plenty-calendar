@@ -138,9 +138,11 @@ class CalendarSettingsActivity : SimpleActivity() {
                     )
                 ),
             ),
-            syncRows = listOf<SettingsRow>(
+            notificationRows = options.notificationRows(),
+            connectRows = listOf<SettingsRow>(
                 SettingsRow.Page(s(R.string.cs_accounts), org.fossify.commons.R.drawable.plenty_ic_person, ACCOUNTS),
             ) + options.dataRows(),
+            backupRows = options.backupRows(),
             dataPage = CalendarOptions.DATA,
             helpUrl = "$REPO#readme",
             aboutPage = ABOUT,
@@ -171,16 +173,23 @@ class CalendarSettingsActivity : SimpleActivity() {
             org.fossify.calendar.dialogs.EditCalendarDialog(a) { refreshCalendars() }
         }
         val caps = HouseholdCalendars.houseCaps(this)
-        val shared: List<SettingsRow> = calendars.filter { it.id in mirrors && caps.containsKey(it.id) }.map { c ->
-            val cap = caps[c.id]!!
+        fun row(c: org.fossify.calendar.models.CalendarEntity, cap: HouseholdCalendars.HouseCaps) =
             SettingsRow.Action(c.title, value = { s(if (cap.edit) org.fossify.commons.R.string.plenty_share_edit else org.fossify.commons.R.string.plenty_share_view) }) { a ->
                 org.fossify.calendar.dialogs.EditCalendarDialog(a, c.copy()) { refreshCalendars() }
             }
+        // someone else's or the household's (not links: they're on the Calendar links page)
+        val shared: List<SettingsRow> = calendars.filter { it.id in mirrors }.mapNotNull { c ->
+            caps[c.id]?.takeIf { it.owner.isNotEmpty() && it.kind != "link" }?.let { row(c, it) }
+        }
+        // yours, from another of your phones: not shared with you, so listed on their own
+        val otherPhones: List<SettingsRow> = calendars.filter { it.id in mirrors }.mapNotNull { c ->
+            caps[c.id]?.takeIf { it.owner.isEmpty() && it.kind != "link" }?.let { row(c, it) }
         }
         return SettingsPage(
             HOUSEHOLD, s(R.string.ch_household), org.fossify.commons.R.drawable.plenty_ic_home, s(R.string.ch_household_desc), listOfNotNull(
                 SettingsSection(s(R.string.ch_share_label), rows),
                 SettingsSection(s(R.string.ch_shared_with_you), shared).takeIf { shared.isNotEmpty() },
+                SettingsSection(s(R.string.ch_other_phones), otherPhones).takeIf { otherPhones.isNotEmpty() },
                 SettingsSection(s(R.string.ch_ha_label), haRows()).takeIf { it.rows.isNotEmpty() },
                 SettingsSection(
                     null, listOf(

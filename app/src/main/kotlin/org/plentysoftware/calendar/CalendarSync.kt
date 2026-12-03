@@ -29,9 +29,11 @@ object CalendarSync {
     fun eventData(e: org.fossify.calendar.models.Event, calendar: String) = buildJsonObject {
         put("calendar", calendar)
         put("title", e.title)
-        put("start", e.startTS * 1000)
-        put("end", e.endTS * 1000)
-        put("allDay", e.getIsAllDay())
+        // an all-day event's days as midnight UTC, as the server keeps them (see HouseholdCalendars.allDayToWire)
+        val allDay = e.getIsAllDay()
+        put("start", if (allDay) HouseholdCalendars.allDayToWire(e.startTS) else e.startTS * 1000)
+        put("end", if (allDay) maxOf(HouseholdCalendars.allDayToWire(e.endTS), HouseholdCalendars.allDayToWire(e.startTS)) else e.endTS * 1000)
+        put("allDay", allDay)
         put("tz", e.timeZone)
         put("location", e.location)
         put("notes", e.description)
@@ -59,6 +61,8 @@ object CalendarSync {
         ensureBackgroundThread {
             val problem = try {
                 if (Connect.sends(app, EVENTS)) {
+                    // first, your own calendars and events from an old install or an old phone come back (once each)
+                    HouseholdCalendars.restore(app, client)
                     // your calendars (names, colours, who they're shared with); their events go both ways below
                     val calendars = HouseholdCalendars.ownCalendars(app)
                     ConnectPush(app, client).push(CALENDARS, calendars.associate { c ->

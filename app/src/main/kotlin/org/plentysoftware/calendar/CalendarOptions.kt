@@ -68,11 +68,34 @@ class CalendarOptions(private val activity: SimpleActivity, private val redraw: 
     fun mainRows(): List<SettingsRow> = listOf(
         SettingsRow.Page(s(R.string.co_events), org.fossify.commons.R.drawable.plenty_ic_home, EVENTS),
         SettingsRow.Page(s(R.string.co_views), org.fossify.commons.R.drawable.plenty_ic_globe, VIEWS),
-        SettingsRow.Page(s(R.string.co_reminders), org.fossify.commons.R.drawable.plenty_ic_bell, REMINDERS),
         SettingsRow.Page(s(R.string.co_widgets), org.fossify.commons.R.drawable.plenty_ic_palette, WIDGETS),
     )
 
-    /** Rows for Sync and your data. */
+    /** Rows for the main page's Notifications section. */
+    fun notificationRows(): List<SettingsRow> = listOf(
+        SettingsRow.Page(s(R.string.co_reminders), org.fossify.commons.R.drawable.plenty_ic_bell, REMINDERS),
+    )
+
+    /** Rows for the main page's Backups and moving section: automatic backups. */
+    fun backupRows(): List<SettingsRow> = listOf(
+        SettingsRow.Toggle(s(R.string.co_auto_backups_on), s(R.string.co_auto_backups_info), { config.autoBackup }, { on ->
+            if (on) {
+                ManageAutomaticBackupsDialog(activity = activity, onSuccess = {
+                    config.autoBackup = true
+                    activity.scheduleNextAutomaticBackup()
+                    redraw()
+                })
+            } else {
+                activity.cancelScheduledAutomaticBackup()
+                config.autoBackup = false
+            }
+        }, visible = { isRPlus() }),
+        SettingsRow.Action(s(R.string.co_auto_backups_manage), visible = { isRPlus() && config.autoBackup }) {
+            ManageAutomaticBackupsDialog(activity = activity, onSuccess = { activity.scheduleNextAutomaticBackup() })
+        },
+    )
+
+    /** Rows for the main page's Plenty Connect section: phone calendars that sync through other apps (DAVx⁵). */
     fun dataRows(): List<SettingsRow> = listOf(
         SettingsRow.Page(s(R.string.co_caldav), org.fossify.commons.R.drawable.plenty_ic_sync, CALDAV, summary = {
             s(if (config.caldavSync) org.fossify.commons.R.string.plenty_on else org.fossify.commons.R.string.plenty_off)
@@ -372,25 +395,6 @@ class CalendarOptions(private val activity: SimpleActivity, private val redraw: 
                 s(R.string.co_ics), listOf(
                     SettingsRow.Action(s(R.string.co_export), s(R.string.co_export_info)) { exportEvents() },
                     SettingsRow.Action(s(R.string.co_import), s(R.string.co_import_info)) { importEvents.invoke() },
-                )
-            ),
-            SettingsSection(
-                s(R.string.co_auto_backups), listOf(
-                    SettingsRow.Toggle(s(R.string.co_auto_backups_on), s(R.string.co_auto_backups_info), { config.autoBackup }, { on ->
-                        if (on) {
-                            ManageAutomaticBackupsDialog(activity = activity, onSuccess = {
-                                config.autoBackup = true
-                                activity.scheduleNextAutomaticBackup()
-                                redraw()
-                            })
-                        } else {
-                            activity.cancelScheduledAutomaticBackup()
-                            config.autoBackup = false
-                        }
-                    }, visible = { isRPlus() }),
-                    SettingsRow.Action(s(R.string.co_auto_backups_manage), visible = { isRPlus() && config.autoBackup }) {
-                        ManageAutomaticBackupsDialog(activity = activity, onSuccess = { activity.scheduleNextAutomaticBackup() })
-                    },
                 )
             ),
             SettingsSection(

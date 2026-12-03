@@ -3,6 +3,7 @@ package org.plentysoftware.calendar
 import android.content.Context
 import org.plentysoftware.connect.ConnectClient
 import org.plentysoftware.connect.ConnectPull
+import org.plentysoftware.connect.ConnectRestore
 import org.plentysoftware.share.Sharing
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
@@ -16,6 +17,7 @@ import kotlinx.serialization.json.longOrNull
 import org.fossify.calendar.R
 import org.fossify.calendar.extensions.eventsDB
 import org.fossify.calendar.extensions.eventsHelper
+import org.fossify.calendar.extensions.updateWidgets
 import org.fossify.calendar.helpers.REMINDER_OFF
 import org.fossify.calendar.helpers.SOURCE_IMPORTED_ICS
 import org.fossify.calendar.models.CalendarEntity
@@ -46,6 +48,7 @@ object HouseholdCalendars {
     private const val HOUSE_SEEN = "house_seen"
     private const val EVENTS_SEEN = "events_seen"
     private const val SERVER_COLOURS = "server_colours"
+    private const val ALL_DAY_V10 = "all_day_utc_v10"
 
     /** True while [pull] writes the server's copy, so those writes aren't sent back. */
     @Volatile
@@ -251,6 +254,9 @@ object HouseholdCalendars {
         if (targets.isEmpty()) return
         val calendars = context.eventsHelper.getCalendarsSync().mapNotNull { it.id }.toSet()
         val seen = json(context, EVENTS_SEEN)
+        // 0.10: all-day days go to the server as midnight UTC. Your own all-day events sent before then (as this
+        // phone's midnight, a day early on the server's .ics in Australia) go once more, the new way.
+        val resendAllDay = !prefs(context).getBoolean(ALL_DAY_V10, false)
         val changes = ArrayList<JsonObject>()
         val results = ArrayList<(JsonObject) -> Unit>()
         val after = ArrayList<() -> Unit>()
@@ -280,7 +286,7 @@ object HouseholdCalendars {
                 }
                 present.add(rid)
                 val k = known.optString(rid)
-                if (k.isNotEmpty() && fpSame(k.substringBefore('|'), e)) {
+                if (k.isNotEmpty() && fpSame(k.substringBefore('|'), e) && !(resendAllDay && t.own && e.getIsAllDay())) {
                     known.put(rid, fp(e) + "|" + k.substringAfter('|', "0")) // swapped quietly, nothing re-sent
                     continue
                 }
@@ -295,7 +301,10 @@ object HouseholdCalendars {
                 results.add { known.remove(rid) }
             }
         }
-        if (changes.isEmpty()) return
+        if (changes.isEmpty()) {
+            if (resendAllDay) prefs(context).edit().putBoolean(ALL_DAY_V10, true).apply()
+            return
+        }
         changes.chunked(400).forEachIndexed { n, batch ->
             val answer = client.call("POST", "/api/v1/sync", buildJsonObject {
                 put("lastWins", true)
@@ -309,7 +318,7 @@ object HouseholdCalendars {
         } finally {
             pulling = false
         }
-        prefs(context).edit().putString(EVENTS_SEEN, seen.toString()).apply()
+        prefs(context).edit().putString(EVENTS_SEEN, seen.toString()).putBoolean(ALL_DAY_V10, true).apply()
     }
 
     private fun JsonObject.ok() = this["ok"]?.jsonPrimitive?.booleanOrNull == true
@@ -395,9 +404,10 @@ object HouseholdCalendars {
             if (id != null) put("id", id)
             if (e != null) put("event", buildJsonObject {
                 put("title", e.title)
-                put("start", e.startTS * 1000)
-                put("end", e.endTS * 1000)
-                put("allDay", e.getIsAllDay())
+                val allDay = e.getIsAllDay()
+                put("start", if (allDay) allDayToWire(e.startTS) else e.startTS * 1000)
+                put("end", if (allDay) maxOf(allDayToWire(e.endTS), allDayToWire(e.startTS)) else e.endTS * 1000)
+                put("allDay", allDay)
                 put("location", e.location)
                 put("notes", e.description)
             })
@@ -523,6 +533,131 @@ object HouseholdCalendars {
         }
     }
 
+    // ------------------------------------------------------------ your own things back (Plenty Connect 0.11)
+
+    /**
+     * Takes back your calendars and events from an old install of this app (a reinstall, the new app ID) or an old
+     * phone of yours that's off the server, and puts them on this phone as your own again. Runs at the start of each
+     * sync, before anything is sent; does nothing when there's nothing to take back. Never deletes or overwrites
+     * anything: a calendar with the same name here (the "Local calendar" made at first start) and an event that's
+     * already here (same calendar, title and times) are used instead of making a copy. From a background thread.
+     */
+    fun restore(context: Context, client: ConnectClient): ConnectRestore.Result {
+        val r = Restorer(context, client)
+        pulling = true
+        try {
+            return ConnectRestore.run(context, client, r)
+        } finally {
+            pulling = false
+            r.save()
+        }
+    }
+
+    private class Restorer(val c: Context, val client: ConnectClient) : ConnectRestore.App {
+        override val collections = listOf(CalendarSync.CALENDARS, CalendarSync.EVENTS)
+        private val pre = client.prefix.orEmpty()
+        private val helper = c.eventsHelper
+
+        /** What was made new here (only these may be taken back by [discard]): "c<id>" or "e<id>". */
+        private val made = HashSet<String>()
+
+        /** A restored calendar's record (old and new) → its calendar here. */
+        private val calendarOf = HashMap<String, Long>()
+
+        /** Events already in each calendar, by what they are (so nothing is made twice). */
+        private val eventsIn = HashMap<Long, HashMap<String, Long>>()
+        private val eventsSeen = json(c, EVENTS_SEEN)
+        private var seenChanged = false
+
+        private fun str(d: JsonObject?, k: String) = d?.get(k)?.jsonPrimitive?.contentOrNull
+
+        private fun ownHere(): List<CalendarEntity> {
+            val links = CalendarLinks.all(c).map { it.calendarId }.toSet()
+            val mirrors = mirrorIds(c)
+            val local = localOnly(c)
+            return helper.getCalendarsSync().filter { !it.isSyncedCalendar() && it.id != null && it.id !in links && it.id !in mirrors && it.id !in local }
+        }
+
+        private fun what(e: Event) = listOf(e.title, e.startTS, e.endTS, e.getIsAllDay()).joinToString("\u0001")
+
+        private fun index(calendar: Long) = eventsIn.getOrPut(calendar) {
+            HashMap<String, Long>().also { m -> c.eventsDB.getAllEventsWithCalendarIds(listOf(calendar)).forEach { e -> e.id?.let { m.putIfAbsent(what(e), it) } } }
+        }
+
+        override fun isHere(change: org.plentysoftware.connect.ConnectPull.Change, localId: String): Boolean {
+            val id = localId.toLongOrNull() ?: return true // not a name this app gives: leave it alone
+            return if (change.collection == CalendarSync.CALENDARS) {
+                // the same calendar, not another one that was given the same number by this install
+                helper.getCalendarsSync().any { it.id == id && it.title == str(change.data, "name") }
+            } else {
+                if (eventsSeen.keys().asSequence().any { eventsSeen.optJSONObject(it)?.has(change.id) == true }) return true // sent by this install
+                val e = c.eventsDB.getEventWithId(id) ?: return false
+                e.title == str(change.data, "title") && e.startTS == fromWire(change.data, "start", false)
+            }
+        }
+
+        override fun restore(change: org.plentysoftware.connect.ConnectPull.Change): String? {
+            val d = change.data ?: return null
+            return if (change.collection == CalendarSync.CALENDARS) calendar(change, d) else event(change, d)
+        }
+
+        private fun calendar(change: org.plentysoftware.connect.ConnectPull.Change, d: JsonObject): String? {
+            val kind = str(d, "kind")
+            if (kind != null && kind != "own") return null // links and Home Assistant's come from the server as they are
+            val name = (str(d, "name") ?: "").ifBlank { "Calendar" }.take(200)
+            val same = ownHere().firstOrNull { it.title == name }
+            val id = same?.id ?: helper.insertOrUpdateCalendarSync(CalendarEntity(null, name, parseColour(str(d, "color")))).also { made.add("c$it") }
+            // who it was shared with comes back too (unless it's shared some way here already)
+            if (Sharing.isShared(change.share) && !Sharing.isShared(shareOf(c, id))) setShare(c, id, change.share)
+            calendarOf[change.id] = id
+            calendarOf[pre + id] = id
+            return id.toString()
+        }
+
+        private fun event(change: org.plentysoftware.connect.ConnectPull.Change, d: JsonObject): String? {
+            val ref = str(d, "calendar") ?: return null
+            val calendar = calendarOf[ref]
+                ?: ConnectRestore.localIdOf(client, ref)?.toLongOrNull()
+                // a 0.6 phone wrote its calendar's own number only
+                ?: (if (!ref.contains('.')) calendarOf[change.id.substringBefore('.') + "." + ref] else null)
+                ?: return null
+            if (ownHere().none { it.id == calendar }) return null
+            val e = toEvent(d, calendar, "").apply { source = org.fossify.calendar.helpers.SOURCE_SIMPLE_CALENDAR }
+            val index = index(calendar)
+            index[what(e)]?.let { return it.toString() } // already here: the two become one
+            helper.insertEvent(e, addToCalDAV = false, showToasts = false, enableCalendar = true, updateWidgets = false)
+            val id = e.id ?: return null
+            made.add("e$id")
+            index[what(e)] = id
+            // noted as on the server (it is, once moved), so it isn't sent again as new
+            val record = pre + calendar
+            (eventsSeen.optJSONObject(record) ?: JSONObject().also { eventsSeen.put(record, it) }).put(pre + id, fp(e) + "|" + change.rev)
+            seenChanged = true
+            return id.toString()
+        }
+
+        override fun discard(change: org.plentysoftware.connect.ConnectPull.Change, localId: String) {
+            val id = localId.toLongOrNull() ?: return
+            if (change.collection == CalendarSync.CALENDARS) {
+                calendarOf.entries.removeAll { it.key == change.id }
+                if (made.remove("c$id")) {
+                    calendarOf.entries.removeAll { it.value == id }
+                    helper.getCalendarsSync().firstOrNull { it.id == id }?.let { helper.deleteCalendars(arrayListOf(it), deleteEvents = false) }
+                }
+            } else if (made.remove("e$id")) {
+                helper.deleteEvent(id, deleteFromCalDAV = false, updateWidgets = false)
+                eventsIn.values.forEach { m -> m.entries.removeAll { it.value == id } }
+                eventsSeen.keys().forEach { eventsSeen.optJSONObject(it)?.remove(pre + id) }
+                seenChanged = true
+            }
+        }
+
+        fun save() {
+            if (seenChanged) prefs(c).edit().putString(EVENTS_SEEN, eventsSeen.toString()).apply()
+            if (made.isNotEmpty()) c.updateWidgets()
+        }
+    }
+
     /** After leaving the server: remove other people's calendars from this phone. */
     fun forget(context: Context, client: ConnectClient) {
         val helper = context.eventsHelper
@@ -544,13 +679,25 @@ object HouseholdCalendars {
         0xFF2E2A6B.toInt()
     }
 
+    // ------------------------------------------------------------ all-day days on the server (see AllDay)
+
+    fun allDayToWire(ts: Long): Long = AllDay.toWire(ts)
+
+    /** A time from the server ([key] in [d]) as this phone keeps it, in seconds. */
+    private fun fromWire(d: JsonObject?, key: String, end: Boolean): Long {
+        val ms = d?.get(key)?.jsonPrimitive?.longOrNull ?: 0
+        if (d?.get("allDay")?.jsonPrimitive?.booleanOrNull != true) return ms / 1000
+        return AllDay.fromWire(ms, d["tz"]?.jsonPrimitive?.contentOrNull, end)
+    }
+
     private fun toEvent(d: JsonObject, calendar: Long, importId: String): Event {
         fun str(k: String) = d[k]?.jsonPrimitive?.contentOrNull.orEmpty()
         val reminders = (d["reminders"] as? JsonArray)?.mapNotNull { it.jsonPrimitive.intOrNull } ?: emptyList()
+        val allDay = d["allDay"]?.jsonPrimitive?.booleanOrNull == true
         return Event(
             id = null,
-            startTS = (d["start"]?.jsonPrimitive?.longOrNull ?: 0) / 1000,
-            endTS = (d["end"]?.jsonPrimitive?.longOrNull ?: 0) / 1000,
+            startTS = fromWire(d, "start", false),
+            endTS = fromWire(d, "end", true).let { if (allDay) maxOf(it, fromWire(d, "start", false)) else it },
             title = str("title").take(500),
             location = str("location").take(500),
             description = str("notes").take(20_000),
