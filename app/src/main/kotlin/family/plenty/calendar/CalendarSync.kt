@@ -83,9 +83,12 @@ object CalendarSync {
                     HouseholdCalendars.sendEvents(app, client)
                     // and everything from the server: shared with you, the household's, yours from your other phones
                     HouseholdCalendars.pull(app, client)
+                    // synced: what's on the server is here now, even if Home Assistant turned a change down
+                    Connect.setLastSync(app, System.currentTimeMillis())
                     problem?.let { throw it }
+                } else {
+                    Connect.setLastSync(app, System.currentTimeMillis())
                 }
-                Connect.setLastSync(app, System.currentTimeMillis())
                 null
             } catch (e: Exception) {
                 e.message ?: e.javaClass.simpleName

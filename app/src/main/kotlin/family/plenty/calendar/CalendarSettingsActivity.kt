@@ -126,7 +126,9 @@ class CalendarSettingsActivity : SimpleActivity() {
                 SettingsSection(
                     s(R.string.csl_calendars), listOf(
                         SettingsRow.Page(s(R.string.cl_links), org.fossify.commons.R.drawable.plenty_ic_globe, LINKS, summary = {
-                            CalendarLinks.all(this).size.let { if (it == 0) s(R.string.cl_none) else resources.getQuantityString(R.plurals.cl_count, it, it) }
+                            // this phone's links and the household's from the server, which show here too
+                            (CalendarLinks.all(this).size + HouseholdCalendars.houseCaps(this).count { it.value.kind == "link" })
+                                .let { if (it == 0) s(R.string.cl_none) else resources.getQuantityString(R.plurals.cl_count, it, it) }
                         }),
                         SettingsRow.Page(s(R.string.ch_household), org.fossify.commons.R.drawable.plenty_ic_home, HOUSEHOLD, summary = {
                             HouseholdCalendars.sharedCount(this, calendars).takeIf { it > 0 }?.let { resources.getQuantityString(R.plurals.ch_sharing, it, it) }

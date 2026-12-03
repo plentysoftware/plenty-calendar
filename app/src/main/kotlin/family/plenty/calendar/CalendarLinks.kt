@@ -107,6 +107,9 @@ object CalendarLinks {
         val file = File(activity.cacheDir, "link-${link.id}.ics")
         val problem = try {
             download(link.url, file)
+            // only a calendar replaces the events: an error page (or anything else) leaves the ones there now
+            val head = file.bufferedReader().use { r -> CharArray(4096).let { b -> String(b, 0, maxOf(0, r.read(b))) } }.trimStart('\uFEFF', ' ', '\r', '\n', '\t')
+            if (!head.startsWith("BEGIN:VCALENDAR", ignoreCase = true)) throw IllegalStateException(activity.getString(org.fossify.calendar.R.string.cl_not_a_calendar))
             // the link's calendar may have been deleted on the Calendars screen: make it again
             val calendarId = if (activity.eventsHelper.getCalendarsSync().any { it.id == link.calendarId }) {
                 link.calendarId
