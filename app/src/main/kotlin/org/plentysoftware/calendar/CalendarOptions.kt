@@ -66,8 +66,8 @@ class CalendarOptions(private val activity: SimpleActivity, private val redraw: 
 
     /** The rows on the main settings page that open these pages. */
     fun mainRows(): List<SettingsRow> = listOf(
-        SettingsRow.Page(s(R.string.co_events), org.fossify.commons.R.drawable.plenty_ic_home, EVENTS),
-        SettingsRow.Page(s(R.string.co_views), org.fossify.commons.R.drawable.plenty_ic_globe, VIEWS),
+        SettingsRow.Page(s(R.string.co_events), org.fossify.commons.R.drawable.plenty_ic_checklist, EVENTS),
+        SettingsRow.Page(s(R.string.co_views), org.fossify.commons.R.drawable.plenty_ic_filter, VIEWS),
         SettingsRow.Page(s(R.string.co_widgets), org.fossify.commons.R.drawable.plenty_ic_palette, WIDGETS),
     )
 
