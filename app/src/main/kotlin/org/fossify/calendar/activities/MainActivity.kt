@@ -661,14 +661,19 @@ class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
     private fun checkIsViewIntent() {
         if (intent?.action == Intent.ACTION_VIEW && intent.data != null) {
             val uri = intent.data
+            // Plenty: another app may not point us at this app's own files (or its own providers)
+            if (!org.plentysoftware.security.PlentyInbound.allowed(this, uri)) {
+                toast(org.fossify.commons.R.string.unknown_error_occurred)
+                return
+            }
             if (
                 uri?.authority?.equals("com.android.calendar") == true
                 || uri?.authority?.substringAfter("@") == "com.android.calendar"
             ) {
-                if (uri.path!!.startsWith("/events")) {
+                if (uri.path.orEmpty().startsWith("/events")) {
                     ensureBackgroundThread {
                         // intents like content://com.android.calendar/events/1756
-                        val eventId = uri.lastPathSegment
+                        val eventId = uri.lastPathSegment.orEmpty()
                         val id = eventsDB.getEventIdWithLastImportId("%-$eventId")
                         if (id != null) {
                             hideKeyboard()
@@ -681,13 +686,13 @@ class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
                         }
                     }
                 } else if (
-                    uri.path!!.startsWith("/time")
+                    uri.path.orEmpty().startsWith("/time")
                     || intent?.extras?.getBoolean("DETAIL_VIEW", false) == true
                 ) {
                     // clicking date on a third party widget: content://com.android.calendar/time/1507309245683
                     // or content://0@com.android.calendar/time/1584958526435
-                    val timestamp = uri.pathSegments.last()
-                    if (timestamp.areDigitsOnly()) {
+                    val timestamp = uri.pathSegments.lastOrNull().orEmpty()
+                    if (timestamp.isNotEmpty() && timestamp.length < 19 && timestamp.areDigitsOnly()) {
                         openDayAt(timestamp.toLong())
                         return
                     }

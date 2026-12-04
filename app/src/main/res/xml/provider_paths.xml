@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Only the folder of event files made to share. Other apps never get a way into the rest of the phone's storage. -->
 <paths>
-    <external-path name="external_files" path="."/>
     <cache-path name="shared_events" path="events/"/>
-    <root-path name="external_files" path="/storage/" />
 </paths>
