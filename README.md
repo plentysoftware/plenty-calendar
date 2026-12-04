@@ -33,6 +33,13 @@
 </p>
 
 
+<p align="center">
+  <img src="https://apps.plentysoftware.org/calendar/shots/1.webp" width="200" alt="Plenty Calendar: main screen">
+  <img src="https://apps.plentysoftware.org/calendar/shots/2.webp" width="200" alt="Plenty Calendar: Show a smaller month, with the day's events under it">
+  <img src="https://apps.plentysoftware.org/calendar/shots/3.webp" width="200" alt="Plenty Calendar: 7 January">
+  <img src="https://apps.plentysoftware.org/calendar/shots/4.webp" width="200" alt="Plenty Calendar: 8 January">
+</p>
+
 Plenty Calendar brings together the calendars on your phone, the ones you share with your household and calendar links you subscribe to, with no account and nothing sent anywhere you didn't choose.
 
 > **Testing.** Plenty Calendar is in testing (versions 0.x; the badge above shows the newest). It works, but expect rough edges, and back up anything important. Releases marked "(testing)" may not have been tried on a phone yet.
@@ -83,6 +90,8 @@ cd plenty-calendar
 ## Credits
 
 Built on [Fossify Calendar](https://github.com/FossifyOrg/Calendar) (GPL-3.0). Thank you to the Fossify team and everyone who worked on Simple Mobile Tools before them.
+
+And the libraries in every Plenty app (Android Jetpack, Material Components, Glide, ZXing and more): [every one, with its licence](https://apps.plentysoftware.org/credits/).
 
 ## Privacy
 
