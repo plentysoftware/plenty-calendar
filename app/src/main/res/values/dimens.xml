@@ -41,4 +41,6 @@
     <dimen name="quick_filter_active_line_size">6dp</dimen>
     <dimen name="quick_filter_inactive_line_size">2dp</dimen>
     <dimen name="zero">0dp</dimen>
+    <!-- Plenty: room on the right of the month for the + button (sideways only, see values-land) -->
+    <dimen name="plenty_month_fab_room">0dp</dimen>
 </resources>

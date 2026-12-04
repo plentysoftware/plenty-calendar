@@ -8,4 +8,6 @@
 - Settings are in the same order as every Plenty app: Reminders under Notifications, phone accounts under Plenty Connect, automatic backups under Backups and moving.
 - Household calendars: your calendars from your other phones are listed on their own, not under Shared with you.
 - A calendar file bigger than 50 MB is turned down instead of crashing the app.
+- Safer with other apps: a calendar file another app opens in Calendar can't point into Calendar's own storage, and Calendar only lets other apps read the event files it shares (not the rest of the phone's storage). A broken calendar link from another app no longer closes it.
+- Turned sideways, the month's days no longer sit under the + button.
 - When another Plenty app is joined, first-time setup asks "Use Plenty Connect?", and after a crash the app offers the details to copy.

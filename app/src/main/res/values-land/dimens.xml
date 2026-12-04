@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <dimen name="yearly_month_padding">40dp</dimen>
+    <!-- Plenty: sideways, the month's days stop short of the + button in the corner -->
+    <dimen name="plenty_month_fab_room">88dp</dimen>
 </resources>
