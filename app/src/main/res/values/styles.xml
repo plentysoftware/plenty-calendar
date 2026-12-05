@@ -38,9 +38,9 @@
         <item name="android:textColorPrimary">@color/theme_dark_text_color</item>
     </style>
 
-    <!-- Plenty: the Calendars panel slides in from the side -->
-    <style name="PlentySidePanel">
-        <item name="android:windowEnterAnimation">@anim/plenty_panel_in</item>
-        <item name="android:windowExitAnimation">@anim/plenty_panel_out</item>
+    <!-- Plenty: the Calendars panel slides up from the bottom (0.11, in place of the side menu) -->
+    <style name="PlentyBottomPanel">
+        <item name="android:windowEnterAnimation">@anim/plenty_sheet_in</item>
+        <item name="android:windowExitAnimation">@anim/plenty_sheet_out</item>
     </style>
 </resources>

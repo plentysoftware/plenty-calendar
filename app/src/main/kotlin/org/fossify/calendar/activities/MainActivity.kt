@@ -139,6 +139,12 @@ import org.joda.time.DateTimeZone
 import java.text.SimpleDateFormat
 import java.util.Locale
 
+// the bottom bar's buttons (0.11)
+private const val BAR_CALENDARS = "calendars"
+private const val BAR_VIEW = "view"
+private const val BAR_TODAY = "today"
+private const val BAR_MENU = "menu"
+
 class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
     override var isSearchBarEnabled = false
     // Plenty: the top bar, with search, Today and the view chips
@@ -188,42 +194,12 @@ class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
         setupOptionsMenu()
         refreshMenuItems()
         setupEdgeToEdge(
-            padBottomImeAndSystem = listOf(binding.searchHolder, binding.quickCalendarFilter),
+            padBottomImeAndSystem = listOf(binding.searchHolder),
         )
+        setupBottomBar()
 
         config.initializeHolidayManagementNotice(org.fossify.calendar.BuildConfig.VERSION_CODE)
         checkWhatsNewDialog()
-        binding.calendarFab.beVisibleIf(config.storedView != YEARLY_VIEW && config.storedView != WEEKLY_VIEW)
-        binding.calendarFab.setOnClickListener {
-            if (config.allowCreatingTasks) {
-                if (binding.fabExtendedOverlay.isVisible()) {
-                    openNewEvent()
-
-                    Handler().postDelayed({
-                        hideExtendedFab()
-                    }, 300)
-                } else {
-                    showExtendedFab()
-                }
-            } else {
-                openNewEvent()
-            }
-        }
-        binding.fabEventLabel.setOnClickListener { openNewEvent() }
-        binding.fabTaskLabel.setOnClickListener { openNewTask() }
-
-        binding.fabExtendedOverlay.setOnClickListener {
-            hideExtendedFab()
-        }
-
-        binding.fabTaskIcon.setOnClickListener {
-            openNewTask()
-
-            Handler().postDelayed({
-                hideExtendedFab()
-            }, 300)
-        }
-
         storeStateVariables()
 
         if (!hasPermission(PERMISSION_WRITE_CALENDAR) || !hasPermission(PERMISSION_READ_CALENDAR)) {
@@ -302,13 +278,7 @@ class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
             storeStateVariables()
             updateWidgets()
             updateTextColors(calendarCoordinator)
-            fabExtendedOverlay.background =
-                getProperBackgroundColor().adjustAlpha(0.8f).toDrawable()
-            fabEventLabel.setTextColor(getProperTextColor())
-            fabTaskLabel.setTextColor(getProperTextColor())
-
-            fabTaskIcon.drawable.applyColorFilter(mStoredPrimaryColor.getContrastColor())
-            fabTaskIcon.background.applyColorFilter(mStoredPrimaryColor)
+            bottomBar.colour()
 
             searchHolder.background = getProperBackgroundColor().toDrawable()
             checkSwipeRefreshAvailability()
@@ -340,79 +310,152 @@ class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
     }
 
     fun refreshMenuItems() {
-        if (binding.fabExtendedOverlay.isVisible()) {
-            hideExtendedFab()
-        }
-
         shouldGoToTodayBeVisible =
             getCurrentFragment()?.shouldGoToTodayBeVisible() ?: false
         drawTopBar()
     }
 
-    /** The top bar: title and today's date, the view chips, and Today, Go to date, Filter, settings and More. */
+    /** The top bar (0.11): today's full date, the search bar and the settings cog. Everything else is on the bottom bar. */
     private fun drawTopBar() {
         val top = plentyTop
-        top.setTitle(getString(R.string.app_launcher_name).removePrefix("Plenty ").ifEmpty { getString(R.string.app_launcher_name) })
-        top.setSubtitle(java.text.SimpleDateFormat("EEEE d MMMM yyyy", java.util.Locale.getDefault()).format(java.util.Date()))
+        top.setTitle(org.plentysoftware.calendar.CalendarDates.fullDate(org.joda.time.LocalDate.now()))
+        top.setSubtitle(null)
         top.clearActions()
-        if (shouldGoToTodayBeVisible && !top.isSearching) {
-            top.addAction(R.drawable.ic_today_vector, getString(R.string.go_to_today)) { goToToday() }
-        }
-        // Plenty: the Calendars panel (show or hide each calendar), in place of the strip along the bottom
-        top.addAction(org.fossify.commons.R.drawable.plenty_ic_filter, getString(R.string.cs_calendars)) { showCalendarsPanel() }
         top.addAction(org.fossify.commons.R.drawable.ic_settings_cog_vector, getString(org.fossify.commons.R.string.settings)) { launchSettings() }
-        top.addAction(org.fossify.commons.R.drawable.ic_three_dots_vector, getString(R.string.plenty_more)) { anchor ->
-            val menu = androidx.appcompat.widget.PopupMenu(this, anchor)
-            // (a menu item's order can't be below 0: Android throws, which crashed the app in 0.7)
-            menu.menu.add(0, 7, 0, R.string.cs_new_calendar)
-            menu.menu.add(0, 8, 1, R.string.cs_your_calendars)
-            menu.menu.add(0, 1, 2, R.string.cs_calendars)
-            // (Go to date lives here now, so the top bar has room for Calendars)
-            if (config.storedView != EVENTS_LIST_VIEW) menu.menu.add(0, 9, 3, R.string.go_to_date)
-            if (config.caldavSync) menu.menu.add(0, 2, 3, R.string.refresh_caldav_calendars)
-            if (config.storedView != MONTHLY_DAILY_VIEW) menu.menu.add(0, 3, 4, org.fossify.commons.R.string.print)
-            menu.menu.add(0, 4, 5, R.string.manage_holidays)
-            menu.menu.add(0, 5, 6, R.string.add_birthdays)
-            menu.menu.add(0, 6, 7, R.string.add_anniversaries)
-            menu.setOnMenuItemClickListener {
-                when (it.itemId) {
-                    1 -> showCalendarsPanel()
-                    2 -> refreshCalDAVCalendars(true)
-                    3 -> printView()
-                    4 -> manageHolidays()
-                    5 -> tryAddBirthdays()
-                    6 -> tryAddAnniversaries()
-                    7 -> org.fossify.calendar.dialogs.EditCalendarDialog(this) { refreshViewPager() }
-                    8 -> org.plentysoftware.settings.PlentySettingsScreen.open(this, org.plentysoftware.calendar.CalendarSettingsActivity::class.java, org.plentysoftware.calendar.CalendarSettingsActivity.HOUSEHOLD)
-                    9 -> showGoToDateDialog()
-                }
-                true
+        top.slot.removeAllViews()
+        top.colour()
+        updateBottomBar()
+    }
+
+    // ---- Plenty 0.11: the bottom bar (Calendars, the view, +, Today, Menu) and the menus it opens
+
+    private lateinit var bottomBar: org.plentysoftware.calendar.CalendarBar
+
+    private fun setupBottomBar() {
+        bottomBar = org.plentysoftware.calendar.CalendarBar(this)
+        binding.mainBottom.addView(bottomBar)
+        bottomBar.setItems(
+            left = listOf(
+                org.plentysoftware.calendar.CalendarBar.Item(BAR_CALENDARS, R.drawable.cal_ic_calendars, getString(R.string.cs_calendars)),
+                org.plentysoftware.calendar.CalendarBar.Item(BAR_VIEW, viewIcon(shownView()), viewName(shownView())),
+            ),
+            plusLabel = getString(R.string.cb_add),
+            right = listOf(
+                org.plentysoftware.calendar.CalendarBar.Item(BAR_TODAY, R.drawable.cal_ic_today, getString(R.string.cb_today)),
+                org.plentysoftware.calendar.CalendarBar.Item(BAR_MENU, R.drawable.cal_ic_menu, getString(R.string.cb_menu)),
+            ),
+        )
+        bottomBar.onClick = { id, _ ->
+            hideKeyboard()
+            when (id) {
+                BAR_CALENDARS -> showCalendarsPanel()
+                BAR_VIEW -> showViewMenu()
+                org.plentysoftware.calendar.CalendarBar.PLUS -> showAddMenu()
+                BAR_TODAY -> goToToday()
+                BAR_MENU -> showMenu()
             }
-            menu.show()
         }
-        if (!top.isSearching) {
-            val views = listOf(
-                MONTHLY_DAILY_VIEW.toString() to getString(R.string.plenty_view_month),
-                WEEKLY_VIEW.toString() to getString(R.string.plenty_view_week),
-                DAILY_VIEW.toString() to getString(R.string.plenty_view_day),
-                EVENTS_LIST_VIEW.toString() to getString(R.string.plenty_view_agenda),
-                YEARLY_VIEW.toString() to getString(R.string.plenty_view_year),
-            )
-            val shown = if (config.storedView == MONTHLY_VIEW) MONTHLY_DAILY_VIEW else config.storedView
-            top.setChips(views, shown.toString()) { picked ->
+    }
+
+    private fun updateBottomBar() {
+        if (!::bottomBar.isInitialized) return
+        bottomBar.update(BAR_VIEW, viewIcon(shownView()), viewName(shownView()))
+    }
+
+    /** The view on the bar (both months are "Month"). */
+    private fun shownView() = if (config.storedView == MONTHLY_DAILY_VIEW) MONTHLY_VIEW else config.storedView
+
+    private fun viewName(view: Int) = getString(
+        when (view) {
+            DAILY_VIEW -> R.string.plenty_view_day
+            WEEKLY_VIEW -> R.string.plenty_view_week
+            EVENTS_LIST_VIEW -> R.string.plenty_view_agenda
+            YEARLY_VIEW -> R.string.plenty_view_year
+            else -> R.string.plenty_view_month
+        }
+    )
+
+    private fun viewIcon(view: Int) = when (view) {
+        DAILY_VIEW -> R.drawable.cal_ic_view_day
+        WEEKLY_VIEW -> R.drawable.cal_ic_view_week
+        EVENTS_LIST_VIEW -> R.drawable.cal_ic_view_agenda
+        YEARLY_VIEW -> R.drawable.cal_ic_view_year
+        else -> R.drawable.cal_ic_view_month
+    }
+
+    private fun showViewMenu() {
+        val now = shownView()
+        val views = listOf(DAILY_VIEW, WEEKLY_VIEW, MONTHLY_VIEW, EVENTS_LIST_VIEW, YEARLY_VIEW)
+        org.plentysoftware.calendar.CalendarMenu.show(this, getString(R.string.cb_view), views.map { v ->
+            org.plentysoftware.calendar.CalendarMenu.Row(viewIcon(v), viewName(v), ticked = v == now) {
                 // Month: the whole month (events in the days) or the smaller month with the day's events, whichever was used last
-                val view = picked.toInt().let { if (it == MONTHLY_DAILY_VIEW && monthFull) MONTHLY_VIEW else it }
-                if (view != config.storedView) {
+                val view = if (v == MONTHLY_VIEW && !monthFull) MONTHLY_DAILY_VIEW else v
+                if (view != config.storedView || supportFragmentManager.backStackEntryCount > 0) {
                     resetSearchState()
                     updateView(view)
                     shouldGoToTodayBeVisible = false
                     refreshMenuItems()
                 }
             }
-        } else {
-            top.slot.removeAllViews()
+        }, bottomBar)
+    }
+
+    private fun showAddMenu() {
+        val rows = ArrayList<org.plentysoftware.calendar.CalendarMenu.Row>()
+        rows.add(org.plentysoftware.calendar.CalendarMenu.Row(R.drawable.cal_ic_event_new, getString(R.string.new_event)) { openNewEvent() })
+        if (config.allowCreatingTasks) {
+            rows.add(org.plentysoftware.calendar.CalendarMenu.Row(R.drawable.cal_ic_task, getString(R.string.new_task)) { openNewTask() })
         }
-        top.colour()
+        rows.add(org.plentysoftware.calendar.CalendarMenu.Row(R.drawable.cal_ic_calendar_new, getString(R.string.cs_new_calendar), getString(R.string.cb_new_calendar_info)) {
+            org.fossify.calendar.dialogs.EditCalendarDialog(this) { refreshViewPager() }
+        })
+        rows.add(org.plentysoftware.calendar.CalendarMenu.Row(R.drawable.cal_ic_link, getString(R.string.cl_add), getString(R.string.cb_link_info)) {
+            openCalendarSettings(org.plentysoftware.calendar.CalendarSettingsActivity.DO_ADD_LINK)
+        })
+        rows.add(org.plentysoftware.calendar.CalendarMenu.Row(R.drawable.cal_ic_import, getString(R.string.co_import), getString(R.string.cb_import_info)) {
+            openCalendarSettings(org.plentysoftware.calendar.CalendarSettingsActivity.DO_IMPORT)
+        })
+        org.plentysoftware.calendar.CalendarMenu.show(this, getString(R.string.cb_add), rows, bottomBar)
+    }
+
+    private fun showMenu() {
+        val rows = ArrayList<org.plentysoftware.calendar.CalendarMenu.Row>()
+        if (config.storedView != EVENTS_LIST_VIEW) {
+            rows.add(org.plentysoftware.calendar.CalendarMenu.Row(R.drawable.cal_ic_go_to_date, getString(R.string.go_to_date)) { showGoToDateDialog() })
+        }
+        if (config.caldavSync || org.plentysoftware.connect.Connect.client(this).isJoined || org.plentysoftware.calendar.CalendarLinks.all(this).isNotEmpty()) {
+            rows.add(org.plentysoftware.calendar.CalendarMenu.Row(R.drawable.cal_ic_refresh, getString(R.string.cb_sync_now)) { syncNow() })
+        }
+        if (config.storedView != MONTHLY_DAILY_VIEW) {
+            rows.add(org.plentysoftware.calendar.CalendarMenu.Row(R.drawable.cal_ic_print, getString(org.fossify.commons.R.string.print)) { printView() })
+        }
+        rows.add(org.plentysoftware.calendar.CalendarMenu.Row(R.drawable.cal_ic_holidays, getString(R.string.manage_holidays)) { manageHolidays() })
+        rows.add(org.plentysoftware.calendar.CalendarMenu.Row(R.drawable.cal_ic_birthday, getString(R.string.add_birthdays)) { tryAddBirthdays() })
+        rows.add(org.plentysoftware.calendar.CalendarMenu.Row(R.drawable.cal_ic_anniversary, getString(R.string.add_anniversaries)) { tryAddAnniversaries() })
+        org.plentysoftware.calendar.CalendarMenu.show(this, getString(R.string.cb_menu), rows, bottomBar)
+    }
+
+    /** Sync now: phone accounts (DAVx⁵), calendar links that are due and your Plenty Connect server, together. */
+    private fun syncNow() {
+        toast(R.string.cb_syncing)
+        if (config.caldavSync) refreshCalDAVCalendars(false)
+        org.plentysoftware.calendar.CalendarLinks.refreshDue(this, force = true) { runOnUiThread { if (!isDestroyed) refreshViewPager() } }
+        org.plentysoftware.calendar.CalendarSync.maybeSync(this, force = true) { problem ->
+            runOnUiThread {
+                if (!isDestroyed) {
+                    refreshViewPager()
+                    toast(problem ?: getString(org.fossify.commons.R.string.plenty_connect_sync_done))
+                }
+            }
+        }
+    }
+
+    private fun openCalendarSettings(action: String) {
+        startActivity(
+            Intent(this, org.plentysoftware.calendar.CalendarSettingsActivity::class.java)
+                .putExtra(org.plentysoftware.settings.PlentySettingsScreen.EXTRA_PAGE, org.plentysoftware.calendar.CalendarSettingsActivity.CALENDARS)
+                .putExtra(org.plentysoftware.calendar.CalendarSettingsActivity.EXTRA_DO, action)
+        )
     }
 
     // ---- Plenty: the whole month, or a smaller month with the day's events under it (swipe, or tap the handle)
@@ -473,11 +516,6 @@ class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
             binding.swipeRefreshLayout.isRefreshing = false
             checkSwipeRefreshAvailability()
             when {
-                binding.fabExtendedOverlay.isVisible() -> {
-                    hideExtendedFab()
-                    true
-                }
-
                 supportFragmentManager.backStackEntryCount > 0 -> {
                     removeTopFragment()
                     true
@@ -520,22 +558,7 @@ class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
     }
 
     private fun setupQuickFilter() {
-        // Plenty: the Calendars panel does this now (top bar), so the strip along the bottom stays hidden
-        binding.quickCalendarFilter.beGone()
-        if (binding.quickCalendarFilter.isGone()) return
-        eventsHelper.getCalendars(this, false) {
-            val quickFilterCalendars = config.quickFilterCalendars
-            binding.quickCalendarFilter.adapter =
-                QuickFilterCalendarAdapter(this, it, quickFilterCalendars) {
-                    if (config.displayCalendars.isEmpty() && !config.wasFilteredOutWarningShown) {
-                        toast(R.string.everything_filtered_out, Toast.LENGTH_LONG)
-                        config.wasFilteredOutWarningShown = true
-                    }
-
-                    refreshViewPager()
-                    updateWidgets()
-                }
-        }
+        // Plenty: the Calendars button on the bottom bar does this now (the strip along the bottom is gone)
     }
 
     private fun closeSearch() {
@@ -632,7 +655,6 @@ class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
         intent.removeExtra(VIEW_TO_OPEN)
         intent.removeExtra(DAY_CODE)
         if (dayCodeToOpen.isNotEmpty()) {
-            binding.calendarFab.beVisible()
             if (viewToOpen != LAST_VIEW) {
                 config.storedView = viewToOpen
             }
@@ -1187,7 +1209,6 @@ class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
     }
 
     private fun updateView(view: Int) {
-        binding.calendarFab.beVisibleIf(view != YEARLY_VIEW && view != WEEKLY_VIEW)
         val dateCode = getDateCodeToDisplay(view)
         config.storedView = view
         checkSwipeRefreshAvailability()
@@ -1263,35 +1284,6 @@ class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
         else -> dayCode
     }
 
-    private fun showExtendedFab() {
-        animateFabIcon(false)
-        binding.apply {
-            arrayOf(fabEventLabel, fabExtendedOverlay, fabTaskIcon, fabTaskLabel).forEach {
-                it.fadeIn()
-            }
-        }
-    }
-
-    private fun hideExtendedFab() {
-        animateFabIcon(true)
-        binding.apply {
-            arrayOf(fabEventLabel, fabExtendedOverlay, fabTaskIcon, fabTaskLabel).forEach {
-                it.fadeOut()
-            }
-        }
-    }
-
-    private fun animateFabIcon(showPlus: Boolean) {
-        val newDrawableId = if (showPlus) {
-            org.fossify.commons.R.drawable.ic_plus_vector
-        } else {
-            R.drawable.ic_today_vector
-        }
-        val newDrawable =
-            resources.getColoredDrawableWithColor(newDrawableId, getProperPrimaryColor())
-        binding.calendarFab.setImageDrawable(newDrawable)
-    }
-
     private fun openNewEvent() {
         hideKeyboard()
         val lastFragment = getCurrentFragment() ?: return
@@ -1324,7 +1316,6 @@ class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
             .commit()
         supportFragmentManager.executePendingTransactions()
         resetActionBarTitle()
-        binding.calendarFab.beVisible()
         showBackNavigationArrow()
     }
 
@@ -1363,7 +1354,6 @@ class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
             .commit()
         supportFragmentManager.executePendingTransactions()
         resetActionBarTitle()
-        binding.calendarFab.beVisible()
         showBackNavigationArrow()
     }
 
@@ -1390,10 +1380,6 @@ class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
             refreshEvents()
         }
 
-        binding.calendarFab.beGoneIf(
-            supportFragmentManager.backStackEntryCount == 0 &&
-                    (config.storedView == YEARLY_VIEW || config.storedView == WEEKLY_VIEW)
-        )
         if (supportFragmentManager.backStackEntryCount > 0) {
             showBackNavigationArrow()
         } else {
@@ -1673,7 +1659,6 @@ class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
 
     private fun openDayAt(timestamp: Long) {
         val dayCode = Formatter.getDayCodeFromTS(timestamp / 1000L)
-        binding.calendarFab.beVisible()
         config.storedView = DAILY_VIEW
         updateViewPager(dayCode)
     }

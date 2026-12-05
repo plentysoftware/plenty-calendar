@@ -28,8 +28,9 @@ import org.fossify.commons.extensions.setupDialogStuff
 import org.fossify.commons.extensions.toast
 
 /**
- * Plenty Calendar's settings, the same layout as every Plenty app: calendar links, household calendars, new
- * events, views, reminders, widgets, accounts and phone calendars, your data, then the shared pages.
+ * Plenty Calendar's settings, the same layout as every Plenty app (0.11 order): Accounts and sync at the top, then
+ * Calendar (Calendars, New events and lists, Views, Widgets), then the shared sections (Look and feel,
+ * Notifications with Reminders, Backups and moving with Your data, Privacy and security, Help and About).
  */
 class CalendarSettingsActivity : SimpleActivity() {
     private lateinit var screen: PlentySettingsScreen
@@ -63,6 +64,11 @@ class CalendarSettingsActivity : SimpleActivity() {
                 toast(org.fossify.commons.R.string.system_service_disabled)
             }
         }
+        // from the + on the main screen: straight to adding a linked calendar, or bringing in files
+        if (savedInstanceState == null) when (intent.getStringExtra(EXTRA_DO)) {
+            DO_ADD_LINK -> addLink()
+            DO_IMPORT -> options.importEvents()
+        }
     }
 
     override fun onResume() {
@@ -79,8 +85,10 @@ class CalendarSettingsActivity : SimpleActivity() {
             } catch (_: Exception) {
                 emptyList()
             }
+            val f = CalendarStatus.Facts(this)
             runOnUiThread {
                 calendars = list
+                facts = f
                 if (!isDestroyed) screen.draw()
             }
         }
@@ -92,7 +100,7 @@ class CalendarSettingsActivity : SimpleActivity() {
 
     private fun page(id: String): SettingsPage? = when {
         id == PlentySettingsScreen.MAIN -> main()
-        id == LINKS -> links()
+        id == CALENDARS || id == HOUSEHOLD || id == LINKS -> calendarsPage()
         id.startsWith(LINK) -> CalendarLinks.all(this).firstOrNull { it.id == id.removePrefix(LINK) }?.let { link(it) }
         id == ACCOUNTS -> accounts()
         id == ABOUT -> about()
@@ -110,7 +118,6 @@ class CalendarSettingsActivity : SimpleActivity() {
             },
             redraw = { screen.draw() },
         )
-        id == HOUSEHOLD -> household()
         options.page(id) != null -> options.page(id)
         else -> SharedPages.shared(this, id) { screen.draw() }
     }
@@ -118,83 +125,99 @@ class CalendarSettingsActivity : SimpleActivity() {
     private fun main(): SettingsPage {
         SharedPages.issuesUrl = "$REPO/issues"
         SharedPages.usesHomeAssistant = true
+        val client = Connect.client(this)
         return SharedPages.main(
             context = this,
-            icon = org.fossify.commons.R.drawable.plenty_ic_home,
+            icon = R.drawable.cal_ic_calendar,
             description = s(R.string.cs_settings_desc),
             appSections = listOf(
+                // first, where your calendars are kept in step (0.11: at the very top)
                 SettingsSection(
-                    s(R.string.csl_calendars), listOf(
-                        SettingsRow.Page(s(R.string.cl_links), org.fossify.commons.R.drawable.plenty_ic_globe, LINKS, summary = {
-                            // this phone's links and the household's from the server, which show here too
-                            (CalendarLinks.all(this).size + HouseholdCalendars.houseCaps(this).count { it.value.kind == "link" })
-                                .let { if (it == 0) s(R.string.cl_none) else resources.getQuantityString(R.plurals.cl_count, it, it) }
+                    s(R.string.csl_accounts), listOf(
+                        SettingsRow.Page(s(R.string.cs_accounts), org.fossify.commons.R.drawable.plenty_ic_sync, ACCOUNTS, summary = {
+                            if (client.isJoined) s(R.string.cs_accounts_connected) else s(org.fossify.commons.R.string.plenty_connect_not_set_up)
                         }),
-                        SettingsRow.Page(s(R.string.ch_household), org.fossify.commons.R.drawable.plenty_ic_home, HOUSEHOLD, summary = {
-                            HouseholdCalendars.sharedCount(this, calendars).takeIf { it > 0 }?.let { resources.getQuantityString(R.plurals.ch_sharing, it, it) }
-                        }),
-                    ) + options.mainRows() + listOf(
-                        org.plentysoftware.ui.DefaultAppGuide.row(this, org.plentysoftware.ui.DefaultAppGuide.CALENDAR),
                     )
+                ),
+                SettingsSection(
+                    s(R.string.csl_calendar), listOf(
+                        SettingsRow.Page(s(R.string.cs_calendars), R.drawable.cal_ic_calendar, CALENDARS, summary = {
+                            calendars.size.takeIf { it > 0 }?.let { resources.getQuantityString(R.plurals.cs_calendar_count, it, it) }
+                        }),
+                    ) + options.mainRows(),
                 ),
             ),
             notificationRows = options.notificationRows(),
-            connectRows = listOf<SettingsRow>(
-                SettingsRow.Page(s(R.string.cs_accounts), org.fossify.commons.R.drawable.plenty_ic_person, ACCOUNTS),
-            ) + options.dataRows(),
-            backupRows = options.backupRows(),
+            // Plenty Connect is on Accounts and sync, at the top: not a second time further down
+            connect = false,
             dataPage = CalendarOptions.DATA,
             helpUrl = "$REPO#readme",
             aboutPage = ABOUT,
         )
     }
 
-    // ------------------------------------------------------------------ household calendars
+    // ------------------------------------------------------------------ Calendars (0.11: one page for all of them)
 
-    private fun household(): SettingsPage {
-        val mirrors = HouseholdCalendars.mirrorIds(this)
-        val links = CalendarLinks.all(this).map { it.calendarId }.toSet()
-        val own = calendars.filter { !it.isSyncedCalendar() && it.id !in mirrors && it.id !in links }
-        val joined = org.plentysoftware.connect.Connect.client(this).isJoined
-        val local = HouseholdCalendars.localOnly(this)
-        // each of your calendars: where it's kept and who sees it (tap to change, or for its link)
-        val rows: List<SettingsRow> = own.map { c ->
-            SettingsRow.Action(
-                title = c.title,
-                value = {
-                    when {
-                        c.id in local -> s(org.fossify.commons.R.string.plenty_share_on_phone)
-                        org.plentysoftware.share.Sharing.isShared(HouseholdCalendars.shareOf(this, c.id!!)) -> org.plentysoftware.share.Sharing.label(this, HouseholdCalendars.shareOf(this, c.id!!))
-                        else -> s(org.fossify.commons.R.string.plenty_share_only_you)
-                    }
-                },
-            ) { a -> org.fossify.calendar.dialogs.EditCalendarDialog(a, c.copy()) { refreshCalendars() } }
-        } + SettingsRow.Action(s(R.string.cs_new_calendar), icon = org.fossify.commons.R.drawable.plenty_ic_home) { a ->
-            org.fossify.calendar.dialogs.EditCalendarDialog(a) { refreshCalendars() }
+    /** Facts about the calendars for this page, read off the main thread with the list (see [refreshCalendars]). */
+    private var facts: CalendarStatus.Facts? = null
+
+    private fun calendarRow(c: org.fossify.calendar.models.CalendarEntity, f: CalendarStatus.Facts, onClick: (Activity) -> Unit) =
+        SettingsRow.Custom(c.getDisplayTitle()) { a ->
+            CalendarRows.manageRow(a, c.getDisplayTitle(), c.color, CalendarStatus.of(this, f, c)) { onClick(a) }
         }
-        val caps = HouseholdCalendars.houseCaps(this)
-        fun row(c: org.fossify.calendar.models.CalendarEntity, cap: HouseholdCalendars.HouseCaps) =
-            SettingsRow.Action(c.title, value = { s(if (cap.edit) org.fossify.commons.R.string.plenty_share_edit else org.fossify.commons.R.string.plenty_share_view) }) { a ->
-                org.fossify.calendar.dialogs.EditCalendarDialog(a, c.copy()) { refreshCalendars() }
-            }
-        // someone else's or the household's (not links: they're on the Calendar links page)
-        val shared: List<SettingsRow> = calendars.filter { it.id in mirrors }.mapNotNull { c ->
-            caps[c.id]?.takeIf { it.owner.isNotEmpty() && it.kind != "link" }?.let { row(c, it) }
+
+    private fun edit(c: org.fossify.calendar.models.CalendarEntity): (Activity) -> Unit = { a ->
+        org.fossify.calendar.dialogs.EditCalendarDialog(a, c.copy()) { refreshCalendars() }
+    }
+
+    private fun calendarsPage(): SettingsPage {
+        val f = facts ?: CalendarStatus.Facts(this)
+        val joined = Connect.client(this).isJoined
+        val byGroup = CalendarStatus.sorted(f, calendars).groupBy { CalendarStatus.group(f, it) }
+        fun rowsOf(g: CalendarStatus.Group, tap: (org.fossify.calendar.models.CalendarEntity) -> (Activity) -> Unit = { edit(it) }) =
+            byGroup[g].orEmpty().map { calendarRow(it, f) { a -> tap(it)(a) } }
+        // a link on this phone opens its own page (fetch, how often, remove); the household's are changed on the server
+        val linkTap: (org.fossify.calendar.models.CalendarEntity) -> (Activity) -> Unit = { c ->
+            val link = CalendarLinks.all(this).firstOrNull { it.calendarId == c.id }
+            if (link != null) { a -> PlentySettingsScreen.open(a, CalendarSettingsActivity::class.java, LINK + link.id) }
+            else { _ -> toast(R.string.cl_server_change) }
         }
-        // yours, from another of your phones: not shared with you, so listed on their own
-        val otherPhones: List<SettingsRow> = calendars.filter { it.id in mirrors }.mapNotNull { c ->
-            caps[c.id]?.takeIf { it.owner.isEmpty() && it.kind != "link" }?.let { row(c, it) }
-        }
+        val links = CalendarLinks.all(this)
         return SettingsPage(
-            HOUSEHOLD, s(R.string.ch_household), org.fossify.commons.R.drawable.plenty_ic_home, s(R.string.ch_household_desc), listOfNotNull(
-                SettingsSection(s(R.string.ch_share_label), rows),
-                SettingsSection(s(R.string.ch_shared_with_you), shared).takeIf { shared.isNotEmpty() },
-                SettingsSection(s(R.string.ch_other_phones), otherPhones).takeIf { otherPhones.isNotEmpty() },
-                SettingsSection(s(R.string.ch_ha_label), haRows()).takeIf { it.rows.isNotEmpty() },
+            CALENDARS, s(R.string.cs_calendars), R.drawable.cal_ic_calendar, s(R.string.cs_calendars_page_desc), listOfNotNull(
+                SettingsSection(
+                    s(R.string.cs_group_account), rowsOf(CalendarStatus.Group.ACCOUNT) + listOf(
+                        SettingsRow.Page(s(R.string.cs_phone_accounts), org.fossify.commons.R.drawable.plenty_ic_person, ACCOUNTS),
+                    )
+                ),
+                SettingsSection(
+                    s(R.string.cs_group_shared), rowsOf(CalendarStatus.Group.SHARED) + listOfNotNull(
+                        SettingsRow.Note(s(R.string.cs_none_shared)).takeIf { byGroup[CalendarStatus.Group.SHARED].isNullOrEmpty() && joined },
+                        SettingsRow.Action(s(R.string.cs_how_sharing), icon = R.drawable.cal_ic_share) { a ->
+                            org.plentysoftware.ui.PlentyDialogs.show(a, s(R.string.cs_how_sharing), s(R.string.cs_how_sharing_text), s(org.fossify.commons.R.string.ok), {})
+                        },
+                        SettingsRow.Note(s(R.string.ch_not_joined)).takeIf { !joined },
+                        SettingsRow.Page(s(org.fossify.commons.R.string.plenty_connect), org.fossify.commons.R.drawable.plenty_ic_sync, ConnectPage.ID).takeIf { !joined },
+                    )
+                ),
+                SettingsSection(
+                    s(R.string.cs_group_linked), rowsOf(CalendarStatus.Group.LINKED, linkTap) + listOfNotNull(
+                        SettingsRow.Action(s(R.string.cl_add), icon = R.drawable.cal_ic_link) { addLink() },
+                        SettingsRow.Action(s(R.string.cl_refresh_all), icon = R.drawable.cal_ic_refresh) { refresh(null) }.takeIf { links.isNotEmpty() },
+                        SettingsRow.Note(s(R.string.cl_note)),
+                    )
+                ),
+                SettingsSection(s(R.string.cs_group_ha), haRows()).takeIf { it.rows.isNotEmpty() },
+                SettingsSection(
+                    s(R.string.cs_group_local), rowsOf(CalendarStatus.Group.LOCAL) + listOf(
+                        SettingsRow.Note(s(if (joined) R.string.cs_local_note else R.string.cs_local_note_not_joined)),
+                    )
+                ),
                 SettingsSection(
                     null, listOf(
-                        SettingsRow.Note(s(if (joined) R.string.ch_note else R.string.ch_not_joined)),
-                        SettingsRow.Page(s(org.fossify.commons.R.string.plenty_connect), org.fossify.commons.R.drawable.plenty_ic_sync, ConnectPage.ID, visible = { !joined }),
+                        SettingsRow.Action(s(R.string.cs_new_calendar), icon = R.drawable.cal_ic_calendar_new) { a ->
+                            org.fossify.calendar.dialogs.EditCalendarDialog(a) { refreshCalendars() }
+                        },
                     )
                 ),
             )
@@ -213,36 +236,6 @@ class CalendarSettingsActivity : SimpleActivity() {
     }
 
     // ------------------------------------------------------------------ calendar links
-
-    private fun links(): SettingsPage {
-        val links = CalendarLinks.all(this)
-        val rows = ArrayList<SettingsRow>()
-        links.forEach { link ->
-            rows.add(SettingsRow.Page(link.name, org.fossify.commons.R.drawable.plenty_ic_globe, LINK + link.id, summary = { status(link) }))
-        }
-        if (links.isEmpty()) rows.add(SettingsRow.Note(s(R.string.cl_none_here)))
-        // the household's links: the server checks them, and they show on everyone's phone it's shared with
-        val fromServer = HouseholdCalendars.houseCaps(this).filterValues { it.kind == "link" }.mapNotNull { (local, cap) ->
-            calendars.firstOrNull { it.id == local }?.let { cal ->
-                SettingsRow.Action(cal.title, value = { org.plentysoftware.share.Sharing.label(this, cap.share) }, icon = org.fossify.commons.R.drawable.plenty_ic_globe) {
-                    toast(R.string.cl_server_change)
-                }
-            }
-        }
-        return SettingsPage(
-            LINKS, s(R.string.cl_links), org.fossify.commons.R.drawable.plenty_ic_globe, s(R.string.cl_links_desc), listOfNotNull(
-                fromServer.takeIf { it.isNotEmpty() }?.let { SettingsSection(s(R.string.cl_from_server), it) },
-                SettingsSection(s(R.string.cl_this_phone), rows),
-                SettingsSection(null, listOf(SettingsRow.Action(s(R.string.cl_add)) { addLink() })),
-                SettingsSection(
-                    null, listOf(
-                        SettingsRow.Action(s(R.string.cl_refresh_all), visible = { links.isNotEmpty() }) { refresh(null) },
-                        SettingsRow.Note(s(R.string.cl_note)),
-                    )
-                ),
-            )
-        )
-    }
 
     private fun status(link: CalendarLinks.Link): String = when {
         link.problem != null -> getString(R.string.cl_problem, link.problem)
@@ -394,6 +387,7 @@ class CalendarSettingsActivity : SimpleActivity() {
                         }),
                     )
                 ),
+                SettingsSection(s(R.string.cs_phone_accounts), options.caldavRows()),
                 SettingsSection(
                     "DAVx⁵", listOf(
                         SettingsRow.Note(s(R.string.cs_davx_note)),
@@ -402,7 +396,6 @@ class CalendarSettingsActivity : SimpleActivity() {
                         } else {
                             SettingsRow.Action(s(R.string.cs_get_davx)) { openLink(it, "https://f-droid.org/packages/$DAVX/") }
                         },
-                        SettingsRow.Page(s(R.string.cs_phone_calendars), org.fossify.commons.R.drawable.plenty_ic_sync, CalendarOptions.CALDAV),
                     )
                 ),
                 SettingsSection(
@@ -440,7 +433,13 @@ class CalendarSettingsActivity : SimpleActivity() {
     }
 
     companion object {
+        const val CALENDARS = "calendars"
+        /** Old names for the Calendars page (0.10 and before), still opened by links from other screens. */
         const val HOUSEHOLD = "household"
+        /** Something to do as the settings open (from the + on the main screen). */
+        const val EXTRA_DO = "calendar_do"
+        const val DO_ADD_LINK = "add_link"
+        const val DO_IMPORT = "import"
         const val LINKS = "links"
         const val LINK = "link:"
         const val ACCOUNTS = "accounts"

@@ -66,9 +66,9 @@ class CalendarOptions(private val activity: SimpleActivity, private val redraw: 
 
     /** The rows on the main settings page that open these pages. */
     fun mainRows(): List<SettingsRow> = listOf(
-        SettingsRow.Page(s(R.string.co_events), org.fossify.commons.R.drawable.plenty_ic_checklist, EVENTS),
-        SettingsRow.Page(s(R.string.co_views), org.fossify.commons.R.drawable.plenty_ic_filter, VIEWS),
-        SettingsRow.Page(s(R.string.co_widgets), org.fossify.commons.R.drawable.plenty_ic_palette, WIDGETS),
+        SettingsRow.Page(s(R.string.co_events), R.drawable.cal_ic_event_new, EVENTS),
+        SettingsRow.Page(s(R.string.co_views), R.drawable.cal_ic_view_month, VIEWS),
+        SettingsRow.Page(s(R.string.co_widgets), R.drawable.cal_ic_widgets, WIDGETS),
     )
 
     /** Rows for the main page's Notifications section. */
@@ -76,8 +76,8 @@ class CalendarOptions(private val activity: SimpleActivity, private val redraw: 
         SettingsRow.Page(s(R.string.co_reminders), org.fossify.commons.R.drawable.plenty_ic_bell, REMINDERS),
     )
 
-    /** Rows for the main page's Backups and moving section: automatic backups. */
-    fun backupRows(): List<SettingsRow> = listOf(
+    /** Automatic backups (0.11: on the Your data page, with the rest of your data). */
+    private fun backupRows(): List<SettingsRow> = listOf(
         SettingsRow.Toggle(s(R.string.co_auto_backups_on), s(R.string.co_auto_backups_info), { config.autoBackup }, { on ->
             if (on) {
                 ManageAutomaticBackupsDialog(activity = activity, onSuccess = {
@@ -93,13 +93,6 @@ class CalendarOptions(private val activity: SimpleActivity, private val redraw: 
         SettingsRow.Action(s(R.string.co_auto_backups_manage), visible = { isRPlus() && config.autoBackup }) {
             ManageAutomaticBackupsDialog(activity = activity, onSuccess = { activity.scheduleNextAutomaticBackup() })
         },
-    )
-
-    /** Rows for the main page's Plenty Connect section: phone calendars that sync through other apps (DAVx⁵). */
-    fun dataRows(): List<SettingsRow> = listOf(
-        SettingsRow.Page(s(R.string.co_caldav), org.fossify.commons.R.drawable.plenty_ic_sync, CALDAV, summary = {
-            s(if (config.caldavSync) org.fossify.commons.R.string.plenty_on else org.fossify.commons.R.string.plenty_off)
-        }),
     )
 
     fun page(id: String): SettingsPage? = when (id) {
@@ -134,7 +127,7 @@ class CalendarOptions(private val activity: SimpleActivity, private val redraw: 
             activity.runOnUiThread { redraw() }
         }
         return SettingsPage(
-            EVENTS, s(R.string.co_events), org.fossify.commons.R.drawable.plenty_ic_home, s(R.string.co_events_desc), listOf(
+            EVENTS, s(R.string.co_events), R.drawable.cal_ic_event_new, s(R.string.co_events_desc), listOf(
                 SettingsSection(
                     s(R.string.co_new_events), listOf(
                         SettingsRow.Action(s(R.string.co_default_calendar), value = { defaultCalendarName ?: "…" }) {
@@ -193,13 +186,11 @@ class CalendarOptions(private val activity: SimpleActivity, private val redraw: 
     else java.text.SimpleDateFormat("h a", Locale.getDefault()).format(java.util.Calendar.getInstance().apply { set(java.util.Calendar.HOUR_OF_DAY, h); set(java.util.Calendar.MINUTE, 0) }.time)
 
     private fun views() = SettingsPage(
-        VIEWS, s(R.string.co_views), org.fossify.commons.R.drawable.plenty_ic_globe, s(R.string.co_views_desc), listOf(
+        VIEWS, s(R.string.co_views), R.drawable.cal_ic_view_month, s(R.string.co_views_desc), listOf(
             SettingsSection(
                 null, listOf(
-                    // the Calendars panel (the same as the button on the main screen)
-                    SettingsRow.Action(s(R.string.co_calendars_shown), s(R.string.co_calendars_shown_info)) {
-                        CalendarsPanel.show(activity) { }
-                    },
+                    // which calendars there are and which show: the Calendars page (0.11: no panel over the settings)
+                    SettingsRow.Page(s(R.string.cs_calendars), R.drawable.cal_ic_calendar, CalendarSettingsActivity.CALENDARS),
                     SettingsRow.Choice(
                         title = s(R.string.co_font_size),
                         options = { listOf(FONT_SIZE_SMALL to c(org.fossify.commons.R.string.small), FONT_SIZE_MEDIUM to c(org.fossify.commons.R.string.medium),
@@ -295,24 +286,25 @@ class CalendarOptions(private val activity: SimpleActivity, private val redraw: 
 
     private fun caldav() = SettingsPage(
         CALDAV, s(R.string.co_caldav), org.fossify.commons.R.drawable.plenty_ic_sync, s(R.string.co_caldav_desc), listOf(
-            SettingsSection(
-                null, listOf(
-                    SettingsRow.Toggle(s(R.string.co_caldav_on), s(R.string.co_caldav_on_info), { config.caldavSync }, { on ->
-                        if (on) {
-                            activity.handlePermission(PERMISSION_WRITE_CALENDAR) { w ->
-                                if (w) activity.handlePermission(PERMISSION_READ_CALENDAR) { r ->
-                                    if (r) activity.handleNotificationPermission { granted -> if (granted) pickSynced() }
-                                }
-                            }
-                        } else {
-                            stopCaldav()
-                        }
-                    }),
-                    SettingsRow.Action(s(R.string.co_caldav_pick), visible = { config.caldavSync }) { pickSynced() },
-                    SettingsRow.Toggle(s(R.string.co_pull_refresh), null, { config.pullToRefresh }, { config.pullToRefresh = it }, visible = { config.caldavSync }),
-                )
-            ),
+            SettingsSection(null, caldavRows()),
         )
+    )
+
+    /** Calendars from the phone's accounts (DAVx⁵, Google…): on Accounts and sync, under Account calendars. */
+    fun caldavRows(): List<SettingsRow> = listOf(
+        SettingsRow.Toggle(s(R.string.co_caldav_on), s(R.string.co_caldav_on_info), { config.caldavSync }, { on ->
+            if (on) {
+                activity.handlePermission(PERMISSION_WRITE_CALENDAR) { w ->
+                    if (w) activity.handlePermission(PERMISSION_READ_CALENDAR) { r ->
+                        if (r) activity.handleNotificationPermission { granted -> if (granted) pickSynced() }
+                    }
+                }
+            } else {
+                stopCaldav()
+            }
+        }),
+        SettingsRow.Action(s(R.string.co_caldav_pick), visible = { config.caldavSync }) { pickSynced() },
+        SettingsRow.Toggle(s(R.string.co_pull_refresh), null, { config.pullToRefresh }, { config.pullToRefresh = it }, visible = { config.caldavSync }),
     )
 
     private fun stopCaldav() {
@@ -365,7 +357,7 @@ class CalendarOptions(private val activity: SimpleActivity, private val redraw: 
     // ------------------------------------------------------------------ widgets
 
     private fun widgets() = SettingsPage(
-        WIDGETS, s(R.string.co_widgets), org.fossify.commons.R.drawable.plenty_ic_palette, s(R.string.co_widgets_desc), listOf(
+        WIDGETS, s(R.string.co_widgets), R.drawable.cal_ic_widgets, s(R.string.co_widgets_desc), listOf(
             SettingsSection(
                 null, listOf(
                     SettingsRow.Action(s(R.string.co_widget_colours), s(R.string.co_widget_colours_info)) {
@@ -397,6 +389,7 @@ class CalendarOptions(private val activity: SimpleActivity, private val redraw: 
                     SettingsRow.Action(s(R.string.co_import), s(R.string.co_import_info)) { importEvents.invoke() },
                 )
             ),
+            SettingsSection(s(R.string.co_backups), backupRows()),
             SettingsSection(
                 null, listOf(
                     SettingsRow.Action(s(R.string.co_delete_all), s(R.string.co_delete_all_info), danger = true) { a ->

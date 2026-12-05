@@ -10,6 +10,7 @@ class App : FossifyApp() {
         // Plenty: Settings > Move your data
         org.plentysoftware.share.PlentyData.app = org.plentysoftware.calendar.CalendarData
         org.plentysoftware.calendar.CalendarBin.register()
+        org.plentysoftware.calendar.CalendarDelete.register()
         // Plenty Connect: background sync at the phone's interval (the same for every Plenty app), soon after changes
         org.plentysoftware.connect.ConnectSync.register(this) { c, force, done -> org.plentysoftware.calendar.CalendarSync.maybeSync(c, force, done) }
         org.plentysoftware.connect.Connect.onLeft = { c -> org.plentysoftware.calendar.HouseholdCalendars.forget(c, org.plentysoftware.connect.Connect.client(c)) }

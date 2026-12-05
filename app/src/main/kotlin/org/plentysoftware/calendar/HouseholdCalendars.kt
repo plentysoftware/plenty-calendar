@@ -67,6 +67,14 @@ object HouseholdCalendars {
         return if (prefs(c).getStringSet(SHARED, emptySet())!!.contains(id.toString())) "household:view" else Sharing.PRIVATE
     }
 
+    /** Who each of your calendars is shared with, read once (for listing many calendars). */
+    fun allShares(c: Context): Map<Long, String> {
+        val out = HashMap<Long, String>()
+        prefs(c).getStringSet(SHARED, emptySet())!!.forEach { id -> id.toLongOrNull()?.let { out[it] = "household:view" } }
+        shares(c).forEach { (id, share) -> id.toLongOrNull()?.let { out[it] = share } }
+        return out
+    }
+
     private fun shares(c: Context): Map<String, String> {
         val o = json(c, SHARES)
         return o.keys().asSequence().associateWith { o.optString(it, Sharing.PRIVATE) }
@@ -77,6 +85,15 @@ object HouseholdCalendars {
         o.put(id.toString(), share)
         val old = prefs(c).getStringSet(SHARED, emptySet())!!.toMutableSet().apply { remove(id.toString()) }
         prefs(c).edit().putString(SHARES, o.toString()).putStringSet(SHARED, old).apply()
+    }
+
+    /** A deleted calendar: forget who it was shared with and where it was kept, so a new one with its id starts clean. */
+    fun forgetCalendar(c: Context, id: Long) {
+        val o = json(c, SHARES)
+        o.remove(id.toString())
+        val shared = prefs(c).getStringSet(SHARED, emptySet())!!.toMutableSet().apply { remove(id.toString()) }
+        val local = prefs(c).getStringSet(LOCAL_ONLY, emptySet())!!.toMutableSet().apply { remove(id.toString()) }
+        prefs(c).edit().putString(SHARES, o.toString()).putStringSet(SHARED, shared).putStringSet(LOCAL_ONLY, local).apply()
     }
 
     /** Calendars kept on this phone only: never sent to the server. */

@@ -9,7 +9,6 @@ import org.fossify.calendar.extensions.calDAVHelper
 import org.fossify.calendar.extensions.eventsHelper
 import org.fossify.calendar.helpers.OTHER_EVENT
 import org.fossify.calendar.models.CalendarEntity
-import org.fossify.commons.dialogs.ColorPickerDialog
 import org.fossify.commons.extensions.getAlertDialogBuilder
 import org.fossify.commons.extensions.getProperBackgroundColor
 import org.fossify.commons.extensions.getProperPrimaryColor
@@ -41,15 +40,13 @@ class EditCalendarDialog(
             // where it's kept, who it's shared with, and a link for any calendar app
             sharing.addTo(calendarDialogHolder)
             typeColor.setOnClickListener {
-                if (calendar?.caldavCalendarId == 0) {
-                    ColorPickerDialog(
-                        activity = activity,
-                        color = calendar!!.color
-                    ) { wasPositivePressed, color ->
-                        if (wasPositivePressed) {
-                            calendar!!.color = color
-                            setupColor(typeColor)
-                        }
+                if (calendar?.caldavCalendarId == 0 && activity is org.fossify.commons.activities.BaseSimpleActivity) {
+                    // the Plenty colour picker: the palette and a colour wheel for any colour
+                    org.plentysoftware.settings.ColourDialog(
+                        activity, activity.getString(org.fossify.commons.R.string.color), org.plentysoftware.theme.PlentyTheme.ACCENT_COLORS, calendar!!.color,
+                    ) { color ->
+                        calendar!!.color = color
+                        setupColor(typeColor)
                     }
                 } else {
                     val currentColor = calendar!!.color
@@ -67,9 +64,17 @@ class EditCalendarDialog(
             }
         }
 
+        // an existing calendar can be deleted here (or hidden, or its link removed, when it isn't yours to delete)
+        val existing = !isNewEvent && calendar?.id != null
+        val removeLabel = if (existing) when (org.plentysoftware.calendar.CalendarDelete.what(org.plentysoftware.calendar.CalendarStatus.Facts(activity), calendar!!)) {
+            org.plentysoftware.calendar.CalendarDelete.What.DELETE -> R.string.cd_delete_short
+            org.plentysoftware.calendar.CalendarDelete.What.REMOVE_LINK -> R.string.cd_remove_short
+            org.plentysoftware.calendar.CalendarDelete.What.HIDE -> R.string.cd_hide_short
+        } else 0
         activity.getAlertDialogBuilder()
             .setPositiveButton(org.fossify.commons.R.string.ok, null)
             .setNegativeButton(org.fossify.commons.R.string.cancel, null)
+            .apply { if (existing) setNeutralButton(removeLabel, null) }
             .apply {
                 activity.setupDialogStuff(
                     view = binding.root,
@@ -77,6 +82,10 @@ class EditCalendarDialog(
                     titleId = if (isNewEvent) R.string.add_new_type else R.string.edit_type
                 ) { alertDialog ->
                     alertDialog.showKeyboard(binding.typeTitle)
+                    alertDialog.getButton(AlertDialog.BUTTON_NEUTRAL)?.setOnClickListener {
+                        alertDialog.dismiss()
+                        org.plentysoftware.calendar.CalendarDelete.ask(activity, calendar!!) { callback(calendar!!) }
+                    }
                     alertDialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
                         ensureBackgroundThread {
                             calendarConfirmed(binding.typeTitle.value, alertDialog)

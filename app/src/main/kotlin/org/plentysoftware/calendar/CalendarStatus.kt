@@ -14,7 +14,12 @@ import org.fossify.calendar.models.CalendarEntity
  * Reads only this app's settings (never the database), so it's fine on any thread. Give it calendars already read.
  */
 object CalendarStatus {
-    enum class Group { YOURS, SHARED_WITH_YOU, HOME_ASSISTANT, LINKS, ACCOUNTS }
+    /**
+     * How calendars are grouped wherever they're listed (0.11): calendars on an account (your server, DAVx⁵ and
+     * other phone accounts), shared ones (yours you've shared, and other people's shared with you), linked ones
+     * (read-only web links), Home Assistant's, and local ones kept on this phone only.
+     */
+    enum class Group { ACCOUNT, SHARED, LINKED, HOME_ASSISTANT, LOCAL }
 
     /** Everything needed to describe a set of calendars, read once. */
     class Facts(context: Context) {
@@ -25,28 +30,56 @@ object CalendarStatus {
         val ha = HouseholdCalendars.haCaps(context)
         val links = CalendarLinks.all(context).map { it.calendarId }.toSet()
         val names = Connect.client(context).people.toMap()
+        val shares: Map<Long, String> = HouseholdCalendars.allShares(context)
     }
 
     fun group(f: Facts, c: CalendarEntity): Group {
-        val id = c.id ?: return Group.YOURS
-        return when {
-            c.isSyncedCalendar() -> Group.ACCOUNTS
-            id in f.ha -> Group.HOME_ASSISTANT
-            id in f.links || f.house[id]?.kind == "link" -> Group.LINKS
-            f.house[id]?.owner?.isNotEmpty() == true -> Group.SHARED_WITH_YOU
-            else -> Group.YOURS
-        }
+        val id = c.id ?: return Group.LOCAL
+        val house = f.house[id]
+        return groupOf(
+            account = c.isSyncedCalendar(),
+            homeAssistant = id in f.ha,
+            link = id in f.links || house?.kind == "link",
+            mirror = house != null,
+            theirs = house?.owner?.isNotEmpty() == true,
+            phoneOnly = id in f.local,
+            joined = f.joined,
+            sharedByYou = house == null && f.shares[id]?.let { Sharing.isShared(it) } == true,
+        )
+    }
+
+    /** The rule behind [group], on its own so it can be tested. */
+    fun groupOf(
+        account: Boolean, homeAssistant: Boolean, link: Boolean, mirror: Boolean, theirs: Boolean,
+        phoneOnly: Boolean, joined: Boolean, sharedByYou: Boolean,
+    ): Group = when {
+        account -> Group.ACCOUNT
+        homeAssistant -> Group.HOME_ASSISTANT
+        link -> Group.LINKED
+        mirror && theirs -> Group.SHARED
+        // yours, from another of your phones: on your account
+        mirror -> Group.ACCOUNT
+        phoneOnly || !joined -> Group.LOCAL
+        sharedByYou -> Group.SHARED
+        else -> Group.ACCOUNT
     }
 
     fun groupTitle(context: Context, g: Group) = context.getString(
         when (g) {
-            Group.YOURS -> R.string.cs_group_yours
-            Group.SHARED_WITH_YOU -> R.string.cs_group_shared
+            Group.ACCOUNT -> R.string.cs_group_account
+            Group.SHARED -> R.string.cs_group_shared
+            Group.LINKED -> R.string.cs_group_linked
             Group.HOME_ASSISTANT -> R.string.cs_group_ha
-            Group.LINKS -> R.string.cs_group_links
-            Group.ACCOUNTS -> R.string.cs_group_accounts
+            Group.LOCAL -> R.string.cs_group_local
         }
     )
+
+    /** The small words beside a group's heading ("Read only", "On this phone only"), or null. */
+    fun groupNote(context: Context, g: Group): String? = when (g) {
+        Group.LINKED -> context.getString(R.string.cs_group_linked_note)
+        Group.LOCAL -> context.getString(R.string.cs_group_local_note)
+        else -> null
+    }
 
     /** Can events be added to it here? (Not to view only ones, Home Assistant ones that don't allow it, or links.) */
     fun canAdd(f: Facts, c: CalendarEntity): Boolean {
@@ -81,6 +114,6 @@ object CalendarStatus {
     private fun who(context: Context, f: Facts, owner: String) =
         if (owner == "household") context.getString(R.string.cs_the_household_name) else f.names[owner] ?: context.getString(org.fossify.commons.R.string.plenty_share_someone)
 
-    /** Calendars in the order they're listed: yours, shared with you, Home Assistant, links, phone accounts; then by name. */
+    /** Calendars in the order they're listed: account, shared, linked, Home Assistant, local; then by name. */
     fun sorted(f: Facts, all: List<CalendarEntity>) = all.sortedWith(compareBy({ group(f, it).ordinal }, { it.getDisplayTitle().lowercase() }))
 }

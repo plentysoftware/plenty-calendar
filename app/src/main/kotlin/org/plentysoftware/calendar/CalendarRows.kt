@@ -66,6 +66,21 @@ object CalendarRows {
         setOnClickListener { onClick() }
     }
 
+    /** A calendar on the settings Calendars page: tap to open it (name, colour, sharing, delete). */
+    fun manageRow(a: Activity, name: String, colour: Int, status: String?, onClick: () -> Unit) = base(a).apply {
+        addView(dot(a, colour))
+        addView(words(a, name, status))
+        addView(ImageView(a).apply {
+            setImageResource(org.fossify.commons.R.drawable.ic_chevron_right_vector)
+            imageTintList = ColorStateList.valueOf(a.getProperTextColor())
+            alpha = 0.5f
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            layoutParams = LinearLayout.LayoutParams(PlentyUi.dp(a, 24), PlentyUi.dp(a, 24))
+        })
+        contentDescription = listOfNotNull(name, status).joinToString(". ")
+        setOnClickListener { onClick() }
+    }
+
     /** A calendar to show or hide: a tick box on the right. */
     fun showRow(a: Activity, name: String, colour: Int, status: String?, shown: Boolean, onChange: (Boolean) -> Unit) = base(a).apply {
         addView(dot(a, colour))
@@ -89,10 +104,35 @@ object CalendarRows {
         }
     }
 
-    fun heading(a: Activity, text: String) = PlentyUi.text(a, text, 0.85f, accent(a), bold = true).apply {
-        setPadding(PlentyUi.dp(a, 16), PlentyUi.dp(a, 14), PlentyUi.dp(a, 16), PlentyUi.dp(a, 4))
-        isFocusable = true
-        androidx.core.view.ViewCompat.setAccessibilityHeading(this, true)
+    /** A group's small heading, with optional words on the right ("Read only", "On this phone only"). */
+    fun heading(a: Activity, text: String, note: String? = null, inset: Int = 16): View {
+        val title = PlentyUi.text(a, text, 0.85f, accent(a), bold = true).apply {
+            isFocusable = true
+            androidx.core.view.ViewCompat.setAccessibilityHeading(this, true)
+            if (note != null) contentDescription = "$text. $note"
+        }
+        if (note == null) return title.apply { setPadding(PlentyUi.dp(a, inset), PlentyUi.dp(a, 16), PlentyUi.dp(a, inset), PlentyUi.dp(a, 6)) }
+        return LinearLayout(a).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.BOTTOM
+            setPadding(PlentyUi.dp(a, inset), PlentyUi.dp(a, 16), PlentyUi.dp(a, inset), PlentyUi.dp(a, 6))
+            addView(title, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+            addView(PlentyUi.text(a, note, 0.8f).apply {
+                alpha = 0.72f
+                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            })
+        }
+    }
+
+    /** The rounded card a group's rows sit in, as on the settings pages. */
+    fun card(a: Activity) = LinearLayout(a).apply {
+        orientation = LinearLayout.VERTICAL
+        setPadding(0, PlentyUi.dp(a, 4), 0, PlentyUi.dp(a, 4))
+        background = PlentyUi.rounded(a, PlentyUi.cardColor(a), 20)
+        clipToOutline = true
+        layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+            setMargins(PlentyUi.dp(a, 16), 0, PlentyUi.dp(a, 16), 0)
+        }
     }
 
     /** The highlighted "+ New calendar" button (and the plainer ones beside it, [filled] = false). */
