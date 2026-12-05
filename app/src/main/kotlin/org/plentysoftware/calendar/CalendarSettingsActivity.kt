@@ -46,6 +46,11 @@ class CalendarSettingsActivity : SimpleActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // opened by another app (through the exported alias): only the first page, never a page or an action it asks for
+        if (intent.component?.className == OUTSIDE_ALIAS) {
+            intent.removeExtra(PlentySettingsScreen.EXTRA_PAGE)
+            intent.removeExtra(EXTRA_DO)
+        }
         screen = PlentySettingsScreen(this, ::page) { row ->
             if (SharedPages.changesLook(row, this)) recreate()
         }
@@ -440,6 +445,7 @@ class CalendarSettingsActivity : SimpleActivity() {
         const val EXTRA_DO = "calendar_do"
         const val DO_ADD_LINK = "add_link"
         const val DO_IMPORT = "import"
+        private const val OUTSIDE_ALIAS = "org.plentysoftware.calendar.SettingsFromOutside"
         const val LINKS = "links"
         const val LINK = "link:"
         const val ACCOUNTS = "accounts"
