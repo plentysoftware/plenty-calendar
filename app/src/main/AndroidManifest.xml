@@ -24,6 +24,12 @@
         android:name="android.permission.USE_FINGERPRINT"
         tools:node="remove" />
 
+    <!-- App lock with a fingerprint or face: Android refuses to say whether the phone has one without this, and the
+         app closed when App lock was turned on (the shared code removes it, so it's put back here) -->
+    <uses-permission
+        android:name="android.permission.USE_BIOMETRIC"
+        tools:node="replace" />
+
     <uses-permission
         android:name="android.permission.ACCESS_NETWORK_STATE"
         tools:node="remove" />
