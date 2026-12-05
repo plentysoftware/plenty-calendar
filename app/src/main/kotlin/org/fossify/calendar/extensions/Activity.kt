@@ -106,11 +106,24 @@ fun SimpleActivity.tryImportEventsFromFile(uri: Uri, callback: (Boolean) -> Unit
             }
 
             try {
-                val inputStream = contentResolver.openInputStream(uri)
-                val out = FileOutputStream(tempFile)
-                inputStream!!.copyTo(out)
+                // Plenty: closed when done, and no bigger than 50 MB (a calendar file never is; this stops a huge
+                // or endless file another app hands over from filling the phone)
+                contentResolver.openInputStream(uri)!!.use { input ->
+                    FileOutputStream(tempFile).use { out ->
+                        val buffer = ByteArray(16 * 1024)
+                        var total = 0L
+                        while (true) {
+                            val n = input.read(buffer)
+                            if (n < 0) break
+                            total += n
+                            if (total > 50L * 1024 * 1024) throw IllegalStateException(getString(org.fossify.commons.R.string.invalid_file_format))
+                            out.write(buffer, 0, n)
+                        }
+                    }
+                }
                 showImportEventsDialog(tempFile.absolutePath, callback)
             } catch (e: Exception) {
+                tempFile.delete()
                 showErrorToast(e)
             }
         }

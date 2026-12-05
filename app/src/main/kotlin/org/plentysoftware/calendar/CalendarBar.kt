@@ -143,7 +143,7 @@ class CalendarBar(context: Context) : LinearLayout(context) {
         }
         // raised a little above the bar, like the Plenty + buttons elsewhere
         holder.addView(button, FrameLayout.LayoutParams(size, size, Gravity.CENTER).apply {
-            topMargin = -PlentyUi.dp(context, if (PlentyUi.isShort(context)) 6 else 18)
+            topMargin = -PlentyUi.dp(context, if (PlentyUi.isShort(context)) 4 else 10)
         })
         plus = holder
         addView(holder, LayoutParams(0, LayoutParams.WRAP_CONTENT, 1f))

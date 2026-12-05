@@ -289,7 +289,8 @@
         <item quantity="other">%d calendars</item>
     </plurals>
     <string name="cs_calendars_page_desc">Every calendar you have, where it\'s kept and who sees it. Tap one to rename it, change its colour, share it or delete it.</string>
-    <string name="cs_phone_accounts">Calendars from phone accounts</string>
+    <string name="cs_phone_accounts">Phone accounts</string>
+    <string name="cs_phone_accounts_desc">Calendars from DAVx⁵, Google and other accounts on this phone. They sync through their own apps; Plenty Calendar shows them and changes them, and never sends them anywhere else.</string>
     <string name="cs_none_shared">Nothing shared yet. Tap one of your calendars to share it with your household or with chosen people.</string>
     <string name="cs_how_sharing">How sharing works</string>
     <string name="cs_how_sharing_text">Share one of your calendars from its own page: with everyone on your Plenty Connect server, or with chosen people, each able to edit (add, change and delete events) or only view.\n\nCalendars shared with you show here as their own calendars, named after whose they are. If you can edit one, your changes go to everyone it\'s shared with.\n\nA calendar can also get a view-only link that anyone can add to their own calendar app.</string>

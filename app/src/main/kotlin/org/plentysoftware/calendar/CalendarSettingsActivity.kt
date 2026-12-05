@@ -1,5 +1,6 @@
 package org.plentysoftware.calendar
 
+import org.fossify.calendar.extensions.config
 import org.fossify.calendar.extensions.eventsHelper
 import android.app.Activity
 import android.content.Intent
@@ -138,9 +139,12 @@ class CalendarSettingsActivity : SimpleActivity() {
             appSections = listOf(
                 // first, where your calendars are kept in step (0.11: at the very top)
                 SettingsSection(
-                    s(R.string.csl_accounts), listOf(
-                        SettingsRow.Page(s(R.string.cs_accounts), org.fossify.commons.R.drawable.plenty_ic_sync, ACCOUNTS, summary = {
+                    s(R.string.cs_accounts), listOf(
+                        SettingsRow.Page(s(org.fossify.commons.R.string.plenty_connect), org.fossify.commons.R.drawable.plenty_ic_sync, ConnectPage.ID, summary = {
                             if (client.isJoined) s(R.string.cs_accounts_connected) else s(org.fossify.commons.R.string.plenty_connect_not_set_up)
+                        }),
+                        SettingsRow.Page(s(R.string.cs_phone_accounts), org.fossify.commons.R.drawable.plenty_ic_person, ACCOUNTS, summary = {
+                            s(if (config.caldavSync) org.fossify.commons.R.string.plenty_on else org.fossify.commons.R.string.plenty_off)
                         }),
                     )
                 ),
@@ -256,7 +260,7 @@ class CalendarSettingsActivity : SimpleActivity() {
         get() = listOf(1 to s(R.string.cl_hourly), 24 to s(R.string.cl_daily), 168 to s(R.string.cl_weekly))
 
     private fun link(link: CalendarLinks.Link) = SettingsPage(
-        LINK + link.id, link.name, org.fossify.commons.R.drawable.plenty_ic_globe, link.url, listOf(
+        LINK + link.id, link.name, R.drawable.cal_ic_link, CalendarLinks.shown(link.url), listOf(
             SettingsSection(
                 null, listOf(
                     SettingsRow.Action(s(R.string.cl_last), value = { CalendarLinks.all(this).firstOrNull { it.id == link.id }?.let { status(it) } }) {},
@@ -375,7 +379,6 @@ class CalendarSettingsActivity : SimpleActivity() {
     // ------------------------------------------------------------------ accounts
 
     private fun accounts(): SettingsPage {
-        val client = Connect.client(this)
         val davx = try {
             packageManager.getPackageInfo(DAVX, 0)
             true
@@ -383,16 +386,8 @@ class CalendarSettingsActivity : SimpleActivity() {
             false
         }
         return SettingsPage(
-            ACCOUNTS, s(R.string.cs_accounts), org.fossify.commons.R.drawable.plenty_ic_person, s(R.string.cs_accounts_desc), listOf(
-                SettingsSection(
-                    s(org.fossify.commons.R.string.plenty_connect_recommended), listOf(
-                        SettingsRow.Page(s(org.fossify.commons.R.string.plenty_connect), org.fossify.commons.R.drawable.plenty_ic_sync, ConnectPage.ID, summary = {
-                            if (client.isJoined) getString(org.fossify.commons.R.string.plenty_connect_connected, client.serverName ?: "")
-                            else s(org.fossify.commons.R.string.plenty_connect_not_set_up)
-                        }),
-                    )
-                ),
-                SettingsSection(s(R.string.cs_phone_accounts), options.caldavRows()),
+            ACCOUNTS, s(R.string.cs_phone_accounts), org.fossify.commons.R.drawable.plenty_ic_person, s(R.string.cs_phone_accounts_desc), listOf(
+                SettingsSection(null, options.caldavRows()),
                 SettingsSection(
                     "DAVx⁵", listOf(
                         SettingsRow.Note(s(R.string.cs_davx_note)),

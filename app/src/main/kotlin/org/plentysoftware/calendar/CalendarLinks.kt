@@ -65,6 +65,15 @@ object CalendarLinks {
         }
     }
 
+    /** A link as it's shown on screen: a password in it ("https://me:secret@…") is hidden. */
+    fun shown(url: String): String = try {
+        val u = java.net.URI(url)
+        val info = u.rawUserInfo
+        if (info.isNullOrEmpty() || !info.contains(':')) url else url.replaceFirst(info, info.substringBefore(':') + ":••••")
+    } catch (_: Exception) {
+        url
+    }
+
     fun looksLikeLink(url: String) = clean(url).let { it.startsWith("https://", true) || it.startsWith("http://", true) }
 
     /** Adds a link (making its calendar) and fetches it. [done] gets a problem to show, or null. */

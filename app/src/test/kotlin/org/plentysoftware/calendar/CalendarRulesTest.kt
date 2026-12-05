@@ -72,4 +72,11 @@ class CalendarRulesTest {
         val want = mapOf(1 to "1st", 2 to "2nd", 3 to "3rd", 4 to "4th", 11 to "11th", 12 to "12th", 13 to "13th", 21 to "21st", 22 to "22nd", 23 to "23rd", 30 to "30th", 31 to "31st")
         want.forEach { (day, text) -> assertEquals(text, CalendarDates.ordinal(day)) }
     }
+
+    @Test
+    fun aPasswordInALinkIsNeverShown() {
+        assertEquals("https://me:••••@cal.example.org/a.ics", CalendarLinks.shown("https://me:secret@cal.example.org/a.ics"))
+        assertEquals("https://cal.example.org/a.ics", CalendarLinks.shown("https://cal.example.org/a.ics"))
+        assertEquals("https://me@cal.example.org/a.ics", CalendarLinks.shown("https://me@cal.example.org/a.ics"))
+    }
 }

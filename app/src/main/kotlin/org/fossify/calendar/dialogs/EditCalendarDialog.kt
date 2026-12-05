@@ -81,7 +81,8 @@ class EditCalendarDialog(
                     dialog = this,
                     titleId = if (isNewEvent) R.string.add_new_type else R.string.edit_type
                 ) { alertDialog ->
-                    alertDialog.showKeyboard(binding.typeTitle)
+                    // the keyboard only for a new calendar (on an existing one it would cover sharing and Delete)
+                    if (isNewEvent) alertDialog.showKeyboard(binding.typeTitle)
                     alertDialog.getButton(AlertDialog.BUTTON_NEUTRAL)?.setOnClickListener {
                         alertDialog.dismiss()
                         org.plentysoftware.calendar.CalendarDelete.ask(activity, calendar!!) { callback(calendar!!) }
