@@ -47,11 +47,11 @@ Plenty Calendar brings together the calendars on your phone, the ones you share 
 
 ## What it does
 
-- **Five views**: Month, Week, Day, Agenda and Year, one tap away at the top.
+- **The bottom bar**: Calendars, the view you're on (tap to switch between Day, Week, Month, Agenda and Year), a + for a new event, task, calendar, linked calendar or files, Today, and Menu (go to a date, sync now, print, holidays, contact birthdays and anniversaries).
 - **The whole month**: Every day of the month with its events, swipe to the next month, or tap the handle for a smaller month with the day's events below.
-- **Calendars panel**: Every calendar in one place, saying where each is kept (synced, shared or on this phone only), to show, hide, add or bring in many .ics files at once.
-- **Every calendar**: This phone, DAVx⁵ and other accounts, side by side in their own colours.
-- **Calendar links**: Subscribe to read-only calendar links (school terms, sport, public holidays), built in, no extra app needed.
+- **Calendars panel**: Every calendar in one place, in account, shared, linked (read only) and local (this phone only) calendars, each saying where it's kept. Tick to show or hide; hold one to edit, share or delete it (deleted calendars go to the recycle bin for 30 days).
+- **Every calendar**: Your server, this phone, DAVx⁵ and other phone accounts, side by side in their own colours.
+- **Linked calendars**: Subscribe to read-only calendar links (school terms, sport, public holidays), built in, no extra app needed.
 - **Household calendars**: Share each calendar with the household or just some people (each can change it or only see it) through Plenty Connect, see theirs in your own colour, and give anyone a view-only link for their own calendar app.
 - **Home Assistant**: Home Assistant's calendars through Plenty Connect, two-way where Home Assistant can change them.
 - **Reminders**: Up to three reminders per event, and repeating events.
@@ -106,9 +106,16 @@ Join Plenty Connect, then open the calendar's **Share**: everyone or picked peop
 </details>
 
 <details>
+<summary><b>How do I delete a calendar?</b></summary>
+
+Tap **Calendars** on the bottom bar, hold the calendar, then **Delete calendar** (or open it from **Settings › Calendars** and tap **Delete**). The calendar and its events go to the recycle bin for 30 days, and from every phone it syncs to. Calendars that aren't yours to delete (someone else's shared with you, DAVx⁵ or Google ones, Home Assistant's, and this phone's first calendar) can be hidden instead, and the app says why.
+
+</details>
+
+<details>
 <summary><b>How do I bring in or save an .ics file?</b></summary>
 
-Use **Import** in the Calendars panel (you can pick many files at once), or open an .ics file from your files or email. Export saves standard .ics files, password-protected if you like.
+Tap **+** and **Bring in calendar files** (you can pick many files at once), or open an .ics file from your files or email. Export saves standard .ics files, password-protected if you like.
 
 </details>
 

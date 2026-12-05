@@ -242,10 +242,6 @@ class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
 
     override fun onResume() {
         super.onResume()
-        // Plenty: once, after the welcome, how to make this the app that opens calendar invites
-        if (org.plentysoftware.welcome.PlentyWelcome.done(this)) {
-            org.plentysoftware.ui.DefaultAppGuide.offerOnce(this, org.plentysoftware.ui.DefaultAppGuide.CALENDAR)
-        }
         // Plenty: fetch calendar links that are due, and send changes to Plenty Connect
         org.plentysoftware.calendar.CalendarLinks.refreshDue(this) { runOnUiThread { if (!isDestroyed) refreshViewPager() } }
         org.plentysoftware.calendar.CalendarSync.maybeSync(this)

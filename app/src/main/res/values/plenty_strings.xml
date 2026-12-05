@@ -297,7 +297,7 @@
     <string name="cs_local_note">Local calendars stay on this phone: they aren\'t sent to your server or backed up there. Tap one to keep it on your account instead.</string>
     <string name="cs_local_note_not_joined">This phone isn\'t joined to a Plenty Connect server, so your calendars are kept on this phone only. Join one under Accounts and sync to back them up and share them.</string>
     <string name="cp_edit">Edit</string>
-    <string name="cp_edit_info">Name, colour, where it\'s kept and who sees it</string>
+    <string name="cp_edit_info">Name, colour and sharing</string>
     <string name="cp_manage">Manage</string>
     <string name="cp_colour">Colour</string>
     <string name="cp_none">No calendars yet. Make one with New calendar.</string>

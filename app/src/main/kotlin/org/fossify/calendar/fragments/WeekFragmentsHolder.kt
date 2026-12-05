@@ -70,6 +70,8 @@ class WeekFragmentsHolder : MyFragmentHolder(), WeekFragmentListener {
             binding.weekViewSeekbar.beVisibleIf(allow)
         }
         setupSeekbar()
+        // Plenty: the days slider in the accent colour, like every other control (it was Fossify's green)
+        context?.let { c -> org.plentysoftware.theme.PlentyTheme.buttonColor(c).let { binding.weekViewSeekbar.setColors(0, it, 0) } }
     }
 
     private fun setupFragment() {
