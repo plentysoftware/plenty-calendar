@@ -43,7 +43,7 @@ class EditCalendarDialog(
                 if (calendar?.caldavCalendarId == 0 && activity is org.fossify.commons.activities.BaseSimpleActivity) {
                     // the Plenty colour picker: the palette and a colour wheel for any colour
                     org.plentysoftware.settings.ColourDialog(
-                        activity, activity.getString(org.fossify.commons.R.string.color), org.plentysoftware.theme.PlentyTheme.ACCENT_COLORS, calendar!!.color,
+                        activity, activity.getString(R.string.cp_colour), org.plentysoftware.theme.PlentyTheme.ACCENT_COLORS, calendar!!.color,
                     ) { color ->
                         calendar!!.color = color
                         setupColor(typeColor)

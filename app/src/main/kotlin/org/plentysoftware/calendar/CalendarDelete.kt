@@ -83,9 +83,10 @@ object CalendarDelete {
                     )
                     What.REMOVE_LINK -> {
                         val link = CalendarLinks.all(a).firstOrNull { it.calendarId == c.id }
-                        if (link == null) done() else PlentyDialogs.show(
+                        val simple = a as? org.fossify.calendar.activities.SimpleActivity
+                        if (link == null || simple == null) done() else PlentyDialogs.show(
                             a, a.getString(R.string.cl_remove), a.getString(R.string.cl_remove_confirm, link.name),
-                            a.getString(R.string.cl_remove), { CalendarLinks.remove(a, link) { a.runOnUiThread(done) } }, a.getString(org.fossify.commons.R.string.cancel),
+                            a.getString(R.string.cl_remove), { CalendarLinks.remove(simple, link) { a.runOnUiThread(done) } }, a.getString(org.fossify.commons.R.string.cancel),
                         )
                     }
                     What.HIDE -> PlentyDialogs.show(

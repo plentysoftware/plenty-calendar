@@ -298,6 +298,7 @@
     <string name="cp_edit">Edit</string>
     <string name="cp_edit_info">Name, colour, where it\'s kept and who sees it</string>
     <string name="cp_manage">Manage</string>
+    <string name="cp_colour">Colour</string>
     <string name="cp_none">No calendars yet. Make one with New calendar.</string>
     <string name="cd_delete">Delete calendar</string>
     <string name="cd_delete_short">Delete</string>
