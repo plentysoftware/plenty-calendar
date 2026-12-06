@@ -1,24 +1,15 @@
 # household: success
 
-- commit: cf8cffd85fd8480c66483a8c8e8cf87eb6c78a27
+- commit: be0eab9792f238041979f5408f7c7047b10b043a
 - ref: main
-- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/47523257482
-- time: 2026-12-05T13:24:46Z
+- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/47608865171
+- time: 2026-12-06T05:35:23Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1182:50 'static fun getBitmap(p0: ContentResolver!, p1: Uri!): Bitmap!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1342:62 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1342:65 'static field CONTENT_ITEM_TYPE: String' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1343:47 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1344:47 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1344:50 'static field PROTOCOL: String' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1345:47 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1345:50 'static field CUSTOM_PROTOCOL: String' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/Converters.kt:41:34 Condition is always 'false'.
 w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/LocalContactsHelper.kt:21:97 Unchecked cast of 'MutableList<Contact?>' to 'ArrayList<Contact>'.
 w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/LocalContactsHelper.kt:78:46 'static fun getBitmap(p0: ContentResolver!, p1: Uri!): Bitmap!' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/LocalContactsHelper.kt:150:67 Unchecked cast of 'MutableList<Long?>' to 'ArrayList<Long>'.
@@ -58,15 +49,20 @@ w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-co
 w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuItemPopup.kt:124:50 'val width: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuView.kt:144:35 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuView.kt:144:50 'val width: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:222:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:235:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:253:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:266:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/FamilyContacts.kt:301:24 Unnecessary non-null assertion (!!) on a non-null receiver of type 'JsonObject'.
 w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:54:13 'lateinit' is unnecessary: definitely initialized in constructors.
 w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:55:13 'lateinit' is unnecessary: definitely initialized in constructors.
 w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:56:13 'lateinit' is unnecessary: definitely initialized in constructors.
 w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:57:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:433:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/ui/PlentyUi.kt:356:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsFile.kt:137:25 'when' expression over a subject of type 'Any?' is not exhaustive. Add a 'null' or 'else' branch.
+w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:480:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/share/PlentyEverything.kt:589:26 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/share/PlentyTransferActivity.kt:333:52 Condition is always 'true'.
+w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/sync/SyncCore.kt:284:33 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Pair<String, FileRef>'.
+w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/theme/PlentyRegion.kt:84:45 'constructor(p0: String!, p1: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/ui/PlentyUi.kt:390:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:155:16 'var statusBarColor: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:156:16 'var navigationBarColor: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:344:20 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
@@ -79,18 +75,19 @@ w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-co
 > Task :plenty-apps:commons:bundleLibRuntimeToDirDebug
 
 > Task :app:compileFossDebugKotlin
+w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/JoinQr.kt:167:18 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/SignInActivity.kt:35:50 Unnecessary non-null assertion (!!) on a non-null receiver of type 'String'.
 
 > Task :app:compileFossDebugJavaWithJavac
 > Task :app:compressFossDebugJavaRes
 > Task :app:mergeFossDebugJavaResource
+> Task :app:mergeLibDexFossDebug
 > Task :app:dexBuilderFossDebug
 > Task :app:mergeProjectDexFossDebug
-> Task :app:mergeLibDexFossDebug
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796476360967.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796534489020.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -100,14 +97,18 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 47s
+BUILD SUCCESSFUL in 3m 4s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-/home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-apps/tools/screens.py:505: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+/home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
   n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-apps/tools/screens.py:505: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+/home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
   n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-apps/tools/screens.py:505: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+/home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+  n = find(name, clickable_only=True) or n
+/home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+  n = find(name, clickable_only=True) or n
+/home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
   n = find(name, clickable_only=True) or n
 Screen: normal, 1080x2400
 
@@ -119,15 +120,14 @@ Screen: normal, 1080x2400
 
 - light: main screen: opened 29 November
 - light: main screen: opened 30 November
-- light: tab Calendars: opened From your other phone (calendar) · your other phone. Yours, from another of your phones. Shown
-- light: tab Month: opened Where it's kept: On your account. Tap to change
-- Settings > Plenty Connect, Connected: opened a new screen or dialog
-- Settings > Plenty Connect, Connected > Sync now: opened a new screen or dialog
+- light: tab Calendars: opened From your old phone (calendar). Synced. Shown
+- Settings > Plenty Connect: opened a new screen or dialog
+- Settings > Plenty Connect > Sync now: opened a new screen or dialog
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["Old Pixel", "dev_ARJ1Jnr3.", "removed", null], ["Work phone", "dev_XkHNMyCG.", "on", null], ["Google sdk_gphone64_x86_64", "dev_zLjMGe7P.", "on", null]], "records": {"calendars": {"dev_XkHNMyCG.": 1, "dev_zLjMGe7P.": 2}, "events": {"dev_XkHNMyCG.": 1, "dev_zLjMGe7P.": 1}}}
-- uninstalled and installed again: {"devices": [["Old Pixel", "dev_ARJ1Jnr3.", "removed", null], ["Work phone", "dev_XkHNMyCG.", "on", null], ["Google sdk_gphone64_x86_64", "dev_zLjMGe7P.", "removed", "dev_I_nWynRccgGq"], ["Google sdk_gphone64_x86_64", "dev_I_nWynRc.", "on", null]], "records": {"calendars": {"dev_I_nWynRc.": 2, "dev_XkHNMyCG.": 1}, "events": {"dev_I_nWynRc.": 1, "dev_XkHNMyCG.": 1}}}
-- left and joined again: {"devices": [["Old Pixel", "dev_ARJ1Jnr3.", "removed", null], ["Work phone", "dev_XkHNMyCG.", "on", null], ["Google sdk_gphone64_x86_64", "dev_zLjMGe7P.", "removed", "dev_I_nWynRccgGq"], ["Google sdk_gphone64_x86_64", "dev_I_nWynRc.", "on", null]], "records": {"calendars": {"dev_I_nWynRc.": 2, "dev_XkHNMyCG.": 1}, "events": {"dev_I_nWynRc.": 1, "dev_XkHNMyCG.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:FmOk-rI1He8sdetkQE-7it7agyA2fztt_1CRobCXR4t1sBEs8Q", "dev_ZRT6dSXr.", "removed", null], ["s1:YWVRYDvcdgQzXtwYC77j_lAuWs3gfQjlDZasLVgrB0A13ggeISk", "dev_RGm3IRxZ.", "on", null], ["s1:552Z5EViPUtaocDuPp7cJW-lRCnpvD8laE6aHtcikzMjbstOP1sYp2pWh-sepUMxE5brLIiT", "dev_oeM99PoD.", "on", null]], "records": {"calendars": {"dev_RGm3IRxZ.": 1, "dev_oeM99PoD.": 2}, "events": {"dev_RGm3IRxZ.": 1, "dev_oeM99PoD.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:FmOk-rI1He8sdetkQE-7it7agyA2fztt_1CRobCXR4t1sBEs8Q", "dev_ZRT6dSXr.", "removed", null], ["s1:YWVRYDvcdgQzXtwYC77j_lAuWs3gfQjlDZasLVgrB0A13ggeISk", "dev_RGm3IRxZ.", "on", null], ["s1:552Z5EViPUtaocDuPp7cJW-lRCnpvD8laE6aHtcikzMjbstOP1sYp2pWh-sepUMxE5brLIiT", "dev_oeM99PoD.", "removed", "dev_1VxAGfhem26y"], ["s1:552Z5EViPUtaocDuPp7cJW-lRCnpvD8laE6aHtcikzMjbstOP1sYp2pWh-sepUMxE5brLIiT", "dev_1VxAGfhe.", "on", null]], "records": {"calendars": {"dev_1VxAGfhe.": 2, "dev_RGm3IRxZ.": 1}, "events": {"dev_1VxAGfhe.": 1, "dev_RGm3IRxZ.": 1}}}
+- left and joined again: {"devices": [["s1:FmOk-rI1He8sdetkQE-7it7agyA2fztt_1CRobCXR4t1sBEs8Q", "dev_ZRT6dSXr.", "removed", null], ["s1:YWVRYDvcdgQzXtwYC77j_lAuWs3gfQjlDZasLVgrB0A13ggeISk", "dev_RGm3IRxZ.", "on", null], ["s1:552Z5EViPUtaocDuPp7cJW-lRCnpvD8laE6aHtcikzMjbstOP1sYp2pWh-sepUMxE5brLIiT", "dev_oeM99PoD.", "removed", "dev_1VxAGfhem26y"], ["s1:552Z5EViPUtaocDuPp7cJW-lRCnpvD8laE6aHtcikzMjbstOP1sYp2pWh-sepUMxE5brLIiT", "dev_1VxAGfhe.", "on", null]], "records": {"calendars": {"dev_1VxAGfhe.": 2, "dev_RGm3IRxZ.": 1}, "events": {"dev_1VxAGfhe.": 1, "dev_RGm3IRxZ.": 1}}}
 0 problems
 ```
