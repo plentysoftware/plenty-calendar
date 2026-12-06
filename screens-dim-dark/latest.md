@@ -1,19 +1,18 @@
 # screens-dim-dark: success
 
-- commit: cf8cffd85fd8480c66483a8c8e8cf87eb6c78a27
+- commit: be0eab9792f238041979f5408f7c7047b10b043a
 - ref: main
-- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/47523257553
-- time: 2026-12-05T13:20:36Z
+- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/47608865143
+- time: 2026-12-06T06:06:32Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/org/fossify/calendar/adapters/EventListAdapter.kt:213:105 Unchecked cast of 'List<ListItem>' to 'List<ListEvent>'.
 w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/org/fossify/calendar/adapters/EventListAdapter.kt:214:58 Cast is redundant.
 w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/org/fossify/calendar/adapters/FilterCalendarAdapter.kt:76:51 'val adapterPosition: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/org/fossify/calendar/adapters/ManageCalendarsAdapter.kt:153:28 Unchecked cast of 'List<Long?>' to 'ArrayList<Long>'.
+w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/org/fossify/calendar/adapters/ManageCalendarsAdapter.kt:152:28 Unchecked cast of 'List<Long?>' to 'ArrayList<Long>'.
 w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/org/fossify/calendar/adapters/MyDayPagerAdapter.kt:14:5 'constructor(p0: FragmentManager): FragmentStatePagerAdapter' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/org/fossify/calendar/adapters/MyDayPagerAdapter.kt:14:5 'class FragmentStatePagerAdapter : PagerAdapter' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/org/fossify/calendar/adapters/MyMonthDayPagerAdapter.kt:13:130 'constructor(p0: FragmentManager): FragmentStatePagerAdapter' is deprecated. Deprecated in Java.
@@ -37,12 +36,12 @@ w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/
 w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/org/fossify/calendar/databases/EventsDatabase.kt:162:34 The corresponding parameter in the supertype 'Migration' is named 'db'. This may cause problems when calling this function with named arguments.
 w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/org/fossify/calendar/databases/EventsDatabase.kt:178:34 The corresponding parameter in the supertype 'Migration' is named 'db'. This may cause problems when calling this function with named arguments.
 w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/org/fossify/calendar/dialogs/DateTimePatternInfoDialog.kt:14:75 Lambda expression is never invoked. To create a scoped block, use 'run { ... }'.
-w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/org/fossify/calendar/extensions/Context.kt:173:11 'fun notifyAppWidgetViewDataChanged(p0: IntArray!, p1: Int): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/org/fossify/calendar/extensions/Context.kt:520:27 'var reminderSoundUri: String' is deprecated. Not used on Oreo+ devices.
-w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/org/fossify/calendar/extensions/Context.kt:529:28 'var lastSoundUri: String' is deprecated. Not used on Oreo+ devices.
-w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/org/fossify/calendar/extensions/Context.kt:540:16 'var lastSoundUri: String' is deprecated. Not used on Oreo+ devices.
-w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/org/fossify/calendar/extensions/Context.kt:804:38 'fun getDrawable(p0: Int): Drawable!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/org/fossify/calendar/extensions/Context.kt:1096:14 'fun updateTaskCompletion(id: Long, newFlags: Int): Unit' is deprecated. Use Context.updateTaskCompletion() instead unless you know what you are doing.
+w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/org/fossify/calendar/extensions/Context.kt:175:11 'fun notifyAppWidgetViewDataChanged(p0: IntArray!, p1: Int): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/org/fossify/calendar/extensions/Context.kt:540:27 'var reminderSoundUri: String' is deprecated. Not used on Oreo+ devices.
+w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/org/fossify/calendar/extensions/Context.kt:549:28 'var lastSoundUri: String' is deprecated. Not used on Oreo+ devices.
+w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/org/fossify/calendar/extensions/Context.kt:560:16 'var lastSoundUri: String' is deprecated. Not used on Oreo+ devices.
+w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/org/fossify/calendar/extensions/Context.kt:824:38 'fun getDrawable(p0: Int): Drawable!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/org/fossify/calendar/extensions/Context.kt:1116:14 'fun updateTaskCompletion(id: Long, newFlags: Int): Unit' is deprecated. Use Context.updateTaskCompletion() instead unless you know what you are doing.
 w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/org/fossify/calendar/extensions/TextView.kt:13:28 'fun getDrawable(p0: Int): Drawable!' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/org/fossify/calendar/fragments/DayFragment.kt:140:45 'fun getColor(p0: Int): Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/org/fossify/calendar/fragments/DayFragment.kt:143:13 'constructor(): Handler' is deprecated. Deprecated in Java.
@@ -50,9 +49,9 @@ w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/
 w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/org/fossify/calendar/fragments/EventListFragment.kt:296:13 'constructor(): Handler' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/org/fossify/calendar/fragments/EventListFragment.kt:299:17 'constructor(): Handler' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/org/fossify/calendar/fragments/MonthFragment.kt:160:45 'fun getColor(p0: Int): Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/org/fossify/calendar/fragments/WeekFragment.kt:128:34 'constructor(): Handler' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/org/fossify/calendar/fragments/WeekFragment.kt:291:45 'fun getColor(p0: Int): Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/org/fossify/calendar/fragments/WeekFragment.kt:842:38 'fun startDrag(p0: ClipData!, p1: View.DragShadowBuilder!, p2: Any!, p3: Int): Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/org/fossify/calendar/fragments/WeekFragment.kt:127:34 'constructor(): Handler' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/org/fossify/calendar/fragments/WeekFragment.kt:290:45 'fun getColor(p0: Int): Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/org/fossify/calendar/fragments/WeekFragment.kt:841:38 'fun startDrag(p0: ClipData!, p1: View.DragShadowBuilder!, p2: Any!, p3: Int): Boolean' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/org/fossify/calendar/fragments/WeekFragmentsHolder.kt:284:40 'fun getColor(p0: Int): Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/org/fossify/calendar/fragments/WeekFragmentsHolder.kt:295:13 'constructor(): Handler' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/org/fossify/calendar/fragments/WeekFragmentsHolder.kt:298:17 'constructor(): Handler' is deprecated. Deprecated in Java.
@@ -81,7 +80,7 @@ w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796476117588.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796533798419.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-calendar/plenty-calendar/build/reports/problems/problems-report.html
 
@@ -91,14 +90,16 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 7s
+BUILD SUCCESSFUL in 1m 58s
 66 actionable tasks: 66 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-/home/runner/work/plenty-calendar/plenty-calendar/.screens/plenty-apps/tools/screens.py:505: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+/home/runner/work/plenty-calendar/plenty-calendar/.screens/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
   n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-calendar/plenty-calendar/.screens/plenty-apps/tools/screens.py:505: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+/home/runner/work/plenty-calendar/plenty-calendar/.screens/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
   n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-calendar/plenty-calendar/.screens/plenty-apps/tools/screens.py:505: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+/home/runner/work/plenty-calendar/plenty-calendar/.screens/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+  n = find(name, clickable_only=True) or n
+/home/runner/work/plenty-calendar/plenty-calendar/.screens/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
   n = find(name, clickable_only=True) or n
 Screen: dim-dark, 1080x2400
 
@@ -107,23 +108,22 @@ Screen: dim-dark, 1080x2400
 - dark (not true black): main screen: opened 29 November
 - dark (not true black): main screen: opened 30 November
 - dark (not true black): tab Month: opened Where it's kept: On your account. Tap to change
-- Settings > Plenty Connect, Not set up: opened a new screen or dialog
-- Settings > Phone accounts, Off: opened a new screen or dialog
-- Settings > Calendars, 1 calendar: opened a new screen or dialog
+- Settings > Plenty Connect: opened a new screen or dialog
+- Settings > Other ways to sync: opened a new screen or dialog
+- Settings > Your data: opened a new screen or dialog
+- Settings > Backups: opened a new screen or dialog
+- Settings > Recycle bin: opened a new screen or dialog
+- Settings > Calendars: opened a new screen or dialog
+- Settings > Phone accounts: opened a new screen or dialog
 - Settings > New events and lists: opened a new screen or dialog
 - Settings > Views: opened a new screen or dialog
-- Settings > Widgets: opened a new screen or dialog
+- Settings > Notifications: opened a new screen or dialog
+- Settings > Permissions: opened a new screen or dialog
 - Settings > Make it yours: opened a new screen or dialog
 - Settings > Accessibility: opened a new screen or dialog
 - Settings > Language and region: opened a new screen or dialog
-- Settings > Reminders: opened a new screen or dialog
-- Settings > Notification settings: opened another app (com.android.settings)
-- Settings > About Notification settings: opened a new screen or dialog
-- Settings > Your data: opened a new screen or dialog
-- Settings > Recycle bin: opened a new screen or dialog
-- Settings > About Recycle bin: opened a new screen or dialog
+- Settings > Format: opened a new screen or dialog
 - Settings > Privacy and security: opened a new screen or dialog
-- Settings > Advanced: opened a new screen or dialog
 - Settings > Help: opened another app (com.android.chrome)
 - Settings > About: opened a new screen or dialog
 

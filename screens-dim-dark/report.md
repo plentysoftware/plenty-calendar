@@ -78,87 +78,85 @@ dark (not true black): tab Menu
 ![dark (not true black): settings](shots/021-dark-not-true-black-settings.png)  
 dark (not true black): settings
 
-![Settings > Plenty Connect, Not set up](shots/022-settings-plenty-connect-not-set-up.png)  
-Settings > Plenty Connect, Not set up
+![Settings > Plenty Connect](shots/022-settings-plenty-connect.png)  
+Settings > Plenty Connect
 
-- Settings > Plenty Connect, Not set up: opened a new screen or dialog
+- Settings > Plenty Connect: opened a new screen or dialog
 
-![Settings > Phone accounts, Off](shots/023-settings-phone-accounts-off.png)  
-Settings > Phone accounts, Off
+![Settings > Other ways to sync](shots/023-settings-other-ways-to-sync.png)  
+Settings > Other ways to sync
 
-- Settings > Phone accounts, Off: opened a new screen or dialog
+- Settings > Other ways to sync: opened a new screen or dialog
 
-![Settings > Calendars, 1 calendar](shots/024-settings-calendars-1-calendar.png)  
-Settings > Calendars, 1 calendar
-
-- Settings > Calendars, 1 calendar: opened a new screen or dialog
-
-![Settings > New events and lists](shots/025-settings-new-events-and-lists.png)  
-Settings > New events and lists
-
-- Settings > New events and lists: opened a new screen or dialog
-
-![Settings > Views](shots/026-settings-views.png)  
-Settings > Views
-
-- Settings > Views: opened a new screen or dialog
-
-![Settings > Widgets](shots/027-settings-widgets.png)  
-Settings > Widgets
-
-- Settings > Widgets: opened a new screen or dialog
-
-![Settings > Make it yours](shots/028-settings-make-it-yours.png)  
-Settings > Make it yours
-
-- Settings > Make it yours: opened a new screen or dialog
-
-![Settings > Accessibility](shots/029-settings-accessibility.png)  
-Settings > Accessibility
-
-- Settings > Accessibility: opened a new screen or dialog
-
-![Settings > Language and region](shots/030-settings-language-and-region.png)  
-Settings > Language and region
-
-- Settings > Language and region: opened a new screen or dialog
-
-![Settings > Reminders](shots/031-settings-reminders.png)  
-Settings > Reminders
-
-- Settings > Reminders: opened a new screen or dialog
-
-- Settings > Notification settings: opened another app (com.android.settings)
-
-![Settings > About Notification settings](shots/032-settings-about-notification-settings.png)  
-Settings > About Notification settings
-
-- Settings > About Notification settings: opened a new screen or dialog
-
-![Settings > Your data](shots/033-settings-your-data.png)  
+![Settings > Your data](shots/024-settings-your-data.png)  
 Settings > Your data
 
 - Settings > Your data: opened a new screen or dialog
 
-![Settings > Recycle bin](shots/034-settings-recycle-bin.png)  
+![Settings > Backups](shots/025-settings-backups.png)  
+Settings > Backups
+
+- Settings > Backups: opened a new screen or dialog
+
+![Settings > Recycle bin](shots/026-settings-recycle-bin.png)  
 Settings > Recycle bin
 
 - Settings > Recycle bin: opened a new screen or dialog
 
-![Settings > About Recycle bin](shots/035-settings-about-recycle-bin.png)  
-Settings > About Recycle bin
+![Settings > Calendars](shots/027-settings-calendars.png)  
+Settings > Calendars
 
-- Settings > About Recycle bin: opened a new screen or dialog
+- Settings > Calendars: opened a new screen or dialog
 
-![Settings > Privacy and security](shots/036-settings-privacy-and-security.png)  
+![Settings > Phone accounts](shots/028-settings-phone-accounts.png)  
+Settings > Phone accounts
+
+- Settings > Phone accounts: opened a new screen or dialog
+
+![Settings > New events and lists](shots/029-settings-new-events-and-lists.png)  
+Settings > New events and lists
+
+- Settings > New events and lists: opened a new screen or dialog
+
+![Settings > Views](shots/030-settings-views.png)  
+Settings > Views
+
+- Settings > Views: opened a new screen or dialog
+
+![Settings > Notifications](shots/031-settings-notifications.png)  
+Settings > Notifications
+
+- Settings > Notifications: opened a new screen or dialog
+
+![Settings > Permissions](shots/032-settings-permissions.png)  
+Settings > Permissions
+
+- Settings > Permissions: opened a new screen or dialog
+
+![Settings > Make it yours](shots/033-settings-make-it-yours.png)  
+Settings > Make it yours
+
+- Settings > Make it yours: opened a new screen or dialog
+
+![Settings > Accessibility](shots/034-settings-accessibility.png)  
+Settings > Accessibility
+
+- Settings > Accessibility: opened a new screen or dialog
+
+![Settings > Language and region](shots/035-settings-language-and-region.png)  
+Settings > Language and region
+
+- Settings > Language and region: opened a new screen or dialog
+
+![Settings > Format](shots/036-settings-format.png)  
+Settings > Format
+
+- Settings > Format: opened a new screen or dialog
+
+![Settings > Privacy and security](shots/037-settings-privacy-and-security.png)  
 Settings > Privacy and security
 
 - Settings > Privacy and security: opened a new screen or dialog
-
-![Settings > Advanced](shots/037-settings-advanced.png)  
-Settings > Advanced
-
-- Settings > Advanced: opened a new screen or dialog
 
 - Settings > Help: opened another app (com.android.chrome)
 
