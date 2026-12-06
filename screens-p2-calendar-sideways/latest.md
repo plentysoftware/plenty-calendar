@@ -1,9 +1,9 @@
 # screens-p2-calendar-sideways: success
 
-- commit: a2a32e9ffa735149e0d7aa4c364ccdeb49eed989
+- commit: efbf8808344ec8d1697860b08ff6f6bdaf3c4a29
 - ref: p2-calendar
-- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/47591680169
-- time: 2026-12-06T02:02:43Z
+- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/47596407892
+- time: 2026-12-06T02:58:45Z
 
 ## Errors
 ```
