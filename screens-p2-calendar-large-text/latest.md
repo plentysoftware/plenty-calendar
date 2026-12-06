@@ -1,17 +1,15 @@
 # screens-p2-calendar-large-text: success
 
-- commit: a2a32e9ffa735149e0d7aa4c364ccdeb49eed989
+- commit: efbf8808344ec8d1697860b08ff6f6bdaf3c4a29
 - ref: p2-calendar
-- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/47591680169
-- time: 2026-12-06T01:59:03Z
+- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/47596407892
+- time: 2026-12-06T02:50:28Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-## light
-
 - light: main screen: opened December
 - light: main screen: opened Go to next month
 - Settings > Plenty Connect: opened a new screen or dialog
@@ -39,6 +37,8 @@
 - Settings > Backups: opened a new screen or dialog
 - Settings > Backups > Back up events automatically: opened a new screen or dialog
 - Settings > Backups > About Back up events automatically: opened a new screen or dialog
+- Settings > Backups > Password for backups: opened a new screen or dialog
+- Settings > Backups > About Password for backups: opened a new screen or dialog
 - Settings > Recycle bin: opened a new screen or dialog
 - Settings > Calendars: opened a new screen or dialog
 - Settings > Calendars > New calendar: opened a new screen or dialog
