@@ -78,6 +78,7 @@
 
             <ImageView
                 android:id="@+id/task_time_image"
+                android:importantForAccessibility="no"
                 android:layout_width="@dimen/smaller_icon_size"
                 android:layout_height="@dimen/smaller_icon_size"
                 android:layout_below="@+id/task_description_divider"
@@ -149,6 +150,7 @@
 
             <ImageView
                 android:id="@+id/task_reminder_image"
+                android:importantForAccessibility="no"
                 android:layout_width="@dimen/smaller_icon_size"
                 android:layout_height="@dimen/smaller_icon_size"
                 android:layout_below="@+id/task_date_time_divider"
@@ -225,6 +227,7 @@
 
             <ImageView
                 android:id="@+id/task_repetition_image"
+                android:importantForAccessibility="no"
                 android:layout_width="@dimen/smaller_icon_size"
                 android:layout_height="@dimen/smaller_icon_size"
                 android:layout_below="@+id/task_caldav_calendar_divider"
@@ -322,6 +325,7 @@
 
             <ImageView
                 android:id="@+id/calendar_image"
+                android:importantForAccessibility="no"
                 android:layout_width="@dimen/smaller_icon_size"
                 android:layout_height="@dimen/smaller_icon_size"
                 android:layout_below="@+id/task_repetition_divider"
@@ -379,6 +383,7 @@
 
             <ImageView
                 android:id="@+id/task_color_image"
+                android:importantForAccessibility="no"
                 android:layout_width="@dimen/smaller_icon_size"
                 android:layout_height="@dimen/smaller_icon_size"
                 android:layout_below="@+id/calendar_divider"
@@ -412,6 +417,7 @@
 
                 <ImageView
                     android:id="@+id/task_color"
+                android:contentDescription="@string/cp_colour_tap"
                     android:layout_width="@dimen/color_sample_size"
                     android:layout_height="@dimen/color_sample_size"
                     android:layout_alignParentEnd="true"

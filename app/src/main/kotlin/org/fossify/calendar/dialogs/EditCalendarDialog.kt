@@ -14,7 +14,6 @@ import org.fossify.commons.extensions.getProperBackgroundColor
 import org.fossify.commons.extensions.getProperPrimaryColor
 import org.fossify.commons.extensions.setFillWithStroke
 import org.fossify.commons.extensions.setupDialogStuff
-import org.fossify.commons.extensions.showKeyboard
 import org.fossify.commons.extensions.toast
 import org.fossify.commons.extensions.value
 import org.fossify.commons.extensions.viewBinding
@@ -68,7 +67,7 @@ class EditCalendarDialog(
         val existing = !isNewEvent && calendar?.id != null
         val removeLabel = if (existing) when (org.plentysoftware.calendar.CalendarDelete.what(org.plentysoftware.calendar.CalendarStatus.Facts(activity), calendar!!)) {
             org.plentysoftware.calendar.CalendarDelete.What.DELETE -> R.string.cd_delete_short
-            org.plentysoftware.calendar.CalendarDelete.What.REMOVE_LINK -> R.string.cd_remove_short
+            org.plentysoftware.calendar.CalendarDelete.What.REMOVE_LINK, org.plentysoftware.calendar.CalendarDelete.What.REMOVE_SERVER_LINK -> R.string.cd_remove_short
             org.plentysoftware.calendar.CalendarDelete.What.HIDE -> R.string.cd_hide_short
         } else 0
         activity.getAlertDialogBuilder()
@@ -81,8 +80,8 @@ class EditCalendarDialog(
                     dialog = this,
                     titleId = if (isNewEvent) R.string.add_new_type else R.string.edit_type
                 ) { alertDialog ->
-                    // the keyboard only for a new calendar (on an existing one it would cover sharing and Delete)
-                    if (isNewEvent) alertDialog.showKeyboard(binding.typeTitle)
+                    // no keyboard until you tap the name: it covered where it's kept and sharing, and Back then only
+                    // closed the keyboard, leaving the dialog open (the screen checks got stuck in it too)
                     alertDialog.getButton(AlertDialog.BUTTON_NEUTRAL)?.setOnClickListener {
                         alertDialog.dismiss()
                         org.plentysoftware.calendar.CalendarDelete.ask(activity, calendar!!) { callback(calendar!!) }

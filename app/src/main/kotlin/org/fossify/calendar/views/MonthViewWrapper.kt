@@ -18,7 +18,6 @@ import org.fossify.calendar.helpers.TYPE_EVENT
 import org.fossify.calendar.helpers.TYPE_TASK
 import org.fossify.calendar.models.DayMonthly
 import org.fossify.commons.compose.extensions.getActivity
-import org.fossify.commons.dialogs.RadioGroupDialog
 import org.fossify.commons.extensions.onGlobalLayout
 import org.fossify.commons.models.RadioItem
 
@@ -169,7 +168,7 @@ class MonthViewWrapper(
                         RadioItem(TYPE_TASK, context.getString(R.string.task))
                     )
 
-                    RadioGroupDialog(context.getActivity(), items) {
+                    org.plentysoftware.calendar.PlentyRadio(context.getActivity(), items) {
                         if (it == TYPE_EVENT) {
                             context.launchNewEventIntent(day.code)
                         } else {

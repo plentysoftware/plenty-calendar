@@ -15,6 +15,7 @@ import org.plentysoftware.share.ShareSheet
 import org.plentysoftware.share.Sharing
 import org.plentysoftware.theme.PlentyTheme
 import org.plentysoftware.ui.PlentyDialogs
+import org.plentysoftware.ui.choose
 import org.plentysoftware.ui.PlentyUi
 import org.plentysoftware.ui.showPlenty
 import kotlinx.serialization.json.JsonObject
@@ -182,31 +183,55 @@ class CalendarSharing(private val activity: Activity, private val calendar: Cale
                 if (have["token"]?.jsonPrimitive?.contentOrNull == null) null else have
             }
             activity.runOnUiThread {
-                answer.onFailure { activity.toast(it.message ?: activity.getString(R.string.cs_link_problem)) }
+                answer.onFailure { activity.toast(ServerWords.of(activity, it)) }
                 answer.onSuccess { showLink(id, it) }
             }
         }
     }
 
-    private fun call(id: Long, method: String, renew: Boolean = false, then: (JsonObject?) -> Unit) {
+    private fun call(id: Long, method: String, renew: Boolean = false, days: Int? = null, then: (JsonObject?) -> Unit) {
         ensureBackgroundThread {
             val r = runCatching {
                 val client = Connect.client(activity)
                 val record = HouseholdCalendars.ownRecord(client, id)!!
-                client.call(method, "/api/v1/feeds/calendars/$record", if (method == "POST") buildJsonObject { if (renew) put("renew", true) } else null) as? JsonObject
+                client.call(method, "/api/v1/feeds/calendars/$record", if (method == "POST") buildJsonObject {
+                    if (renew) put("renew", true)
+                    // how long it works (server 0.20.0): 0 is "never ends"
+                    if (days != null) put("expiresDays", days)
+                } else null) as? JsonObject
             }
             activity.runOnUiThread {
-                r.onFailure { activity.toast(it.message ?: activity.getString(R.string.cs_link_problem)) }
+                r.onFailure { activity.toast(ServerWords.of(activity, it)) }
                 r.onSuccess { then(it) }
             }
         }
+    }
+
+    /**
+     * How long a new link works, when the server can end links (server 0.20.0): never, or after a day, a week, a
+     * month, three months or a year. Older servers' links never end, so nothing is asked.
+     */
+    private fun howLong(then: (Int?) -> Unit) {
+        if (!HouseholdCalendars.has(activity, HouseholdCalendars.FEED_EXPIRY)) return then(null)
+        val options = listOf(
+            0 to R.string.cs_link_never, 1 to R.string.cs_link_1_day, 7 to R.string.cs_link_7_days,
+            30 to R.string.cs_link_30_days, 90 to R.string.cs_link_90_days, 365 to R.string.cs_link_1_year,
+        )
+        PlentyDialogs.choose(activity, activity.getString(R.string.cs_link_how_long), activity.getString(R.string.cs_link_how_long_info),
+            options.map { (d, words) -> org.plentysoftware.ui.PlentyChoice(activity.getString(words)) { then(d) } }, picked = 0)
+    }
+
+    private fun until(link: JsonObject): String? {
+        val ms = link["expires"]?.jsonPrimitive?.contentOrNull?.toLongOrNull() ?: return null
+        val date = java.text.DateFormat.getDateInstance(java.text.DateFormat.LONG).format(java.util.Date(ms))
+        return activity.getString(R.string.cs_link_until, date)
     }
 
     private fun showLink(id: Long, link: JsonObject?) {
         val url = link?.get("url")?.jsonPrimitive?.contentOrNull
         if (url == null) {
             PlentyDialogs.show(activity, activity.getString(R.string.cs_link_title), activity.getString(R.string.cs_link_explain),
-                activity.getString(R.string.cs_link_make), { call(id, "POST") { showLink(id, it) } }, activity.getString(android.R.string.cancel))
+                activity.getString(R.string.cs_link_make), { howLong { days -> call(id, "POST", days = days) { showLink(id, it) } } }, activity.getString(android.R.string.cancel))
             return
         }
         val outside = link["outside"]?.jsonPrimitive?.contentOrNull == "true"
@@ -221,6 +246,7 @@ class CalendarSharing(private val activity: Activity, private val calendar: Cale
             setPadding(0, dp(12), 0, dp(12))
         })
         if (!outside) box.addView(TextView(activity).apply { text = activity.getString(R.string.cs_link_home_only); setTextColor(muted); textSize = 13f })
+        until(link)?.let { words -> box.addView(TextView(activity).apply { text = words; setTextColor(muted); textSize = 13f; setPadding(0, dp(4), 0, 0) }) }
         val options = listOf(
             activity.getString(R.string.cs_link_copy) to {
                 (activity.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("calendar", url))
@@ -231,7 +257,7 @@ class CalendarSharing(private val activity: Activity, private val calendar: Cale
             },
             activity.getString(R.string.cs_link_new) to {
                 PlentyDialogs.show(activity, activity.getString(R.string.cs_link_new), activity.getString(R.string.cs_link_new_info), activity.getString(R.string.cs_link_new),
-                    { call(id, "POST", renew = true) { showLink(id, it) } }, activity.getString(android.R.string.cancel))
+                    { howLong { days -> call(id, "POST", renew = true, days = days) { showLink(id, it) } } }, activity.getString(android.R.string.cancel))
                 Unit
             },
             activity.getString(R.string.cs_link_off) to {

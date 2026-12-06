@@ -73,7 +73,7 @@ object CalendarSync {
                         }
                     }) { local -> local.toLongOrNull()?.let { HouseholdCalendars.shareOf(app, it) } ?: "private" }
                     try {
-                        HouseholdCalendars.learnAdmin(app, client.hello())
+                        HouseholdCalendars.learnHello(app, client.hello())
                     } catch (_: Exception) {
                     }
                     // what was changed here in Home Assistant calendars it can change, back to Home Assistant,
@@ -100,6 +100,8 @@ object CalendarSync {
                 running.set(false)
             }
             Connect.setLastProblem(app, problem)
+            // what came from the server, in Android's store for other apps too (when that's on)
+            AndroidCalendars.soon(app)
             done?.invoke(problem)
             if (again.getAndSet(false)) maybeSync(app, force = true)
         }

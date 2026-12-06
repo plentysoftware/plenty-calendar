@@ -228,7 +228,7 @@
     <string name="cs_pick_calendar">Which calendar?</string>
     <string name="cs_calendar_row">Calendar: %1$s, %2$s. Tap to change</string>
     <string name="cs_calendars">Calendars</string>
-    <string name="cs_calendars_desc">Tick a calendar to show it. Hold one to edit, share or delete it.</string>
+    <string name="cs_calendars_desc">Tick a calendar to show it. Tap ⋮ beside it to edit it, send a copy or delete it.</string>
     <string name="cs_show_all">Show all</string>
     <string name="cs_hide_all">Hide all</string>
     <string name="cs_where_kept_label">Where it\'s kept and who sees it</string>
@@ -263,14 +263,14 @@
     <string name="ci_include">Bring this file in after all</string>
     <string name="ci_some_failed">Brought in, but %1$d files had events that couldn\'t be read.</string>
     <string name="cl_none_here">None on this phone.</string>
-    <string name="cl_server_change">This link is the household\'s: who sees it, how often it\'s checked and its name are changed on the server\'s web page, or in the Plenty Connect app.</string>
+    <string name="cl_server_change">This link is on your Plenty Connect server. Only whoever added it (or an admin, for the household\'s) can change it.</string>
     <string name="cl_from_server">From the server (the household\'s)</string>
     <string name="cl_this_phone">Just this phone</string>
-    <string name="cl_for_household">Add for the household</string>
-    <string name="cl_for_household_info">The server checks it, and it shows on everyone\'s phone (you can pick who on the server\'s web page). Recommended.</string>
+    <string name="cl_for_household">Share with family</string>
+    <string name="cl_for_household_info">Your Plenty Connect server checks it, and everyone in your household sees it (view only). Recommended.</string>
     <string name="cl_for_phone">Just this phone</string>
     <string name="cl_for_phone_info">Only this phone checks it, and only you see it.</string>
-    <string name="cl_added_server">Added for the household. It shows here in a minute or so.</string>
+    <string name="cl_added_server">Shared with your family. It shows here in a minute or so.</string>
     <!-- 0.11: the bottom bar, its menus, the Calendars page and deleting calendars -->
     <string name="cb_add">Add</string>
     <string name="cb_today">Today</string>
@@ -288,14 +288,14 @@
         <item quantity="one">%d calendar</item>
         <item quantity="other">%d calendars</item>
     </plurals>
-    <string name="cs_calendars_page_desc">Every calendar you have, where it\'s kept and who sees it. Tap one to rename it, change its colour, share it or delete it.</string>
+    <string name="cs_calendars_page_desc">Every calendar you have, where it\'s kept and who sees it. Tap one to rename it, change its colour, share it, send a copy or delete it.</string>
     <string name="cs_phone_accounts">Phone accounts</string>
     <string name="cs_phone_accounts_desc">Calendars from DAVx⁵, Google and other accounts on this phone. They sync through their own apps; Plenty Calendar shows them and changes them, and never sends them anywhere else.</string>
     <string name="cs_none_shared">Nothing shared yet. Tap one of your calendars to share it with your household or with chosen people.</string>
     <string name="cs_how_sharing">How sharing works</string>
     <string name="cs_how_sharing_text">Share one of your calendars from its own page: with everyone on your Plenty Connect server, or with chosen people, each able to edit (add, change and delete events) or only view.\n\nCalendars shared with you show here as their own calendars, named after whose they are. If you can edit one, your changes go to everyone it\'s shared with.\n\nA calendar can also get a view-only link that anyone can add to their own calendar app.</string>
     <string name="cs_local_note">Local calendars stay on this phone: they aren\'t sent to your server or backed up there. Tap one to keep it on your account instead.</string>
-    <string name="cs_local_note_not_joined">This phone isn\'t joined to a Plenty Connect server, so your calendars are kept on this phone only. Join one under Accounts and sync to back them up and share them.</string>
+    <string name="cs_local_note_not_joined">This phone isn\'t joined to a Plenty Connect server, so your calendars are kept on this phone only. Join one under Settings › Plenty Connect to back them up and share them.</string>
     <string name="cp_edit">Edit</string>
     <string name="cp_edit_info">Name, colour and sharing</string>
     <string name="cp_manage">Manage</string>
@@ -309,12 +309,76 @@
     <string name="cd_delete_title">Delete %1$s?</string>
     <string name="cd_delete_sure">The calendar and every event in it go to the recycle bin for %1$d days, so you can bring them back. If it\'s on your server, it goes from every phone it syncs to.</string>
     <string name="cd_hide_title">Hide %1$s?</string>
-    <string name="cd_why_account">This calendar belongs to a phone account (DAVx⁵, Google…), so it\'s deleted in that account. You can hide it here, or stop showing it under Accounts and sync.</string>
+    <string name="cd_why_account">This calendar belongs to a phone account (DAVx⁵, Google…), so it\'s deleted in that account. You can hide it here, or stop showing it under Settings › Phone accounts.</string>
     <string name="cd_why_ha">This calendar comes from Home Assistant, so it\'s deleted there. You can hide it here.</string>
-    <string name="cd_why_server_link">This linked calendar was added for the household on your Plenty Connect server, so it\'s removed on the server\'s web page. You can hide it here.</string>
+    <string name="cd_why_server_link">Someone else added this linked calendar on your Plenty Connect server, so only they (or an admin) can remove it. You can hide it here.</string>
     <string name="cd_why_other_phone">This is your calendar from another of your phones, so delete it on that phone. You can hide it here.</string>
     <string name="cd_why_theirs">Someone else shared this calendar with you, so only they can delete it. You can hide it here.</string>
     <string name="cd_why_first">This is this phone\'s first calendar: new events go here when no other calendar is picked, so it can\'t be deleted. You can rename it, or hide it.</string>
     <string name="cd_restored_name">%1$s (restored)</string>
     <string name="co_backups">Automatic backups</string>
+
+    <!-- 0.20.0 -->
+    <string name="co_backups_desc">A copy of your calendars saved on this phone every day, to bring back if something goes wrong.</string>
+    <string name="cs_credit_icsx5">ICSx⁵, the idea behind calendar links</string>
+    <string name="cs_credit_davx5">DAVx⁵, for calendars from your own server</string>
+    <string name="cp_why_calendar">To show calendars from your phone\'s accounts (Google, DAVx⁵) and change them here, and, if you turn on Show in other apps, to let Plenty Clock and other apps see your calendars.</string>
+    <string name="cp_why_contacts">To add your contacts\' birthdays and anniversaries, and to pick people to invite to an event. Your contacts are never sent anywhere.</string>
+    <string name="cp_why_notifications">To remind you about events and tasks.</string>
+    <string name="cp_options_for">Options for %1$s</string>
+    <string name="ce_show_on_map">Show on a map</string>
+    <string name="ce_reminder_type">Reminder kind: a notification or an email. Tap to change it.</string>
+    <string name="cp_colour_tap">Colour. Tap to change it.</string>
+
+    <!-- what you can do with one calendar -->
+    <string name="ca_link_page">Link settings</string>
+    <string name="ca_link_page_info">When it was fetched, how often, share with family</string>
+    <string name="ca_server_link_page_info">How often it\'s fetched and who sees it</string>
+    <string name="ca_hide_info">It isn\'t yours to delete</string>
+    <string name="ca_delete_title">Delete a calendar</string>
+    <string name="ca_delete_intro">Pick the calendar. Your own go to the recycle bin with their events; others can be hidden.</string>
+    <string name="ca_send_copy">Send a copy</string>
+    <string name="ca_send_copy_info">Every event in it, once, to someone else (a QR code, Wi-Fi or another app)</string>
+
+    <!-- calendar links on the server (Plenty Connect 0.20.0) -->
+    <string name="cl_share_family">Share with family</string>
+    <string name="cl_share_family_info">Your Plenty Connect server fetches it from now on, and everyone in your household sees it</string>
+    <string name="cl_share_family_sure">Move %1$s to your Plenty Connect server? The server fetches it from now on and everyone in your household sees it (view only). It stops being fetched by this phone.</string>
+    <string name="cl_remove_server_confirm">Remove %1$s from your Plenty Connect server? It goes from everyone\'s phone, with all its events. You can add the link again any time.</string>
+    <string name="cl_remove_server_info">From your server, for everyone</string>
+    <string name="cl_changed_server">Changed on your server</string>
+    <string name="cl_server_page_desc">This linked calendar is on your Plenty Connect server, which fetches it for everyone who sees it.</string>
+    <string name="cl_who_sees">Who sees it</string>
+    <string name="cl_who_sees_info">Everyone in your household, or only you. Either way it\'s view only: its events come from the link.</string>
+    <string name="cl_everyone">Everyone in the household</string>
+    <string name="cl_just_me">Only me</string>
+    <string name="cl_added_server_problem">Added, but the first fetch didn\'t work: %1$s</string>
+
+    <!-- view-only links: how long they work (Plenty Connect 0.20.0) -->
+    <string name="cs_link_how_long">How long should it work?</string>
+    <string name="cs_link_how_long_info">After that, the link stops working. You can always make a new one.</string>
+    <string name="cs_link_never">Until I turn it off</string>
+    <string name="cs_link_1_day">1 day</string>
+    <string name="cs_link_7_days">1 week</string>
+    <string name="cs_link_30_days">1 month</string>
+    <string name="cs_link_90_days">3 months</string>
+    <string name="cs_link_1_year">1 year</string>
+    <string name="cs_link_until">Works until %1$s.</string>
+
+    <!-- when the server says no -->
+    <string name="sw_share_links_off">An admin has turned off sharing calendar links for you. Ask them on your Plenty Connect server.</string>
+    <string name="sw_link_address">Only an admin can add a link to an address on your home network. Ask an admin, or add it on this phone only.</string>
+    <string name="sw_link_url">That isn\'t a calendar link. Use an https:// or webcal:// link to an .ics calendar.</string>
+    <string name="sw_link">Your server couldn\'t fetch that calendar. Check the link works, or ask an admin.</string>
+    <string name="sw_not_owner">Only whoever added it can change or remove it (or an admin, for the household\'s).</string>
+    <string name="sw_update_app">Your Plenty Connect server needs a newer Plenty Calendar. Update the app.</string>
+    <string name="sw_slow">That\'s a lot at once. Wait a minute and try again.</string>
+    <string name="sw_update_server">Your Plenty Connect server needs an update for this (0.20.0 or newer).</string>
+
+    <!-- Show in other apps: Android's calendar store -->
+    <string name="ac_section">Other apps</string>
+    <string name="ac_toggle">Show in other apps</string>
+    <string name="ac_toggle_info">Puts a read-only copy of every calendar here into your phone\'s calendar store, so Plenty Clock (next event, skipping public holidays), widgets and other calendar apps can see them. Any app you\'ve allowed to read your calendar can then read them. Changes are still made here. Turn it off to take the copies out again.</string>
+    <string name="ac_turned_on">Your calendars are in your phone\'s calendar store now</string>
+    <string name="ac_needs_permission">Plenty Calendar needs the calendar permission for this</string>
 </resources>

@@ -73,7 +73,6 @@ import org.fossify.calendar.models.Reminder
 import org.fossify.commons.dialogs.ColorPickerDialog
 import org.fossify.commons.dialogs.ConfirmationAdvancedDialog
 import org.fossify.commons.dialogs.PermissionRequiredDialog
-import org.fossify.commons.dialogs.RadioGroupDialog
 import org.fossify.commons.extensions.addBitIf
 import org.fossify.commons.extensions.applyColorFilter
 import org.fossify.commons.extensions.beGoneIf
@@ -991,6 +990,7 @@ class TaskActivity : SimpleActivity() {
     private fun updateColors() {
         binding.apply {
             updateTextColors(taskNestedScrollview)
+            org.plentysoftware.calendar.CalendarLook.readableHints(taskNestedScrollview, getProperBackgroundColor())
             val textColor = getProperTextColor()
             arrayOf(
                 taskTimeImage, taskReminderImage, calendarImage, taskRepetitionImage, taskColorImage
@@ -1067,14 +1067,14 @@ class TaskActivity : SimpleActivity() {
 
             mRepeatInterval.isXMonthlyRepetition() -> {
                 val items = getAvailableMonthlyRepetitionRules()
-                RadioGroupDialog(this, items, mRepeatRule) {
+                org.plentysoftware.calendar.PlentyRadio(this, items, mRepeatRule) {
                     setRepeatRule(it as Int)
                 }
             }
 
             mRepeatInterval.isXYearlyRepetition() -> {
                 val items = getAvailableYearlyRepetitionRules()
-                RadioGroupDialog(this, items, mRepeatRule) {
+                org.plentysoftware.calendar.PlentyRadio(this, items, mRepeatRule) {
                     setRepeatRule(it as Int)
                 }
             }

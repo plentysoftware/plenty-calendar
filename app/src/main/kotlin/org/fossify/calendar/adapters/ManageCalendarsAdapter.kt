@@ -15,7 +15,6 @@ import org.fossify.calendar.interfaces.DeleteCalendarsListener
 import org.fossify.calendar.models.CalendarEntity
 import org.fossify.commons.adapters.MyRecyclerViewAdapter
 import org.fossify.commons.dialogs.ConfirmationDialog
-import org.fossify.commons.dialogs.RadioGroupDialog
 import org.fossify.commons.extensions.getPopupMenuTheme
 import org.fossify.commons.extensions.getProperBackgroundColor
 import org.fossify.commons.extensions.getProperTextColor
@@ -170,7 +169,7 @@ class ManageCalendarsAdapter(
                             )
                         )
                     }
-                    RadioGroupDialog(activity, items) {
+                    org.plentysoftware.calendar.PlentyRadio(activity, items) {
                         deleteCalendars(it == DELETE_EVENTS)
                     }
                 } else {

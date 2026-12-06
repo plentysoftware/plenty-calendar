@@ -15,6 +15,17 @@ class App : FossifyApp() {
         org.plentysoftware.connect.ConnectSync.register(this) { c, force, done -> org.plentysoftware.calendar.CalendarSync.maybeSync(c, force, done) }
         org.plentysoftware.connect.Connect.onLeft = { c -> org.plentysoftware.calendar.HouseholdCalendars.forget(c, org.plentysoftware.connect.Connect.client(c)) }
         org.plentysoftware.welcome.PlentyWelcome.connectKinds = listOf(org.plentysoftware.calendar.CalendarSync.EVENTS to getString(R.string.cs_sync_events))
+        // Settings › Make it yours: the widgets; Settings › Permissions: what each one is for, in Calendar's words
+        org.plentysoftware.settings.SharedPages.makeItYoursExtras = { c -> org.plentysoftware.calendar.CalendarOptions.widgetSections(c) }
+        org.plentysoftware.settings.PlentyPermissions.why = mapOf(
+            org.plentysoftware.settings.PlentyPermissions.CALENDAR to getString(R.string.cp_why_calendar),
+            org.plentysoftware.settings.PlentyPermissions.CONTACTS to getString(R.string.cp_why_contacts),
+            org.plentysoftware.settings.PlentyPermissions.NOTIFICATIONS to getString(R.string.cp_why_notifications),
+        )
+        // Settings › Plenty Connect › Other ways to sync: your calendars with your other phone, or through a folder
+        org.plentysoftware.sync.PlentySync.register(this, org.plentysoftware.calendar.CalendarPhoneSync)
+        // Show in other apps: catch up on anything that changed while the app was closed
+        org.plentysoftware.calendar.AndroidCalendars.soon(this, 15_000)
         if (!hasDummyAlarm()) {
             AppStartupWorker.start(this)
         }

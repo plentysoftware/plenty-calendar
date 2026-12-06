@@ -105,6 +105,11 @@ class CalDAVHelper(val context: Context) {
 
         val selection = if (ids.trim().isNotEmpty()) "${Calendars._ID} IN ($ids)" else null
         context.queryCursor(uri, projection, selection, showErrors = showToasts) { cursor ->
+            // Plenty Calendar's own copies for other apps ("Show in other apps") are never a phone account's calendar
+            if (org.plentysoftware.calendar.AndroidCalendars.isOurs(
+                    context, cursor.getStringValue(Calendars.ACCOUNT_NAME), cursor.getStringValue(Calendars.ACCOUNT_TYPE),
+                )
+            ) return@queryCursor
             calendars.add(
                 CalDAVCalendar(
                     id = cursor.getIntValue(Calendars._ID),

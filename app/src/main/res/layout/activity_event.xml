@@ -66,8 +66,9 @@
 
             <ImageView
                 android:id="@+id/event_show_on_map"
-                android:layout_width="@dimen/smaller_icon_size"
-                android:layout_height="@dimen/smaller_icon_size"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:contentDescription="@string/ce_show_on_map"
                 android:layout_alignTop="@+id/event_location"
                 android:layout_alignBottom="@+id/event_location"
                 android:layout_alignParentEnd="true"
@@ -105,6 +106,7 @@
 
             <ImageView
                 android:id="@+id/event_time_image"
+                android:importantForAccessibility="no"
                 android:layout_width="@dimen/smaller_icon_size"
                 android:layout_height="@dimen/smaller_icon_size"
                 android:layout_below="@+id/event_description_divider"
@@ -200,6 +202,7 @@
 
             <ImageView
                 android:id="@+id/event_time_zone_image"
+                android:importantForAccessibility="no"
                 android:layout_width="@dimen/smaller_icon_size"
                 android:layout_height="@dimen/smaller_icon_size"
                 android:layout_below="@+id/event_time_zone_divider"
@@ -237,6 +240,7 @@
 
             <ImageView
                 android:id="@+id/event_reminder_image"
+                android:importantForAccessibility="no"
                 android:layout_width="@dimen/smaller_icon_size"
                 android:layout_height="@dimen/smaller_icon_size"
                 android:layout_below="@+id/event_date_time_divider"
@@ -265,6 +269,7 @@
 
             <ImageView
                 android:id="@+id/event_reminder_1_type"
+                android:contentDescription="@string/ce_reminder_type"
                 android:layout_width="@dimen/smaller_icon_size"
                 android:layout_height="@dimen/smaller_icon_size"
                 android:layout_alignTop="@+id/event_reminder_1"
@@ -297,6 +302,7 @@
 
             <ImageView
                 android:id="@+id/event_reminder_2_type"
+                android:contentDescription="@string/ce_reminder_type"
                 android:layout_width="@dimen/smaller_icon_size"
                 android:layout_height="@dimen/smaller_icon_size"
                 android:layout_alignTop="@+id/event_reminder_2"
@@ -329,6 +335,7 @@
 
             <ImageView
                 android:id="@+id/event_reminder_3_type"
+                android:contentDescription="@string/ce_reminder_type"
                 android:layout_width="@dimen/smaller_icon_size"
                 android:layout_height="@dimen/smaller_icon_size"
                 android:layout_alignTop="@+id/event_reminder_3"
@@ -352,6 +359,7 @@
 
             <ImageView
                 android:id="@+id/event_repetition_image"
+                android:importantForAccessibility="no"
                 android:layout_width="@dimen/smaller_icon_size"
                 android:layout_height="@dimen/smaller_icon_size"
                 android:layout_below="@+id/event_date_time_divider"
@@ -449,6 +457,7 @@
 
             <ImageView
                 android:id="@+id/event_attendees_image"
+                android:importantForAccessibility="no"
                 android:layout_width="@dimen/smaller_icon_size"
                 android:layout_height="@dimen/smaller_icon_size"
                 android:layout_below="@+id/event_repetition_divider"
@@ -478,6 +487,7 @@
 
             <ImageView
                 android:id="@+id/event_status_image"
+                android:importantForAccessibility="no"
                 android:layout_width="@dimen/smaller_icon_size"
                 android:layout_height="@dimen/smaller_icon_size"
                 android:layout_alignTop="@+id/event_status"
@@ -512,6 +522,7 @@
 
             <ImageView
                 android:id="@+id/event_access_level_image"
+                android:importantForAccessibility="no"
                 android:layout_width="@dimen/smaller_icon_size"
                 android:layout_height="@dimen/smaller_icon_size"
                 android:layout_alignTop="@+id/event_access_level"
@@ -546,6 +557,7 @@
 
             <ImageView
                 android:id="@+id/event_availability_image"
+                android:importantForAccessibility="no"
                 android:layout_width="@dimen/smaller_icon_size"
                 android:layout_height="@dimen/smaller_icon_size"
                 android:layout_alignTop="@+id/event_availability"
@@ -580,6 +592,7 @@
 
             <ImageView
                 android:id="@+id/event_calendar_image"
+                android:importantForAccessibility="no"
                 android:layout_width="@dimen/smaller_icon_size"
                 android:layout_height="@dimen/smaller_icon_size"
                 android:layout_below="@+id/event_availability_divider"
@@ -652,6 +665,7 @@
 
             <ImageView
                 android:id="@+id/event_color_image"
+                android:importantForAccessibility="no"
                 android:layout_width="@dimen/smaller_icon_size"
                 android:layout_height="@dimen/smaller_icon_size"
                 android:layout_below="@+id/calendar_divider"
@@ -685,6 +699,7 @@
 
                 <ImageView
                     android:id="@+id/event_color"
+                android:contentDescription="@string/cp_colour_tap"
                     android:layout_width="@dimen/color_sample_size"
                     android:layout_height="@dimen/color_sample_size"
                     android:layout_alignParentEnd="true"

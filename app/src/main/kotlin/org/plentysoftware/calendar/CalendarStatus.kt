@@ -31,6 +31,8 @@ object CalendarStatus {
         val links = CalendarLinks.all(context).map { it.calendarId }.toSet()
         val names = Connect.client(context).people.toMap()
         val shares: Map<Long, String> = HouseholdCalendars.allShares(context)
+        /** Calendar links on the server that you can change or remove (yours, or the household's for an admin). */
+        val ownServerLinks: Set<Long> = house.filterValues { HouseholdCalendars.ownsServerLink(context, it) }.keys
     }
 
     fun group(f: Facts, c: CalendarEntity): Group {

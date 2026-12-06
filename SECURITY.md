@@ -31,7 +31,28 @@ can check it against the code.
 - Your Plenty Connect server can read the household's data (that's how its web page shows it). It's encrypted on
   the server's disk, so a copied disk or backup can't be read without its key. See plenty-connect's SECURITY.md.
 
-Calendar links (like ICSx⁵) are fetched over https only (or http to your own network), redirects to http are refused, and each calendar is limited to 5 MB.
+Calendar links (like ICSx⁵) are fetched over https only (or http to your own network: a name in an http link is
+looked up first, and every address it has must be on your own network), every redirect is checked the same way, and
+each calendar is limited to 5 MB.
+
+## Who the app talks to
+
+Only your own Plenty Connect server (if you join one), the calendar links you add yourself, and your other phone on
+the same Wi-Fi (if you pair one). Nothing else, and never on its own.
+
+## Your other phone and sync folders
+
+**Sync with your other phone** pairs two phones with a QR code and a six-digit code both people check; every round is
+encrypted with fresh keys (P-256, HKDF, AES-256-GCM), only to a phone on your own network, and only after both phones
+prove they hold the pairing. **Sync through a folder** writes one file per phone, encrypted with your backup password
+(PBKDF2, AES-256-GCM) unless you choose otherwise past a warning. Calendar links, other people's calendars, account
+calendars and Home Assistant's are never sent this way.
+
+## Show in other apps
+
+Off unless you turn it on. When it's on, a read-only copy of your calendars is kept in Android's calendar store
+(account "Plenty Calendar", on this phone only: Android never syncs it anywhere), so any app you've given the
+calendar permission can read them. Other apps can't change them. Turning it off removes every copy.
 
 ## Reporting a problem
 

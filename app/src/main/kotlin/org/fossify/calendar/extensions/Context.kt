@@ -142,6 +142,8 @@ val Context.eventsHelper: EventsHelper get() = EventsHelper(this)
 val Context.calDAVHelper: CalDAVHelper get() = CalDAVHelper(this)
 
 fun Context.updateWidgets() {
+    // whatever changed the widgets changed Android's copies for other apps too ("Show in other apps", when it's on)
+    org.plentysoftware.calendar.AndroidCalendars.soon(this)
     val widgetIDs = AppWidgetManager.getInstance(applicationContext)
         ?.getAppWidgetIds(ComponentName(applicationContext, MyWidgetMonthlyProvider::class.java))
         ?: return

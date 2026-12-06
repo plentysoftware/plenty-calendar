@@ -83,7 +83,6 @@ import org.fossify.calendar.models.ListEvent
 import org.fossify.calendar.models.ListItem
 import org.fossify.calendar.models.ListSectionDay
 import org.fossify.commons.dialogs.ConfirmationDialog
-import org.fossify.commons.dialogs.RadioGroupDialog
 import org.fossify.commons.extensions.adjustAlpha
 import org.fossify.commons.extensions.setStatusBarAppearance
 import org.fossify.commons.extensions.appLaunched
@@ -692,7 +691,9 @@ class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
                     ensureBackgroundThread {
                         // intents like content://com.android.calendar/events/1756
                         val eventId = uri.lastPathSegment.orEmpty()
+                        // a phone account's event, or one of Plenty Calendar's own copies in Android's store (Show in other apps)
                         val id = eventsDB.getEventIdWithLastImportId("%-$eventId")
+                            ?: eventId.toLongOrNull()?.let { org.plentysoftware.calendar.AndroidCalendars.localIdOf(this, it) }
                         if (id != null) {
                             hideKeyboard()
                             Intent(this, EventActivity::class.java).apply {
@@ -738,7 +739,7 @@ class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
             RadioItem(EVENTS_LIST_VIEW, getString(R.string.simple_event_list))
         )
 
-        RadioGroupDialog(activity = this, items = items, checkedItemId = config.storedView) {
+        org.plentysoftware.calendar.PlentyRadio(activity = this, items = items, checkedItemId = config.storedView) {
             resetActionBarTitle()
             closeSearch()
             updateView(it as Int)

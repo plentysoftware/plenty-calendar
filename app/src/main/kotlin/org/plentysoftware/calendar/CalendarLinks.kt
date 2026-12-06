@@ -101,6 +101,39 @@ object CalendarLinks {
 
     fun setEvery(context: Context, link: Link, every: Int) = update(context, link.copy(every = every))
 
+    /** How often, as the server says it ("hourly", "daily", "weekly"), for hours between refreshes. */
+    fun refreshWord(every: Int) = when {
+        every <= 1 -> "hourly"
+        every >= 168 -> "weekly"
+        else -> "daily"
+    }
+
+    /**
+     * "Share with family" (server 0.20.0): the server fetches the link from now on, and everyone in the household sees
+     * it (view only). The link on this phone goes once the server has it; the server's copy comes on the next sync.
+     * Returns a problem to show, or null. Call from a background thread.
+     */
+    fun moveToServer(activity: SimpleActivity, link: Link): String? {
+        val client = org.plentysoftware.connect.Connect.client(activity)
+        return try {
+            client.call("POST", "/api/v1/links", kotlinx.serialization.json.buildJsonObject {
+                put("name", kotlinx.serialization.json.JsonPrimitive(link.name))
+                put("url", kotlinx.serialization.json.JsonPrimitive(link.url))
+                put("color", kotlinx.serialization.json.JsonPrimitive(String.format("#%06X", link.color and 0xFFFFFF)))
+                put("refresh", kotlinx.serialization.json.JsonPrimitive(refreshWord(link.every)))
+                put("share", kotlinx.serialization.json.JsonPrimitive("household:view"))
+                if (HouseholdCalendars.isAdmin(activity)) put("owner", kotlinx.serialization.json.JsonPrimitive("household"))
+            })
+            val gone = java.util.concurrent.CountDownLatch(1)
+            remove(activity, link) { gone.countDown() }
+            gone.await(30, java.util.concurrent.TimeUnit.SECONDS)
+            org.plentysoftware.connect.ConnectSync.soon(activity, 2)
+            null
+        } catch (e: Exception) {
+            ServerWords.of(activity, e)
+        }
+    }
+
     /** Refreshes the links that are due (or all, with [force]), in the background. */
     fun refreshDue(activity: SimpleActivity, force: Boolean = false, done: (() -> Unit)? = null) {
         ensureBackgroundThread {
@@ -129,6 +162,7 @@ object CalendarLinks {
             val result = IcsImporter(activity).importEvents(file.absolutePath, calendarId, 0, overrideFileCalendars = true)
             val count = activity.eventsDB.getEventAndTasksIdsByCalendar(calendarId).size
             update(activity, link.copy(calendarId = calendarId, fetched = System.currentTimeMillis(), problem = null, events = count))
+            AndroidCalendars.soon(activity)
             if (result == IcsImporter.ImportResult.IMPORT_FAIL) activity.getString(org.fossify.calendar.R.string.cl_not_a_calendar) else null
         } catch (e: Exception) {
             val message = e.message ?: activity.getString(org.fossify.calendar.R.string.cl_cant_fetch)
@@ -143,8 +177,9 @@ object CalendarLinks {
     private fun download(url: String, file: File) {
         var address = url
         repeat(5) {
-            // https only, or http to an address on your own network; a redirect can't drop to plain http.
-            if (!org.plentysoftware.PlentyNet.safeToUse(address)) {
+            // https only, or http to an address on your own network (a name is looked up: every address it has must
+            // be at home); a redirect is checked the same way, so it can't drop to plain http on the internet
+            if (!org.plentysoftware.PlentyNet.safeToConnect(address)) {
                 throw IllegalStateException("Calendar links have to start with https:// (or be on your own network), so nobody along the way can read or change them")
             }
             val connection = URL(address).openConnection() as HttpURLConnection
