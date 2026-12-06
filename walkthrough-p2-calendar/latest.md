@@ -1,43 +1,15 @@
-# walkthrough-p2-calendar: cancelled
+# walkthrough-p2-calendar: success
 
-- commit: 9ed5438b5dff4eb91e31c34c39b731f5c38b2b9b
+- commit: be0eab9792f238041979f5408f7c7047b10b043a
 - ref: p2-calendar
-- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/47601638172
-- time: 2026-12-06T03:18:24Z
+- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/47602537673
+- time: 2026-12-06T03:52:04Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-calendar/plenty-calendar/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:156:16 'var navigationBarColor: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-calendar/plenty-calendar/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:344:20 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-calendar/plenty-calendar/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:366:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-calendar/plenty-calendar/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:426:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-
-> Task :plenty-apps:commons:compileDebugJavaWithJavac
-> Task :plenty-apps:commons:compressDebugJavaRes
-> Task :plenty-apps:commons:bundleLibCompileToJarDebug
-> Task :plenty-apps:commons:bundleLibRuntimeToDirDebug
-> Task :app:mergeLibDexFossDebug
-
-> Task :app:kspFossDebugKotlin
-w: [ksp] /home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/org/fossify/calendar/models/Task.kt:20: task_id column references a foreign key but it is not part of an index. This may trigger full table scans whenever parent table is modified so you are highly advised to create an index that covers this column.
-
-> Task :app:compileFossDebugKotlin
-w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/build/generated/ksp/fossDebug/kotlin/org/fossify/calendar/interfaces/EventsDao_Impl.kt:3685:23 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
-w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/org/fossify/calendar/activities/EventActivity.kt:351:22 'fun getSerializable(p0: String?): Serializable?' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/org/fossify/calendar/activities/EventActivity.kt:401:39 'fun getSerializableExtra(p0: String!): Serializable?' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/org/fossify/calendar/activities/EventActivity.kt:1860:23 'fun getColor(p0: Int): Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/org/fossify/calendar/activities/EventActivity.kt:2048:13 'fun startActivityForResult(p0: Intent, p1: Int): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/org/fossify/calendar/activities/EventActivity.kt:2198:27 'fun getDrawable(p0: Int): Drawable!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/org/fossify/calendar/activities/EventActivity.kt:2260:26 'fun getDrawable(p0: Int): Drawable!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/org/fossify/calendar/activities/MainActivity.kt:1060:37 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'Date?'.
-w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/org/fossify/calendar/activities/MainActivity.kt:1161:37 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'Date?'.
-w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/org/fossify/calendar/activities/SelectTimeZoneActivity.kt:80:24 'static fun setOnActionExpandListener(p0: MenuItem!, p1: MenuItemCompat.OnActionExpandListener!): MenuItem!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/org/fossify/calendar/activities/SelectTimeZoneActivity.kt:80:91 'interface OnActionExpandListener : Any' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/org/fossify/calendar/activities/SimpleActivity.kt:24:32 'constructor(): Handler' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/org/fossify/calendar/activities/SimpleActivity.kt:64:63 'constructor(): Handler' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/org/fossify/calendar/activities/SnoozeReminderActivity.kt:35:9 'fun overridePendingTransition(p0: Int, p1: Int): Unit' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/org/fossify/calendar/activities/TaskActivity.kt:301:21 'fun getSerializable(p0: String?): Serializable?' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/org/fossify/calendar/activities/WidgetDateConfigureActivity.kt:68:37 'fun getColor(p0: Int): Int' is deprecated. Deprecated in Java.
@@ -117,7 +89,7 @@ w: file:///home/runner/work/plenty-calendar/plenty-calendar/app/src/main/kotlin/
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796526609482.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796528197134.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-calendar/plenty-calendar/build/reports/problems/problems-report.html
 
@@ -127,7 +99,35 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 32s
+BUILD SUCCESSFUL in 2m 5s
 66 actionable tasks: 66 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
+
+### light: the bottom bar
+
+
+### light: every view
+
+
+### light: the + menu
+
+
+### light: the Calendars panel
+
+
+### light: Menu
+
+
+### light: Settings
+
+
+### dark: the bottom bar
+
+
+### dark: the Calendars panel
+
+
+### dark: Settings
+
+0 problems
 ```
