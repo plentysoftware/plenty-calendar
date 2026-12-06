@@ -1,9 +1,9 @@
 # screens-p2-calendar-tablet: success
 
-- commit: efbf8808344ec8d1697860b08ff6f6bdaf3c4a29
+- commit: be0eab9792f238041979f5408f7c7047b10b043a
 - ref: p2-calendar
-- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/47596407892
-- time: 2026-12-06T02:48:56Z
+- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/47602537869
+- time: 2026-12-06T04:30:51Z
 
 ## Errors
 ```
