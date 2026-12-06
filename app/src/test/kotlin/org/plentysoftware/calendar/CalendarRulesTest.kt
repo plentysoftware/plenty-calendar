@@ -44,8 +44,23 @@ class CalendarRulesTest {
         assertEquals(CalendarStatus.Group.LOCAL, group(phoneOnly = true, shared = true))
     }
 
-    private fun what(account: Boolean = false, ha: Boolean = false, phoneLink: Boolean = false, fromServer: Boolean = false, first: Boolean = false) =
-        CalendarDelete.whatOf(account, ha, phoneLink, fromServer, first)
+    private fun what(account: Boolean = false, ha: Boolean = false, phoneLink: Boolean = false, fromServer: Boolean = false, first: Boolean = false, yourServerLink: Boolean = false) =
+        CalendarDelete.whatOf(account, ha, phoneLink, fromServer, first, yourServerLink)
+
+    @Test
+    fun aLinkYouAddedOnTheServerIsRemovedThere() {
+        assertEquals(CalendarDelete.What.REMOVE_SERVER_LINK, what(fromServer = true, yourServerLink = true))
+        // someone else's link on the server can only be hidden
+        assertEquals(CalendarDelete.What.HIDE, what(fromServer = true))
+    }
+
+    @Test
+    fun howOftenAsTheServerSaysIt() {
+        assertEquals("hourly", CalendarLinks.refreshWord(1))
+        assertEquals("daily", CalendarLinks.refreshWord(24))
+        assertEquals("weekly", CalendarLinks.refreshWord(168))
+        assertEquals("daily", CalendarLinks.refreshWord(12))
+    }
 
     @Test
     fun yourOwnCalendarsCanBeDeleted() = assertEquals(CalendarDelete.What.DELETE, what())

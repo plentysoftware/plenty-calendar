@@ -5,7 +5,6 @@ import androidx.appcompat.app.AppCompatActivity
 import org.fossify.calendar.R
 import org.fossify.calendar.extensions.launchNewEventIntent
 import org.fossify.calendar.extensions.launchNewTaskIntent
-import org.fossify.commons.dialogs.RadioGroupDialog
 import org.fossify.commons.models.RadioItem
 
 class CalendarPickerActivity : AppCompatActivity() {
@@ -18,7 +17,7 @@ class CalendarPickerActivity : AppCompatActivity() {
             RadioItem(TYPE_EVENT, getString(R.string.event)),
             RadioItem(TYPE_TASK, getString(R.string.task))
         )
-        RadioGroupDialog(this, items = items, cancelCallback = { dialogCancelled() }) {
+        org.plentysoftware.calendar.PlentyRadio(this, items = items, cancelCallback = { dialogCancelled() }) {
             val checkedId = it as Int
             if (checkedId == TYPE_EVENT) {
                 launchNewEventIntent()

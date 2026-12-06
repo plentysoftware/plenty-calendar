@@ -11,6 +11,7 @@ import org.fossify.calendar.extensions.updateWidgets
 import org.fossify.calendar.helpers.LOCAL_CALENDAR_ID
 import org.fossify.calendar.models.CalendarEntity
 import org.fossify.calendar.models.Event
+import org.fossify.commons.extensions.toast
 import org.fossify.commons.helpers.ensureBackgroundThread
 import org.plentysoftware.bin.PlentyBin
 import org.plentysoftware.connect.Connect
@@ -27,7 +28,7 @@ import org.plentysoftware.ui.PlentyDialogs
 object CalendarDelete {
     const val KIND = "calendar"
 
-    enum class What { DELETE, REMOVE_LINK, HIDE }
+    enum class What { DELETE, REMOVE_LINK, REMOVE_SERVER_LINK, HIDE }
 
     fun register() {
         PlentyBin.restorers[KIND] = { c, e -> restore(c, e) }
@@ -42,15 +43,27 @@ object CalendarDelete {
             phoneLink = id in f.links,
             fromServer = f.house[id] != null,
             first = id == LOCAL_CALENDAR_ID,
+            yourServerLink = id in f.ownServerLinks,
         )
     }
 
     /** The rule behind [what], on its own so it can be tested. */
-    fun whatOf(account: Boolean, homeAssistant: Boolean, phoneLink: Boolean, fromServer: Boolean, first: Boolean): What = when {
+    fun whatOf(account: Boolean, homeAssistant: Boolean, phoneLink: Boolean, fromServer: Boolean, first: Boolean, yourServerLink: Boolean = false): What = when {
+        // a calendar link on the server that you added (or the household's, for an admin): removed there, for everyone
+        yourServerLink -> What.REMOVE_SERVER_LINK
         account || homeAssistant || fromServer || first -> What.HIDE
         phoneLink -> What.REMOVE_LINK
         else -> What.DELETE
     }
+
+    /** The words for what deleting [c] does, for a button or menu row ("Delete", "Remove link", "Hide"). */
+    fun label(context: Context, what: What) = context.getString(
+        when (what) {
+            What.DELETE -> R.string.cd_delete
+            What.REMOVE_LINK, What.REMOVE_SERVER_LINK -> R.string.cl_remove
+            What.HIDE -> R.string.cd_hide
+        }
+    )
 
     /** Why a calendar can only be hidden here, in a sentence. */
     fun whyHide(context: Context, f: CalendarStatus.Facts, c: CalendarEntity): String {
@@ -81,6 +94,13 @@ object CalendarDelete {
                         a, a.getString(R.string.cd_delete_title, name), a.getString(R.string.cd_delete_sure, PlentyBin.DAYS),
                         a.getString(R.string.cd_delete), { delete(a, c, done) }, a.getString(org.fossify.commons.R.string.cancel),
                     )
+                    What.REMOVE_SERVER_LINK -> {
+                        val record = f.house[c.id]?.record
+                        if (record == null) done() else PlentyDialogs.show(
+                            a, a.getString(R.string.cl_remove), a.getString(R.string.cl_remove_server_confirm, name),
+                            a.getString(R.string.cl_remove), { removeServerLink(a, c, record, done) }, a.getString(org.fossify.commons.R.string.cancel),
+                        )
+                    }
                     What.REMOVE_LINK -> {
                         val link = CalendarLinks.all(a).firstOrNull { it.calendarId == c.id }
                         val simple = a as? org.fossify.calendar.activities.SimpleActivity
@@ -97,6 +117,31 @@ object CalendarDelete {
                         }, a.getString(org.fossify.commons.R.string.cancel),
                     )
                 }
+            }
+        }
+    }
+
+    /** Removes a calendar link from the server (server 0.20.0): it goes from every phone; its calendar here goes now. */
+    private fun removeServerLink(a: Activity, c: CalendarEntity, record: String, done: () -> Unit) {
+        val app = a.applicationContext
+        ensureBackgroundThread {
+            val problem = try {
+                Connect.client(app).call("DELETE", "/api/v1/links/$record")
+                null
+            } catch (e: Exception) {
+                ServerWords.of(app, e)
+            }
+            if (problem == null) {
+                // the server's delete comes down on the next sync too; this phone needn't wait for it
+                app.eventsHelper.getCalendarsSync().firstOrNull { it.id == c.id }?.let {
+                    HouseholdCalendars.forgetServerCalendar(app, record)
+                    app.eventsHelper.deleteCalendars(arrayListOf(it), deleteEvents = true)
+                }
+                app.updateWidgets()
+                CalendarSync.maybeSync(app, force = true)
+            }
+            a.runOnUiThread {
+                if (problem != null) a.toast(problem) else done()
             }
         }
     }
@@ -134,6 +179,26 @@ object CalendarDelete {
                 finish()
             }
         }
+    }
+
+    /**
+     * Deletes a calendar without asking, the same way as [ask]'s Delete (the calendar and its events to the recycle bin
+     * as one entry): another of your phones deleted it. From a background thread.
+     */
+    fun deleteHere(context: Context, c: CalendarEntity) {
+        val id = c.id ?: return
+        val events = context.eventsDB.getEventAndTasksIdsByCalendar(id).mapNotNull { e ->
+            try {
+                context.eventsDB.getEventOrTaskWithId(e)
+            } catch (_: Exception) {
+                null
+            }
+        }
+        keep(context, c, events)
+        context.eventsHelper.deleteEventsAndTasksWithCalendarId(id)
+        context.eventsHelper.deleteCalendars(arrayListOf(c), true)
+        HouseholdCalendars.forgetCalendar(context, id)
+        context.updateWidgets()
     }
 
     /** The calendar and its events as one recycle bin entry. */

@@ -19,6 +19,7 @@
             android:id="@+id/type_title"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:imeOptions="actionDone"
             android:inputType="textCapSentences"
             android:maxLength="80"
             android:singleLine="true"
@@ -36,8 +37,9 @@
 
     <ImageView
         android:id="@+id/type_color"
-        android:layout_width="@dimen/color_sample_size"
-        android:layout_height="@dimen/color_sample_size"
+        android:contentDescription="@string/cp_colour_tap"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
         android:layout_marginStart="@dimen/small_margin"
         android:layout_marginTop="@dimen/medium_margin" />
 

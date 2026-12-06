@@ -63,31 +63,17 @@ object CalendarsPanel {
                     group = g
                 }
                 val id = c.id?.toString() ?: continue
-                card.addView(CalendarRows.showRow(a, c.getDisplayTitle(), c.color, statuses[c.id], id in shown) { on ->
+                val more = {
+                    dialog.dismiss()
+                    CalendarActions.menu(a, c, facts) { changed() }
+                }
+                card.addView(CalendarRows.showRow(a, c.getDisplayTitle(), c.color, statuses[c.id], id in shown, onMore = more) { on ->
                     if (on) shown.add(id) else shown.remove(id)
                     save()
                 }.apply {
-                    // hold: edit (name, colour, where it's kept, sharing) or delete
+                    // hold: the same as ⋮ (edit, send a copy, delete)
                     setOnLongClickListener {
-                        CalendarMenu.show(a, c.getDisplayTitle(), listOf(
-                            CalendarMenu.Row(R.drawable.cal_ic_edit, a.getString(R.string.cp_edit), a.getString(R.string.cp_edit_info)) {
-                                dialog.dismiss()
-                                EditCalendarDialog(a, c.copy()) { changed() }
-                            },
-                            CalendarMenu.Row(
-                                if (CalendarDelete.what(facts, c) == CalendarDelete.What.HIDE) R.drawable.cal_ic_hide else R.drawable.cal_ic_delete,
-                                a.getString(
-                                    when (CalendarDelete.what(facts, c)) {
-                                        CalendarDelete.What.DELETE -> R.string.cd_delete
-                                        CalendarDelete.What.REMOVE_LINK -> R.string.cl_remove
-                                        CalendarDelete.What.HIDE -> R.string.cd_hide
-                                    }
-                                ),
-                            ) {
-                                dialog.dismiss()
-                                CalendarDelete.ask(a, c) { changed() }
-                            },
-                        ), null)
+                        more()
                         true
                     }
                 })

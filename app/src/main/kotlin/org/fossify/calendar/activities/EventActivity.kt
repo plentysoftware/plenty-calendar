@@ -114,7 +114,6 @@ import org.fossify.calendar.models.Reminder
 import org.fossify.commons.dialogs.ColorPickerDialog
 import org.fossify.commons.dialogs.ConfirmationAdvancedDialog
 import org.fossify.commons.dialogs.PermissionRequiredDialog
-import org.fossify.commons.dialogs.RadioGroupDialog
 import org.fossify.commons.extensions.addBitIf
 import org.fossify.commons.extensions.applyColorFilter
 import org.fossify.commons.extensions.beGone
@@ -573,6 +572,7 @@ class EventActivity : SimpleActivity() {
         }
 
         updateTextColors(eventNestedScrollview)
+        org.plentysoftware.calendar.CalendarLook.readableHints(eventNestedScrollview, getProperBackgroundColor())
         updateIconColors()
         refreshMenuItems()
         showOrHideTimeZone()
@@ -935,14 +935,14 @@ class EventActivity : SimpleActivity() {
 
             mRepeatInterval.isXMonthlyRepetition() -> {
                 val items = getAvailableMonthlyRepetitionRules()
-                RadioGroupDialog(this, items, mRepeatRule) {
+                org.plentysoftware.calendar.PlentyRadio(this, items, mRepeatRule) {
                     setRepeatRule(it as Int)
                 }
             }
 
             mRepeatInterval.isXYearlyRepetition() -> {
                 val items = getAvailableYearlyRepetitionRules()
-                RadioGroupDialog(this, items, mRepeatRule) {
+                org.plentysoftware.calendar.PlentyRadio(this, items, mRepeatRule) {
                     setRepeatRule(it as Int)
                 }
             }
@@ -1286,7 +1286,7 @@ class EventActivity : SimpleActivity() {
             RadioItem(REMINDER_NOTIFICATION, getString(org.fossify.commons.R.string.notification)),
             RadioItem(REMINDER_EMAIL, getString(org.fossify.commons.R.string.email))
         )
-        RadioGroupDialog(this, items, currentValue) {
+        org.plentysoftware.calendar.PlentyRadio(this, items, currentValue) {
             callback(it as Int)
         }
     }
@@ -1304,7 +1304,7 @@ class EventActivity : SimpleActivity() {
             currentValue
         }
 
-        RadioGroupDialog(this, items, mappedCurrentValue) {
+        org.plentysoftware.calendar.PlentyRadio(this, items, mappedCurrentValue) {
             callback(it as Int)
         }
     }
@@ -1314,7 +1314,7 @@ class EventActivity : SimpleActivity() {
             RadioItem(Attendees.AVAILABILITY_BUSY, getString(R.string.status_busy)),
             RadioItem(Attendees.AVAILABILITY_FREE, getString(R.string.status_free))
         )
-        RadioGroupDialog(this, items, currentValue) {
+        org.plentysoftware.calendar.PlentyRadio(this, items, currentValue) {
             callback(it as Int)
         }
     }
@@ -1325,7 +1325,7 @@ class EventActivity : SimpleActivity() {
             RadioItem(Events.STATUS_CONFIRMED, getString(R.string.status_confirmed)),
             RadioItem(Events.STATUS_CANCELED, getString(R.string.status_canceled)),
         )
-        RadioGroupDialog(this, items, currentValue) {
+        org.plentysoftware.calendar.PlentyRadio(this, items, currentValue) {
             callback(it as Int)
         }
     }
@@ -2247,7 +2247,7 @@ class EventActivity : SimpleActivity() {
                         )
                     )
 
-                    RadioGroupDialog(this@EventActivity, items, attendee.status) {
+                    org.plentysoftware.calendar.PlentyRadio(this@EventActivity, items, attendee.status) {
                         attendee.status = it as Int
                         updateAttendeeMe(this, attendee)
                     }

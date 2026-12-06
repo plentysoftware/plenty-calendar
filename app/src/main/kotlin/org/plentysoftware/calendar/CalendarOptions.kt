@@ -64,19 +64,13 @@ class CalendarOptions(private val activity: SimpleActivity, private val redraw: 
     private fun s(id: Int) = activity.getString(id)
     private fun c(id: Int) = activity.getString(id)
 
-    /** The rows on the main settings page that open these pages. */
+    /** The rows on the main settings page that open these pages (widgets are under Make it yours). */
     fun mainRows(): List<SettingsRow> = listOf(
         SettingsRow.Page(s(R.string.co_events), R.drawable.cal_ic_event_new, EVENTS),
         SettingsRow.Page(s(R.string.co_views), R.drawable.cal_ic_view_month, VIEWS),
-        SettingsRow.Page(s(R.string.co_widgets), R.drawable.cal_ic_widgets, WIDGETS),
     )
 
-    /** Rows for the main page's Notifications section. */
-    fun notificationRows(): List<SettingsRow> = listOf(
-        SettingsRow.Page(s(R.string.co_reminders), org.fossify.commons.R.drawable.plenty_ic_bell, REMINDERS),
-    )
-
-    /** Automatic backups (0.11: on the Your data page, with the rest of your data). */
+    /** Automatic backups: the Backups page (its own row on the main page, under Your data). */
     private fun backupRows(): List<SettingsRow> = listOf(
         SettingsRow.Toggle(s(R.string.co_auto_backups_on), s(R.string.co_auto_backups_info), { config.autoBackup }, { on ->
             if (on) {
@@ -98,10 +92,13 @@ class CalendarOptions(private val activity: SimpleActivity, private val redraw: 
     fun page(id: String): SettingsPage? = when (id) {
         EVENTS -> events()
         VIEWS -> views()
-        REMINDERS -> reminders()
+        // the Notifications page is Calendar's reminders (an old link to Reminders opens it too)
+        NOTIFICATIONS, REMINDERS -> notifications()
         CALDAV -> caldav()
-        WIDGETS -> widgets()
+        // widgets moved to Make it yours: an old link opens it there
+        WIDGETS -> org.plentysoftware.settings.SharedPages.makeItYours(activity)
         DATA -> data()
+        BACKUPS -> org.plentysoftware.settings.SharedPages.backups(activity, BACKUPS, listOf(SettingsSection(null, backupRows())), s(R.string.co_backups_desc))
         else -> null
     }
 
@@ -242,8 +239,9 @@ class CalendarOptions(private val activity: SimpleActivity, private val redraw: 
         }
     }
 
-    private fun reminders() = SettingsPage(
-        REMINDERS, s(R.string.co_reminders), org.fossify.commons.R.drawable.plenty_ic_bell, s(R.string.co_reminders_desc), listOf(
+    /** Notifications: the reminders new events get and how a reminder goes off; Android's own settings come last. */
+    private fun notifications() = org.plentysoftware.settings.SharedPages.notifications(
+        activity, NOTIFICATIONS, s(R.string.co_reminders_desc), listOf(
             SettingsSection(
                 s(R.string.co_new_events), listOf(
                     SettingsRow.Toggle(s(R.string.co_last_reminders), s(R.string.co_last_reminders_info), { config.usePreviousEventReminders }, { config.usePreviousEventReminders = it }),
@@ -254,12 +252,6 @@ class CalendarOptions(private val activity: SimpleActivity, private val redraw: 
             ),
             SettingsSection(
                 s(R.string.co_when_it_goes_off), listOf(
-                    SettingsRow.Action(s(R.string.co_notifications), s(R.string.co_notifications_info)) {
-                        try {
-                            activity.startActivity(Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, activity.packageName))
-                        } catch (_: Exception) {
-                        }
-                    },
                     SettingsRow.Choice(
                         title = s(R.string.co_sound_as),
                         info = s(R.string.co_sound_as_info),
@@ -354,42 +346,23 @@ class CalendarOptions(private val activity: SimpleActivity, private val redraw: 
         }
     }
 
-    // ------------------------------------------------------------------ widgets
-
-    private fun widgets() = SettingsPage(
-        WIDGETS, s(R.string.co_widgets), R.drawable.cal_ic_widgets, s(R.string.co_widgets_desc), listOf(
-            SettingsSection(
-                null, listOf(
-                    SettingsRow.Action(s(R.string.co_widget_colours), s(R.string.co_widget_colours_info)) {
-                        activity.startActivity(Intent(activity, WidgetListConfigureActivity::class.java).putExtra(IS_CUSTOMIZING_COLORS, true))
-                    },
-                    SettingsRow.Choice(
-                        title = s(R.string.co_widget_opens),
-                        options = { listOf(DAILY_VIEW to c(R.string.daily_view), WEEKLY_VIEW to c(R.string.weekly_view), MONTHLY_VIEW to c(R.string.monthly_view),
-                            MONTHLY_DAILY_VIEW to c(R.string.monthly_daily_view), YEARLY_VIEW to c(R.string.yearly_view), EVENTS_LIST_VIEW to c(R.string.simple_event_list),
-                            LAST_VIEW to c(R.string.last_view)) },
-                        get = { config.listWidgetViewToOpen },
-                        set = { config.listWidgetViewToOpen = it; activity.updateWidgets() },
-                    ),
-                )
-            ),
-        )
-    )
 
     // ------------------------------------------------------------------ your data
 
     private var exportCalendars: List<Long> = emptyList()
 
-    private fun data() = SettingsPage(
-        DATA, s(R.string.co_data), org.fossify.commons.R.drawable.plenty_ic_data, s(R.string.co_data_desc), listOf(
-            org.plentysoftware.settings.SharedPages.moveSection(activity),
+    /**
+     * Your data, the shared page (export and import with tick boxes, Move to a new phone, what's on this phone), with
+     * Calendar's own: .ics files any calendar app can open, and deleting every event.
+     */
+    private fun data() = org.plentysoftware.settings.SharedPages.yourData(
+        activity, id = DATA, description = s(R.string.co_data_desc), appSections = listOf(
             SettingsSection(
                 s(R.string.co_ics), listOf(
                     SettingsRow.Action(s(R.string.co_export), s(R.string.co_export_info)) { exportEvents() },
                     SettingsRow.Action(s(R.string.co_import), s(R.string.co_import_info)) { importEvents.invoke() },
                 )
             ),
-            SettingsSection(s(R.string.co_backups), backupRows()),
             SettingsSection(
                 null, listOf(
                     SettingsRow.Action(s(R.string.co_delete_all), s(R.string.co_delete_all_info), danger = true) { a ->
@@ -467,6 +440,31 @@ class CalendarOptions(private val activity: SimpleActivity, private val redraw: 
         const val CALDAV = "co_caldav"
         const val WIDGETS = "co_widgets"
         const val DATA = "co_data"
+        const val NOTIFICATIONS = "co_notifications"
+        const val BACKUPS = "co_backups"
+
+        /** Widgets, under Make it yours (SharedPages.makeItYoursExtras): how they look and what tapping one opens. */
+        fun widgetSections(context: android.content.Context): List<SettingsSection> {
+            val config = context.config
+            fun c(id: Int) = context.getString(id)
+            return listOf(
+                SettingsSection(
+                    c(R.string.co_widgets), listOf(
+                        SettingsRow.Action(c(R.string.co_widget_colours), c(R.string.co_widget_colours_info)) { a ->
+                            a.startActivity(Intent(a, WidgetListConfigureActivity::class.java).putExtra(IS_CUSTOMIZING_COLORS, true))
+                        },
+                        SettingsRow.Choice(
+                            title = c(R.string.co_widget_opens),
+                            options = { listOf(DAILY_VIEW to c(R.string.daily_view), WEEKLY_VIEW to c(R.string.weekly_view), MONTHLY_VIEW to c(R.string.monthly_view),
+                                MONTHLY_DAILY_VIEW to c(R.string.monthly_daily_view), YEARLY_VIEW to c(R.string.yearly_view), EVENTS_LIST_VIEW to c(R.string.simple_event_list),
+                                LAST_VIEW to c(R.string.last_view)) },
+                            get = { config.listWidgetViewToOpen },
+                            set = { config.listWidgetViewToOpen = it; context.updateWidgets() },
+                        ),
+                    )
+                ),
+            )
+        }
     }
 }
 

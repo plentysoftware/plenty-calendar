@@ -1,8 +1,11 @@
 name: Build
 on:
   push:
-    branches: [main]
+    # main, and the round's work branches (p2-...): a work branch's result also goes to the ci-results branch
+    branches: [main, 'p1-*', 'p2-*']
   pull_request:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -16,8 +19,18 @@ jobs:
           java-version: 17
       - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
       - name: Build Plenty Calendar and run its tests
-        run: ./gradlew --no-daemon :app:assembleFossDebug :app:testFossDebugUnitTest
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon :app:assembleFossDebug :app:testFossDebugUnitTest 2>&1 | tee build.log
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: plenty-calendar-debug
           path: app/build/outputs/apk/foss/debug/*.apk
+      # the result, errors included, on the ci-results branch (work branches only: build-<branch>/latest.md)
+      - name: Save the report
+        if: always() && github.event_name == 'push' && github.ref_name != 'main'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          kind="build-$(echo "${GITHUB_REF_NAME}" | tr -c 'A-Za-z0-9._\n-' '-')"
+          bash plenty-apps/tools/publish_ci_result.sh "$kind" "${{ job.status }}" build.log

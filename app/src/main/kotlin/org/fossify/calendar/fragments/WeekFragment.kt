@@ -62,7 +62,6 @@ import org.fossify.calendar.models.Event
 import org.fossify.calendar.models.EventWeeklyView
 import org.fossify.calendar.views.CurrentTimeIndicatorView
 import org.fossify.calendar.views.MyScrollView
-import org.fossify.commons.dialogs.RadioGroupDialog
 import org.fossify.commons.extensions.adjustAlpha
 import org.fossify.commons.extensions.applyColorFilter
 import org.fossify.commons.extensions.beGone
@@ -475,7 +474,7 @@ class WeekFragment : Fragment(), WeeklyCalendar {
                                 RadioItem(TYPE_TASK, getString(R.string.task))
                             )
 
-                            RadioGroupDialog(activity!!, items) {
+                            org.plentysoftware.calendar.PlentyRadio(activity!!, items) {
                                 launchNewEventIntent(timestamp, it as Int == TYPE_TASK)
                             }
                         } else {

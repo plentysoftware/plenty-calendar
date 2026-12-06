@@ -82,7 +82,7 @@ object CalendarRows {
     }
 
     /** A calendar to show or hide: a tick box on the right. */
-    fun showRow(a: Activity, name: String, colour: Int, status: String?, shown: Boolean, onChange: (Boolean) -> Unit) = base(a).apply {
+    fun showRow(a: Activity, name: String, colour: Int, status: String?, shown: Boolean, onMore: (() -> Unit)? = null, onChange: (Boolean) -> Unit) = base(a).apply {
         addView(dot(a, colour))
         addView(words(a, name, status))
         val box = CheckBox(a).apply {
@@ -93,6 +93,21 @@ object CalendarRows {
             importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
         }
         addView(box)
+        // ⋮: edit, send a copy or delete it (easy to find: holding the row does the same)
+        if (onMore != null) addView(ImageView(a).apply {
+            setImageResource(org.fossify.commons.R.drawable.ic_three_dots_vector)
+            imageTintList = ColorStateList.valueOf(a.getProperTextColor())
+            val pad = PlentyUi.dp(a, 12)
+            setPadding(pad, pad, pad, pad)
+            layoutParams = LinearLayout.LayoutParams(PlentyUi.dp(a, 48), PlentyUi.dp(a, 48))
+            contentDescription = a.getString(R.string.cp_options_for, name)
+            isClickable = true
+            isFocusable = true
+            val tv = android.util.TypedValue()
+            a.theme.resolveAttribute(android.R.attr.selectableItemBackgroundBorderless, tv, true)
+            background = a.getDrawable(tv.resourceId)
+            setOnClickListener { onMore() }
+        })
         fun describe() {
             contentDescription = listOfNotNull(name, status, a.getString(if (box.isChecked) R.string.cs_shown else R.string.cs_hidden)).joinToString(". ")
         }

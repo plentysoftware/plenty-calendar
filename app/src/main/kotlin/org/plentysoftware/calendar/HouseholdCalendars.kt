@@ -96,6 +96,15 @@ object HouseholdCalendars {
         prefs(c).edit().putString(SHARES, o.toString()).putStringSet(SHARED, shared).putStringSet(LOCAL_ONLY, local).apply()
     }
 
+    /** A calendar from the server that's gone (removed here first, its delete comes down later): forget what it was. */
+    fun forgetServerCalendar(c: Context, record: String) {
+        val m = mirrors(c)
+        val local = m.remove(record) ?: return
+        saveMirrors(c, m)
+        saveCaps(c, local, null)
+        saveHouseCaps(c, local, null)
+    }
+
     /** Calendars kept on this phone only: never sent to the server. */
     fun localOnly(c: Context): Set<Long> = prefs(c).getStringSet(LOCAL_ONLY, emptySet())!!.mapNotNull { it.toLongOrNull() }.toSet()
 
@@ -184,27 +193,49 @@ object HouseholdCalendars {
     // ------------------------------------------------------------ calendars from the server: whose, and can you edit them
 
     /** A calendar shown here from the server: its record, who owns it ("" for you), how it's shared, and whether you can edit it. */
-    data class HouseCaps(val record: String, val share: String, val edit: Boolean, val owner: String = "", val kind: String = "")
+    data class HouseCaps(val record: String, val share: String, val edit: Boolean, val owner: String = "", val kind: String = "", val refresh: String = "")
 
     fun houseCaps(c: Context): Map<Long, HouseCaps> {
         val o = json(c, HOUSE_CAPS)
         return o.keys().asSequence().mapNotNull { k ->
             val v = o.optJSONObject(k) ?: return@mapNotNull null
-            k.toLongOrNull()?.let { it to HouseCaps(v.optString("r"), v.optString("s"), v.optBoolean("e"), v.optString("o"), v.optString("k")) }
+            k.toLongOrNull()?.let { it to HouseCaps(v.optString("r"), v.optString("s"), v.optBoolean("e"), v.optString("o"), v.optString("k"), v.optString("f")) }
         }.toMap()
     }
 
     private fun saveHouseCaps(c: Context, local: Long, caps: HouseCaps?) {
         val o = json(c, HOUSE_CAPS)
-        if (caps == null) o.remove(local.toString()) else o.put(local.toString(), JSONObject().put("r", caps.record).put("s", caps.share).put("e", caps.edit).put("o", caps.owner).put("k", caps.kind))
+        if (caps == null) o.remove(local.toString()) else o.put(local.toString(), JSONObject().put("r", caps.record).put("s", caps.share).put("e", caps.edit).put("o", caps.owner).put("k", caps.kind).put("f", caps.refresh))
         prefs(c).edit().putString(HOUSE_CAPS, o.toString()).apply()
     }
 
     /** Whether you're an admin on the server (admins can change every household calendar). From the last sync. */
     fun isAdmin(c: Context) = prefs(c).getBoolean("admin", false)
-    fun learnAdmin(c: Context, hello: JsonObject) {
+
+    /**
+     * What the server's hello said: whether you're an admin, and what the server can do ([has]). Servers say what they
+     * can do in `features` (0.20.0): the app never guesses from a version number.
+     */
+    fun learnHello(c: Context, hello: JsonObject) {
         val admin = ((hello["you"] as? JsonObject)?.get("person") as? JsonObject)?.get("admin")?.jsonPrimitive?.booleanOrNull == true
-        prefs(c).edit().putBoolean("admin", admin).apply()
+        val features = (hello["features"] as? JsonArray)?.mapNotNull { (it as? kotlinx.serialization.json.JsonPrimitive)?.contentOrNull }?.toSet().orEmpty()
+        prefs(c).edit().putBoolean("admin", admin).putStringSet(FEATURES, features).apply()
+    }
+
+    private const val FEATURES = "server_features"
+
+    /** Whether the server said (at the last sync) it can do [feature]: "links", "feed-expiry", "container-delete"… */
+    fun has(c: Context, feature: String) = prefs(c).getStringSet(FEATURES, emptySet())!!.contains(feature)
+
+    /** Server features this app uses. */
+    const val LINKS = "links"
+    const val FEED_EXPIRY = "feed-expiry"
+
+    /** A calendar link on the server that you can change or remove: one you added, or the household's when you're an admin. */
+    fun ownsServerLink(c: Context, cap: HouseCaps?): Boolean {
+        if (cap == null || cap.kind != "link") return false
+        val me = org.plentysoftware.connect.Connect.client(c).personId
+        return (me != null && cap.owner == me) || (cap.owner == "household" && isAdmin(c))
     }
 
     /**
@@ -229,6 +260,8 @@ object HouseholdCalendars {
     /** Something was saved or deleted in the calendar with this local id (null: not known). Sends it a few seconds later. */
     fun changed(context: Context, calendarId: Long?) {
         if (pulling) return
+        // your other phone too, if one is paired (or a sync folder is set up): nothing happens otherwise
+        org.plentysoftware.sync.PlentySync.soon(context)
         if (calendarId != null && calendarId in localOnly(context)) return
         org.plentysoftware.connect.ConnectSync.soon(context, 3)
     }
@@ -501,7 +534,8 @@ object HouseholdCalendars {
                     m[ch.id] = id
                     if (!fromHa) {
                         val edit = !isLink && (mine || (ch.owner == "household" && isAdmin(context)) || Sharing.canEdit(ch.share, ch.owner, me))
-                        saveHouseCaps(context, id, HouseCaps(ch.id, ch.share, edit, if (mine && !isLink) "" else ch.owner, if (isLink) "link" else ""))
+                        saveHouseCaps(context, id, HouseCaps(ch.id, ch.share, edit, if (mine && !isLink) "" else ch.owner, if (isLink) "link" else "",
+                            if (isLink) data["refresh"]?.jsonPrimitive?.contentOrNull.orEmpty() else ""))
                     } else saveHouseCaps(context, id, null)
                     fun can(k: String) = data[k]?.jsonPrimitive?.booleanOrNull == true
                     val caps = if (fromHa) HaCaps(ch.id, can("canAdd"), can("canChange"), can("canDelete")) else null
@@ -707,7 +741,8 @@ object HouseholdCalendars {
         return AllDay.fromWire(ms, d["tz"]?.jsonPrimitive?.contentOrNull, end)
     }
 
-    private fun toEvent(d: JsonObject, calendar: Long, importId: String): Event {
+    /** An event from its record (Plenty Connect's, or another phone's: [CalendarPhoneSync]), in [calendar] here. */
+    internal fun toEvent(d: JsonObject, calendar: Long, importId: String): Event {
         fun str(k: String) = d[k]?.jsonPrimitive?.contentOrNull.orEmpty()
         val reminders = (d["reminders"] as? JsonArray)?.mapNotNull { it.jsonPrimitive.intOrNull } ?: emptyList()
         val allDay = d["allDay"]?.jsonPrimitive?.booleanOrNull == true

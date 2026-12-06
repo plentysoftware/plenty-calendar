@@ -9,7 +9,6 @@ import org.fossify.calendar.dialogs.ImportEventsDialog
 import org.fossify.calendar.helpers.*
 import org.fossify.calendar.models.Event
 import org.fossify.commons.activities.BaseSimpleActivity
-import org.fossify.commons.dialogs.RadioGroupDialog
 import org.fossify.commons.extensions.*
 import org.fossify.commons.helpers.ensureBackgroundThread
 import org.fossify.commons.models.RadioItem
@@ -17,7 +16,7 @@ import java.io.File
 import java.io.FileOutputStream
 import java.util.TreeSet
 
-fun BaseSimpleActivity.shareEvents(ids: List<Long>) {
+fun BaseSimpleActivity.shareEvents(ids: List<Long>, name: String? = null) {
     ensureBackgroundThread {
         val file = getTempFile()
         if (file == null) {
@@ -25,9 +24,12 @@ fun BaseSimpleActivity.shareEvents(ids: List<Long>) {
             return@ensureBackgroundThread
         }
 
-        val events = eventsDB.getEventsOrTasksWithIds(ids) as ArrayList<Event>
+        // a whole calendar can be thousands of events: read them a few hundred at a time
+        val events = ArrayList<Event>()
+        ids.chunked(500).forEach { events.addAll(eventsDB.getEventsOrTasksWithIds(it)) }
         if (events.isEmpty()) {
             toast(org.fossify.commons.R.string.no_items_found)
+            return@ensureBackgroundThread
         }
 
         getFileOutputStream(file.toFileDirItem(this), true) {
@@ -39,11 +41,18 @@ fun BaseSimpleActivity.shareEvents(ids: List<Long>) {
                     } catch (_: Exception) {
                         ""
                     }
-                    val title = events.singleOrNull()?.title ?: resources.getQuantityString(org.fossify.calendar.R.plurals.co_bin_events, events.size, events.size)
+                    val title = name ?: events.singleOrNull()?.title ?: resources.getQuantityString(org.fossify.calendar.R.plurals.co_bin_events, events.size, events.size)
                     runOnUiThread { org.plentysoftware.share.SendOnce(this, title, text, org.plentysoftware.share.PlentyFileProvider.file(this, file.name).apply { writeText(text) }, "text/calendar") }
                 }
             }
         }
+    }
+}
+
+/** Sends a copy of a whole calendar to someone (a QR code, Wi-Fi, Bluetooth or another app), as one .ics file. */
+fun BaseSimpleActivity.shareCalendar(calendarId: Long, name: String) {
+    ensureBackgroundThread {
+        shareEvents(eventsDB.getEventAndTasksIdsByCalendar(calendarId), name)
     }
 }
 
@@ -84,7 +93,7 @@ fun Activity.showEventRepeatIntervalDialog(curSeconds: Int, callback: (minutes: 
 
     items.add(RadioItem(-1, getString(org.fossify.commons.R.string.custom)))
 
-    RadioGroupDialog(this, items, selectedIndex) {
+    org.plentysoftware.calendar.PlentyRadio(this, items, selectedIndex) {
         if (it == -1) {
             CustomEventRepeatIntervalDialog(this) {
                 callback(it)

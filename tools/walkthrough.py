@@ -60,6 +60,12 @@ def hold_text(text, where):
     return check(f"{where} > hold {text}")
 
 
+def hide_keyboard():
+    """Back, only when the keyboard is up (with no keyboard, Back would close the dialog instead)."""
+    if "mInputShown=true" in (s.shell("dumpsys input_method | grep mInputShown") or ""):
+        s.back()
+
+
 def home():
     """Back to the main screen with nothing open over it (the app started afresh: a menu or panel left open by a
     step can't spill into the next one)."""
@@ -104,7 +110,10 @@ def add_menu(mode):
     # a new calendar, made for real
     home()
     if tap_text("Add", f"{mode}: +") and tap_text("New calendar", f"{mode}: + menu"):
+        # the keyboard comes up only once the name is tapped (0.20.0)
+        tap_text("Title", f"{mode}: new calendar")
         s.shell("input text Footy")
+        hide_keyboard()
         s.shot(f"{mode}: new calendar Footy")
         tap_text("OK", f"{mode}: new calendar")
         s.shot(f"{mode}: after making Footy")
@@ -118,15 +127,14 @@ def calendars(mode, delete):
     s.shot(f"{mode}: Calendars panel")
     if not delete:
         return
-    if hold_text("Footy", f"{mode}: Calendars panel"):
-        s.shot(f"{mode}: holding Footy")
-        if tap_text("Edit", f"{mode}: Footy menu"):
-            s.shot(f"{mode}: editing Footy")
-            if tap_text("Delete", f"{mode}: editing Footy"):
-                s.shot(f"{mode}: delete Footy?")
-                if tap_text("Delete calendar", f"{mode}: delete Footy?"):
-                    time.sleep(2)
-                    s.shot(f"{mode}: Footy deleted")
+    # ⋮ (or holding it): Edit, Send a copy, and Delete calendar at the bottom (0.20.0)
+    if tap_text("Options for Footy", f"{mode}: Calendars panel", must=False) or hold_text("Footy", f"{mode}: Calendars panel"):
+        s.shot(f"{mode}: Footy's menu")
+        if tap_text("Delete calendar", f"{mode}: Footy menu"):
+            s.shot(f"{mode}: delete Footy?")
+            if tap_text("Delete calendar", f"{mode}: delete Footy?"):
+                time.sleep(2)
+                s.shot(f"{mode}: Footy deleted")
     home()
     if tap_text("Calendars", f"{mode}: bottom bar"):
         s.shot(f"{mode}: Calendars panel after deleting")

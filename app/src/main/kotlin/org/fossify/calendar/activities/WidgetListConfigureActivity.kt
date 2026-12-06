@@ -23,7 +23,6 @@ import org.fossify.calendar.models.ListItem
 import org.fossify.calendar.models.ListSectionDay
 import org.fossify.calendar.models.Widget
 import org.fossify.commons.dialogs.ColorPickerDialog
-import org.fossify.commons.dialogs.RadioGroupDialog
 import org.fossify.commons.extensions.*
 import org.fossify.commons.helpers.*
 import org.fossify.commons.models.RadioItem
@@ -154,7 +153,7 @@ class WidgetListConfigureActivity : SimpleActivity() {
 
         items.add(RadioItem(EVENT_PERIOD_CUSTOM, getString(R.string.within_the_next)))
 
-        RadioGroupDialog(this, items, selectedIndex, showOKButton = true, cancelCallback = null) {
+        org.plentysoftware.calendar.PlentyRadio(this, items, selectedIndex, showOKButton = true, cancelCallback = null) {
             val option = it as Int
             if (option == EVENT_PERIOD_CUSTOM) {
                 CustomPeriodPickerDialog(this) {
