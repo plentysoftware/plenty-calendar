@@ -2,8 +2,47 @@
 
 ## Problems
 
-- Couldn't find **Footy** to hold (light: Calendars panel)
-- Couldn't find **Hide calendar** (light: Local calendar menu)
+- Couldn't find **Calendars** (light: bottom bar)
+- Couldn't find **Month** (light: bottom bar)
+- Couldn't find **Add** (light: bottom bar)
+- Couldn't find **Today** (light: bottom bar)
+- Couldn't find **Menu** (light: bottom bar)
+- Couldn't find **Month** (light: view button)
+- Couldn't find **Add** (light: +)
+- Couldn't find **Add** (light: +)
+- Couldn't find **Add** (light: +)
+- Couldn't find **Add** (light: +)
+- Couldn't find **Add** (light: +)
+- Couldn't find **Calendars** (light: bottom bar)
+- Couldn't find **Menu** (light: bottom bar)
+- Couldn't find **Menu** (light: bottom bar)
+- Couldn't find **Menu** (light: bottom bar)
+- Couldn't find **Menu** (light: bottom bar)
+- Couldn't find **Menu** (light: bottom bar)
+- Couldn't find **Settings** (light: top bar)
+- Couldn't find **Settings** (light: top bar)
+- Couldn't find **Calendars** (light: settings)
+- Couldn't find **Settings** (light: top bar)
+- Couldn't find **Phone accounts** (light: settings)
+- Couldn't find **Settings** (light: top bar)
+- Couldn't find **Your data** (light: settings)
+- Couldn't find **Settings** (light: top bar)
+- Couldn't find **Recycle bin** (light: settings)
+- Couldn't find **Calendars** (dark: bottom bar)
+- Couldn't find **Month** (dark: bottom bar)
+- Couldn't find **Add** (dark: bottom bar)
+- Couldn't find **Today** (dark: bottom bar)
+- Couldn't find **Menu** (dark: bottom bar)
+- Couldn't find **Calendars** (dark: bottom bar)
+- Couldn't find **Settings** (dark: top bar)
+- Couldn't find **Settings** (dark: top bar)
+- Couldn't find **Calendars** (dark: settings)
+- Couldn't find **Settings** (dark: top bar)
+- Couldn't find **Phone accounts** (dark: settings)
+- Couldn't find **Settings** (dark: top bar)
+- Couldn't find **Your data** (dark: settings)
+- Couldn't find **Settings** (dark: top bar)
+- Couldn't find **Recycle bin** (dark: settings)
 ![light: first open 1](shots/001-light-first-open-1.png)  
 light: first open 1
 
@@ -22,227 +61,191 @@ light: first open 5
 ![light: first open 6](shots/006-light-first-open-6.png)  
 light: first open 6
 
+![light: first open 7](shots/007-light-first-open-7.png)  
+light: first open 7
+
+![light: first open 8](shots/008-light-first-open-8.png)  
+light: first open 8
+
 
 ### light: the bottom bar
 
 
-![light: main screen](shots/007-light-main-screen.png)  
+![light: main screen](shots/009-light-main-screen.png)  
 light: main screen
 
-![light: bottom bar Calendars](shots/008-light-bottom-bar-calendars.png)  
-light: bottom bar Calendars
+![light: bottom bar: no Calendars](shots/010-light-bottom-bar-no-calendars.png)  
+light: bottom bar: no Calendars
 
-![light: bottom bar Month](shots/009-light-bottom-bar-month.png)  
-light: bottom bar Month
+![light: bottom bar: no Month](shots/011-light-bottom-bar-no-month.png)  
+light: bottom bar: no Month
 
-![light: bottom bar Add](shots/010-light-bottom-bar-add.png)  
-light: bottom bar Add
+![light: bottom bar: no Add](shots/012-light-bottom-bar-no-add.png)  
+light: bottom bar: no Add
 
-![light: bottom bar Today](shots/011-light-bottom-bar-today.png)  
-light: bottom bar Today
+![light: bottom bar: no Today](shots/013-light-bottom-bar-no-today.png)  
+light: bottom bar: no Today
 
-![light: bottom bar Menu](shots/012-light-bottom-bar-menu.png)  
-light: bottom bar Menu
+![light: bottom bar: no Menu](shots/014-light-bottom-bar-no-menu.png)  
+light: bottom bar: no Menu
 
 
 ### light: every view
 
 
-![light: Day view](shots/013-light-day-view.png)  
-light: Day view
-
-![light: Week view](shots/014-light-week-view.png)  
-light: Week view
-
-![light: Agenda view](shots/015-light-agenda-view.png)  
-light: Agenda view
-
-![light: Year view](shots/016-light-year-view.png)  
-light: Year view
-
-![light: Month view](shots/017-light-month-view.png)  
-light: Month view
+![light: view button: no Month](shots/015-light-view-button-no-month.png)  
+light: view button: no Month
 
 
 ### light: the + menu
 
 
-![light: + New event](shots/018-light-new-event.png)  
-light: + New event
+![light: +: no Add](shots/016-light-no-add.png)  
+light: +: no Add
 
-![light: + New task](shots/019-light-new-task.png)  
-light: + New task
+![light: +: no Add](shots/017-light-no-add.png)  
+light: +: no Add
 
-![light: + Add a linked calendar](shots/020-light-add-a-linked-calendar.png)  
-light: + Add a linked calendar
+![light: +: no Add](shots/018-light-no-add.png)  
+light: +: no Add
 
-![light: + Bring in calendar files](shots/021-light-bring-in-calendar-files.png)  
-light: + Bring in calendar files
+![light: +: no Add](shots/019-light-no-add.png)  
+light: +: no Add
 
-![light: new calendar Footy](shots/022-light-new-calendar-footy.png)  
-light: new calendar Footy
-
-![light: after making Footy](shots/023-light-after-making-footy.png)  
-light: after making Footy
+![light: +: no Add](shots/020-light-no-add.png)  
+light: +: no Add
 
 
 ### light: the Calendars panel
 
 
-![light: Calendars panel](shots/024-light-calendars-panel.png)  
-light: Calendars panel
-
-![light: Calendars panel after deleting](shots/025-light-calendars-panel-after-deleting.png)  
-light: Calendars panel after deleting
-
-![light: holding Local calendar](shots/026-light-holding-local-calendar.png)  
-light: holding Local calendar
-
-![light: Local calendar menu: no Hide calendar](shots/027-light-local-calendar-menu-no-hide-calendar.png)  
-light: Local calendar menu: no Hide calendar
+![light: bottom bar: no Calendars](shots/021-light-bottom-bar-no-calendars.png)  
+light: bottom bar: no Calendars
 
 
 ### light: Menu
 
 
-![light: Menu Go to date](shots/028-light-menu-go-to-date.png)  
-light: Menu Go to date
+![light: bottom bar: no Menu](shots/022-light-bottom-bar-no-menu.png)  
+light: bottom bar: no Menu
 
-![light: Menu Print](shots/029-light-menu-print.png)  
-light: Menu Print
+![light: bottom bar: no Menu](shots/023-light-bottom-bar-no-menu.png)  
+light: bottom bar: no Menu
 
-![light: Menu Manage holidays](shots/030-light-menu-manage-holidays.png)  
-light: Menu Manage holidays
+![light: bottom bar: no Menu](shots/024-light-bottom-bar-no-menu.png)  
+light: bottom bar: no Menu
 
-![light: Menu Add contact birthdays](shots/031-light-menu-add-contact-birthdays.png)  
-light: Menu Add contact birthdays
+![light: bottom bar: no Menu](shots/025-light-bottom-bar-no-menu.png)  
+light: bottom bar: no Menu
 
-![light: Menu Add contact anniversaries](shots/032-light-menu-add-contact-anniversaries.png)  
-light: Menu Add contact anniversaries
+![light: bottom bar: no Menu](shots/026-light-bottom-bar-no-menu.png)  
+light: bottom bar: no Menu
 
 
 ### light: Settings
 
 
-![light: settings](shots/033-light-settings.png)  
+![light: top bar: no Settings](shots/027-light-top-bar-no-settings.png)  
+light: top bar: no Settings
+
+![light: settings](shots/028-light-settings.png)  
 light: settings
 
-![light: settings, further down](shots/034-light-settings-further-down.png)  
+![light: settings, further down](shots/029-light-settings-further-down.png)  
 light: settings, further down
 
-![light: settings, the end](shots/035-light-settings-the-end.png)  
+![light: settings, the end](shots/030-light-settings-the-end.png)  
 light: settings, the end
 
-![light: settings Calendars](shots/036-light-settings-calendars.png)  
-light: settings Calendars
+![light: top bar: no Settings](shots/031-light-top-bar-no-settings.png)  
+light: top bar: no Settings
 
-![light: settings Calendars, further down](shots/037-light-settings-calendars-further-down.png)  
-light: settings Calendars, further down
+![light: settings: no Calendars](shots/032-light-settings-no-calendars.png)  
+light: settings: no Calendars
 
-![light: settings Calendars, the end](shots/038-light-settings-calendars-the-end.png)  
-light: settings Calendars, the end
+![light: top bar: no Settings](shots/033-light-top-bar-no-settings.png)  
+light: top bar: no Settings
 
-![light: settings Phone accounts](shots/039-light-settings-phone-accounts.png)  
-light: settings Phone accounts
+![light: settings: no Phone accounts](shots/034-light-settings-no-phone-accounts.png)  
+light: settings: no Phone accounts
 
-![light: settings Phone accounts, further down](shots/040-light-settings-phone-accounts-further-down.png)  
-light: settings Phone accounts, further down
+![light: top bar: no Settings](shots/035-light-top-bar-no-settings.png)  
+light: top bar: no Settings
 
-![light: settings Phone accounts, the end](shots/041-light-settings-phone-accounts-the-end.png)  
-light: settings Phone accounts, the end
+![light: settings: no Your data](shots/036-light-settings-no-your-data.png)  
+light: settings: no Your data
 
-![light: settings Your data](shots/042-light-settings-your-data.png)  
-light: settings Your data
+![light: top bar: no Settings](shots/037-light-top-bar-no-settings.png)  
+light: top bar: no Settings
 
-![light: settings Your data, further down](shots/043-light-settings-your-data-further-down.png)  
-light: settings Your data, further down
-
-![light: settings Your data, the end](shots/044-light-settings-your-data-the-end.png)  
-light: settings Your data, the end
-
-![light: settings Recycle bin](shots/045-light-settings-recycle-bin.png)  
-light: settings Recycle bin
-
-![light: settings Recycle bin, further down](shots/046-light-settings-recycle-bin-further-down.png)  
-light: settings Recycle bin, further down
-
-![light: settings Recycle bin, the end](shots/047-light-settings-recycle-bin-the-end.png)  
-light: settings Recycle bin, the end
+![light: settings: no Recycle bin](shots/038-light-settings-no-recycle-bin.png)  
+light: settings: no Recycle bin
 
 
 ### dark: the bottom bar
 
 
-![dark: main screen](shots/048-dark-main-screen.png)  
+![dark: main screen](shots/039-dark-main-screen.png)  
 dark: main screen
 
-![dark: bottom bar Calendars](shots/049-dark-bottom-bar-calendars.png)  
-dark: bottom bar Calendars
+![dark: bottom bar: no Calendars](shots/040-dark-bottom-bar-no-calendars.png)  
+dark: bottom bar: no Calendars
 
-![dark: bottom bar Month](shots/050-dark-bottom-bar-month.png)  
-dark: bottom bar Month
+![dark: bottom bar: no Month](shots/041-dark-bottom-bar-no-month.png)  
+dark: bottom bar: no Month
 
-![dark: bottom bar Add](shots/051-dark-bottom-bar-add.png)  
-dark: bottom bar Add
+![dark: bottom bar: no Add](shots/042-dark-bottom-bar-no-add.png)  
+dark: bottom bar: no Add
 
-![dark: bottom bar Today](shots/052-dark-bottom-bar-today.png)  
-dark: bottom bar Today
+![dark: bottom bar: no Today](shots/043-dark-bottom-bar-no-today.png)  
+dark: bottom bar: no Today
 
-![dark: bottom bar Menu](shots/053-dark-bottom-bar-menu.png)  
-dark: bottom bar Menu
+![dark: bottom bar: no Menu](shots/044-dark-bottom-bar-no-menu.png)  
+dark: bottom bar: no Menu
 
 
 ### dark: the Calendars panel
 
 
-![dark: Calendars panel](shots/054-dark-calendars-panel.png)  
-dark: Calendars panel
+![dark: bottom bar: no Calendars](shots/045-dark-bottom-bar-no-calendars.png)  
+dark: bottom bar: no Calendars
 
 
 ### dark: Settings
 
 
-![dark: settings](shots/055-dark-settings.png)  
+![dark: top bar: no Settings](shots/046-dark-top-bar-no-settings.png)  
+dark: top bar: no Settings
+
+![dark: settings](shots/047-dark-settings.png)  
 dark: settings
 
-![dark: settings, further down](shots/056-dark-settings-further-down.png)  
+![dark: settings, further down](shots/048-dark-settings-further-down.png)  
 dark: settings, further down
 
-![dark: settings, the end](shots/057-dark-settings-the-end.png)  
+![dark: settings, the end](shots/049-dark-settings-the-end.png)  
 dark: settings, the end
 
-![dark: settings Calendars](shots/058-dark-settings-calendars.png)  
-dark: settings Calendars
+![dark: top bar: no Settings](shots/050-dark-top-bar-no-settings.png)  
+dark: top bar: no Settings
 
-![dark: settings Calendars, further down](shots/059-dark-settings-calendars-further-down.png)  
-dark: settings Calendars, further down
+![dark: settings: no Calendars](shots/051-dark-settings-no-calendars.png)  
+dark: settings: no Calendars
 
-![dark: settings Calendars, the end](shots/060-dark-settings-calendars-the-end.png)  
-dark: settings Calendars, the end
+![dark: top bar: no Settings](shots/052-dark-top-bar-no-settings.png)  
+dark: top bar: no Settings
 
-![dark: settings Phone accounts](shots/061-dark-settings-phone-accounts.png)  
-dark: settings Phone accounts
+![dark: settings: no Phone accounts](shots/053-dark-settings-no-phone-accounts.png)  
+dark: settings: no Phone accounts
 
-![dark: settings Phone accounts, further down](shots/062-dark-settings-phone-accounts-further-down.png)  
-dark: settings Phone accounts, further down
+![dark: top bar: no Settings](shots/054-dark-top-bar-no-settings.png)  
+dark: top bar: no Settings
 
-![dark: settings Phone accounts, the end](shots/063-dark-settings-phone-accounts-the-end.png)  
-dark: settings Phone accounts, the end
+![dark: settings: no Your data](shots/055-dark-settings-no-your-data.png)  
+dark: settings: no Your data
 
-![dark: settings Your data](shots/064-dark-settings-your-data.png)  
-dark: settings Your data
+![dark: top bar: no Settings](shots/056-dark-top-bar-no-settings.png)  
+dark: top bar: no Settings
 
-![dark: settings Your data, further down](shots/065-dark-settings-your-data-further-down.png)  
-dark: settings Your data, further down
-
-![dark: settings Your data, the end](shots/066-dark-settings-your-data-the-end.png)  
-dark: settings Your data, the end
-
-![dark: settings Recycle bin](shots/067-dark-settings-recycle-bin.png)  
-dark: settings Recycle bin
-
-![dark: settings Recycle bin, further down](shots/068-dark-settings-recycle-bin-further-down.png)  
-dark: settings Recycle bin, further down
-
-![dark: settings Recycle bin, the end](shots/069-dark-settings-recycle-bin-the-end.png)  
-dark: settings Recycle bin, the end
+![dark: settings: no Recycle bin](shots/057-dark-settings-no-recycle-bin.png)  
+dark: settings: no Recycle bin
