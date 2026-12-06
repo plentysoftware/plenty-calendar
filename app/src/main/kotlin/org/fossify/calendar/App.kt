@@ -15,6 +15,11 @@ class App : FossifyApp() {
         org.plentysoftware.connect.ConnectSync.register(this) { c, force, done -> org.plentysoftware.calendar.CalendarSync.maybeSync(c, force, done) }
         org.plentysoftware.connect.Connect.onLeft = { c -> org.plentysoftware.calendar.HouseholdCalendars.forget(c, org.plentysoftware.connect.Connect.client(c)) }
         org.plentysoftware.welcome.PlentyWelcome.connectKinds = listOf(org.plentysoftware.calendar.CalendarSync.EVENTS to getString(R.string.cs_sync_events))
+        // Calendar's own settings files, in settings files, Export everything and Move with the shared one: the main
+        // screen's month (full or small) and Show in other apps. (Calendar links stay out: each names a calendar by
+        // this phone's number for it, which means another calendar on a new phone.)
+        org.plentysoftware.settings.PlentySettingsFile.addFile("plenty_calendar_ui")
+        org.plentysoftware.settings.PlentySettingsFile.addFile("plenty_calendar_android_store")
         // Settings › Make it yours: the widgets; Settings › Permissions: what each one is for, in Calendar's words
         org.plentysoftware.settings.SharedPages.makeItYoursExtras = { c -> org.plentysoftware.calendar.CalendarOptions.widgetSections(c) }
         org.plentysoftware.settings.PlentyPermissions.why = mapOf(
