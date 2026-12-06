@@ -1,0 +1,133 @@
+# household-p3-calendar: success
+
+- commit: cd15f5f099dbd2de6c711744d14a692d0adf2641
+- ref: p3-calendar
+- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/47654652018
+- time: 2026-12-06T16:10:27Z
+
+## Errors
+```
+```
+## End of the log
+```
+- Settings > Calendars: opened a new screen
+- Settings > Calendars > New calendar: opened a dialog
+- Settings > Calendars > From your old phone (calendar). Synced: opened a dialog
+- Settings > Calendars > From your other phone (calendar) · your other phone. Yours, from another of your phones: opened a dialog
+- Settings > Calendars > Local calendar. Synced: opened a dialog
+- Settings > Calendars > Phone accounts: opened a new screen
+- Settings > Calendars > Phone accounts > Show calendars from phone accounts: opened a dialog
+- Settings > Calendars > Phone accounts > About Show calendars from phone accounts: opened a dialog
+- Settings > Calendars > Phone accounts > Get DAVx⁵ (free on F-Droid): opened another app (com.android.chrome)
+- Settings > Calendars > Phone accounts > Add an account: opened another app (com.android.settings)
+- Settings > Calendars > Family · Household. Household's · you can edit: opened a dialog
+- Settings > Calendars > Sam's footy · Sam. Sam's · you can edit: opened a dialog
+- Settings > Calendars > How sharing works: opened a dialog
+- Settings > Calendars > School terms · Household. Link · shared by Household: opened a dialog
+- Settings > Calendars > Add a linked calendar: opened a dialog
+- Settings > Calendars > Show in other apps: changed something on the page
+- Settings > Calendars > About Show in other apps: opened a dialog
+- Settings > Phone accounts: opened a new screen
+- Settings > Phone accounts > Show calendars from phone accounts: opened a dialog
+- Settings > Phone accounts > About Show calendars from phone accounts: opened a dialog
+- Settings > Phone accounts > Get DAVx⁵ (free on F-Droid): opened another app (com.android.chrome)
+- Settings > Phone accounts > Add an account: opened another app (com.android.settings)
+- Settings > New events and lists: opened a new screen
+- Settings > New events and lists > Calendar for new events, Last used one: opened a dialog
+- Settings > New events and lists > Starts at, Next full hour: opened a dialog
+- Settings > New events and lists > Lasts, 0 minutes: opened a dialog
+- Settings > New events and lists > Time zone for each event: changed something on the page
+- Settings > New events and lists > About Time zone for each event: opened a dialog
+- Settings > New events and lists > Tasks: changed something on the page
+- Settings > New events and lists > About Tasks: opened a dialog
+- Settings > New events and lists > Show past events from, 1 day: opened a dialog
+- Settings > New events and lists > Dim past events: changed something on the page
+- Settings > New events and lists > Dim ticked tasks: changed something on the page
+- Settings > New events and lists > Show descriptions: changed something on the page
+- Settings > New events and lists > Description instead of place: changed something on the page
+- Settings > New events and lists > About Description instead of place: opened a dialog
+- Settings > Views: opened a new screen
+- Settings > Views > Calendars: opened a new screen
+- Settings > Views > Calendars > New calendar: opened a dialog
+- Settings > Views > Calendars > From your old phone (calendar). Synced: opened a dialog
+- Settings > Views > Calendars > From your other phone (calendar) · your other phone. Yours, from another of your phones: opened a dialog
+- Settings > Views > Calendars > Local calendar. Synced: opened a dialog
+- Settings > Views > Calendars > Phone accounts: opened a new screen
+- Settings > Views > Calendars > Family · Household. Household's · you can edit: opened a dialog
+- Settings > Views > Calendars > Sam's footy · Sam. Sam's · you can edit: opened a dialog
+- Settings > Views > Calendars > How sharing works: opened a dialog
+- Settings > Views > Calendars > School terms · Household. Link · shared by Household: opened a dialog
+- Settings > Views > Calendars > Add a linked calendar: opened a dialog
+- Settings > Views > Calendars > Show in other apps: changed something on the page
+- Settings > Views > Calendars > About Show in other apps: opened a dialog
+- Settings > Views > Highlight weekends: changed something on the page
+- Settings > Views > Start the day at, 7 AM: opened a dialog
+- Settings > Views > Start the week with today: changed something on the page
+- Settings > Views > Change how many days show: changed something on the page
+- Settings > Views > About Change how many days show: opened a dialog
+- Settings > Views > All-night events at the top: changed something on the page
+- Settings > Views > About All-night events at the top: opened a dialog
+- Settings > Views > Week numbers: changed something on the page
+- Settings > Views > Grid lines: changed something on the page
+- Settings > Notifications: opened a new screen
+- Settings > Notifications > Same as the last event: changed something on the page
+- Settings > Notifications > About Same as the last event: opened a dialog
+- Settings > Notifications > Plays as, Notification: opened a dialog
+- Settings > Notifications > About Plays as: opened a dialog
+- Settings > Notifications > Vibrate: changed something on the page
+- Settings > Notifications > Keep ringing: changed something on the page
+- Settings > Notifications > About Keep ringing: opened a dialog
+- Settings > Notifications > Always snooze the same time: changed something on the page
+- Settings > Notifications > About Always snooze the same time: opened a dialog
+- Settings > Notifications > Snooze for, 10 minutes: opened a dialog
+- Settings > Notifications > Notification settings: opened another app (com.android.settings)
+- Settings > Notifications > About Notification settings: opened a dialog
+- Settings > Permissions: opened a new screen
+- Settings > Permissions > Notifications, Allowed: opened another app (com.android.settings)
+- Settings > Permissions > About Notifications: opened a dialog
+- Settings > Permissions > Contacts, Allowed: opened another app (com.android.settings)
+- Settings > Permissions > About Contacts: opened a dialog
+- Settings > Permissions > Camera, Allowed: opened another app (com.android.settings)
+- Settings > Permissions > About Camera: opened a dialog
+- Settings > Permissions > Calendar, Allowed: opened another app (com.android.settings)
+- Settings > Permissions > About Calendar: opened a dialog
+- Settings > Permissions > App permissions: opened another app (com.android.settings)
+- Settings > Permissions > About App permissions: opened a dialog
+- Settings > Make it yours: opened a new screen
+- Settings > Make it yours > Light or dark, Follow phone: opened a dialog
+- Settings > Make it yours > About Light or dark: opened a dialog
+- Settings > Make it yours > Style, Plenty: opened a dialog
+- Settings > Make it yours > About Style: opened a dialog
+- Settings > Make it yours > True black in dark mode: changed something on the page
+- Settings > Make it yours > About True black in dark mode: opened a dialog
+- Settings > Make it yours > Home Assistant colour, Teal #18BCF2: opened a dialog
+- Settings > Make it yours > About Home Assistant colour: opened a dialog
+- Settings > Make it yours > Use the Plenty Apps colours: changed something on the page
+- Settings > Make it yours > About Use the Plenty Apps colours: opened a dialog
+- Settings > Make it yours > Accent colour, Red #FF6B5B: opened a dialog
+- Settings > Make it yours > About Accent colour: opened a dialog
+- Settings > Make it yours > Theme colour, Blue #2E2A6B: opened a dialog
+- Settings > Make it yours > About Theme colour: opened a dialog
+- Settings > Make it yours > Corners, Round: opened a dialog
+- Settings > Make it yours > About Corners: opened a dialog
+- Settings > Make it yours > Spacing, Normal: opened a dialog
+- Settings > Make it yours > About Spacing: opened a dialog
+- Settings > Make it yours > Names under the tabs, Always: opened a dialog
+- Settings > Make it yours > About Names under the tabs: opened a dialog
+- Settings > Make it yours > Widget colours: opened a new screen
+- Settings > Make it yours > Widget colours > 7 Monday: **nothing happened**
+- Settings > Make it yours > Widget colours > Workout: **nothing happened**
+- Settings > Make it yours > Widget colours > Meeting with John: **nothing happened**
+- Settings > Make it yours > Widget colours > 8 Tuesday: **nothing happened**
+- Settings > Make it yours > Widget colours > Library: **nothing happened**
+- Settings > Make it yours > Widget colours > Lunch with Mary: **nothing happened**
+- Settings > Make it yours > Widget colours > Coffee time: **nothing happened**
+- Settings > Make it yours > Widget colours > OK: opened a new screen
+
+## Scenarios (checked on the server)
+
+- first install, after the Plenty Connect app: {"devices": [["s1:lCLq1fOyPt8Js-LU97dsM0jZzAcpAa4W_jVG6SsoegPAEwJ9Zg", "dev_hkWJ6n15.", "removed", null], ["s1:COsB2QnWx7qBz_Tgit4B2l1OiXkX_b0Q_MROAAhuHV3sMFDNhCw", "dev_9IWuQFje.", "on", null], ["s1:6RNZ9ltD5jI2JE2QG_ZNXjKWCtKwsfxzcLmI6cklALOexxSiCwybWUwbatOY4iu6k9yqoVHO", "dev_otzC7aDR.", "on", null]], "records": {"calendars": {"dev_9IWuQFje.": 1, "dev_otzC7aDR.": 2}, "events": {"dev_9IWuQFje.": 1, "dev_otzC7aDR.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:lCLq1fOyPt8Js-LU97dsM0jZzAcpAa4W_jVG6SsoegPAEwJ9Zg", "dev_hkWJ6n15.", "removed", null], ["s1:COsB2QnWx7qBz_Tgit4B2l1OiXkX_b0Q_MROAAhuHV3sMFDNhCw", "dev_9IWuQFje.", "on", null], ["s1:6RNZ9ltD5jI2JE2QG_ZNXjKWCtKwsfxzcLmI6cklALOexxSiCwybWUwbatOY4iu6k9yqoVHO", "dev_otzC7aDR.", "removed", "dev_hWgvWrkMb8yX"], ["s1:6RNZ9ltD5jI2JE2QG_ZNXjKWCtKwsfxzcLmI6cklALOexxSiCwybWUwbatOY4iu6k9yqoVHO", "dev_hWgvWrkM.", "on", null]], "records": {"calendars": {"dev_9IWuQFje.": 1, "dev_hWgvWrkM.": 2}, "events": {"dev_9IWuQFje.": 1, "dev_hWgvWrkM.": 1}}}
+- left and joined again: {"devices": [["s1:lCLq1fOyPt8Js-LU97dsM0jZzAcpAa4W_jVG6SsoegPAEwJ9Zg", "dev_hkWJ6n15.", "removed", null], ["s1:COsB2QnWx7qBz_Tgit4B2l1OiXkX_b0Q_MROAAhuHV3sMFDNhCw", "dev_9IWuQFje.", "on", null], ["s1:6RNZ9ltD5jI2JE2QG_ZNXjKWCtKwsfxzcLmI6cklALOexxSiCwybWUwbatOY4iu6k9yqoVHO", "dev_otzC7aDR.", "removed", "dev_hWgvWrkMb8yX"], ["s1:6RNZ9ltD5jI2JE2QG_ZNXjKWCtKwsfxzcLmI6cklALOexxSiCwybWUwbatOY4iu6k9yqoVHO", "dev_hWgvWrkM.", "on", null]], "records": {"calendars": {"dev_9IWuQFje.": 1, "dev_hWgvWrkM.": 2}, "events": {"dev_9IWuQFje.": 1, "dev_hWgvWrkM.": 1}}}
+8 problems
+```
