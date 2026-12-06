@@ -10,6 +10,7 @@ import kotlinx.serialization.json.put
 import org.fossify.calendar.extensions.eventsDB
 import org.fossify.calendar.extensions.eventsHelper
 import org.fossify.calendar.helpers.REMINDER_OFF
+import org.fossify.calendar.R
 import org.fossify.commons.helpers.ensureBackgroundThread
 import java.util.concurrent.atomic.AtomicBoolean
 
@@ -45,6 +46,14 @@ object CalendarSync {
         })
     }
 
+    /** The first calendar or event the server didn't keep, by name with why, and how many more (null: none). */
+    internal fun summary(context: Context, refused: List<Pair<String, String>>): String? {
+        val (name, why) = refused.firstOrNull() ?: return null
+        val first = if (name.isBlank()) why else context.getString(R.string.cs_sync_named, name, why)
+        val more = refused.size - 1
+        return if (more == 0) first else first + " " + context.resources.getQuantityString(R.plurals.cs_sync_more, more, more)
+    }
+
     fun maybeSync(context: Context, force: Boolean = false, done: ((String?) -> Unit)? = null) {
         val app = context.applicationContext
         val client = Connect.client(app)
@@ -65,7 +74,7 @@ object CalendarSync {
                     HouseholdCalendars.restore(app, client)
                     // your calendars (names, colours, who they're shared with); their events go both ways below
                     val calendars = HouseholdCalendars.ownCalendars(app)
-                    ConnectPush(app, client).push(CALENDARS, calendars.associate { c ->
+                    val pushed = ConnectPush(app, client).push(CALENDARS, calendars.associate { c ->
                         c.id.toString() to buildJsonObject {
                             put("name", c.title)
                             put("color", String.format("#%06X", c.color and 0xFFFFFF))
@@ -84,12 +93,15 @@ object CalendarSync {
                     } catch (e: Exception) {
                         e
                     }
-                    HouseholdCalendars.sendEvents(app, client)
+                    // what the server didn't keep: each calendar or event by name, with why
+                    val refused = pushed.problems.map { p -> (calendars.firstOrNull { it.id.toString() == p.localId }?.title ?: "") to p.words } +
+                        HouseholdCalendars.sendEvents(app, client)
                     // and everything from the server: shared with you, the household's, yours from your other phones
                     HouseholdCalendars.pull(app, client)
                     // synced: what's on the server is here now, even if Home Assistant turned a change down
                     Connect.setLastSync(app, System.currentTimeMillis())
                     problem?.let { throw it }
+                    summary(app, refused)?.let { throw IllegalStateException(it) }
                 } else {
                     Connect.setLastSync(app, System.currentTimeMillis())
                 }

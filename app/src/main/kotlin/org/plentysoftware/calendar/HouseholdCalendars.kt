@@ -298,10 +298,10 @@ object HouseholdCalendars {
      * Sends what was added, changed or deleted here in your calendars and the ones shared with you that you can edit.
      * Call before [pull], from a background thread.
      */
-    fun sendEvents(context: Context, client: ConnectClient) {
-        val pre = prefix(client) ?: return
+    fun sendEvents(context: Context, client: ConnectClient): List<Pair<String, String>> {
+        val pre = prefix(client) ?: return emptyList()
         val targets = targets(context, client)
-        if (targets.isEmpty()) return
+        if (targets.isEmpty()) return emptyList()
         val calendars = context.eventsHelper.getCalendarsSync().mapNotNull { it.id }.toSet()
         val seen = json(context, EVENTS_SEEN)
         // 0.10: all-day days go to the server as midnight UTC. Your own all-day events sent before then (as this
@@ -309,6 +309,8 @@ object HouseholdCalendars {
         val resendAllDay = !prefs(context).getBoolean(ALL_DAY_V10, false)
         val changes = ArrayList<JsonObject>()
         val results = ArrayList<(JsonObject) -> Unit>()
+        // each change's event title, beside its result: to say which ones the server didn't keep
+        val titles = ArrayList<String>()
         val after = ArrayList<() -> Unit>()
         for (t in targets) {
             if (t.local !in calendars) continue // removed here: never take that as "delete everything"
@@ -322,6 +324,7 @@ object HouseholdCalendars {
                     val eid = e.id ?: continue
                     val id = "ev_" + java.util.UUID.randomUUID().toString().replace("-", "").take(18)
                     changes.add(eventChange(id, 0, t, e))
+                    titles.add(e.title)
                     results.add { r ->
                         if (r.ok()) {
                             known.put(id, fp(e) + "|" + r.rev())
@@ -341,6 +344,7 @@ object HouseholdCalendars {
                     continue
                 }
                 changes.add(eventChange(rid, k.substringAfter('|', "0").toLongOrNull() ?: 0, t, e))
+                titles.add(e.title)
                 results.add { r -> if (r.ok()) known.put(rid, fp(e) + "|" + r.rev()) }
             }
             for (rid in known.keys().asSequence().toList()) {
@@ -348,19 +352,28 @@ object HouseholdCalendars {
                 changes.add(buildJsonObject {
                     put("c", CalendarSync.EVENTS); put("id", rid); put("base", known.optString(rid).substringAfter('|', "0").toLongOrNull() ?: 0); put("deleted", true)
                 })
+                titles.add("")
                 results.add { known.remove(rid) }
             }
         }
         if (changes.isEmpty()) {
             if (resendAllDay) prefs(context).edit().putBoolean(ALL_DAY_V10, true).apply()
-            return
+            return emptyList()
         }
+        val refused = ArrayList<Pair<String, String>>()
         changes.chunked(400).forEachIndexed { n, batch ->
             val answer = client.call("POST", "/api/v1/sync", buildJsonObject {
                 put("lastWins", true)
                 put("changes", JsonArray(batch))
             }) as JsonObject
-            (answer["results"] as? JsonArray)?.forEachIndexed { i, r -> results.getOrNull(n * 400 + i)?.invoke(r as JsonObject) }
+            (answer["results"] as? JsonArray)?.forEachIndexed { i, e ->
+                val r = e as? JsonObject ?: return@forEachIndexed
+                val k = n * 400 + i
+                results.getOrNull(k)?.invoke(r)
+                // not kept (your space is full, too big...): said by name; it goes again next time
+                val id = (batch.getOrNull(i)?.get("id") as? kotlinx.serialization.json.JsonPrimitive)?.content ?: return@forEachIndexed
+                org.plentysoftware.connect.ConnectProblem.of(r, id, CalendarSync.EVENTS, "")?.let { p -> refused += titles.getOrElse(k) { "" } to p.words }
+            }
         }
         pulling = true
         try {
@@ -369,6 +382,7 @@ object HouseholdCalendars {
             pulling = false
         }
         prefs(context).edit().putString(EVENTS_SEEN, seen.toString()).putBoolean(ALL_DAY_V10, true).apply()
+        return refused
     }
 
     private fun JsonObject.ok() = this["ok"]?.jsonPrimitive?.booleanOrNull == true
