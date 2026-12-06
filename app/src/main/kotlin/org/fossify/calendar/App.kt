@@ -54,6 +54,18 @@ class App : FossifyApp() {
                 org.fossify.calendar.helpers.WEEKLY_VIEW_DAYS to 7,
             )
         )
+        // this phone's own: calendars picked by this phone's numbers for them, files and sounds on this phone, and when
+        // it last backed up (they'd mean something else, or nothing, on another phone)
+        org.plentysoftware.settings.PlentySettingsFile.phoneOnly(
+            org.plentysoftware.settings.PlentySettingsFile.MAIN_FILE,
+            org.fossify.calendar.helpers.DISPLAY_CALENDARS, org.fossify.calendar.helpers.QUICK_FILTER_CALENDARS,
+            org.fossify.calendar.helpers.HOLIDAY_PATHS, org.fossify.calendar.helpers.CALDAV_SYNC,
+            org.fossify.calendar.helpers.CALDAV_SYNCED_CALENDAR_IDS, org.fossify.calendar.helpers.LAST_USED_CALDAV_CALENDAR,
+            org.fossify.calendar.helpers.LAST_USED_LOCAL_CALENDAR_ID, org.fossify.calendar.helpers.LAST_USED_IGNORE_CALENDARS_STATE,
+            org.fossify.calendar.helpers.DEFAULT_CALENDAR_ID, org.fossify.calendar.helpers.LAST_SOUND_URI,
+            org.fossify.calendar.helpers.LAST_EXPORT_PATH, org.fossify.calendar.helpers.AUTO_BACKUP_CALENDARS,
+            org.fossify.calendar.helpers.LAST_AUTO_BACKUP_TIME,
+        )
         // Settings › Make it yours: the widgets; Settings › Permissions: what each one is for, in Calendar's words
         org.plentysoftware.settings.SharedPages.makeItYoursExtras = { c -> org.plentysoftware.calendar.CalendarOptions.widgetSections(c) }
         org.plentysoftware.settings.PlentyPermissions.why = mapOf(

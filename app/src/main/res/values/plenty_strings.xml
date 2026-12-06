@@ -17,6 +17,12 @@
     <string name="cs_built_on">Built on Fossify</string>
     <string name="cs_built_on_value">Fossify Calendar, by the Fossify team</string>
     <string name="cs_sync_events">Calendars and events on this phone</string>
+    <!-- one calendar or event the server didn't keep: its name, then why (in plain words) -->
+    <string name="cs_sync_named">“%1$s”: %2$s</string>
+    <plurals name="cs_sync_more">
+        <item quantity="one">(%1$d more wasn\'t kept either.)</item>
+        <item quantity="other">(%1$d more weren\'t kept either.)</item>
+    </plurals>
     <string name="cs_davx_note">DAVx⁵ keeps calendars in step with Nextcloud and other CalDAV servers. Once it\'s set up, turn on Show calendars from phone accounts above and pick its calendars.</string>
     <string name="cs_open_davx">Open DAVx⁵</string>
     <string name="cs_get_davx">Get DAVx⁵ (free on F-Droid)</string>

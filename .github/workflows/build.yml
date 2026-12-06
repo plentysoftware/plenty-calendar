@@ -2,7 +2,7 @@ name: Build
 on:
   push:
     # main, and the round's work branches (p2-...): a work branch's result also goes to the ci-results branch
-    branches: [main, 'p1-*', 'p2-*']
+    branches: [main, 'p1-*', 'p2-*', 'p3-*']
   pull_request:
 permissions:
   contents: write
