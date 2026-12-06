@@ -1,77 +1,59 @@
 # screens-large-text: success
 
-- commit: cf8cffd85fd8480c66483a8c8e8cf87eb6c78a27
+- commit: be0eab9792f238041979f5408f7c7047b10b043a
 - ref: main
-- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/47523257553
-- time: 2026-12-05T13:32:00Z
+- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/47608865143
+- time: 2026-12-06T05:42:25Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796476117588.json
-
-[Incubating] Problems report is available at: file:///home/runner/work/plenty-calendar/plenty-calendar/build/reports/problems/problems-report.html
-
-Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
-
-You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
-
-For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
-
-BUILD SUCCESSFUL in 2m 7s
-66 actionable tasks: 66 executed
-Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-/home/runner/work/plenty-calendar/plenty-calendar/.screens/plenty-apps/tools/screens.py:505: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-calendar/plenty-calendar/.screens/plenty-apps/tools/screens.py:505: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-calendar/plenty-calendar/.screens/plenty-apps/tools/screens.py:505: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-calendar/plenty-calendar/.screens/plenty-apps/tools/screens.py:349: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  tap(find(name) or n)          # change it back
-/home/runner/work/plenty-calendar/plenty-calendar/.screens/plenty-apps/tools/screens.py:349: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  tap(find(name) or n)          # change it back
-/home/runner/work/plenty-calendar/plenty-calendar/.screens/plenty-apps/tools/screens.py:349: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  tap(find(name) or n)          # change it back
-/home/runner/work/plenty-calendar/plenty-calendar/.screens/plenty-apps/tools/screens.py:349: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  tap(find(name) or n)          # change it back
-/home/runner/work/plenty-calendar/plenty-calendar/.screens/plenty-apps/tools/screens.py:349: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  tap(find(name) or n)          # change it back
-/home/runner/work/plenty-calendar/plenty-calendar/.screens/plenty-apps/tools/screens.py:349: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  tap(find(name) or n)          # change it back
-/home/runner/work/plenty-calendar/plenty-calendar/.screens/plenty-apps/tools/screens.py:349: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  tap(find(name) or n)          # change it back
-/home/runner/work/plenty-calendar/plenty-calendar/.screens/plenty-apps/tools/screens.py:505: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-calendar/plenty-calendar/.screens/plenty-apps/tools/screens.py:505: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-calendar/plenty-calendar/.screens/plenty-apps/tools/screens.py:505: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  n = find(name, clickable_only=True) or n
-Screen: large-text, 1080x2400, text 1.5x
-
-## light
-
 - light: main screen: opened December
 - light: main screen: opened Go to next month
-- light: tab Month: opened Where it's kept: On your account. Tap to change
-- Settings > Plenty Connect, Not set up: opened a new screen or dialog
-- Settings > Plenty Connect, Not set up > Scan the QR code: opened a new screen or dialog
-- Settings > Plenty Connect, Not set up > About Scan the QR code: opened a new screen or dialog
-- Settings > Plenty Connect, Not set up > Paste a join link: opened a new screen or dialog
-- Settings > Phone accounts, Off: opened a new screen or dialog
-- Settings > Phone accounts, Off > Show calendars from phone accounts: opened a new screen or dialog
-- Settings > Phone accounts, Off > About Show calendars from phone accounts: opened a new screen or dialog
-- Settings > Phone accounts, Off > Get DAVx⁵ (free on F-Droid): opened another app (com.android.chrome)
-- Settings > Phone accounts, Off > Add an account: opened another app (com.android.settings)
-- Settings > Calendars, 1 calendar: opened a new screen or dialog
-- Settings > Calendars, 1 calendar > Phone accounts: opened a new screen or dialog
-- Settings > Calendars, 1 calendar > How sharing works: opened a new screen or dialog
-- Settings > Calendars, 1 calendar > Plenty Connect: opened a new screen or dialog
-- Settings > Calendars, 1 calendar > Add a linked calendar: opened a new screen or dialog
-- Settings > Calendars, 1 calendar > Local calendar. On this phone · not connected to a server: opened a new screen or dialog
-- Settings > Calendars, 1 calendar > New calendar: opened a new screen or dialog
+- Settings > Plenty Connect: opened a new screen or dialog
+- Settings > Plenty Connect > Scan the QR code: opened a new screen or dialog
+- Settings > Plenty Connect > About Scan the QR code: opened a new screen or dialog
+- Settings > Plenty Connect > Paste a join link: opened a new screen or dialog
+- Settings > Other ways to sync: opened a new screen or dialog
+- Settings > Other ways to sync > Sync with your other phone, Off: opened a new screen or dialog
+- Settings > Other ways to sync > About Sync with your other phone: opened a new screen or dialog
+- Settings > Other ways to sync > Sync through a folder, Off: opened a new screen or dialog
+- Settings > Other ways to sync > About Sync through a folder: opened a new screen or dialog
+- Settings > Your data: opened a new screen or dialog
+- Settings > Your data > Choose what to export: opened a new screen or dialog
+- Settings > Your data > About Choose what to export: opened a new screen or dialog
+- Settings > Your data > Choose what to import: opened another app (com.google.android.documentsui)
+- Settings > Your data > About Choose what to import: opened a new screen or dialog
+- Settings > Your data > Move to a new phone: opened a new screen or dialog
+- Settings > Your data > About Move to a new phone: opened a new screen or dialog
+- Settings > Your data > Save events to a file: opened a new screen or dialog
+- Settings > Your data > About Save events to a file: opened a new screen or dialog
+- Settings > Your data > Bring in calendar files: opened another app (com.google.android.documentsui)
+- Settings > Your data > About Bring in calendar files: opened a new screen or dialog
+- Settings > Your data > What's stored: opened a new screen or dialog
+- Settings > Your data > About What's stored: opened a new screen or dialog
+- Settings > Backups: opened a new screen or dialog
+- Settings > Backups > Back up events automatically: opened a new screen or dialog
+- Settings > Backups > About Back up events automatically: opened a new screen or dialog
+- Settings > Backups > Password for backups: opened a new screen or dialog
+- Settings > Backups > About Password for backups: opened a new screen or dialog
+- Settings > Recycle bin: opened a new screen or dialog
+- Settings > Calendars: opened a new screen or dialog
+- Settings > Calendars > New calendar: opened a new screen or dialog
+- Settings > Calendars > Phone accounts: opened a new screen or dialog
+- Settings > Calendars > How sharing works: opened a new screen or dialog
+- Settings > Calendars > Plenty Connect: opened a new screen or dialog
+- Settings > Calendars > Add a linked calendar: opened a new screen or dialog
+- Settings > Calendars > Local calendar. On this phone · not connected to a server: opened a new screen or dialog
+- Settings > Calendars > Show in other apps: changed something on the page
+- Settings > Calendars > About Show in other apps: opened a new screen or dialog
+- Settings > Phone accounts: opened a new screen or dialog
+- Settings > Phone accounts > Show calendars from phone accounts: opened a new screen or dialog
+- Settings > Phone accounts > About Show calendars from phone accounts: opened a new screen or dialog
+- Settings > Phone accounts > Get DAVx⁵ (free on F-Droid): opened another app (com.android.chrome)
+- Settings > Phone accounts > Add an account: opened another app (com.android.settings)
 - Settings > New events and lists: opened a new screen or dialog
 - Settings > New events and lists > Calendar for new events, Last used one: opened a new screen or dialog
 - Settings > New events and lists > Starts at, Next full hour: opened a new screen or dialog
@@ -87,10 +69,30 @@ Screen: large-text, 1080x2400, text 1.5x
 - Settings > Views > About All-night events at the top: opened a new screen or dialog
 - Settings > Views > Week numbers: changed something on the page
 - Settings > Views > Grid lines: changed something on the page
-- Settings > Widgets: opened a new screen or dialog
-- Settings > Widgets > Widget colours: opened a new screen or dialog
-- Settings > Widgets > About Widget colours: opened a new screen or dialog
-- Settings > Widgets > The list widget opens, Daily view: opened a new screen or dialog
+- Settings > Notifications: opened a new screen or dialog
+- Settings > Notifications > Same as the last event: changed something on the page
+- Settings > Notifications > About Same as the last event: opened a new screen or dialog
+- Settings > Notifications > Plays as, Notification: opened a new screen or dialog
+- Settings > Notifications > About Plays as: opened a new screen or dialog
+- Settings > Notifications > Vibrate: changed something on the page
+- Settings > Notifications > Keep ringing: changed something on the page
+- Settings > Notifications > About Keep ringing: opened a new screen or dialog
+- Settings > Notifications > Always snooze the same time: changed something on the page
+- Settings > Notifications > About Always snooze the same time: opened a new screen or dialog
+- Settings > Notifications > Snooze for, 10 minutes: opened a new screen or dialog
+- Settings > Notifications > Notification settings: opened another app (com.android.settings)
+- Settings > Notifications > About Notification settings: opened a new screen or dialog
+- Settings > Permissions: opened a new screen or dialog
+- Settings > Permissions > Notifications, Allowed: opened another app (com.android.settings)
+- Settings > Permissions > About Notifications: opened a new screen or dialog
+- Settings > Permissions > Contacts, Allowed: opened another app (com.android.settings)
+- Settings > Permissions > About Contacts: opened a new screen or dialog
+- Settings > Permissions > Camera, Allowed: opened another app (com.android.settings)
+- Settings > Permissions > About Camera: opened a new screen or dialog
+- Settings > Permissions > Calendar, Allowed: opened another app (com.android.settings)
+- Settings > Permissions > About Calendar: opened a new screen or dialog
+- Settings > Permissions > App permissions: opened another app (com.android.settings)
+- Settings > Permissions > About App permissions: opened a new screen or dialog
 - Settings > Make it yours: opened a new screen or dialog
 - Settings > Make it yours > Light or dark, Follow phone: opened a new screen or dialog
 - Settings > Make it yours > About Light or dark: opened a new screen or dialog
@@ -106,24 +108,22 @@ Screen: large-text, 1080x2400, text 1.5x
 
 - dark (true black): main screen: opened December
 - dark (true black): main screen: opened Go to next month
-- dark (true black): tab Month: opened Where it's kept: On your account. Tap to change
-- Settings > Plenty Connect, Not set up: opened a new screen or dialog
-- Settings > Phone accounts, Off: opened a new screen or dialog
-- Settings > Calendars, 1 calendar: opened a new screen or dialog
+- Settings > Plenty Connect: opened a new screen or dialog
+- Settings > Other ways to sync: opened a new screen or dialog
+- Settings > Your data: opened a new screen or dialog
+- Settings > Backups: opened a new screen or dialog
+- Settings > Recycle bin: opened a new screen or dialog
+- Settings > Calendars: opened a new screen or dialog
+- Settings > Phone accounts: opened a new screen or dialog
 - Settings > New events and lists: opened a new screen or dialog
 - Settings > Views: opened a new screen or dialog
-- Settings > Widgets: opened a new screen or dialog
+- Settings > Notifications: opened a new screen or dialog
+- Settings > Permissions: opened a new screen or dialog
 - Settings > Make it yours: opened a new screen or dialog
 - Settings > Accessibility: opened a new screen or dialog
 - Settings > Language and region: opened a new screen or dialog
-- Settings > Reminders: opened a new screen or dialog
-- Settings > Notification settings: opened another app (com.android.settings)
-- Settings > About Notification settings: opened a new screen or dialog
-- Settings > Your data: opened a new screen or dialog
-- Settings > Recycle bin: opened a new screen or dialog
-- Settings > About Recycle bin: opened a new screen or dialog
+- Settings > Format: opened a new screen or dialog
 - Settings > Privacy and security: opened a new screen or dialog
-- Settings > Advanced: opened a new screen or dialog
 - Settings > Help: opened another app (com.android.chrome)
 - Settings > About: opened a new screen or dialog
 
