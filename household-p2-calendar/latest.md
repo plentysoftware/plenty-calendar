@@ -1,15 +1,44 @@
 # household-p2-calendar: success
 
-- commit: efbf8808344ec8d1697860b08ff6f6bdaf3c4a29
+- commit: be0eab9792f238041979f5408f7c7047b10b043a
 - ref: p2-calendar
-- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/47596407809
-- time: 2026-12-06T02:40:28Z
+- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/47602537756
+- time: 2026-12-06T03:35:33Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/LocalContactsHelper.kt:21:97 Unchecked cast of 'MutableList<Contact?>' to 'ArrayList<Contact>'.
+w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/LocalContactsHelper.kt:78:46 'static fun getBitmap(p0: ContentResolver!, p1: Uri!): Bitmap!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/LocalContactsHelper.kt:150:67 Unchecked cast of 'MutableList<Long?>' to 'ArrayList<Long>'.
+w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/MyContextWrapper.kt:25:26 'constructor(p0: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/MyContextWrapper.kt:38:71 'field locale: Locale!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/MyContextWrapper.kt:44:16 'field locale: Locale!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/SimpleContactsHelper.kt:333:38 'fun getDrawable(p0: Int): Drawable!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/SimpleContactsHelper.kt:385:22 'fun into(p0: Int, p1: Int): FutureTarget<Bitmap!>!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:141:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:141:28 'static field PROTOCOL_AIM: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:142:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:142:28 'static field PROTOCOL_YAHOO: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:143:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:143:28 'static field PROTOCOL_MSN: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:144:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:144:28 'static field PROTOCOL_ICQ: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:145:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:145:28 'static field PROTOCOL_SKYPE: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:146:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:146:28 'static field PROTOCOL_GOOGLE_TALK: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:147:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:147:28 'static field PROTOCOL_QQ: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:148:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:148:28 'static field PROTOCOL_JABBER: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:171:66 'static fun getBitmap(p0: ContentResolver!, p1: Uri!): Bitmap!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/interfaces/ItemMoveCallback.kt:23:40 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/interfaces/ItemMoveCallback.kt:23:64 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/models/SimpleContact.kt:68:38 'static fun compare(p0: String!, p1: String!): Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/models/SimpleContact.kt:88:38 'static fun compare(p0: String!, p1: String!): Boolean' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/models/contacts/Contact.kt:242:34 'static fun compare(p0: String!, p1: String!): Boolean' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/models/contacts/Contact.kt:261:38 'static fun compare(p0: String!, p1: String!): Boolean' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/FingerprintTab.kt:22:35 'constructor(): Handler' is deprecated. Deprecated in Java.
@@ -58,7 +87,7 @@ w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-co
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796523773441.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796527326117.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -68,7 +97,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 1s
+BUILD SUCCESSFUL in 2m 24s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 /home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
@@ -81,8 +110,6 @@ Consider enabling configuration cache to speed up this build: https://docs.gradl
   n = find(name, clickable_only=True) or n
 /home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
   n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-apps/tools/screens.py:396: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  tap(find(name) or n)          # change it back
 Screen: normal, 1080x2400
 
 ## Plenty Connect app first
@@ -95,39 +122,12 @@ Screen: normal, 1080x2400
 - light: main screen: opened 30 November
 - light: tab Calendars: opened From your old phone (calendar). Synced. Shown
 - Settings > Plenty Connect: opened a new screen or dialog
-- Settings > Plenty Connect > Sync now: **nothing happened**
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes: opened a new screen or dialog
-- Settings > Plenty Connect > About Sync in the background: opened a new screen or dialog
-- Settings > Plenty Connect > Encrypted link, On: **nothing happened**
-- Settings > Plenty Connect > About Encrypted link: opened a new screen or dialog
-- Settings > Plenty Connect > Calendars and events on this phone: changed something on the page
-- Settings > Other ways to sync: opened a new screen or dialog
-- Settings > Other ways to sync > Sync with your other phone, Off: opened a new screen or dialog
-- Settings > Other ways to sync > About Sync with your other phone: opened a new screen or dialog
-- Settings > Other ways to sync > Sync through a folder, Off: opened a new screen or dialog
-- Settings > Other ways to sync > About Sync through a folder: opened a new screen or dialog
-- Settings > Your data: opened a new screen or dialog
-- Settings > Your data > Choose what to export: opened a new screen or dialog
-- Settings > Your data > Choose what to export > Select all: **nothing happened**
-- Settings > Your data > Choose what to export > Select none: opened a new screen or dialog
-- Settings > Your data > Choose what to export > Calendars: opened a new screen or dialog
-- Settings > Your data > Choose what to export > Phone accounts: opened a new screen or dialog
-- Settings > Your data > Choose what to export > New events and lists: opened a new screen or dialog
-- Settings > Your data > Choose what to export > Views: opened a new screen or dialog
-- Settings > Your data > Choose what to export > Notifications: opened a new screen or dialog
-- Settings > Your data > Choose what to export > Permissions: opened a new screen or dialog
-- Settings > Your data > Choose what to export > Make it yours: opened a new screen or dialog
-- Settings > Your data > Choose what to export > Accessibility: opened a new screen or dialog
-- Settings > Your data > Choose what to export > Language and region: opened a new screen or dialog
-- Settings > Your data > Choose what to export > Format: opened a new screen or dialog
-- Settings > Your data > Choose what to export > Privacy and security: opened a new screen or dialog
-- Settings > Your data > Choose what to export > Help: opened another app (com.android.chrome)
-- Settings > Your data > Choose what to export > About: opened a new screen or dialog
+- Settings > Plenty Connect > Sync now: opened a new screen or dialog
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:hBZy3_eTVMIM_bRr3kT_tu0gAB3L-UEB3kkv5BOOV-oyXLd0xg", "dev_5THd-1pb.", "removed", null], ["s1:YVY7dJI2R-r1CHgWp1AIZfT-j5IBqtKIDgDKozOaAPE_th0jrXc", "dev_6ZwVkkKS.", "on", null], ["s1:gbGLjRLLvlb-q9Y3HQZagoA7fjiBni-lOXaWbfZVHt0KULZ9SO0Z_nMFk4WDVIQSNCmKrp5u", "dev_f2b1Ma5t.", "on", null]], "records": {"calendars": {"dev_6ZwVkkKS.": 1, "dev_f2b1Ma5t.": 2}, "events": {"dev_6ZwVkkKS.": 1, "dev_f2b1Ma5t.": 1}}}
-- uninstalled and installed again: {"devices": [["s1:hBZy3_eTVMIM_bRr3kT_tu0gAB3L-UEB3kkv5BOOV-oyXLd0xg", "dev_5THd-1pb.", "removed", null], ["s1:YVY7dJI2R-r1CHgWp1AIZfT-j5IBqtKIDgDKozOaAPE_th0jrXc", "dev_6ZwVkkKS.", "on", null], ["s1:gbGLjRLLvlb-q9Y3HQZagoA7fjiBni-lOXaWbfZVHt0KULZ9SO0Z_nMFk4WDVIQSNCmKrp5u", "dev_f2b1Ma5t.", "removed", "dev_K_0VnaY0qr9U"], ["s1:gbGLjRLLvlb-q9Y3HQZagoA7fjiBni-lOXaWbfZVHt0KULZ9SO0Z_nMFk4WDVIQSNCmKrp5u", "dev_K_0VnaY0.", "on", null]], "records": {"calendars": {"dev_6ZwVkkKS.": 1, "dev_K_0VnaY0.": 2}, "events": {"dev_6ZwVkkKS.": 1, "dev_K_0VnaY0.": 1}}}
-- left and joined again: {"devices": [["s1:hBZy3_eTVMIM_bRr3kT_tu0gAB3L-UEB3kkv5BOOV-oyXLd0xg", "dev_5THd-1pb.", "removed", null], ["s1:YVY7dJI2R-r1CHgWp1AIZfT-j5IBqtKIDgDKozOaAPE_th0jrXc", "dev_6ZwVkkKS.", "on", null], ["s1:gbGLjRLLvlb-q9Y3HQZagoA7fjiBni-lOXaWbfZVHt0KULZ9SO0Z_nMFk4WDVIQSNCmKrp5u", "dev_f2b1Ma5t.", "removed", "dev_K_0VnaY0qr9U"], ["s1:gbGLjRLLvlb-q9Y3HQZagoA7fjiBni-lOXaWbfZVHt0KULZ9SO0Z_nMFk4WDVIQSNCmKrp5u", "dev_K_0VnaY0.", "on", null]], "records": {"calendars": {"dev_6ZwVkkKS.": 1, "dev_K_0VnaY0.": 2}, "events": {"dev_6ZwVkkKS.": 1, "dev_K_0VnaY0.": 1}}}
-3 problems
+- first install, after the Plenty Connect app: {"devices": [["s1:KdXBj2D5whsC5WSIr608N-g5X-tQvgZRbQZXAAgrt9GYTcC3-w", "dev_g8GK_I1W.", "removed", null], ["s1:wuntdKvn3L0X20f_znP8H_0uYzr63qTqZ_K3jhBLKDs_7aDjnTY", "dev_nL5KJX-7.", "on", null], ["s1:fewXr-GhO-u80V5rRuu4slKA950BAMZtiuktIMxZnxtRmuEE0h2Z-a2n4VZNKI3jjAqoKfsH", "dev_RMn4g1Qn.", "on", null]], "records": {"calendars": {"dev_RMn4g1Qn.": 2, "dev_nL5KJX-7.": 1}, "events": {"dev_RMn4g1Qn.": 1, "dev_nL5KJX-7.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:KdXBj2D5whsC5WSIr608N-g5X-tQvgZRbQZXAAgrt9GYTcC3-w", "dev_g8GK_I1W.", "removed", null], ["s1:wuntdKvn3L0X20f_znP8H_0uYzr63qTqZ_K3jhBLKDs_7aDjnTY", "dev_nL5KJX-7.", "on", null], ["s1:fewXr-GhO-u80V5rRuu4slKA950BAMZtiuktIMxZnxtRmuEE0h2Z-a2n4VZNKI3jjAqoKfsH", "dev_RMn4g1Qn.", "removed", "dev_-7OLa01hXDzS"], ["s1:fewXr-GhO-u80V5rRuu4slKA950BAMZtiuktIMxZnxtRmuEE0h2Z-a2n4VZNKI3jjAqoKfsH", "dev_-7OLa01h.", "on", null]], "records": {"calendars": {"dev_-7OLa01h.": 2, "dev_nL5KJX-7.": 1}, "events": {"dev_-7OLa01h.": 1, "dev_nL5KJX-7.": 1}}}
+- left and joined again: {"devices": [["s1:KdXBj2D5whsC5WSIr608N-g5X-tQvgZRbQZXAAgrt9GYTcC3-w", "dev_g8GK_I1W.", "removed", null], ["s1:wuntdKvn3L0X20f_znP8H_0uYzr63qTqZ_K3jhBLKDs_7aDjnTY", "dev_nL5KJX-7.", "on", null], ["s1:fewXr-GhO-u80V5rRuu4slKA950BAMZtiuktIMxZnxtRmuEE0h2Z-a2n4VZNKI3jjAqoKfsH", "dev_RMn4g1Qn.", "removed", "dev_-7OLa01hXDzS"], ["s1:fewXr-GhO-u80V5rRuu4slKA950BAMZtiuktIMxZnxtRmuEE0h2Z-a2n4VZNKI3jjAqoKfsH", "dev_-7OLa01h.", "on", null]], "records": {"calendars": {"dev_-7OLa01h.": 2, "dev_nL5KJX-7.": 1}, "events": {"dev_-7OLa01h.": 1, "dev_nL5KJX-7.": 1}}}
+0 problems
 ```
