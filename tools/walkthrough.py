@@ -112,7 +112,9 @@ def add_menu(mode):
     if tap_text("Add", f"{mode}: +") and tap_text("New calendar", f"{mode}: + menu"):
         # the keyboard comes up only once the name is tapped (0.20.0)
         tap_text("Title", f"{mode}: new calendar")
+        time.sleep(1.5)  # the keyboard comes up first, or the letters go nowhere
         s.shell("input text Footy")
+        time.sleep(0.8)
         hide_keyboard()
         s.shot(f"{mode}: new calendar Footy")
         tap_text("OK", f"{mode}: new calendar")
@@ -129,6 +131,7 @@ def calendars(mode, delete):
         return
     # ⋮ (or holding it): Edit, Send a copy, and Delete calendar at the bottom (0.20.0)
     if tap_text("Options for Footy", f"{mode}: Calendars panel", must=False) or hold_text("Footy", f"{mode}: Calendars panel"):
+        time.sleep(1)
         s.shot(f"{mode}: Footy's menu")
         if tap_text("Delete calendar", f"{mode}: Footy menu"):
             s.shot(f"{mode}: delete Footy?")
@@ -141,8 +144,9 @@ def calendars(mode, delete):
         if s.find("Footy") is not None:
             problems.append("Footy was still in the Calendars panel after it was deleted")
     # the first calendar can only be hidden
-    if hold_text("Local calendar", f"{mode}: Calendars panel"):
-        s.shot(f"{mode}: holding Local calendar")
+    if tap_text("Options for Local calendar", f"{mode}: Calendars panel", must=False) or hold_text("Local calendar", f"{mode}: Calendars panel"):
+        time.sleep(1)
+        s.shot(f"{mode}: Local calendar's menu")
         if tap_text("Hide calendar", f"{mode}: Local calendar menu"):
             s.shot(f"{mode}: hide Local calendar?")
             s.back()

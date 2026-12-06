@@ -329,6 +329,8 @@ class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
     private fun setupBottomBar() {
         bottomBar = org.plentysoftware.calendar.CalendarBar(this)
         binding.mainBottom.addView(bottomBar)
+        // search results cover the whole screen: the last ones clear the bottom bar and the navigation bar
+        org.plentysoftware.ui.PlentyUi.padForBottomBar(binding.searchResultsList, binding.mainBottom)
         bottomBar.setItems(
             left = listOf(
                 org.plentysoftware.calendar.CalendarBar.Item(BAR_CALENDARS, R.drawable.cal_ic_calendars, getString(R.string.cs_calendars)),
