@@ -1,17 +1,15 @@
 # screens-p2-calendar-small-phone: success
 
-- commit: a2a32e9ffa735149e0d7aa4c364ccdeb49eed989
+- commit: efbf8808344ec8d1697860b08ff6f6bdaf3c4a29
 - ref: p2-calendar
-- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/47591680169
-- time: 2026-12-06T01:51:02Z
+- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/47596407892
+- time: 2026-12-06T03:03:05Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-/home/runner/work/plenty-calendar/plenty-calendar/.screens/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  n = find(name, clickable_only=True) or n
 Screen: small-phone, 720x1280
 
 ## light
@@ -41,6 +39,8 @@ Screen: small-phone, 720x1280
 - Settings > Backups: opened a new screen or dialog
 - Settings > Backups > Back up events automatically: opened a new screen or dialog
 - Settings > Backups > About Back up events automatically: opened a new screen or dialog
+- Settings > Backups > Password for backups: opened a new screen or dialog
+- Settings > Backups > About Password for backups: opened a new screen or dialog
 - Settings > Recycle bin: opened a new screen or dialog
 - Settings > Calendars: opened a new screen or dialog
 - Settings > Calendars > New calendar: opened a new screen or dialog
