@@ -679,7 +679,7 @@ class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
         if (intent?.action == Intent.ACTION_VIEW && intent.data != null) {
             val uri = intent.data
             // Plenty: another app may not point us at this app's own files (or its own providers)
-            if (!org.plentysoftware.security.PlentyInbound.allowed(this, uri)) {
+            if (!org.plentysoftware.security.PlentyInside.isMarked(intent) && !org.plentysoftware.security.PlentyInbound.allowed(this, uri)) {
                 toast(org.fossify.commons.R.string.unknown_error_occurred)
                 return
             }

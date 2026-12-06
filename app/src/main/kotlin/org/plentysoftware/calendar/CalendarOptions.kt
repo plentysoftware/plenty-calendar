@@ -87,6 +87,8 @@ class CalendarOptions(private val activity: SimpleActivity, private val redraw: 
         SettingsRow.Action(s(R.string.co_auto_backups_manage), visible = { isRPlus() && config.autoBackup }) {
             ManageAutomaticBackupsDialog(activity = activity, onSuccess = { activity.scheduleNextAutomaticBackup() })
         },
+        // the shared backup password: every automatic backup made while it's set is locked with it
+        org.plentysoftware.share.PlentyBackupLock.row(activity, redraw),
     )
 
     fun page(id: String): SettingsPage? = when (id) {

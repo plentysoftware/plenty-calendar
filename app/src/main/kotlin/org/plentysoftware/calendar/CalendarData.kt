@@ -46,11 +46,15 @@ object CalendarData : PlentyDataSource {
         val text = bytes.toString(Charsets.UTF_8)
         if (!text.trimStart().startsWith("BEGIN:VCALENDAR")) throw IllegalArgumentException(context.getString(R.string.cs_not_ics))
         val file = PlentyFileProvider.file(context, "import.ics").apply { writeBytes(bytes) }
+        // marked as the app's own: the main screen refuses links into the app's own files from other apps, and
+        // without the mark a plain .ics brought in from Your data was refused ("An unknown error occurred")
         context.startActivity(
-            Intent(context, MainActivity::class.java)
-                .setAction(Intent.ACTION_VIEW)
-                .setDataAndType(PlentyFileProvider.uri(context, file), "text/calendar")
-                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
+            org.plentysoftware.security.PlentyInside.mark(
+                Intent(context, MainActivity::class.java)
+                    .setAction(Intent.ACTION_VIEW)
+                    .setDataAndType(PlentyFileProvider.uri(context, file), "text/calendar")
+                    .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
+            )
         )
         return null
     }

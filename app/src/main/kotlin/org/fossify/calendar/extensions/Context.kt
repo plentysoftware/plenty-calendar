@@ -353,7 +353,25 @@ fun Context.backupEventsAndTasks() {
             mkdirs()
         }
 
-        var exportFile = File(outputFolder, "$filename.ics")
+        // the calendar file first, then locked with the backup password if one is set (Settings › Backups): a backup
+        // left in a shared folder can't be read without it
+        val made = java.io.ByteArrayOutputStream()
+        val finished = java.util.concurrent.CountDownLatch(1)
+        var result = IcsExporter.ExportResult.EXPORT_FAIL
+        IcsExporter(this).exportEvents(made, events, showExportingToast = false) { r ->
+            result = r
+            finished.countDown()
+        }
+        finished.await(2, java.util.concurrent.TimeUnit.MINUTES)
+        if (result == IcsExporter.ExportResult.EXPORT_FAIL) {
+            toast(org.fossify.commons.R.string.exporting_failed)
+            scheduleNextAutomaticBackup()
+            return@ensureBackgroundThread
+        }
+        val (bytes, name) = org.plentysoftware.share.PlentyBackupLock.apply(this, made.toByteArray(), "$filename.ics")
+        val ending = name.removePrefix(filename)
+
+        var exportFile = File(outputFolder, name)
         var exportFilePath = exportFile.absolutePath
         val outputStream = try {
             if (hasProperStoredFirstParentUri(exportFilePath)) {
@@ -367,7 +385,7 @@ fun Context.backupEventsAndTasks() {
                 var num = 0
                 while (getDoesFilePathExist(exportFilePath) && !exportFile.canWrite()) {
                     num++
-                    exportFile = File(outputFolder, "${filename}_${num}.ics")
+                    exportFile = File(outputFolder, "${filename}_${num}$ending")
                     exportFilePath = exportFile.absolutePath
                 }
                 FileOutputStream(exportFile)
@@ -377,19 +395,19 @@ fun Context.backupEventsAndTasks() {
             null
         }
 
-        IcsExporter(this).exportEvents(outputStream, events, showExportingToast = false) { result ->
-            when (result) {
-                IcsExporter.ExportResult.EXPORT_PARTIAL -> toast(org.fossify.commons.R.string.exporting_some_entries_failed)
-                IcsExporter.ExportResult.EXPORT_FAIL -> toast(org.fossify.commons.R.string.exporting_failed)
-                else -> {}
+        if (outputStream != null) {
+            try {
+                outputStream.use { it.write(bytes) }
+                if (result == IcsExporter.ExportResult.EXPORT_PARTIAL) toast(org.fossify.commons.R.string.exporting_some_entries_failed)
+                MediaScannerConnection.scanFile(
+                    this,
+                    arrayOf(exportFilePath),
+                    arrayOf(exportFilePath.getMimeType())
+                ) { _, _ -> }
+                config.lastAutoBackupTime = getNowSeconds()
+            } catch (e: Exception) {
+                showErrorToast(e)
             }
-            MediaScannerConnection.scanFile(
-                this,
-                arrayOf(exportFilePath),
-                arrayOf(exportFilePath.getMimeType())
-            ) { _, _ -> }
-
-            config.lastAutoBackupTime = getNowSeconds()
         }
         scheduleNextAutomaticBackup()
     }
