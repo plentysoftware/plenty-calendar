@@ -234,7 +234,7 @@ Settings > Your data > Choose what to export > About
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:ROh_0MlMKmDnVHTUlxxIJhccjCLQ-wY3p1cKAUgsq2JMsX6cog", "dev_0pDyzaSX.", "removed", null], ["s1:yrDacMeqZotAHWzLRpV5X0UUsSWzFGztpqaHB5GQBy4s9LAmlYg", "dev_Y1tB8Ks2.", "on", null], ["s1:NIyVRIXaNoy5UwgyQzBcv9pck6scAvFCgZL0getvaAF_k6_R2O8_2UNeBsN9NOLQb-sDwk5x", "dev_Ffuz2pVZ.", "on", null]], "records": {"calendars": {"dev_Ffuz2pVZ.": 2, "dev_Y1tB8Ks2.": 1}, "events": {"dev_Ffuz2pVZ.": 1, "dev_Y1tB8Ks2.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:fwP7kSyltjzmzDpASi6A_kaP-YHdjSuUpfUujHyYZIJYEvXBqQ", "dev_W8WFiZZY.", "removed", null], ["s1:A3PBeZWy4Twi0UY7R3QCtcFHzgiOZCMdz9uT8Fdys8tLvzzg1ew", "dev_NQoTW9pv.", "on", null], ["s1:jF423gDxYE4vnaXwlIjymgX3Yqy1Tpkj4Yy8FyK-LZWKUXFunEPXj1uYPFBvblYwfJ7QQeoZ", "dev_uS6Ix1bj.", "on", null]], "records": {"calendars": {"dev_NQoTW9pv.": 1, "dev_uS6Ix1bj.": 2}, "events": {"dev_NQoTW9pv.": 1, "dev_uS6Ix1bj.": 1}}}
 
 ![reinstalled: first open 1](shots/050-reinstalled-first-open-1.png)  
 reinstalled: first open 1
@@ -248,7 +248,7 @@ reinstalled: first open 3
 ![reinstalled: after Use Plenty Connect](shots/053-reinstalled-after-use-plenty-connect.png)  
 reinstalled: after Use Plenty Connect
 
-- uninstalled and installed again: {"devices": [["s1:ROh_0MlMKmDnVHTUlxxIJhccjCLQ-wY3p1cKAUgsq2JMsX6cog", "dev_0pDyzaSX.", "removed", null], ["s1:yrDacMeqZotAHWzLRpV5X0UUsSWzFGztpqaHB5GQBy4s9LAmlYg", "dev_Y1tB8Ks2.", "on", null], ["s1:NIyVRIXaNoy5UwgyQzBcv9pck6scAvFCgZL0getvaAF_k6_R2O8_2UNeBsN9NOLQb-sDwk5x", "dev_Ffuz2pVZ.", "removed", "dev_htFwRf0VLiap"], ["s1:NIyVRIXaNoy5UwgyQzBcv9pck6scAvFCgZL0getvaAF_k6_R2O8_2UNeBsN9NOLQb-sDwk5x", "dev_htFwRf0V.", "on", null]], "records": {"calendars": {"dev_Y1tB8Ks2.": 1, "dev_htFwRf0V.": 2}, "events": {"dev_Y1tB8Ks2.": 1, "dev_htFwRf0V.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:fwP7kSyltjzmzDpASi6A_kaP-YHdjSuUpfUujHyYZIJYEvXBqQ", "dev_W8WFiZZY.", "removed", null], ["s1:A3PBeZWy4Twi0UY7R3QCtcFHzgiOZCMdz9uT8Fdys8tLvzzg1ew", "dev_NQoTW9pv.", "on", null], ["s1:jF423gDxYE4vnaXwlIjymgX3Yqy1Tpkj4Yy8FyK-LZWKUXFunEPXj1uYPFBvblYwfJ7QQeoZ", "dev_uS6Ix1bj.", "removed", "dev_rhZftcPftu4B"], ["s1:jF423gDxYE4vnaXwlIjymgX3Yqy1Tpkj4Yy8FyK-LZWKUXFunEPXj1uYPFBvblYwfJ7QQeoZ", "dev_rhZftcPf.", "on", null]], "records": {"calendars": {"dev_NQoTW9pv.": 1, "dev_rhZftcPf.": 2}, "events": {"dev_NQoTW9pv.": 1, "dev_rhZftcPf.": 1}}}
 
 ![reinstalled: main screen](shots/054-reinstalled-main-screen.png)  
 reinstalled: main screen
@@ -259,7 +259,7 @@ Plenty Connect page
 ![left Plenty Connect](shots/056-left-plenty-connect.png)  
 left Plenty Connect
 
-- left and joined again: {"devices": [["s1:ROh_0MlMKmDnVHTUlxxIJhccjCLQ-wY3p1cKAUgsq2JMsX6cog", "dev_0pDyzaSX.", "removed", null], ["s1:yrDacMeqZotAHWzLRpV5X0UUsSWzFGztpqaHB5GQBy4s9LAmlYg", "dev_Y1tB8Ks2.", "on", null], ["s1:NIyVRIXaNoy5UwgyQzBcv9pck6scAvFCgZL0getvaAF_k6_R2O8_2UNeBsN9NOLQb-sDwk5x", "dev_Ffuz2pVZ.", "removed", "dev_htFwRf0VLiap"], ["s1:NIyVRIXaNoy5UwgyQzBcv9pck6scAvFCgZL0getvaAF_k6_R2O8_2UNeBsN9NOLQb-sDwk5x", "dev_htFwRf0V.", "on", null]], "records": {"calendars": {"dev_Y1tB8Ks2.": 1, "dev_htFwRf0V.": 2}, "events": {"dev_Y1tB8Ks2.": 1, "dev_htFwRf0V.": 1}}}
+- left and joined again: {"devices": [["s1:fwP7kSyltjzmzDpASi6A_kaP-YHdjSuUpfUujHyYZIJYEvXBqQ", "dev_W8WFiZZY.", "removed", null], ["s1:A3PBeZWy4Twi0UY7R3QCtcFHzgiOZCMdz9uT8Fdys8tLvzzg1ew", "dev_NQoTW9pv.", "on", null], ["s1:jF423gDxYE4vnaXwlIjymgX3Yqy1Tpkj4Yy8FyK-LZWKUXFunEPXj1uYPFBvblYwfJ7QQeoZ", "dev_uS6Ix1bj.", "removed", "dev_rhZftcPftu4B"], ["s1:jF423gDxYE4vnaXwlIjymgX3Yqy1Tpkj4Yy8FyK-LZWKUXFunEPXj1uYPFBvblYwfJ7QQeoZ", "dev_rhZftcPf.", "on", null]], "records": {"calendars": {"dev_NQoTW9pv.": 1, "dev_rhZftcPf.": 2}, "events": {"dev_NQoTW9pv.": 1, "dev_rhZftcPf.": 1}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -277,5 +277,5 @@ left Plenty Connect
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.20.0 on port 8787, data in /tmp/household-jMXqdF
+Plenty Connect 0.20.0 on port 8787, data in /tmp/household-93ankq
 ```

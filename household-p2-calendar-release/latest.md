@@ -1,9 +1,9 @@
 # household-p2-calendar-release: success
 
-- commit: a2a32e9ffa735149e0d7aa4c364ccdeb49eed989
+- commit: efbf8808344ec8d1697860b08ff6f6bdaf3c4a29
 - ref: p2-calendar
-- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/47591680148
-- time: 2026-12-06T01:44:37Z
+- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/47596407809
+- time: 2026-12-06T02:43:59Z
 
 ## Errors
 ```
@@ -38,8 +38,8 @@ w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-co
 > Task :plenty-apps:commons:mergeReleaseGeneratedProguardFiles
 > Task :plenty-apps:commons:exportReleaseConsumerProguardFiles
 > Task :plenty-apps:commons:compressReleaseJavaRes
-> Task :plenty-apps:commons:bundleLibRuntimeToJarRelease
 > Task :plenty-apps:commons:bundleLibCompileToJarRelease
+> Task :plenty-apps:commons:bundleLibRuntimeToJarRelease
 
 > Task :app:compileFossReleaseKotlin
 w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/JoinQr.kt:167:18 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
@@ -57,7 +57,7 @@ w: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-co
 > Task :app:packageFossRelease
 > Task :app:createFossReleaseApkListingFileRedirect
 > Task :app:assembleFossRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796520368293.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796523899166.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -67,7 +67,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 3m 2s
+BUILD SUCCESSFUL in 3m 10s
 69 actionable tasks: 69 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 /home/runner/work/plenty-calendar/plenty-calendar/.household/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
@@ -126,8 +126,8 @@ Screen: normal, 1080x2400
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:ROh_0MlMKmDnVHTUlxxIJhccjCLQ-wY3p1cKAUgsq2JMsX6cog", "dev_0pDyzaSX.", "removed", null], ["s1:yrDacMeqZotAHWzLRpV5X0UUsSWzFGztpqaHB5GQBy4s9LAmlYg", "dev_Y1tB8Ks2.", "on", null], ["s1:NIyVRIXaNoy5UwgyQzBcv9pck6scAvFCgZL0getvaAF_k6_R2O8_2UNeBsN9NOLQb-sDwk5x", "dev_Ffuz2pVZ.", "on", null]], "records": {"calendars": {"dev_Ffuz2pVZ.": 2, "dev_Y1tB8Ks2.": 1}, "events": {"dev_Ffuz2pVZ.": 1, "dev_Y1tB8Ks2.": 1}}}
-- uninstalled and installed again: {"devices": [["s1:ROh_0MlMKmDnVHTUlxxIJhccjCLQ-wY3p1cKAUgsq2JMsX6cog", "dev_0pDyzaSX.", "removed", null], ["s1:yrDacMeqZotAHWzLRpV5X0UUsSWzFGztpqaHB5GQBy4s9LAmlYg", "dev_Y1tB8Ks2.", "on", null], ["s1:NIyVRIXaNoy5UwgyQzBcv9pck6scAvFCgZL0getvaAF_k6_R2O8_2UNeBsN9NOLQb-sDwk5x", "dev_Ffuz2pVZ.", "removed", "dev_htFwRf0VLiap"], ["s1:NIyVRIXaNoy5UwgyQzBcv9pck6scAvFCgZL0getvaAF_k6_R2O8_2UNeBsN9NOLQb-sDwk5x", "dev_htFwRf0V.", "on", null]], "records": {"calendars": {"dev_Y1tB8Ks2.": 1, "dev_htFwRf0V.": 2}, "events": {"dev_Y1tB8Ks2.": 1, "dev_htFwRf0V.": 1}}}
-- left and joined again: {"devices": [["s1:ROh_0MlMKmDnVHTUlxxIJhccjCLQ-wY3p1cKAUgsq2JMsX6cog", "dev_0pDyzaSX.", "removed", null], ["s1:yrDacMeqZotAHWzLRpV5X0UUsSWzFGztpqaHB5GQBy4s9LAmlYg", "dev_Y1tB8Ks2.", "on", null], ["s1:NIyVRIXaNoy5UwgyQzBcv9pck6scAvFCgZL0getvaAF_k6_R2O8_2UNeBsN9NOLQb-sDwk5x", "dev_Ffuz2pVZ.", "removed", "dev_htFwRf0VLiap"], ["s1:NIyVRIXaNoy5UwgyQzBcv9pck6scAvFCgZL0getvaAF_k6_R2O8_2UNeBsN9NOLQb-sDwk5x", "dev_htFwRf0V.", "on", null]], "records": {"calendars": {"dev_Y1tB8Ks2.": 1, "dev_htFwRf0V.": 2}, "events": {"dev_Y1tB8Ks2.": 1, "dev_htFwRf0V.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:fwP7kSyltjzmzDpASi6A_kaP-YHdjSuUpfUujHyYZIJYEvXBqQ", "dev_W8WFiZZY.", "removed", null], ["s1:A3PBeZWy4Twi0UY7R3QCtcFHzgiOZCMdz9uT8Fdys8tLvzzg1ew", "dev_NQoTW9pv.", "on", null], ["s1:jF423gDxYE4vnaXwlIjymgX3Yqy1Tpkj4Yy8FyK-LZWKUXFunEPXj1uYPFBvblYwfJ7QQeoZ", "dev_uS6Ix1bj.", "on", null]], "records": {"calendars": {"dev_NQoTW9pv.": 1, "dev_uS6Ix1bj.": 2}, "events": {"dev_NQoTW9pv.": 1, "dev_uS6Ix1bj.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:fwP7kSyltjzmzDpASi6A_kaP-YHdjSuUpfUujHyYZIJYEvXBqQ", "dev_W8WFiZZY.", "removed", null], ["s1:A3PBeZWy4Twi0UY7R3QCtcFHzgiOZCMdz9uT8Fdys8tLvzzg1ew", "dev_NQoTW9pv.", "on", null], ["s1:jF423gDxYE4vnaXwlIjymgX3Yqy1Tpkj4Yy8FyK-LZWKUXFunEPXj1uYPFBvblYwfJ7QQeoZ", "dev_uS6Ix1bj.", "removed", "dev_rhZftcPftu4B"], ["s1:jF423gDxYE4vnaXwlIjymgX3Yqy1Tpkj4Yy8FyK-LZWKUXFunEPXj1uYPFBvblYwfJ7QQeoZ", "dev_rhZftcPf.", "on", null]], "records": {"calendars": {"dev_NQoTW9pv.": 1, "dev_rhZftcPf.": 2}, "events": {"dev_NQoTW9pv.": 1, "dev_rhZftcPf.": 1}}}
+- left and joined again: {"devices": [["s1:fwP7kSyltjzmzDpASi6A_kaP-YHdjSuUpfUujHyYZIJYEvXBqQ", "dev_W8WFiZZY.", "removed", null], ["s1:A3PBeZWy4Twi0UY7R3QCtcFHzgiOZCMdz9uT8Fdys8tLvzzg1ew", "dev_NQoTW9pv.", "on", null], ["s1:jF423gDxYE4vnaXwlIjymgX3Yqy1Tpkj4Yy8FyK-LZWKUXFunEPXj1uYPFBvblYwfJ7QQeoZ", "dev_uS6Ix1bj.", "removed", "dev_rhZftcPftu4B"], ["s1:jF423gDxYE4vnaXwlIjymgX3Yqy1Tpkj4Yy8FyK-LZWKUXFunEPXj1uYPFBvblYwfJ7QQeoZ", "dev_rhZftcPf.", "on", null]], "records": {"calendars": {"dev_NQoTW9pv.": 1, "dev_rhZftcPf.": 2}, "events": {"dev_NQoTW9pv.": 1, "dev_rhZftcPf.": 1}}}
 3 problems
 ```
