@@ -1,9 +1,9 @@
 # screens-p2-calendar-sideways: success
 
-- commit: efbf8808344ec8d1697860b08ff6f6bdaf3c4a29
+- commit: be0eab9792f238041979f5408f7c7047b10b043a
 - ref: p2-calendar
-- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/47596407892
-- time: 2026-12-06T02:58:45Z
+- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/47602537869
+- time: 2026-12-06T04:24:01Z
 
 ## Errors
 ```
@@ -104,7 +104,7 @@
 - Settings > About > Fossify: opened another app (com.android.chrome)
 - Settings > About > About Fossify: opened a new screen or dialog
 - Settings > About > ICSx⁵, the idea behind calendar links: opened another app (com.android.chrome)
-- Settings > About > DAVx⁵, for calendars from your own server: **nothing happened**
+- Settings > About > DAVx⁵, for calendars from your own server: opened another app (com.android.chrome)
 
 ## dark (true black)
 
@@ -129,5 +129,5 @@
 
 ## The icon on the home screen
 
-2 problems
+1 problems
 ```

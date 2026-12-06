@@ -3,7 +3,6 @@
 ## Problems
 
 - Nothing happened after tapping **Settings > About > Version, 0.20.0 (22)**
-- Nothing happened after tapping **Settings > About > DAVx⁵, for calendars from your own server**
 Screen: sideways, 2400x1080
 
 
@@ -88,7 +87,7 @@ Settings > Your data > About Choose what to export
 
 - Settings > Your data > About Choose what to export: opened a new screen or dialog
 
-- Settings > Your data > Choose what to import: opened another app (com.google.android.documentsui)
+- Settings > Your data > Choose what to import: opened another app (com.google.android.apps.nexuslauncher)
 
 ![Settings > Your data > About Choose what to import](shots/019-settings-your-data-about-choose-what-to-import.png)  
 Settings > Your data > About Choose what to import
@@ -757,7 +756,7 @@ Settings > About > About Fossify
 
 - Settings > About > ICSx⁵, the idea behind calendar links: opened another app (com.android.chrome)
 
-- Settings > About > DAVx⁵, for calendars from your own server: **nothing happened**
+- Settings > About > DAVx⁵, for calendars from your own server: opened another app (com.android.chrome)
 
 
 ## dark (true black)
