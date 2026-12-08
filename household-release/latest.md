@@ -1,9 +1,9 @@
 # household-release: success
 
-- commit: cd15f5f099dbd2de6c711744d14a692d0adf2641
+- commit: 5a215c7cc427d38ab27c4de6e771b9d7bcac19cb
 - ref: main
-- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/47683325646
-- time: 2026-12-06T19:38:43Z
+- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/48148045495
+- time: 2026-12-08T21:07:03Z
 
 ## Errors
 ```
@@ -115,10 +115,10 @@
 - Settings > Make it yours > Names under the tabs, Always: opened a dialog
 - Settings > Make it yours > About Names under the tabs: opened a dialog
 - Settings > Make it yours > Widget colours: opened a new screen
-- Settings > Make it yours > Widget colours > 7 Monday: **nothing happened**
+- Settings > Make it yours > Widget colours > 9 Wednesday: **nothing happened**
 - Settings > Make it yours > Widget colours > Workout: **nothing happened**
 - Settings > Make it yours > Widget colours > Meeting with John: **nothing happened**
-- Settings > Make it yours > Widget colours > 8 Tuesday: **nothing happened**
+- Settings > Make it yours > Widget colours > 10 Thursday: **nothing happened**
 - Settings > Make it yours > Widget colours > Library: **nothing happened**
 - Settings > Make it yours > Widget colours > Lunch with Mary: **nothing happened**
 - Settings > Make it yours > Widget colours > Coffee time: **nothing happened**
@@ -126,8 +126,8 @@
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:eIE1xkJG2-8NvnIdCzHd0b3FObuhlBfbvpXW1HCyxh8RXWv60A", "dev_4WtPctgC.", "removed", null], ["s1:-PuUghb2U80dhyr7KfVEf0fcwPtBmV2Tb26aiuLh3g2rZZq32eo", "dev_WnwEyJUy.", "on", null], ["s1:eW17i4H7XSC_VgkVAM4WMPQcvoqKejlooHL99kHomBLyAluALarUQySxDfLCkt2KGkPJfPcX", "dev_MpfH8p3V.", "on", null]], "records": {"calendars": {"dev_MpfH8p3V.": 2, "dev_WnwEyJUy.": 1}, "events": {"dev_MpfH8p3V.": 1, "dev_WnwEyJUy.": 1}}}
-- uninstalled and installed again: {"devices": [["s1:eIE1xkJG2-8NvnIdCzHd0b3FObuhlBfbvpXW1HCyxh8RXWv60A", "dev_4WtPctgC.", "removed", null], ["s1:-PuUghb2U80dhyr7KfVEf0fcwPtBmV2Tb26aiuLh3g2rZZq32eo", "dev_WnwEyJUy.", "on", null], ["s1:eW17i4H7XSC_VgkVAM4WMPQcvoqKejlooHL99kHomBLyAluALarUQySxDfLCkt2KGkPJfPcX", "dev_MpfH8p3V.", "removed", "dev_Szaec3gcZvwc"], ["s1:eW17i4H7XSC_VgkVAM4WMPQcvoqKejlooHL99kHomBLyAluALarUQySxDfLCkt2KGkPJfPcX", "dev_Szaec3gc.", "on", null]], "records": {"calendars": {"dev_Szaec3gc.": 2, "dev_WnwEyJUy.": 1}, "events": {"dev_Szaec3gc.": 1, "dev_WnwEyJUy.": 1}}}
-- left and joined again: {"devices": [["s1:eIE1xkJG2-8NvnIdCzHd0b3FObuhlBfbvpXW1HCyxh8RXWv60A", "dev_4WtPctgC.", "removed", null], ["s1:-PuUghb2U80dhyr7KfVEf0fcwPtBmV2Tb26aiuLh3g2rZZq32eo", "dev_WnwEyJUy.", "on", null], ["s1:eW17i4H7XSC_VgkVAM4WMPQcvoqKejlooHL99kHomBLyAluALarUQySxDfLCkt2KGkPJfPcX", "dev_MpfH8p3V.", "removed", "dev_Szaec3gcZvwc"], ["s1:eW17i4H7XSC_VgkVAM4WMPQcvoqKejlooHL99kHomBLyAluALarUQySxDfLCkt2KGkPJfPcX", "dev_Szaec3gc.", "on", null]], "records": {"calendars": {"dev_Szaec3gc.": 2, "dev_WnwEyJUy.": 1}, "events": {"dev_Szaec3gc.": 1, "dev_WnwEyJUy.": 1}}}
-8 problems
+- first install, after the Plenty Connect app: {"devices": [["s1:LXjJm5a7EmqejpRv6zPWnASWQy8AJjsLQd3JyN3xQCLBbLMQ5Q", "dev_DvuT9NL0.", "removed", null], ["s1:V5oYHWuXFvye55LK96l-tvnoARG5XnFnT0pFFEf9zIQclrLq-ro", "dev_gMq6LlDP.", "on", null], ["s1:NUahWwfOONNaxl9SNoDQjz4vMcXlag0Rsrr6_wEAF4wxrNWLlWnzjNfVF0nwpYGfn_qOvXOg", "dev_Bk81e569.", "on", null]], "records": {"calendars": {"dev_Bk81e569.": 2, "dev_gMq6LlDP.": 1}, "events": {"dev_Bk81e569.": 1, "dev_gMq6LlDP.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:LXjJm5a7EmqejpRv6zPWnASWQy8AJjsLQd3JyN3xQCLBbLMQ5Q", "dev_DvuT9NL0.", "removed", null], ["s1:V5oYHWuXFvye55LK96l-tvnoARG5XnFnT0pFFEf9zIQclrLq-ro", "dev_gMq6LlDP.", "on", null], ["s1:NUahWwfOONNaxl9SNoDQjz4vMcXlag0Rsrr6_wEAF4wxrNWLlWnzjNfVF0nwpYGfn_qOvXOg", "dev_Bk81e569.", "removed", "dev_ocy8yy4TZqJm"], ["s1:NUahWwfOONNaxl9SNoDQjz4vMcXlag0Rsrr6_wEAF4wxrNWLlWnzjNfVF0nwpYGfn_qOvXOg", "dev_ocy8yy4T.", "on", null]], "records": {"calendars": {"dev_gMq6LlDP.": 1, "dev_ocy8yy4T.": 2}, "events": {"dev_gMq6LlDP.": 1, "dev_ocy8yy4T.": 1}}}
+- left and joined again: {"devices": [["s1:LXjJm5a7EmqejpRv6zPWnASWQy8AJjsLQd3JyN3xQCLBbLMQ5Q", "dev_DvuT9NL0.", "removed", null], ["s1:V5oYHWuXFvye55LK96l-tvnoARG5XnFnT0pFFEf9zIQclrLq-ro", "dev_gMq6LlDP.", "on", null], ["s1:NUahWwfOONNaxl9SNoDQjz4vMcXlag0Rsrr6_wEAF4wxrNWLlWnzjNfVF0nwpYGfn_qOvXOg", "dev_Bk81e569.", "removed", "dev_ocy8yy4TZqJm"], ["s1:NUahWwfOONNaxl9SNoDQjz4vMcXlag0Rsrr6_wEAF4wxrNWLlWnzjNfVF0nwpYGfn_qOvXOg", "dev_ocy8yy4T.", "on", null]], "records": {"calendars": {"dev_gMq6LlDP.": 1, "dev_ocy8yy4T.": 2}, "events": {"dev_gMq6LlDP.": 1, "dev_ocy8yy4T.": 1}}}
+7 problems
 ```
