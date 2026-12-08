@@ -1,9 +1,9 @@
 # screens: success
 
-- commit: cd15f5f099dbd2de6c711744d14a692d0adf2641
+- commit: 5a215c7cc427d38ab27c4de6e771b9d7bcac19cb
 - ref: main
-- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/47683325524
-- time: 2026-12-06T20:06:06Z
+- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/48148045360
+- time: 2026-12-08T23:32:08Z
 
 ## Errors
 ```
@@ -81,7 +81,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/06/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/08/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
@@ -94,14 +94,14 @@
 - Settings > Privacy and security > About Hide from screenshots: opened a dialog
 - Settings > Help: opened another app (com.android.chrome)
 - Settings > About: opened a new screen
-- Settings > About > Version, 0.20.1 (23): changed something on the page
+- Settings > About > Version, 0.20.3 (24): changed something on the page
 - Settings > About > About Version: opened a dialog
 - Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
 - Settings > About > What's new: opened another app (com.android.chrome)
 - Settings > About > Fossify: opened another app (com.android.chrome)
 - Settings > About > About Fossify: opened a dialog
 - Settings > About > ICSx⁵, the idea behind calendar links: opened another app (com.android.chrome)
-- Settings > About > DAVx⁵, for calendars from your own server: opened a web page in the browser
+- Settings > About > DAVx⁵, for calendars from your own server: opened another app (com.android.chrome)
 
 ## dark (true black)
 

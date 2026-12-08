@@ -775,10 +775,10 @@ Settings > Format > About Currency
 
 - Settings > Format > About Currency: opened a dialog
 
-![Settings > Format > Date format, Region default: 12/06/2026](shots/157-settings-format-date-format-region-default-12-06-2026.png)  
-Settings > Format > Date format, Region default: 12/06/2026
+![Settings > Format > Date format, Region default: 12/08/2026](shots/157-settings-format-date-format-region-default-12-08-2026.png)  
+Settings > Format > Date format, Region default: 12/08/2026
 
-- Settings > Format > Date format, Region default: 12/06/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/08/2026: opened a dialog
 
 ![Settings > Format > About Date format](shots/158-settings-format-about-date-format.png)  
 Settings > Format > About Date format
@@ -837,10 +837,10 @@ Settings > About
 
 - Settings > About: opened a new screen
 
-- Settings > About > Version, 0.20.1 (23): changed something on the page
+- Settings > About > Version, 0.20.3 (24): changed something on the page
 
-![Settings > About > Version, 0.20.1 (23) (changed)](shots/169-settings-about-version-0-20-1-23-changed.png)  
-Settings > About > Version, 0.20.1 (23) (changed)
+![Settings > About > Version, 0.20.3 (24) (changed)](shots/169-settings-about-version-0-20-3-24-changed.png)  
+Settings > About > Version, 0.20.3 (24) (changed)
 
 ![Settings > About > About Version](shots/170-settings-about-about-version.png)  
 Settings > About > About Version
@@ -860,7 +860,7 @@ Settings > About > About Fossify
 
 - Settings > About > ICSx⁵, the idea behind calendar links: opened another app (com.android.chrome)
 
-- Settings > About > DAVx⁵, for calendars from your own server: opened a web page in the browser
+- Settings > About > DAVx⁵, for calendars from your own server: opened another app (com.android.chrome)
 
 
 ## dark (true black)
