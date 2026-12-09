@@ -2,10 +2,10 @@
 
 ## Problems
 
-- Nothing happened after tapping **Settings > Make it yours > Widget colours > 9 Wednesday**
+- Nothing happened after tapping **Settings > Make it yours > Widget colours > 10 Thursday**
 - Nothing happened after tapping **Settings > Make it yours > Widget colours > Workout**
 - Nothing happened after tapping **Settings > Make it yours > Widget colours > Meeting with John**
-- Nothing happened after tapping **Settings > Make it yours > Widget colours > 10 Thursday**
+- Nothing happened after tapping **Settings > Make it yours > Widget colours > 11 Friday**
 - Nothing happened after tapping **Settings > Make it yours > Widget colours > Library**
 - Nothing happened after tapping **Settings > Make it yours > Widget colours > Lunch with Mary**
 - Nothing happened after tapping **Settings > Make it yours > Widget colours > Coffee time**
@@ -811,13 +811,13 @@ Settings > Make it yours > Widget colours
 
 - Settings > Make it yours > Widget colours: opened a new screen
 
-- Settings > Make it yours > Widget colours > 9 Wednesday: **nothing happened**
+- Settings > Make it yours > Widget colours > 10 Thursday: **nothing happened**
 
 - Settings > Make it yours > Widget colours > Workout: **nothing happened**
 
 - Settings > Make it yours > Widget colours > Meeting with John: **nothing happened**
 
-- Settings > Make it yours > Widget colours > 10 Thursday: **nothing happened**
+- Settings > Make it yours > Widget colours > 11 Friday: **nothing happened**
 
 - Settings > Make it yours > Widget colours > Library: **nothing happened**
 
@@ -834,7 +834,7 @@ Settings > Make it yours > Widget colours > OK
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:QAXnI9yF5Edj_aJgI4K1_9x5embCYowPHLjlZGylEPjuUTIRPg", "dev_hR30iI2k.", "removed", null], ["s1:xXvACLO9lqrVl3EDiJerk98hf4uL33f7M2OEPALhO5PqqVa1w3M", "dev_nGWLWfeH.", "on", null], ["s1:hVouqc5ibnhH-A0s6irkMMnfv_HNgKrFkq-xRLEwyNqWxQOZjPCqnOMRuW6XZEIUKgvF7Rak", "dev_x0dvCdZr.", "on", null]], "records": {"calendars": {"dev_nGWLWfeH.": 1, "dev_x0dvCdZr.": 2}, "events": {"dev_nGWLWfeH.": 1, "dev_x0dvCdZr.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:mYh2Mh-G_vNYmYR8MtXU0pzWVZ0s5F375b7GROVNFfucY22gYA", "dev_0rfmbPaL.", "removed", null], ["s1:niH9B1LEQYRC98b0npVD0yeAvM-aDIH6aYtfnU917yyquPXlFy4", "dev_Hjn8JKUz.", "on", null], ["s1:cEOERAPFi8iSDZ-_xzGTq3fBBk6nxsHCCBVbuXHlkLliFWRqzFMZQ2aQATJLPbMp97bTysIF", "dev_5aunSpwK.", "on", null]], "records": {"calendars": {"dev_5aunSpwK.": 2, "dev_Hjn8JKUz.": 1}, "events": {"dev_5aunSpwK.": 1, "dev_Hjn8JKUz.": 1}}}
 
 ![reinstalled: first open 1](shots/162-reinstalled-first-open-1.png)  
 reinstalled: first open 1
@@ -848,7 +848,7 @@ reinstalled: first open 3
 ![reinstalled: after Use Plenty Connect](shots/165-reinstalled-after-use-plenty-connect.png)  
 reinstalled: after Use Plenty Connect
 
-- uninstalled and installed again: {"devices": [["s1:QAXnI9yF5Edj_aJgI4K1_9x5embCYowPHLjlZGylEPjuUTIRPg", "dev_hR30iI2k.", "removed", null], ["s1:xXvACLO9lqrVl3EDiJerk98hf4uL33f7M2OEPALhO5PqqVa1w3M", "dev_nGWLWfeH.", "on", null], ["s1:hVouqc5ibnhH-A0s6irkMMnfv_HNgKrFkq-xRLEwyNqWxQOZjPCqnOMRuW6XZEIUKgvF7Rak", "dev_x0dvCdZr.", "removed", "dev_T3tjTGiqQFKs"], ["s1:hVouqc5ibnhH-A0s6irkMMnfv_HNgKrFkq-xRLEwyNqWxQOZjPCqnOMRuW6XZEIUKgvF7Rak", "dev_T3tjTGiq.", "on", null]], "records": {"calendars": {"dev_T3tjTGiq.": 2, "dev_nGWLWfeH.": 1}, "events": {"dev_T3tjTGiq.": 1, "dev_nGWLWfeH.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:mYh2Mh-G_vNYmYR8MtXU0pzWVZ0s5F375b7GROVNFfucY22gYA", "dev_0rfmbPaL.", "removed", null], ["s1:niH9B1LEQYRC98b0npVD0yeAvM-aDIH6aYtfnU917yyquPXlFy4", "dev_Hjn8JKUz.", "on", null], ["s1:cEOERAPFi8iSDZ-_xzGTq3fBBk6nxsHCCBVbuXHlkLliFWRqzFMZQ2aQATJLPbMp97bTysIF", "dev_5aunSpwK.", "removed", "dev_Xr0OKDZUMVPn"], ["s1:cEOERAPFi8iSDZ-_xzGTq3fBBk6nxsHCCBVbuXHlkLliFWRqzFMZQ2aQATJLPbMp97bTysIF", "dev_Xr0OKDZU.", "on", null]], "records": {"calendars": {"dev_Hjn8JKUz.": 1, "dev_Xr0OKDZU.": 2}, "events": {"dev_Hjn8JKUz.": 1, "dev_Xr0OKDZU.": 1}}}
 
 ![reinstalled: main screen](shots/166-reinstalled-main-screen.png)  
 reinstalled: main screen
@@ -862,7 +862,7 @@ left Plenty Connect
 ![join screen](shots/169-join-screen.png)  
 join screen
 
-- left and joined again: {"devices": [["s1:QAXnI9yF5Edj_aJgI4K1_9x5embCYowPHLjlZGylEPjuUTIRPg", "dev_hR30iI2k.", "removed", null], ["s1:xXvACLO9lqrVl3EDiJerk98hf4uL33f7M2OEPALhO5PqqVa1w3M", "dev_nGWLWfeH.", "on", null], ["s1:hVouqc5ibnhH-A0s6irkMMnfv_HNgKrFkq-xRLEwyNqWxQOZjPCqnOMRuW6XZEIUKgvF7Rak", "dev_x0dvCdZr.", "removed", "dev_T3tjTGiqQFKs"], ["s1:hVouqc5ibnhH-A0s6irkMMnfv_HNgKrFkq-xRLEwyNqWxQOZjPCqnOMRuW6XZEIUKgvF7Rak", "dev_T3tjTGiq.", "on", null]], "records": {"calendars": {"dev_T3tjTGiq.": 2, "dev_nGWLWfeH.": 1}, "events": {"dev_T3tjTGiq.": 1, "dev_nGWLWfeH.": 1}}}
+- left and joined again: {"devices": [["s1:mYh2Mh-G_vNYmYR8MtXU0pzWVZ0s5F375b7GROVNFfucY22gYA", "dev_0rfmbPaL.", "removed", null], ["s1:niH9B1LEQYRC98b0npVD0yeAvM-aDIH6aYtfnU917yyquPXlFy4", "dev_Hjn8JKUz.", "on", null], ["s1:cEOERAPFi8iSDZ-_xzGTq3fBBk6nxsHCCBVbuXHlkLliFWRqzFMZQ2aQATJLPbMp97bTysIF", "dev_5aunSpwK.", "removed", "dev_Xr0OKDZUMVPn"], ["s1:cEOERAPFi8iSDZ-_xzGTq3fBBk6nxsHCCBVbuXHlkLliFWRqzFMZQ2aQATJLPbMp97bTysIF", "dev_Xr0OKDZU.", "on", null]], "records": {"calendars": {"dev_Hjn8JKUz.": 1, "dev_Xr0OKDZU.": 2}, "events": {"dev_Hjn8JKUz.": 1, "dev_Xr0OKDZU.": 1}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -880,5 +880,5 @@ join screen
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.20.3 on port 8787, data in /tmp/household-7bbDTU
+Plenty Connect 0.22.0 on port 8787, data in /tmp/household-9rXdBZ
 ```
