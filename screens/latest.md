@@ -1,17 +1,15 @@
 # screens: success
 
-- commit: 5a215c7cc427d38ab27c4de6e771b9d7bcac19cb
+- commit: ffdb1da160ce7baed17d631954d1e9073e86e0ed
 - ref: main
-- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/48148045360
-- time: 2026-12-08T23:32:08Z
+- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/48404328175
+- time: 2026-12-09T22:14:56Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-- Settings > Notifications > Always snooze the same time: changed something on the page
-- Settings > Notifications > About Always snooze the same time: opened a dialog
 - Settings > Notifications > Snooze for, 10 minutes: opened a dialog
 - Settings > Notifications > Notification settings: opened another app (com.android.settings)
 - Settings > Notifications > About Notification settings: opened a dialog
@@ -81,7 +79,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/08/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/09/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
@@ -94,9 +92,11 @@
 - Settings > Privacy and security > About Hide from screenshots: opened a dialog
 - Settings > Help: opened another app (com.android.chrome)
 - Settings > About: opened a new screen
-- Settings > About > Version, 0.20.3 (24): changed something on the page
+- Settings > About > Version, 0.20.4 (25): changed something on the page
 - Settings > About > About Version: opened a dialog
 - Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
+- Settings > About > Privacy: opened another app (com.android.chrome)
+- Settings > About > About Privacy: opened a dialog
 - Settings > About > What's new: opened another app (com.android.chrome)
 - Settings > About > Fossify: opened another app (com.android.chrome)
 - Settings > About > About Fossify: opened a dialog
