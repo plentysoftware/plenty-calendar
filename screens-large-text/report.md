@@ -769,10 +769,10 @@ Settings > Format > About Currency
 
 - Settings > Format > About Currency: opened a dialog
 
-![Settings > Format > Date format, Region default: 12/08/2026](shots/155-settings-format-date-format-region-default-12-08-2026.png)  
-Settings > Format > Date format, Region default: 12/08/2026
+![Settings > Format > Date format, Region default: 12/09/2026](shots/155-settings-format-date-format-region-default-12-09-2026.png)  
+Settings > Format > Date format, Region default: 12/09/2026
 
-- Settings > Format > Date format, Region default: 12/08/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/09/2026: opened a dialog
 
 ![Settings > Format > About Date format](shots/156-settings-format-about-date-format.png)  
 Settings > Format > About Date format
@@ -831,10 +831,10 @@ Settings > About
 
 - Settings > About: opened a new screen
 
-- Settings > About > Version, 0.20.3 (24): changed something on the page
+- Settings > About > Version, 0.20.4 (25): changed something on the page
 
-![Settings > About > Version, 0.20.3 (24) (changed)](shots/167-settings-about-version-0-20-3-24-changed.png)  
-Settings > About > Version, 0.20.3 (24) (changed)
+![Settings > About > Version, 0.20.4 (25) (changed)](shots/167-settings-about-version-0-20-4-25-changed.png)  
+Settings > About > Version, 0.20.4 (25) (changed)
 
 ![Settings > About > About Version](shots/168-settings-about-about-version.png)  
 Settings > About > About Version
@@ -843,11 +843,18 @@ Settings > About > About Version
 
 - Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
 
+- Settings > About > Privacy: opened another app (com.android.chrome)
+
+![Settings > About > About Privacy](shots/169-settings-about-about-privacy.png)  
+Settings > About > About Privacy
+
+- Settings > About > About Privacy: opened a dialog
+
 - Settings > About > What's new: opened another app (com.android.chrome)
 
 - Settings > About > Fossify: opened another app (com.android.chrome)
 
-![Settings > About > About Fossify](shots/169-settings-about-about-fossify.png)  
+![Settings > About > About Fossify](shots/170-settings-about-about-fossify.png)  
 Settings > About > About Fossify
 
 - Settings > About > About Fossify: opened a dialog
@@ -860,152 +867,152 @@ Settings > About > About Fossify
 ## dark (true black)
 
 
-![dark (true black): first open 1](shots/170-dark-true-black-first-open-1.png)  
+![dark (true black): first open 1](shots/171-dark-true-black-first-open-1.png)  
 dark (true black): first open 1
 
-![dark (true black): first open 2](shots/171-dark-true-black-first-open-2.png)  
+![dark (true black): first open 2](shots/172-dark-true-black-first-open-2.png)  
 dark (true black): first open 2
 
-![dark (true black): first open 3](shots/172-dark-true-black-first-open-3.png)  
+![dark (true black): first open 3](shots/173-dark-true-black-first-open-3.png)  
 dark (true black): first open 3
 
-![dark (true black): first open 4](shots/173-dark-true-black-first-open-4.png)  
+![dark (true black): first open 4](shots/174-dark-true-black-first-open-4.png)  
 dark (true black): first open 4
 
-![dark (true black): main screen](shots/174-dark-true-black-main-screen.png)  
+![dark (true black): main screen](shots/175-dark-true-black-main-screen.png)  
 dark (true black): main screen
 
-![dark (true black): main screen: December](shots/175-dark-true-black-main-screen-december.png)  
+![dark (true black): main screen: December](shots/176-dark-true-black-main-screen-december.png)  
 dark (true black): main screen: December
 
 - dark (true black): main screen: opened December
 
-![dark (true black): main screen: Go to next month](shots/176-dark-true-black-main-screen-go-to-next-month.png)  
+![dark (true black): main screen: Go to next month](shots/177-dark-true-black-main-screen-go-to-next-month.png)  
 dark (true black): main screen: Go to next month
 
 - dark (true black): main screen: opened Go to next month
 
-![dark (true black): main screen: Go to next month > Settings](shots/177-dark-true-black-main-screen-go-to-next-month-settings.png)  
+![dark (true black): main screen: Go to next month > Settings](shots/178-dark-true-black-main-screen-go-to-next-month-settings.png)  
 dark (true black): main screen: Go to next month > Settings
 
-![dark (true black): main screen: Go to next month > Go to previous month (changed)](shots/178-dark-true-black-main-screen-go-to-next-month-go-to-previous-.png)  
+![dark (true black): main screen: Go to next month > Go to previous month (changed)](shots/179-dark-true-black-main-screen-go-to-next-month-go-to-previous-.png)  
 dark (true black): main screen: Go to next month > Go to previous month (changed)
 
-![dark (true black): main screen: Go to next month > January 2027 (changed)](shots/179-dark-true-black-main-screen-go-to-next-month-january-2027-ch.png)  
+![dark (true black): main screen: Go to next month > January 2027 (changed)](shots/180-dark-true-black-main-screen-go-to-next-month-january-2027-ch.png)  
 dark (true black): main screen: Go to next month > January 2027 (changed)
 
-![dark (true black): main screen: Go to next month > Go to next month (changed)](shots/180-dark-true-black-main-screen-go-to-next-month-go-to-next-mont.png)  
+![dark (true black): main screen: Go to next month > Go to next month (changed)](shots/181-dark-true-black-main-screen-go-to-next-month-go-to-next-mont.png)  
 dark (true black): main screen: Go to next month > Go to next month (changed)
 
-![dark (true black): tab Show a smaller month, with the day's events under it](shots/181-dark-true-black-tab-show-a-smaller-month-with-the-day-s-even.png)  
+![dark (true black): tab Show a smaller month, with the day's events under it](shots/182-dark-true-black-tab-show-a-smaller-month-with-the-day-s-even.png)  
 dark (true black): tab Show a smaller month, with the day's events under it
 
-![dark (true black): tab Calendars](shots/182-dark-true-black-tab-calendars.png)  
+![dark (true black): tab Calendars](shots/183-dark-true-black-tab-calendars.png)  
 dark (true black): tab Calendars
 
-![dark (true black): tab Month](shots/183-dark-true-black-tab-month.png)  
+![dark (true black): tab Month](shots/184-dark-true-black-tab-month.png)  
 dark (true black): tab Month
 
-![dark (true black): tab Month: Where it's kept: On your account. Tap to change](shots/184-dark-true-black-tab-month-where-it-s-kept-on-your-account-ta.png)  
+![dark (true black): tab Month: Where it's kept: On your account. Tap to change](shots/185-dark-true-black-tab-month-where-it-s-kept-on-your-account-ta.png)  
 dark (true black): tab Month: Where it's kept: On your account. Tap to change
 
 - dark (true black): tab Month: opened Where it's kept: On your account. Tap to change
 
-![dark (true black): tab Add](shots/185-dark-true-black-tab-add.png)  
+![dark (true black): tab Add](shots/186-dark-true-black-tab-add.png)  
 dark (true black): tab Add
 
-![dark (true black): tab Today](shots/186-dark-true-black-tab-today.png)  
+![dark (true black): tab Today](shots/187-dark-true-black-tab-today.png)  
 dark (true black): tab Today
 
-![dark (true black): tab Menu](shots/187-dark-true-black-tab-menu.png)  
+![dark (true black): tab Menu](shots/188-dark-true-black-tab-menu.png)  
 dark (true black): tab Menu
 
-![dark (true black): settings](shots/188-dark-true-black-settings.png)  
+![dark (true black): settings](shots/189-dark-true-black-settings.png)  
 dark (true black): settings
 
-![Settings > Plenty Connect](shots/189-settings-plenty-connect.png)  
+![Settings > Plenty Connect](shots/190-settings-plenty-connect.png)  
 Settings > Plenty Connect
 
 - Settings > Plenty Connect: opened a new screen
 
-![Settings > Other ways to sync](shots/190-settings-other-ways-to-sync.png)  
+![Settings > Other ways to sync](shots/191-settings-other-ways-to-sync.png)  
 Settings > Other ways to sync
 
 - Settings > Other ways to sync: opened a new screen
 
-![Settings > Your data](shots/191-settings-your-data.png)  
+![Settings > Your data](shots/192-settings-your-data.png)  
 Settings > Your data
 
 - Settings > Your data: opened a new screen
 
-![Settings > Backups](shots/192-settings-backups.png)  
+![Settings > Backups](shots/193-settings-backups.png)  
 Settings > Backups
 
 - Settings > Backups: opened a new screen
 
-![Settings > Recycle bin](shots/193-settings-recycle-bin.png)  
+![Settings > Recycle bin](shots/194-settings-recycle-bin.png)  
 Settings > Recycle bin
 
 - Settings > Recycle bin: opened a new screen
 
-![Settings > Calendars](shots/194-settings-calendars.png)  
+![Settings > Calendars](shots/195-settings-calendars.png)  
 Settings > Calendars
 
 - Settings > Calendars: opened a new screen
 
-![Settings > Phone accounts](shots/195-settings-phone-accounts.png)  
+![Settings > Phone accounts](shots/196-settings-phone-accounts.png)  
 Settings > Phone accounts
 
 - Settings > Phone accounts: opened a new screen
 
-![Settings > New events and lists](shots/196-settings-new-events-and-lists.png)  
+![Settings > New events and lists](shots/197-settings-new-events-and-lists.png)  
 Settings > New events and lists
 
 - Settings > New events and lists: opened a new screen
 
-![Settings > Views](shots/197-settings-views.png)  
+![Settings > Views](shots/198-settings-views.png)  
 Settings > Views
 
 - Settings > Views: opened a new screen
 
-![Settings > Notifications](shots/198-settings-notifications.png)  
+![Settings > Notifications](shots/199-settings-notifications.png)  
 Settings > Notifications
 
 - Settings > Notifications: opened a new screen
 
-![Settings > Permissions](shots/199-settings-permissions.png)  
+![Settings > Permissions](shots/200-settings-permissions.png)  
 Settings > Permissions
 
 - Settings > Permissions: opened a new screen
 
-![Settings > Make it yours](shots/200-settings-make-it-yours.png)  
+![Settings > Make it yours](shots/201-settings-make-it-yours.png)  
 Settings > Make it yours
 
 - Settings > Make it yours: opened a new screen
 
-![Settings > Accessibility](shots/201-settings-accessibility.png)  
+![Settings > Accessibility](shots/202-settings-accessibility.png)  
 Settings > Accessibility
 
 - Settings > Accessibility: opened a new screen
 
-![Settings > Language and region](shots/202-settings-language-and-region.png)  
+![Settings > Language and region](shots/203-settings-language-and-region.png)  
 Settings > Language and region
 
 - Settings > Language and region: opened a new screen
 
-![Settings > Format](shots/203-settings-format.png)  
+![Settings > Format](shots/204-settings-format.png)  
 Settings > Format
 
 - Settings > Format: opened a new screen
 
-![Settings > Privacy and security](shots/204-settings-privacy-and-security.png)  
+![Settings > Privacy and security](shots/205-settings-privacy-and-security.png)  
 Settings > Privacy and security
 
 - Settings > Privacy and security: opened a new screen
 
 - Settings > Help: opened another app (com.android.chrome)
 
-![Settings > About](shots/205-settings-about.png)  
+![Settings > About](shots/206-settings-about.png)  
 Settings > About
 
 - Settings > About: opened a new screen
@@ -1014,5 +1021,5 @@ Settings > About
 ## The icon on the home screen
 
 
-![app drawer](shots/206-app-drawer.png)  
+![app drawer](shots/207-app-drawer.png)  
 app drawer
