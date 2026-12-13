@@ -2,7 +2,7 @@
 
 ## Problems
 
-None found.
+- Couldn't find **Footy** to hold (light: Calendars panel)
 ![light: first open 1](shots/001-light-first-open-1.png)  
 light: first open 1
 
@@ -15,84 +15,84 @@ light: first open 3
 ![light: first open 4](shots/004-light-first-open-4.png)  
 light: first open 4
 
+![light: first open 5](shots/005-light-first-open-5.png)  
+light: first open 5
+
+![light: first open 6](shots/006-light-first-open-6.png)  
+light: first open 6
+
+![light: first open 7](shots/007-light-first-open-7.png)  
+light: first open 7
+
 
 ### light: the bottom bar
 
 
-![light: main screen](shots/005-light-main-screen.png)  
+![light: main screen](shots/008-light-main-screen.png)  
 light: main screen
 
-![light: bottom bar Calendars](shots/006-light-bottom-bar-calendars.png)  
+![light: bottom bar Calendars](shots/009-light-bottom-bar-calendars.png)  
 light: bottom bar Calendars
 
-![light: bottom bar Month](shots/007-light-bottom-bar-month.png)  
+![light: bottom bar Month](shots/010-light-bottom-bar-month.png)  
 light: bottom bar Month
 
-![light: bottom bar Add](shots/008-light-bottom-bar-add.png)  
+![light: bottom bar Add](shots/011-light-bottom-bar-add.png)  
 light: bottom bar Add
 
-![light: bottom bar Today](shots/009-light-bottom-bar-today.png)  
+![light: bottom bar Today](shots/012-light-bottom-bar-today.png)  
 light: bottom bar Today
 
-![light: bottom bar Menu](shots/010-light-bottom-bar-menu.png)  
+![light: bottom bar Menu](shots/013-light-bottom-bar-menu.png)  
 light: bottom bar Menu
 
 
 ### light: every view
 
 
-![light: Day view](shots/011-light-day-view.png)  
+![light: Day view](shots/014-light-day-view.png)  
 light: Day view
 
-![light: Week view](shots/012-light-week-view.png)  
+![light: Week view](shots/015-light-week-view.png)  
 light: Week view
 
-![light: Agenda view](shots/013-light-agenda-view.png)  
+![light: Agenda view](shots/016-light-agenda-view.png)  
 light: Agenda view
 
-![light: Year view](shots/014-light-year-view.png)  
+![light: Year view](shots/017-light-year-view.png)  
 light: Year view
 
-![light: Month view](shots/015-light-month-view.png)  
+![light: Month view](shots/018-light-month-view.png)  
 light: Month view
 
 
 ### light: the + menu
 
 
-![light: + New event](shots/016-light-new-event.png)  
+![light: + New event](shots/019-light-new-event.png)  
 light: + New event
 
-![light: + New task](shots/017-light-new-task.png)  
+![light: + New task](shots/020-light-new-task.png)  
 light: + New task
 
-![light: + Add a linked calendar](shots/018-light-add-a-linked-calendar.png)  
+![light: + Add a linked calendar](shots/021-light-add-a-linked-calendar.png)  
 light: + Add a linked calendar
 
-![light: + Bring in calendar files](shots/019-light-bring-in-calendar-files.png)  
+![light: + Bring in calendar files](shots/022-light-bring-in-calendar-files.png)  
 light: + Bring in calendar files
 
-![light: new calendar Footy](shots/020-light-new-calendar-footy.png)  
+![light: new calendar Footy](shots/023-light-new-calendar-footy.png)  
 light: new calendar Footy
 
-![light: after making Footy](shots/021-light-after-making-footy.png)  
+![light: after making Footy](shots/024-light-after-making-footy.png)  
 light: after making Footy
 
 
 ### light: the Calendars panel
 
 
-![light: Calendars panel](shots/022-light-calendars-panel.png)  
+![light: Calendars panel](shots/025-light-calendars-panel.png)  
 light: Calendars panel
-
-![light: Footy's menu](shots/023-light-footy-s-menu.png)  
-light: Footy's menu
-
-![light: delete Footy?](shots/024-light-delete-footy.png)  
-light: delete Footy?
-
-![light: Footy deleted](shots/025-light-footy-deleted.png)  
-light: Footy deleted
 
 ![light: Calendars panel after deleting](shots/026-light-calendars-panel-after-deleting.png)  
 light: Calendars panel after deleting
