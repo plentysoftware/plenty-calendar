@@ -236,7 +236,7 @@ Settings > Phone accounts > About Show calendars from phone accounts
 
 - Settings > Phone accounts > About Show calendars from phone accounts: opened a dialog
 
-- Settings > Phone accounts > Get DAVx⁵ (free on F-Droid): opened another app (com.android.chrome)
+- Settings > Phone accounts > Get DAVx⁵ (free on F-Droid): opened a web page in the browser
 
 - Settings > Phone accounts > Add an account: opened another app (com.android.settings)
 
@@ -739,10 +739,10 @@ Settings > Format > About Currency
 
 - Settings > Format > About Currency: opened a dialog
 
-![Settings > Format > Date format, Region default: 12/09/2026](shots/147-settings-format-date-format-region-default-12-09-2026.png)  
-Settings > Format > Date format, Region default: 12/09/2026
+![Settings > Format > Date format, Region default: 12/14/2026](shots/147-settings-format-date-format-region-default-12-14-2026.png)  
+Settings > Format > Date format, Region default: 12/14/2026
 
-- Settings > Format > Date format, Region default: 12/09/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/14/2026: opened a dialog
 
 ![Settings > Format > About Date format](shots/148-settings-format-about-date-format.png)  
 Settings > Format > About Date format
