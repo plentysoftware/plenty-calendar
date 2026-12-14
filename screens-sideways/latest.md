@@ -1,15 +1,62 @@
 # screens-sideways: success
 
-- commit: ffdb1da160ce7baed17d631954d1e9073e86e0ed
+- commit: b7a0fae9bc33dc76c43a86d78c8e01f680a2471e
 - ref: main
-- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/48404328175
-- time: 2026-12-09T22:09:01Z
+- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/49176024384
+- time: 2026-12-14T01:43:29Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+- Settings > Recycle bin: opened a new screen
+- Settings > Calendars: opened a new screen
+- Settings > Calendars > New calendar: opened a dialog
+- Settings > Calendars > Phone accounts: opened a new screen
+- Settings > Calendars > How sharing works: opened a dialog
+- Settings > Calendars > Plenty Connect: opened a new screen
+- Settings > Calendars > Add a linked calendar: opened a dialog
+- Settings > Calendars > Local calendar. On this phone · not connected to a server: opened a dialog
+- Settings > Calendars > Show in other apps: changed something on the page
+- Settings > Calendars > About Show in other apps: opened a dialog
+- Settings > Phone accounts: opened a new screen
+- Settings > Phone accounts > Show calendars from phone accounts: opened a dialog
+- Settings > Phone accounts > About Show calendars from phone accounts: opened a dialog
+- Settings > Phone accounts > Get DAVx⁵ (free on F-Droid): opened another app (com.android.chrome)
+- Settings > Phone accounts > Add an account: opened another app (com.android.settings)
+- Settings > New events and lists: opened a new screen
+- Settings > New events and lists > Calendar for new events, Last used one: opened a dialog
+- Settings > New events and lists > Starts at, Next full hour: opened a dialog
+- Settings > New events and lists > Lasts, 0 minutes: opened a dialog
+- Settings > New events and lists > Time zone for each event: changed something on the page
+- Settings > New events and lists > About Time zone for each event: opened a dialog
+- Settings > New events and lists > Tasks: changed something on the page
+- Settings > New events and lists > About Tasks: opened a dialog
+- Settings > New events and lists > Show past events from, 1 day: opened a dialog
+- Settings > New events and lists > Dim past events: changed something on the page
+- Settings > New events and lists > Dim ticked tasks: changed something on the page
+- Settings > New events and lists > Show descriptions: changed something on the page
+- Settings > New events and lists > Description instead of place: changed something on the page
+- Settings > New events and lists > About Description instead of place: opened a dialog
+- Settings > Views: opened a new screen
+- Settings > Views > Calendars: opened a new screen
+- Settings > Views > Highlight weekends: changed something on the page
+- Settings > Views > Start the day at, 7 AM: opened a dialog
+- Settings > Views > Start the week with today: changed something on the page
+- Settings > Views > Change how many days show: changed something on the page
+- Settings > Views > About Change how many days show: opened a dialog
+- Settings > Views > All-night events at the top: changed something on the page
+- Settings > Views > About All-night events at the top: opened a dialog
+- Settings > Views > Week numbers: changed something on the page
+- Settings > Views > Grid lines: changed something on the page
+- Settings > Notifications: opened a new screen
+- Settings > Notifications > Same as the last event: changed something on the page
+- Settings > Notifications > About Same as the last event: opened a dialog
+- Settings > Notifications > Plays as, Notification: opened a dialog
+- Settings > Notifications > About Plays as: opened a dialog
+- Settings > Notifications > Vibrate: changed something on the page
+- Settings > Notifications > Keep ringing: changed something on the page
 - Settings > Notifications > About Keep ringing: opened a dialog
 - Settings > Notifications > Always snooze the same time: changed something on the page
 - Settings > Notifications > About Always snooze the same time: opened a dialog
@@ -49,62 +96,15 @@
 - Settings > Make it yours > Names under the tabs, Always: opened a dialog
 - Settings > Make it yours > About Names under the tabs: opened a dialog
 - Settings > Make it yours > Widget colours: opened a new screen
-- Settings > Make it yours > About Widget colours: opened a dialog
-- Settings > Make it yours > The list widget opens, Daily view: opened a dialog
-- Settings > Accessibility: opened a new screen
-- Settings > Accessibility > Bold text: changed something on the page
-- Settings > Accessibility > About Bold text: opened a dialog
-- Settings > Accessibility > High contrast: changed something on the page
-- Settings > Accessibility > About High contrast: opened a dialog
-- Settings > Accessibility > Easier reading spacing: changed something on the page
-- Settings > Accessibility > About Easier reading spacing: opened a dialog
-- Settings > Accessibility > Show ticks on switches: changed something on the page
-- Settings > Accessibility > About Show ticks on switches: opened a dialog
-- Settings > Accessibility > Bigger buttons: changed something on the page
-- Settings > Accessibility > About Bigger buttons: opened a dialog
-- Settings > Accessibility > No swiping: changed something on the page
-- Settings > Accessibility > About No swiping: opened a dialog
-- Settings > Accessibility > Less motion: changed something on the page
-- Settings > Accessibility > About Less motion: opened a dialog
-- Settings > Accessibility > Messages stay longer: changed something on the page
-- Settings > Accessibility > About Messages stay longer: opened a dialog
-- Settings > Accessibility > Phone's accessibility settings: opened another app (com.android.settings)
-- Settings > Language and region: opened a new screen
-- Settings > Language and region > Language, English: opened a dialog
-- Settings > Language and region > About Language: opened a dialog
-- Settings > Language and region > Region, As the phone: United States: opened a dialog
-- Settings > Language and region > About Region: opened a dialog
-- Settings > Language and region > Format: opened a new screen
-- Settings > Format: opened a new screen
-- Settings > Format > Units, Region default: Imperial: opened a dialog
-- Settings > Format > About Units: opened a dialog
-- Settings > Format > Temperature, Region default: Fahrenheit (°F): opened a dialog
-- Settings > Format > About Temperature: opened a dialog
-- Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
-- Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/09/2026: opened a dialog
-- Settings > Format > About Date format: opened a dialog
-- Settings > Format > Time format, Region default: 12-hour: opened a dialog
-- Settings > Format > About Time format: opened a dialog
-- Settings > Format > First day of the week, Region default: Sunday: opened a dialog
-- Settings > Format > About First day of the week: opened a dialog
-- Settings > Privacy and security: opened a new screen
-- Settings > Privacy and security > App lock, Off: opened a dialog
-- Settings > Privacy and security > About App lock: opened a dialog
-- Settings > Privacy and security > Hide from screenshots: changed something on the page
-- Settings > Privacy and security > About Hide from screenshots: opened a dialog
-- Settings > Help: opened another app (com.android.chrome)
-- Settings > About: opened a new screen
-- Settings > About > Version, 0.20.4 (25): changed something on the page
-- Settings > About > About Version: opened a dialog
-- Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
-- Settings > About > Privacy: opened another app (com.android.chrome)
-- Settings > About > About Privacy: opened a dialog
-- Settings > About > What's new: opened another app (com.android.chrome)
-- Settings > About > Fossify: opened another app (com.android.chrome)
-- Settings > About > About Fossify: opened a dialog
-- Settings > About > ICSx⁵, the idea behind calendar links: opened another app (com.android.chrome)
-- Settings > About > DAVx⁵, for calendars from your own server: opened another app (com.android.chrome)
+- Settings > Make it yours > Views: opened a new screen
+- Settings > Make it yours > Notifications: opened a new screen
+- Settings > Make it yours > Permissions: opened a new screen
+- Settings > Make it yours > Accessibility: opened a new screen
+- Settings > Make it yours > Language and region: opened a new screen
+- Settings > Make it yours > Format: opened a new screen
+- Settings > Make it yours > Privacy and security: opened a new screen
+- Settings > Make it yours > Help: opened another app (com.android.chrome)
+- Settings > Make it yours > About: opened a new screen
 
 ## dark (true black)
 
