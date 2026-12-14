@@ -1,9 +1,9 @@
 # screens-tablet: success
 
-- commit: ffdb1da160ce7baed17d631954d1e9073e86e0ed
+- commit: b7a0fae9bc33dc76c43a86d78c8e01f680a2471e
 - ref: main
-- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/48404328175
-- time: 2026-12-09T22:07:18Z
+- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/49176024384
+- time: 2026-12-14T02:28:35Z
 
 ## Errors
 ```
@@ -54,7 +54,7 @@
 - Settings > Make it yours > About Theme colour: opened a dialog
 - Settings > Make it yours > Corners, Round: opened another app (com.android.chrome)
 - Settings > Make it yours > About Corners: **nothing happened**
-- Settings > Make it yours > Spacing, Normal: opened another app (com.android.chrome)
+- Settings > Make it yours > Spacing, Normal: **nothing happened**
 - Settings > Make it yours > About Spacing: opened a dialog
 - Settings > Make it yours > Names under the tabs, Always: opened a dialog
 - Settings > Make it yours > About Names under the tabs: opened a dialog
@@ -129,5 +129,5 @@
 
 ## The icon on the home screen
 
-2 problems
+3 problems
 ```

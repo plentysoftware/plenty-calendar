@@ -4,6 +4,7 @@
 
 - Nothing happened after tapping **Settings > Calendars > About Show in other apps**
 - Nothing happened after tapping **Settings > Make it yours > About Corners**
+- Nothing happened after tapping **Settings > Make it yours > Spacing, Normal**
 Screen: tablet, 1600x2560, text 1x
 
 
@@ -572,7 +573,7 @@ Settings > Make it yours > About Theme colour
 
 - Settings > Make it yours > About Corners: **nothing happened**
 
-- Settings > Make it yours > Spacing, Normal: opened another app (com.android.chrome)
+- Settings > Make it yours > Spacing, Normal: **nothing happened**
 
 ![Settings > Make it yours > About Spacing](shots/115-settings-make-it-yours-about-spacing.png)  
 Settings > Make it yours > About Spacing
