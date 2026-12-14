@@ -2,10 +2,10 @@
 
 ## Problems
 
-- Nothing happened after tapping **Settings > Make it yours > Widget colours > 10 Thursday**
+- Nothing happened after tapping **Settings > Make it yours > Widget colours > 15 Tuesday**
 - Nothing happened after tapping **Settings > Make it yours > Widget colours > Workout**
 - Nothing happened after tapping **Settings > Make it yours > Widget colours > Meeting with John**
-- Nothing happened after tapping **Settings > Make it yours > Widget colours > 11 Friday**
+- Nothing happened after tapping **Settings > Make it yours > Widget colours > 16 Wednesday**
 - Nothing happened after tapping **Settings > Make it yours > Widget colours > Library**
 - Nothing happened after tapping **Settings > Make it yours > Widget colours > Lunch with Mary**
 - Nothing happened after tapping **Settings > Make it yours > Widget colours > Coffee time**
@@ -244,114 +244,111 @@ Settings > Your data > Move to a new phone > About From a file
 
 - Settings > Your data > Move to a new phone > About From a file: opened a dialog
 
-![Settings > Your data > Move to a new phone > Scan another phone's code](shots/052-settings-your-data-move-to-a-new-phone-scan-another-phone-s-.png)  
-Settings > Your data > Move to a new phone > Scan another phone's code
+- Settings > Your data > Move to a new phone > Scan another phone's code: opened another app (com.google.android.apps.nexuslauncher)
 
-- Settings > Your data > Move to a new phone > Scan another phone's code: opened a dialog
-
-![Settings > Your data > Move to a new phone > About Scan another phone's code](shots/053-settings-your-data-move-to-a-new-phone-about-scan-another-ph.png)  
+![Settings > Your data > Move to a new phone > About Scan another phone's code](shots/052-settings-your-data-move-to-a-new-phone-about-scan-another-ph.png)  
 Settings > Your data > Move to a new phone > About Scan another phone's code
 
 - Settings > Your data > Move to a new phone > About Scan another phone's code: opened a dialog
 
-![Settings > Your data > About Move to a new phone](shots/054-settings-your-data-about-move-to-a-new-phone.png)  
+![Settings > Your data > About Move to a new phone](shots/053-settings-your-data-about-move-to-a-new-phone.png)  
 Settings > Your data > About Move to a new phone
 
 - Settings > Your data > About Move to a new phone: opened a dialog
 
-![Settings > Your data > Save events to a file](shots/055-settings-your-data-save-events-to-a-file.png)  
+![Settings > Your data > Save events to a file](shots/054-settings-your-data-save-events-to-a-file.png)  
 Settings > Your data > Save events to a file
 
 - Settings > Your data > Save events to a file: opened a dialog
 
-![Settings > Your data > About Save events to a file](shots/056-settings-your-data-about-save-events-to-a-file.png)  
+![Settings > Your data > About Save events to a file](shots/055-settings-your-data-about-save-events-to-a-file.png)  
 Settings > Your data > About Save events to a file
 
 - Settings > Your data > About Save events to a file: opened a dialog
 
 - Settings > Your data > Bring in calendar files: opened another app (com.google.android.documentsui)
 
-![Settings > Your data > About Bring in calendar files](shots/057-settings-your-data-about-bring-in-calendar-files.png)  
+![Settings > Your data > About Bring in calendar files](shots/056-settings-your-data-about-bring-in-calendar-files.png)  
 Settings > Your data > About Bring in calendar files
 
 - Settings > Your data > About Bring in calendar files: opened a dialog
 
-![Settings > Your data > What's stored](shots/058-settings-your-data-what-s-stored.png)  
+![Settings > Your data > What's stored](shots/057-settings-your-data-what-s-stored.png)  
 Settings > Your data > What's stored
 
 - Settings > Your data > What's stored: opened a dialog
 
-![Settings > Your data > About What's stored](shots/059-settings-your-data-about-what-s-stored.png)  
+![Settings > Your data > About What's stored](shots/058-settings-your-data-about-what-s-stored.png)  
 Settings > Your data > About What's stored
 
 - Settings > Your data > About What's stored: opened a dialog
 
-![Settings > Backups](shots/060-settings-backups.png)  
+![Settings > Backups](shots/059-settings-backups.png)  
 Settings > Backups
 
 - Settings > Backups: opened a new screen
 
-![Settings > Backups > Back up events automatically](shots/061-settings-backups-back-up-events-automatically.png)  
+![Settings > Backups > Back up events automatically](shots/060-settings-backups-back-up-events-automatically.png)  
 Settings > Backups > Back up events automatically
 
 - Settings > Backups > Back up events automatically: opened a dialog
 
-![Settings > Backups > About Back up events automatically](shots/062-settings-backups-about-back-up-events-automatically.png)  
+![Settings > Backups > About Back up events automatically](shots/061-settings-backups-about-back-up-events-automatically.png)  
 Settings > Backups > About Back up events automatically
 
 - Settings > Backups > About Back up events automatically: opened a dialog
 
-![Settings > Backups > Password for backups](shots/063-settings-backups-password-for-backups.png)  
+![Settings > Backups > Password for backups](shots/062-settings-backups-password-for-backups.png)  
 Settings > Backups > Password for backups
 
 - Settings > Backups > Password for backups: opened a dialog
 
-![Settings > Backups > About Password for backups](shots/064-settings-backups-about-password-for-backups.png)  
+![Settings > Backups > About Password for backups](shots/063-settings-backups-about-password-for-backups.png)  
 Settings > Backups > About Password for backups
 
 - Settings > Backups > About Password for backups: opened a dialog
 
-![Settings > Recycle bin](shots/065-settings-recycle-bin.png)  
+![Settings > Recycle bin](shots/064-settings-recycle-bin.png)  
 Settings > Recycle bin
 
 - Settings > Recycle bin: opened a new screen
 
-![Settings > Calendars](shots/066-settings-calendars.png)  
+![Settings > Calendars](shots/065-settings-calendars.png)  
 Settings > Calendars
 
 - Settings > Calendars: opened a new screen
 
-![Settings > Calendars > New calendar](shots/067-settings-calendars-new-calendar.png)  
+![Settings > Calendars > New calendar](shots/066-settings-calendars-new-calendar.png)  
 Settings > Calendars > New calendar
 
 - Settings > Calendars > New calendar: opened a dialog
 
-![Settings > Calendars > From your old phone (calendar). Synced](shots/068-settings-calendars-from-your-old-phone-calendar-synced.png)  
+![Settings > Calendars > From your old phone (calendar). Synced](shots/067-settings-calendars-from-your-old-phone-calendar-synced.png)  
 Settings > Calendars > From your old phone (calendar). Synced
 
 - Settings > Calendars > From your old phone (calendar). Synced: opened a dialog
 
-![Settings > Calendars > From your other phone (calendar) · your other phone. Yours, from another of your phones](shots/069-settings-calendars-from-your-other-phone-calendar-your-other.png)  
+![Settings > Calendars > From your other phone (calendar) · your other phone. Yours, from another of your phones](shots/068-settings-calendars-from-your-other-phone-calendar-your-other.png)  
 Settings > Calendars > From your other phone (calendar) · your other phone. Yours, from another of your phones
 
 - Settings > Calendars > From your other phone (calendar) · your other phone. Yours, from another of your phones: opened a dialog
 
-![Settings > Calendars > Local calendar. Synced](shots/070-settings-calendars-local-calendar-synced.png)  
+![Settings > Calendars > Local calendar. Synced](shots/069-settings-calendars-local-calendar-synced.png)  
 Settings > Calendars > Local calendar. Synced
 
 - Settings > Calendars > Local calendar. Synced: opened a dialog
 
-![Settings > Calendars > Phone accounts](shots/071-settings-calendars-phone-accounts.png)  
+![Settings > Calendars > Phone accounts](shots/070-settings-calendars-phone-accounts.png)  
 Settings > Calendars > Phone accounts
 
 - Settings > Calendars > Phone accounts: opened a new screen
 
-![Settings > Calendars > Phone accounts > Show calendars from phone accounts](shots/072-settings-calendars-phone-accounts-show-calendars-from-phone-.png)  
+![Settings > Calendars > Phone accounts > Show calendars from phone accounts](shots/071-settings-calendars-phone-accounts-show-calendars-from-phone-.png)  
 Settings > Calendars > Phone accounts > Show calendars from phone accounts
 
 - Settings > Calendars > Phone accounts > Show calendars from phone accounts: opened a dialog
 
-![Settings > Calendars > Phone accounts > About Show calendars from phone accounts](shots/073-settings-calendars-phone-accounts-about-show-calendars-from-.png)  
+![Settings > Calendars > Phone accounts > About Show calendars from phone accounts](shots/072-settings-calendars-phone-accounts-about-show-calendars-from-.png)  
 Settings > Calendars > Phone accounts > About Show calendars from phone accounts
 
 - Settings > Calendars > Phone accounts > About Show calendars from phone accounts: opened a dialog
@@ -360,52 +357,52 @@ Settings > Calendars > Phone accounts > About Show calendars from phone accounts
 
 - Settings > Calendars > Phone accounts > Add an account: opened another app (com.android.settings)
 
-![Settings > Calendars > Family · Household. Household's · you can edit](shots/074-settings-calendars-family-household-household-s-you-can-edit.png)  
+![Settings > Calendars > Family · Household. Household's · you can edit](shots/073-settings-calendars-family-household-household-s-you-can-edit.png)  
 Settings > Calendars > Family · Household. Household's · you can edit
 
 - Settings > Calendars > Family · Household. Household's · you can edit: opened a dialog
 
-![Settings > Calendars > Sam's footy · Sam. Sam's · you can edit](shots/075-settings-calendars-sam-s-footy-sam-sam-s-you-can-edit.png)  
+![Settings > Calendars > Sam's footy · Sam. Sam's · you can edit](shots/074-settings-calendars-sam-s-footy-sam-sam-s-you-can-edit.png)  
 Settings > Calendars > Sam's footy · Sam. Sam's · you can edit
 
 - Settings > Calendars > Sam's footy · Sam. Sam's · you can edit: opened a dialog
 
-![Settings > Calendars > How sharing works](shots/076-settings-calendars-how-sharing-works.png)  
+![Settings > Calendars > How sharing works](shots/075-settings-calendars-how-sharing-works.png)  
 Settings > Calendars > How sharing works
 
 - Settings > Calendars > How sharing works: opened a dialog
 
-![Settings > Calendars > School terms · Household. Link · shared by Household](shots/077-settings-calendars-school-terms-household-link-shared-by-hou.png)  
+![Settings > Calendars > School terms · Household. Link · shared by Household](shots/076-settings-calendars-school-terms-household-link-shared-by-hou.png)  
 Settings > Calendars > School terms · Household. Link · shared by Household
 
 - Settings > Calendars > School terms · Household. Link · shared by Household: opened a dialog
 
-![Settings > Calendars > Add a linked calendar](shots/078-settings-calendars-add-a-linked-calendar.png)  
+![Settings > Calendars > Add a linked calendar](shots/077-settings-calendars-add-a-linked-calendar.png)  
 Settings > Calendars > Add a linked calendar
 
 - Settings > Calendars > Add a linked calendar: opened a dialog
 
 - Settings > Calendars > Show in other apps: changed something on the page
 
-![Settings > Calendars > Show in other apps (changed)](shots/079-settings-calendars-show-in-other-apps-changed.png)  
+![Settings > Calendars > Show in other apps (changed)](shots/078-settings-calendars-show-in-other-apps-changed.png)  
 Settings > Calendars > Show in other apps (changed)
 
-![Settings > Calendars > About Show in other apps](shots/080-settings-calendars-about-show-in-other-apps.png)  
+![Settings > Calendars > About Show in other apps](shots/079-settings-calendars-about-show-in-other-apps.png)  
 Settings > Calendars > About Show in other apps
 
 - Settings > Calendars > About Show in other apps: opened a dialog
 
-![Settings > Phone accounts](shots/081-settings-phone-accounts.png)  
+![Settings > Phone accounts](shots/080-settings-phone-accounts.png)  
 Settings > Phone accounts
 
 - Settings > Phone accounts: opened a new screen
 
-![Settings > Phone accounts > Show calendars from phone accounts](shots/082-settings-phone-accounts-show-calendars-from-phone-accounts.png)  
+![Settings > Phone accounts > Show calendars from phone accounts](shots/081-settings-phone-accounts-show-calendars-from-phone-accounts.png)  
 Settings > Phone accounts > Show calendars from phone accounts
 
 - Settings > Phone accounts > Show calendars from phone accounts: opened a dialog
 
-![Settings > Phone accounts > About Show calendars from phone accounts](shots/083-settings-phone-accounts-about-show-calendars-from-phone-acco.png)  
+![Settings > Phone accounts > About Show calendars from phone accounts](shots/082-settings-phone-accounts-about-show-calendars-from-phone-acco.png)  
 Settings > Phone accounts > About Show calendars from phone accounts
 
 - Settings > Phone accounts > About Show calendars from phone accounts: opened a dialog
@@ -414,410 +411,410 @@ Settings > Phone accounts > About Show calendars from phone accounts
 
 - Settings > Phone accounts > Add an account: opened another app (com.android.settings)
 
-![Settings > New events and lists](shots/084-settings-new-events-and-lists.png)  
+![Settings > New events and lists](shots/083-settings-new-events-and-lists.png)  
 Settings > New events and lists
 
 - Settings > New events and lists: opened a new screen
 
-![Settings > New events and lists > Calendar for new events, Last used one](shots/085-settings-new-events-and-lists-calendar-for-new-events-last-u.png)  
+![Settings > New events and lists > Calendar for new events, Last used one](shots/084-settings-new-events-and-lists-calendar-for-new-events-last-u.png)  
 Settings > New events and lists > Calendar for new events, Last used one
 
 - Settings > New events and lists > Calendar for new events, Last used one: opened a dialog
 
-![Settings > New events and lists > Starts at, Next full hour](shots/086-settings-new-events-and-lists-starts-at-next-full-hour.png)  
+![Settings > New events and lists > Starts at, Next full hour](shots/085-settings-new-events-and-lists-starts-at-next-full-hour.png)  
 Settings > New events and lists > Starts at, Next full hour
 
 - Settings > New events and lists > Starts at, Next full hour: opened a dialog
 
-![Settings > New events and lists > Lasts, 0 minutes](shots/087-settings-new-events-and-lists-lasts-0-minutes.png)  
+![Settings > New events and lists > Lasts, 0 minutes](shots/086-settings-new-events-and-lists-lasts-0-minutes.png)  
 Settings > New events and lists > Lasts, 0 minutes
 
 - Settings > New events and lists > Lasts, 0 minutes: opened a dialog
 
 - Settings > New events and lists > Time zone for each event: changed something on the page
 
-![Settings > New events and lists > Time zone for each event (changed)](shots/088-settings-new-events-and-lists-time-zone-for-each-event-chang.png)  
+![Settings > New events and lists > Time zone for each event (changed)](shots/087-settings-new-events-and-lists-time-zone-for-each-event-chang.png)  
 Settings > New events and lists > Time zone for each event (changed)
 
-![Settings > New events and lists > About Time zone for each event](shots/089-settings-new-events-and-lists-about-time-zone-for-each-event.png)  
+![Settings > New events and lists > About Time zone for each event](shots/088-settings-new-events-and-lists-about-time-zone-for-each-event.png)  
 Settings > New events and lists > About Time zone for each event
 
 - Settings > New events and lists > About Time zone for each event: opened a dialog
 
 - Settings > New events and lists > Tasks: changed something on the page
 
-![Settings > New events and lists > Tasks (changed)](shots/090-settings-new-events-and-lists-tasks-changed.png)  
+![Settings > New events and lists > Tasks (changed)](shots/089-settings-new-events-and-lists-tasks-changed.png)  
 Settings > New events and lists > Tasks (changed)
 
-![Settings > New events and lists > About Tasks](shots/091-settings-new-events-and-lists-about-tasks.png)  
+![Settings > New events and lists > About Tasks](shots/090-settings-new-events-and-lists-about-tasks.png)  
 Settings > New events and lists > About Tasks
 
 - Settings > New events and lists > About Tasks: opened a dialog
 
-![Settings > New events and lists > Show past events from, 1 day](shots/092-settings-new-events-and-lists-show-past-events-from-1-day.png)  
+![Settings > New events and lists > Show past events from, 1 day](shots/091-settings-new-events-and-lists-show-past-events-from-1-day.png)  
 Settings > New events and lists > Show past events from, 1 day
 
 - Settings > New events and lists > Show past events from, 1 day: opened a dialog
 
 - Settings > New events and lists > Dim past events: changed something on the page
 
-![Settings > New events and lists > Dim past events (changed)](shots/093-settings-new-events-and-lists-dim-past-events-changed.png)  
+![Settings > New events and lists > Dim past events (changed)](shots/092-settings-new-events-and-lists-dim-past-events-changed.png)  
 Settings > New events and lists > Dim past events (changed)
 
 - Settings > New events and lists > Dim ticked tasks: changed something on the page
 
-![Settings > New events and lists > Dim ticked tasks (changed)](shots/094-settings-new-events-and-lists-dim-ticked-tasks-changed.png)  
+![Settings > New events and lists > Dim ticked tasks (changed)](shots/093-settings-new-events-and-lists-dim-ticked-tasks-changed.png)  
 Settings > New events and lists > Dim ticked tasks (changed)
 
 - Settings > New events and lists > Show descriptions: changed something on the page
 
-![Settings > New events and lists > Show descriptions (changed)](shots/095-settings-new-events-and-lists-show-descriptions-changed.png)  
+![Settings > New events and lists > Show descriptions (changed)](shots/094-settings-new-events-and-lists-show-descriptions-changed.png)  
 Settings > New events and lists > Show descriptions (changed)
 
 - Settings > New events and lists > Description instead of place: changed something on the page
 
-![Settings > New events and lists > Description instead of place (changed)](shots/096-settings-new-events-and-lists-description-instead-of-place-c.png)  
+![Settings > New events and lists > Description instead of place (changed)](shots/095-settings-new-events-and-lists-description-instead-of-place-c.png)  
 Settings > New events and lists > Description instead of place (changed)
 
-![Settings > New events and lists > About Description instead of place](shots/097-settings-new-events-and-lists-about-description-instead-of-p.png)  
+![Settings > New events and lists > About Description instead of place](shots/096-settings-new-events-and-lists-about-description-instead-of-p.png)  
 Settings > New events and lists > About Description instead of place
 
 - Settings > New events and lists > About Description instead of place: opened a dialog
 
-![Settings > Views](shots/098-settings-views.png)  
+![Settings > Views](shots/097-settings-views.png)  
 Settings > Views
 
 - Settings > Views: opened a new screen
 
-![Settings > Views > Calendars](shots/099-settings-views-calendars.png)  
+![Settings > Views > Calendars](shots/098-settings-views-calendars.png)  
 Settings > Views > Calendars
 
 - Settings > Views > Calendars: opened a new screen
 
-![Settings > Views > Calendars > New calendar](shots/100-settings-views-calendars-new-calendar.png)  
+![Settings > Views > Calendars > New calendar](shots/099-settings-views-calendars-new-calendar.png)  
 Settings > Views > Calendars > New calendar
 
 - Settings > Views > Calendars > New calendar: opened a dialog
 
-![Settings > Views > Calendars > From your old phone (calendar). Synced](shots/101-settings-views-calendars-from-your-old-phone-calendar-synced.png)  
+![Settings > Views > Calendars > From your old phone (calendar). Synced](shots/100-settings-views-calendars-from-your-old-phone-calendar-synced.png)  
 Settings > Views > Calendars > From your old phone (calendar). Synced
 
 - Settings > Views > Calendars > From your old phone (calendar). Synced: opened a dialog
 
-![Settings > Views > Calendars > From your other phone (calendar) · your other phone. Yours, from another of your phones](shots/102-settings-views-calendars-from-your-other-phone-calendar-your.png)  
+![Settings > Views > Calendars > From your other phone (calendar) · your other phone. Yours, from another of your phones](shots/101-settings-views-calendars-from-your-other-phone-calendar-your.png)  
 Settings > Views > Calendars > From your other phone (calendar) · your other phone. Yours, from another of your phones
 
 - Settings > Views > Calendars > From your other phone (calendar) · your other phone. Yours, from another of your phones: opened a dialog
 
-![Settings > Views > Calendars > Local calendar. Synced](shots/103-settings-views-calendars-local-calendar-synced.png)  
+![Settings > Views > Calendars > Local calendar. Synced](shots/102-settings-views-calendars-local-calendar-synced.png)  
 Settings > Views > Calendars > Local calendar. Synced
 
 - Settings > Views > Calendars > Local calendar. Synced: opened a dialog
 
-![Settings > Views > Calendars > Phone accounts](shots/104-settings-views-calendars-phone-accounts.png)  
+![Settings > Views > Calendars > Phone accounts](shots/103-settings-views-calendars-phone-accounts.png)  
 Settings > Views > Calendars > Phone accounts
 
 - Settings > Views > Calendars > Phone accounts: opened a new screen
 
-![Settings > Views > Calendars > Family · Household. Household's · you can edit](shots/105-settings-views-calendars-family-household-household-s-you-ca.png)  
+![Settings > Views > Calendars > Family · Household. Household's · you can edit](shots/104-settings-views-calendars-family-household-household-s-you-ca.png)  
 Settings > Views > Calendars > Family · Household. Household's · you can edit
 
 - Settings > Views > Calendars > Family · Household. Household's · you can edit: opened a dialog
 
-![Settings > Views > Calendars > Sam's footy · Sam. Sam's · you can edit](shots/106-settings-views-calendars-sam-s-footy-sam-sam-s-you-can-edit.png)  
+![Settings > Views > Calendars > Sam's footy · Sam. Sam's · you can edit](shots/105-settings-views-calendars-sam-s-footy-sam-sam-s-you-can-edit.png)  
 Settings > Views > Calendars > Sam's footy · Sam. Sam's · you can edit
 
 - Settings > Views > Calendars > Sam's footy · Sam. Sam's · you can edit: opened a dialog
 
-![Settings > Views > Calendars > How sharing works](shots/107-settings-views-calendars-how-sharing-works.png)  
+![Settings > Views > Calendars > How sharing works](shots/106-settings-views-calendars-how-sharing-works.png)  
 Settings > Views > Calendars > How sharing works
 
 - Settings > Views > Calendars > How sharing works: opened a dialog
 
-![Settings > Views > Calendars > School terms · Household. Link · shared by Household](shots/108-settings-views-calendars-school-terms-household-link-shared-.png)  
+![Settings > Views > Calendars > School terms · Household. Link · shared by Household](shots/107-settings-views-calendars-school-terms-household-link-shared-.png)  
 Settings > Views > Calendars > School terms · Household. Link · shared by Household
 
 - Settings > Views > Calendars > School terms · Household. Link · shared by Household: opened a dialog
 
-![Settings > Views > Calendars > Add a linked calendar](shots/109-settings-views-calendars-add-a-linked-calendar.png)  
+![Settings > Views > Calendars > Add a linked calendar](shots/108-settings-views-calendars-add-a-linked-calendar.png)  
 Settings > Views > Calendars > Add a linked calendar
 
 - Settings > Views > Calendars > Add a linked calendar: opened a dialog
 
 - Settings > Views > Calendars > Show in other apps: changed something on the page
 
-![Settings > Views > Calendars > Show in other apps (changed)](shots/110-settings-views-calendars-show-in-other-apps-changed.png)  
+![Settings > Views > Calendars > Show in other apps (changed)](shots/109-settings-views-calendars-show-in-other-apps-changed.png)  
 Settings > Views > Calendars > Show in other apps (changed)
 
-![Settings > Views > Calendars > About Show in other apps](shots/111-settings-views-calendars-about-show-in-other-apps.png)  
+![Settings > Views > Calendars > About Show in other apps](shots/110-settings-views-calendars-about-show-in-other-apps.png)  
 Settings > Views > Calendars > About Show in other apps
 
 - Settings > Views > Calendars > About Show in other apps: opened a dialog
 
 - Settings > Views > Highlight weekends: changed something on the page
 
-![Settings > Views > Highlight weekends (changed)](shots/112-settings-views-highlight-weekends-changed.png)  
+![Settings > Views > Highlight weekends (changed)](shots/111-settings-views-highlight-weekends-changed.png)  
 Settings > Views > Highlight weekends (changed)
 
-![Settings > Views > Start the day at, 7 AM](shots/113-settings-views-start-the-day-at-7-am.png)  
+![Settings > Views > Start the day at, 7 AM](shots/112-settings-views-start-the-day-at-7-am.png)  
 Settings > Views > Start the day at, 7 AM
 
 - Settings > Views > Start the day at, 7 AM: opened a dialog
 
 - Settings > Views > Start the week with today: changed something on the page
 
-![Settings > Views > Start the week with today (changed)](shots/114-settings-views-start-the-week-with-today-changed.png)  
+![Settings > Views > Start the week with today (changed)](shots/113-settings-views-start-the-week-with-today-changed.png)  
 Settings > Views > Start the week with today (changed)
 
 - Settings > Views > Change how many days show: changed something on the page
 
-![Settings > Views > Change how many days show (changed)](shots/115-settings-views-change-how-many-days-show-changed.png)  
+![Settings > Views > Change how many days show (changed)](shots/114-settings-views-change-how-many-days-show-changed.png)  
 Settings > Views > Change how many days show (changed)
 
-![Settings > Views > About Change how many days show](shots/116-settings-views-about-change-how-many-days-show.png)  
+![Settings > Views > About Change how many days show](shots/115-settings-views-about-change-how-many-days-show.png)  
 Settings > Views > About Change how many days show
 
 - Settings > Views > About Change how many days show: opened a dialog
 
 - Settings > Views > All-night events at the top: changed something on the page
 
-![Settings > Views > All-night events at the top (changed)](shots/117-settings-views-all-night-events-at-the-top-changed.png)  
+![Settings > Views > All-night events at the top (changed)](shots/116-settings-views-all-night-events-at-the-top-changed.png)  
 Settings > Views > All-night events at the top (changed)
 
-![Settings > Views > About All-night events at the top](shots/118-settings-views-about-all-night-events-at-the-top.png)  
+![Settings > Views > About All-night events at the top](shots/117-settings-views-about-all-night-events-at-the-top.png)  
 Settings > Views > About All-night events at the top
 
 - Settings > Views > About All-night events at the top: opened a dialog
 
 - Settings > Views > Week numbers: changed something on the page
 
-![Settings > Views > Week numbers (changed)](shots/119-settings-views-week-numbers-changed.png)  
+![Settings > Views > Week numbers (changed)](shots/118-settings-views-week-numbers-changed.png)  
 Settings > Views > Week numbers (changed)
 
 - Settings > Views > Grid lines: changed something on the page
 
-![Settings > Views > Grid lines (changed)](shots/120-settings-views-grid-lines-changed.png)  
+![Settings > Views > Grid lines (changed)](shots/119-settings-views-grid-lines-changed.png)  
 Settings > Views > Grid lines (changed)
 
-![Settings > Notifications](shots/121-settings-notifications.png)  
+![Settings > Notifications](shots/120-settings-notifications.png)  
 Settings > Notifications
 
 - Settings > Notifications: opened a new screen
 
 - Settings > Notifications > Same as the last event: changed something on the page
 
-![Settings > Notifications > Same as the last event (changed)](shots/122-settings-notifications-same-as-the-last-event-changed.png)  
+![Settings > Notifications > Same as the last event (changed)](shots/121-settings-notifications-same-as-the-last-event-changed.png)  
 Settings > Notifications > Same as the last event (changed)
 
-![Settings > Notifications > About Same as the last event](shots/123-settings-notifications-about-same-as-the-last-event.png)  
+![Settings > Notifications > About Same as the last event](shots/122-settings-notifications-about-same-as-the-last-event.png)  
 Settings > Notifications > About Same as the last event
 
 - Settings > Notifications > About Same as the last event: opened a dialog
 
-![Settings > Notifications > Plays as, Notification](shots/124-settings-notifications-plays-as-notification.png)  
+![Settings > Notifications > Plays as, Notification](shots/123-settings-notifications-plays-as-notification.png)  
 Settings > Notifications > Plays as, Notification
 
 - Settings > Notifications > Plays as, Notification: opened a dialog
 
-![Settings > Notifications > About Plays as](shots/125-settings-notifications-about-plays-as.png)  
+![Settings > Notifications > About Plays as](shots/124-settings-notifications-about-plays-as.png)  
 Settings > Notifications > About Plays as
 
 - Settings > Notifications > About Plays as: opened a dialog
 
 - Settings > Notifications > Vibrate: changed something on the page
 
-![Settings > Notifications > Vibrate (changed)](shots/126-settings-notifications-vibrate-changed.png)  
+![Settings > Notifications > Vibrate (changed)](shots/125-settings-notifications-vibrate-changed.png)  
 Settings > Notifications > Vibrate (changed)
 
 - Settings > Notifications > Keep ringing: changed something on the page
 
-![Settings > Notifications > Keep ringing (changed)](shots/127-settings-notifications-keep-ringing-changed.png)  
+![Settings > Notifications > Keep ringing (changed)](shots/126-settings-notifications-keep-ringing-changed.png)  
 Settings > Notifications > Keep ringing (changed)
 
-![Settings > Notifications > About Keep ringing](shots/128-settings-notifications-about-keep-ringing.png)  
+![Settings > Notifications > About Keep ringing](shots/127-settings-notifications-about-keep-ringing.png)  
 Settings > Notifications > About Keep ringing
 
 - Settings > Notifications > About Keep ringing: opened a dialog
 
 - Settings > Notifications > Always snooze the same time: changed something on the page
 
-![Settings > Notifications > Always snooze the same time (changed)](shots/129-settings-notifications-always-snooze-the-same-time-changed.png)  
+![Settings > Notifications > Always snooze the same time (changed)](shots/128-settings-notifications-always-snooze-the-same-time-changed.png)  
 Settings > Notifications > Always snooze the same time (changed)
 
-![Settings > Notifications > About Always snooze the same time](shots/130-settings-notifications-about-always-snooze-the-same-time.png)  
+![Settings > Notifications > About Always snooze the same time](shots/129-settings-notifications-about-always-snooze-the-same-time.png)  
 Settings > Notifications > About Always snooze the same time
 
 - Settings > Notifications > About Always snooze the same time: opened a dialog
 
-![Settings > Notifications > Snooze for, 10 minutes](shots/131-settings-notifications-snooze-for-10-minutes.png)  
+![Settings > Notifications > Snooze for, 10 minutes](shots/130-settings-notifications-snooze-for-10-minutes.png)  
 Settings > Notifications > Snooze for, 10 minutes
 
 - Settings > Notifications > Snooze for, 10 minutes: opened a dialog
 
 - Settings > Notifications > Notification settings: opened another app (com.android.settings)
 
-![Settings > Notifications > About Notification settings](shots/132-settings-notifications-about-notification-settings.png)  
+![Settings > Notifications > About Notification settings](shots/131-settings-notifications-about-notification-settings.png)  
 Settings > Notifications > About Notification settings
 
 - Settings > Notifications > About Notification settings: opened a dialog
 
-![Settings > Permissions](shots/133-settings-permissions.png)  
+![Settings > Permissions](shots/132-settings-permissions.png)  
 Settings > Permissions
 
 - Settings > Permissions: opened a new screen
 
 - Settings > Permissions > Notifications, Allowed: opened another app (com.android.settings)
 
-![Settings > Permissions > About Notifications](shots/134-settings-permissions-about-notifications.png)  
+![Settings > Permissions > About Notifications](shots/133-settings-permissions-about-notifications.png)  
 Settings > Permissions > About Notifications
 
 - Settings > Permissions > About Notifications: opened a dialog
 
 - Settings > Permissions > Contacts, Allowed: opened another app (com.android.settings)
 
-![Settings > Permissions > About Contacts](shots/135-settings-permissions-about-contacts.png)  
+![Settings > Permissions > About Contacts](shots/134-settings-permissions-about-contacts.png)  
 Settings > Permissions > About Contacts
 
 - Settings > Permissions > About Contacts: opened a dialog
 
 - Settings > Permissions > Camera, Allowed: opened another app (com.android.settings)
 
-![Settings > Permissions > About Camera](shots/136-settings-permissions-about-camera.png)  
+![Settings > Permissions > About Camera](shots/135-settings-permissions-about-camera.png)  
 Settings > Permissions > About Camera
 
 - Settings > Permissions > About Camera: opened a dialog
 
 - Settings > Permissions > Calendar, Allowed: opened another app (com.android.settings)
 
-![Settings > Permissions > About Calendar](shots/137-settings-permissions-about-calendar.png)  
+![Settings > Permissions > About Calendar](shots/136-settings-permissions-about-calendar.png)  
 Settings > Permissions > About Calendar
 
 - Settings > Permissions > About Calendar: opened a dialog
 
 - Settings > Permissions > App permissions: opened another app (com.android.settings)
 
-![Settings > Permissions > About App permissions](shots/138-settings-permissions-about-app-permissions.png)  
+![Settings > Permissions > About App permissions](shots/137-settings-permissions-about-app-permissions.png)  
 Settings > Permissions > About App permissions
 
 - Settings > Permissions > About App permissions: opened a dialog
 
-![Settings > Make it yours](shots/139-settings-make-it-yours.png)  
+![Settings > Make it yours](shots/138-settings-make-it-yours.png)  
 Settings > Make it yours
 
 - Settings > Make it yours: opened a new screen
 
-![Settings > Make it yours > Light or dark, Follow phone](shots/140-settings-make-it-yours-light-or-dark-follow-phone.png)  
+![Settings > Make it yours > Light or dark, Follow phone](shots/139-settings-make-it-yours-light-or-dark-follow-phone.png)  
 Settings > Make it yours > Light or dark, Follow phone
 
 - Settings > Make it yours > Light or dark, Follow phone: opened a dialog
 
-![Settings > Make it yours > About Light or dark](shots/141-settings-make-it-yours-about-light-or-dark.png)  
+![Settings > Make it yours > About Light or dark](shots/140-settings-make-it-yours-about-light-or-dark.png)  
 Settings > Make it yours > About Light or dark
 
 - Settings > Make it yours > About Light or dark: opened a dialog
 
-![Settings > Make it yours > Style, Plenty](shots/142-settings-make-it-yours-style-plenty.png)  
+![Settings > Make it yours > Style, Plenty](shots/141-settings-make-it-yours-style-plenty.png)  
 Settings > Make it yours > Style, Plenty
 
 - Settings > Make it yours > Style, Plenty: opened a dialog
 
-![Settings > Make it yours > About Style](shots/143-settings-make-it-yours-about-style.png)  
+![Settings > Make it yours > About Style](shots/142-settings-make-it-yours-about-style.png)  
 Settings > Make it yours > About Style
 
 - Settings > Make it yours > About Style: opened a dialog
 
 - Settings > Make it yours > True black in dark mode: changed something on the page
 
-![Settings > Make it yours > True black in dark mode (changed)](shots/144-settings-make-it-yours-true-black-in-dark-mode-changed.png)  
+![Settings > Make it yours > True black in dark mode (changed)](shots/143-settings-make-it-yours-true-black-in-dark-mode-changed.png)  
 Settings > Make it yours > True black in dark mode (changed)
 
-![Settings > Make it yours > About True black in dark mode](shots/145-settings-make-it-yours-about-true-black-in-dark-mode.png)  
+![Settings > Make it yours > About True black in dark mode](shots/144-settings-make-it-yours-about-true-black-in-dark-mode.png)  
 Settings > Make it yours > About True black in dark mode
 
 - Settings > Make it yours > About True black in dark mode: opened a dialog
 
-![Settings > Make it yours > Home Assistant colour, Teal #18BCF2](shots/146-settings-make-it-yours-home-assistant-colour-teal-18bcf2.png)  
+![Settings > Make it yours > Home Assistant colour, Teal #18BCF2](shots/145-settings-make-it-yours-home-assistant-colour-teal-18bcf2.png)  
 Settings > Make it yours > Home Assistant colour, Teal #18BCF2
 
 - Settings > Make it yours > Home Assistant colour, Teal #18BCF2: opened a dialog
 
-![Settings > Make it yours > About Home Assistant colour](shots/147-settings-make-it-yours-about-home-assistant-colour.png)  
+![Settings > Make it yours > About Home Assistant colour](shots/146-settings-make-it-yours-about-home-assistant-colour.png)  
 Settings > Make it yours > About Home Assistant colour
 
 - Settings > Make it yours > About Home Assistant colour: opened a dialog
 
 - Settings > Make it yours > Use the Plenty Apps colours: changed something on the page
 
-![Settings > Make it yours > Use the Plenty Apps colours (changed)](shots/148-settings-make-it-yours-use-the-plenty-apps-colours-changed.png)  
+![Settings > Make it yours > Use the Plenty Apps colours (changed)](shots/147-settings-make-it-yours-use-the-plenty-apps-colours-changed.png)  
 Settings > Make it yours > Use the Plenty Apps colours (changed)
 
-![Settings > Make it yours > About Use the Plenty Apps colours](shots/149-settings-make-it-yours-about-use-the-plenty-apps-colours.png)  
+![Settings > Make it yours > About Use the Plenty Apps colours](shots/148-settings-make-it-yours-about-use-the-plenty-apps-colours.png)  
 Settings > Make it yours > About Use the Plenty Apps colours
 
 - Settings > Make it yours > About Use the Plenty Apps colours: opened a dialog
 
-![Settings > Make it yours > Accent colour, Red #FF6B5B](shots/150-settings-make-it-yours-accent-colour-red-ff6b5b.png)  
+![Settings > Make it yours > Accent colour, Red #FF6B5B](shots/149-settings-make-it-yours-accent-colour-red-ff6b5b.png)  
 Settings > Make it yours > Accent colour, Red #FF6B5B
 
 - Settings > Make it yours > Accent colour, Red #FF6B5B: opened a dialog
 
-![Settings > Make it yours > About Accent colour](shots/151-settings-make-it-yours-about-accent-colour.png)  
+![Settings > Make it yours > About Accent colour](shots/150-settings-make-it-yours-about-accent-colour.png)  
 Settings > Make it yours > About Accent colour
 
 - Settings > Make it yours > About Accent colour: opened a dialog
 
-![Settings > Make it yours > Theme colour, Blue #2E2A6B](shots/152-settings-make-it-yours-theme-colour-blue-2e2a6b.png)  
+![Settings > Make it yours > Theme colour, Blue #2E2A6B](shots/151-settings-make-it-yours-theme-colour-blue-2e2a6b.png)  
 Settings > Make it yours > Theme colour, Blue #2E2A6B
 
 - Settings > Make it yours > Theme colour, Blue #2E2A6B: opened a dialog
 
-![Settings > Make it yours > About Theme colour](shots/153-settings-make-it-yours-about-theme-colour.png)  
+![Settings > Make it yours > About Theme colour](shots/152-settings-make-it-yours-about-theme-colour.png)  
 Settings > Make it yours > About Theme colour
 
 - Settings > Make it yours > About Theme colour: opened a dialog
 
-![Settings > Make it yours > Corners, Round](shots/154-settings-make-it-yours-corners-round.png)  
+![Settings > Make it yours > Corners, Round](shots/153-settings-make-it-yours-corners-round.png)  
 Settings > Make it yours > Corners, Round
 
 - Settings > Make it yours > Corners, Round: opened a dialog
 
-![Settings > Make it yours > About Corners](shots/155-settings-make-it-yours-about-corners.png)  
+![Settings > Make it yours > About Corners](shots/154-settings-make-it-yours-about-corners.png)  
 Settings > Make it yours > About Corners
 
 - Settings > Make it yours > About Corners: opened a dialog
 
-![Settings > Make it yours > Spacing, Normal](shots/156-settings-make-it-yours-spacing-normal.png)  
+![Settings > Make it yours > Spacing, Normal](shots/155-settings-make-it-yours-spacing-normal.png)  
 Settings > Make it yours > Spacing, Normal
 
 - Settings > Make it yours > Spacing, Normal: opened a dialog
 
-![Settings > Make it yours > About Spacing](shots/157-settings-make-it-yours-about-spacing.png)  
+![Settings > Make it yours > About Spacing](shots/156-settings-make-it-yours-about-spacing.png)  
 Settings > Make it yours > About Spacing
 
 - Settings > Make it yours > About Spacing: opened a dialog
 
-![Settings > Make it yours > Names under the tabs, Always](shots/158-settings-make-it-yours-names-under-the-tabs-always.png)  
+![Settings > Make it yours > Names under the tabs, Always](shots/157-settings-make-it-yours-names-under-the-tabs-always.png)  
 Settings > Make it yours > Names under the tabs, Always
 
 - Settings > Make it yours > Names under the tabs, Always: opened a dialog
 
-![Settings > Make it yours > About Names under the tabs](shots/159-settings-make-it-yours-about-names-under-the-tabs.png)  
+![Settings > Make it yours > About Names under the tabs](shots/158-settings-make-it-yours-about-names-under-the-tabs.png)  
 Settings > Make it yours > About Names under the tabs
 
 - Settings > Make it yours > About Names under the tabs: opened a dialog
 
-![Settings > Make it yours > Widget colours](shots/160-settings-make-it-yours-widget-colours.png)  
+![Settings > Make it yours > Widget colours](shots/159-settings-make-it-yours-widget-colours.png)  
 Settings > Make it yours > Widget colours
 
 - Settings > Make it yours > Widget colours: opened a new screen
 
-- Settings > Make it yours > Widget colours > 10 Thursday: **nothing happened**
+- Settings > Make it yours > Widget colours > 15 Tuesday: **nothing happened**
 
 - Settings > Make it yours > Widget colours > Workout: **nothing happened**
 
 - Settings > Make it yours > Widget colours > Meeting with John: **nothing happened**
 
-- Settings > Make it yours > Widget colours > 11 Friday: **nothing happened**
+- Settings > Make it yours > Widget colours > 16 Wednesday: **nothing happened**
 
 - Settings > Make it yours > Widget colours > Library: **nothing happened**
 
@@ -825,7 +822,7 @@ Settings > Make it yours > Widget colours
 
 - Settings > Make it yours > Widget colours > Coffee time: **nothing happened**
 
-![Settings > Make it yours > Widget colours > OK](shots/161-settings-make-it-yours-widget-colours-ok.png)  
+![Settings > Make it yours > Widget colours > OK](shots/160-settings-make-it-yours-widget-colours-ok.png)  
 Settings > Make it yours > Widget colours > OK
 
 - Settings > Make it yours > Widget colours > OK: opened a new screen
@@ -834,35 +831,35 @@ Settings > Make it yours > Widget colours > OK
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:CN3XrgX4mCNS1zUFr_MUH7U7S49mXQyVbZNAfSqcf2BDvmMV6g", "dev_b3Ydvl0F.", "removed", null], ["s1:K91baWU_RPOIQ8tINyjCISLtXNLcYDpWc4ZLTOQ0VzEHnzy9Hn4", "dev_IGyCo7GE.", "on", null], ["s1:CeO-suSb9Z08SjkJZBYlzf4JrPhlU9n66Gfp709VXlwzckxMOnobK2KrOUJirhDppTz90AwH", "dev_THl_7ldt.", "on", null]], "records": {"calendars": {"dev_IGyCo7GE.": 1, "dev_THl_7ldt.": 2}, "events": {"dev_IGyCo7GE.": 1, "dev_THl_7ldt.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:X1hs3I6ND3Jjt_vKmHTPZqkJdihN2uosBVE7WtsU9eg_bv7cHA", "dev_l5fBuTxO.", "removed", null], ["s1:K-shxDy-Q1zpkACNOm7OhwRlmu7pSglkPWNgaUWj4z8OpPRiIeo", "dev_T7sGtkA7.", "on", null], ["s1:8VM90mVLSuz_krvlGH8BIV8FdnddJymH9AyUmoDNxwOwxA8iXiTJaPuVhUjRMPxQnNQgvAl6", "dev_tF6tJOXv.", "on", null]], "records": {"calendars": {"dev_T7sGtkA7.": 1, "dev_tF6tJOXv.": 2}, "events": {"dev_T7sGtkA7.": 1, "dev_tF6tJOXv.": 1}}}
 
-![reinstalled: first open 1](shots/162-reinstalled-first-open-1.png)  
+![reinstalled: first open 1](shots/161-reinstalled-first-open-1.png)  
 reinstalled: first open 1
 
-![reinstalled: first open 2](shots/163-reinstalled-first-open-2.png)  
+![reinstalled: first open 2](shots/162-reinstalled-first-open-2.png)  
 reinstalled: first open 2
 
-![reinstalled: first open 3](shots/164-reinstalled-first-open-3.png)  
+![reinstalled: first open 3](shots/163-reinstalled-first-open-3.png)  
 reinstalled: first open 3
 
-![reinstalled: after Use Plenty Connect](shots/165-reinstalled-after-use-plenty-connect.png)  
+![reinstalled: after Use Plenty Connect](shots/164-reinstalled-after-use-plenty-connect.png)  
 reinstalled: after Use Plenty Connect
 
-- uninstalled and installed again: {"devices": [["s1:CN3XrgX4mCNS1zUFr_MUH7U7S49mXQyVbZNAfSqcf2BDvmMV6g", "dev_b3Ydvl0F.", "removed", null], ["s1:K91baWU_RPOIQ8tINyjCISLtXNLcYDpWc4ZLTOQ0VzEHnzy9Hn4", "dev_IGyCo7GE.", "on", null], ["s1:CeO-suSb9Z08SjkJZBYlzf4JrPhlU9n66Gfp709VXlwzckxMOnobK2KrOUJirhDppTz90AwH", "dev_THl_7ldt.", "removed", "dev_GUxc3K3TPwk1"], ["s1:CeO-suSb9Z08SjkJZBYlzf4JrPhlU9n66Gfp709VXlwzckxMOnobK2KrOUJirhDppTz90AwH", "dev_GUxc3K3T.", "on", null]], "records": {"calendars": {"dev_GUxc3K3T.": 2, "dev_IGyCo7GE.": 1}, "events": {"dev_GUxc3K3T.": 1, "dev_IGyCo7GE.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:X1hs3I6ND3Jjt_vKmHTPZqkJdihN2uosBVE7WtsU9eg_bv7cHA", "dev_l5fBuTxO.", "removed", null], ["s1:K-shxDy-Q1zpkACNOm7OhwRlmu7pSglkPWNgaUWj4z8OpPRiIeo", "dev_T7sGtkA7.", "on", null], ["s1:8VM90mVLSuz_krvlGH8BIV8FdnddJymH9AyUmoDNxwOwxA8iXiTJaPuVhUjRMPxQnNQgvAl6", "dev_tF6tJOXv.", "removed", "dev__Mh--DQgFY25"], ["s1:8VM90mVLSuz_krvlGH8BIV8FdnddJymH9AyUmoDNxwOwxA8iXiTJaPuVhUjRMPxQnNQgvAl6", "dev__Mh--DQg.", "on", null]], "records": {"calendars": {"dev_T7sGtkA7.": 1, "dev__Mh--DQg.": 2}, "events": {"dev_T7sGtkA7.": 1, "dev__Mh--DQg.": 1}}}
 
-![reinstalled: main screen](shots/166-reinstalled-main-screen.png)  
+![reinstalled: main screen](shots/165-reinstalled-main-screen.png)  
 reinstalled: main screen
 
-![Plenty Connect page](shots/167-plenty-connect-page.png)  
+![Plenty Connect page](shots/166-plenty-connect-page.png)  
 Plenty Connect page
 
-![left Plenty Connect](shots/168-left-plenty-connect.png)  
+![left Plenty Connect](shots/167-left-plenty-connect.png)  
 left Plenty Connect
 
-![join screen](shots/169-join-screen.png)  
+![join screen](shots/168-join-screen.png)  
 join screen
 
-- left and joined again: {"devices": [["s1:CN3XrgX4mCNS1zUFr_MUH7U7S49mXQyVbZNAfSqcf2BDvmMV6g", "dev_b3Ydvl0F.", "removed", null], ["s1:K91baWU_RPOIQ8tINyjCISLtXNLcYDpWc4ZLTOQ0VzEHnzy9Hn4", "dev_IGyCo7GE.", "on", null], ["s1:CeO-suSb9Z08SjkJZBYlzf4JrPhlU9n66Gfp709VXlwzckxMOnobK2KrOUJirhDppTz90AwH", "dev_THl_7ldt.", "removed", "dev_GUxc3K3TPwk1"], ["s1:CeO-suSb9Z08SjkJZBYlzf4JrPhlU9n66Gfp709VXlwzckxMOnobK2KrOUJirhDppTz90AwH", "dev_GUxc3K3T.", "on", null]], "records": {"calendars": {"dev_GUxc3K3T.": 2, "dev_IGyCo7GE.": 1}, "events": {"dev_GUxc3K3T.": 1, "dev_IGyCo7GE.": 1}}}
+- left and joined again: {"devices": [["s1:X1hs3I6ND3Jjt_vKmHTPZqkJdihN2uosBVE7WtsU9eg_bv7cHA", "dev_l5fBuTxO.", "removed", null], ["s1:K-shxDy-Q1zpkACNOm7OhwRlmu7pSglkPWNgaUWj4z8OpPRiIeo", "dev_T7sGtkA7.", "on", null], ["s1:8VM90mVLSuz_krvlGH8BIV8FdnddJymH9AyUmoDNxwOwxA8iXiTJaPuVhUjRMPxQnNQgvAl6", "dev_tF6tJOXv.", "removed", "dev__Mh--DQgFY25"], ["s1:8VM90mVLSuz_krvlGH8BIV8FdnddJymH9AyUmoDNxwOwxA8iXiTJaPuVhUjRMPxQnNQgvAl6", "dev__Mh--DQg.", "on", null]], "records": {"calendars": {"dev_T7sGtkA7.": 1, "dev__Mh--DQg.": 2}, "events": {"dev_T7sGtkA7.": 1, "dev__Mh--DQg.": 1}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -880,5 +877,5 @@ join screen
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.22.0 on port 8787, data in /tmp/household-wW09x7
+Plenty Connect 0.30.2 on port 8787, data in /tmp/household-8y9CPm
 ```
