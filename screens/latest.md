@@ -1,9 +1,9 @@
 # screens: success
 
-- commit: ffdb1da160ce7baed17d631954d1e9073e86e0ed
+- commit: b7a0fae9bc33dc76c43a86d78c8e01f680a2471e
 - ref: main
-- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/48404328175
-- time: 2026-12-09T22:14:56Z
+- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/49176024384
+- time: 2026-12-14T03:46:59Z
 
 ## Errors
 ```
@@ -79,7 +79,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/09/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/14/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
