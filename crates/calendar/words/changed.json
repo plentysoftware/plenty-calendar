@@ -1,0 +1,9 @@
+{
+  "about": "Words the design handover 1.0.0 rewords on purpose (§4), each replacing 0.20.4's under its name.",
+  "words": {
+    "all_day": "All day",
+    "add_another_reminder": "Add a reminder",
+    "no_repetition": "Doesn't repeat",
+    "no_upcoming_events": "Nothing coming up."
+  }
+}
