@@ -1,0 +1,17 @@
+[package]
+name = "calendar"
+description = "Plenty Calendar's engine: events, calendars and tasks as 0.20.4 keeps them, repeats (Fossify's rules: every day, week, month or year, on weekdays, the same weekday or the last day; until a date, a number of times or forever, with exceptions), all-day days, reminders' times, .ics in and out, Plenty Connect's record shapes (all-day as midnight UTC), the takeover of 0.20.4's database and settings, linked calendars, where a calendar is kept, shifts, public holidays, contact birthdays, the settings and the words"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+jiff = { version = "0.2", default-features = false, features = ["std", "tzdb-bundle-always"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+sha2 = "0.10"
+base64 = "0.22"
+# public holidays worked out on the phone (rules, not tables; Apache-2.0; no dependencies): every country it has
+holidays-rs = "0.8"
+
+[lints]
+workspace = true
