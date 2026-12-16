@@ -1316,7 +1316,8 @@ fn words(win: &CalendarWindow) {
     win.set_w_more("More options".into());
     win.set_w_back(w("plenty_core_back").into());
     win.set_w_use(w("plenty_sync_offer_use").into());
-    let (save_title, save, _, dont) = plenty_ui::form::save_changes();
+    // (title, body, the save button's word, don't save): the pinned Save is "Save"
+    let (save_title, _, save, dont) = plenty_ui::form::save_changes();
     win.set_w_save_title(save_title.into());
     win.set_w_save(save.into());
     win.set_w_dont_save(dont.into());
