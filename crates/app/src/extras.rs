@@ -7,7 +7,7 @@ use std::cell::RefCell;
 
 use calendar_logic::{fill, w};
 use serde_json::Value;
-use slint::{Color, ModelRc, SharedString, VecModel};
+use slint::{Color, ComponentHandle, ModelRc, SharedString, VecModel};
 
 use crate::{choose, confirm, push, say, AppPhone, CalendarWindow, PRow, Place, Ui};
 
