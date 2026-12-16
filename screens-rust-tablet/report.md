@@ -1,0 +1,138 @@
+# Screens check: org.plentysoftware.calendar.debug
+
+## Problems
+
+- A button with no words at (32, 1712, 1568, 1824) (a screen reader can't name it)
+
+## tablet
+
+- `001.png` tablet: first open 1
+- `002.png` tablet: main screen
+- `003.png` tablet: Settings
+- `004.png` tablet: Settings › Plenty Connect
+  - Plenty Connect: opened Plenty Connect
+  - Scan the QR code: opened another app or Android's own screen
+- `005.png` tablet: Settings › Plenty Connect › OK (over the page)
+  - OK: changed the page
+- `006.png` tablet: Settings › Plenty Connect › Paste a join link (over the page)
+  - Paste a join link: opened a dialog
+- `007.png` tablet: Settings › Other ways to sync
+  - Other ways to sync: opened Other ways to sync
+- `008.png` tablet: Settings › Other ways to sync › Sync with another device, Off
+  - Sync with another device, Off: opened Sync with another device
+- `009.png` tablet: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+  - Pair a device: opened Pair a device
+- `010.png` tablet: Settings › Other ways to sync › Sync through a folder, Off
+  - Sync through a folder, Off: opened Sync through a folder
+  - Choose folder, None: opened another app or Android's own screen
+- `011.png` tablet: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
+  - Lock the sync files, With the backup password: opened a dialog
+- `012.png` tablet: Settings › Your data
+  - Your data: opened Your data
+  - Choose what to export: did nothing on screen
+  - Choose what to import: did nothing on screen
+- `013.png` tablet: Settings › Your data › Transfer between devices
+  - Transfer between devices: opened Move your data
+  - Save to a folder: did nothing on screen
+  - Share: did nothing on screen
+  - Send to a device nearby: did nothing on screen
+  - From a file: did nothing on screen
+  - Scan another device's code: did nothing on screen
+- `014.png` tablet: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too
+  - Save events to a file. Pick calendars, events and tasks, and whether past ones go too: opened Save events to a file
+- `015.png` tablet: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Local calendar (switched)
+  - Local calendar: switched (no change shown), then back
+- `016.png` tablet: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Events (switched)
+  - Events: switched (no change shown), then back
+- `017.png` tablet: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Tasks (switched)
+  - Tasks: switched (no change shown), then back
+- `018.png` tablet: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Past ones too (switched)
+  - Past ones too: switched (no change shown), then back
+  - Save: opened another app or Android's own screen
+  - Bring in calendar files. One .ics file or many at once: opened another app or Android's own screen
+- `019.png` tablet: Settings › Your data › What's stored (over the page)
+  - What's stored: opened a dialog
+- `020.png` tablet: Settings › Backups
+  - Backups: opened Backups
+  - Backup folder, Not chosen: opened another app or Android's own screen
+- `021.png` tablet: Settings › Backups › How often, Off (over the page)
+  - How often, Off: opened a dialog
+- `022.png` tablet: Settings › Backups › Keep, The newest 7 (a list of 9)
+  - Keep, The newest 7: opened a list of 9 choices
+- `023.png` tablet: Settings › Backups › Password for backups (switched)
+  - Password for backups: switched on, then back
+- `024.png` tablet: Settings › Backups › Cancel (over the page)
+  - Cancel: changed the page
+- `025.png` tablet: Settings › Backups › Back up now, Never (over the page)
+  - Back up now, Never: changed the page
+- `026.png` tablet: Settings › Recycle bin
+  - Recycle bin: opened Recycle bin
+- `027.png` tablet: Settings › Recycle bin › Use the recycle bin (switched)
+  - Use the recycle bin: switched on, then back
+- `028.png` tablet: Settings › Recycle bin › Cancel (over the page)
+  - Cancel: changed the page
+- `029.png` tablet: Settings › Calendars
+  - Calendars: opened Calendars
+- `030.png` tablet: Settings › Calendars › More options (over the page)
+  - More options: changed the page
+- `031.png` tablet: Settings › Calendars › Show all (over the page)
+  - Show all: changed the page
+- `032.png` tablet: Settings › Calendars › Local calendar, On this phone · not connected to a server (over the page)
+  - Local calendar, On this phone · not connected to a server: changed the page
+- `033.png` tablet: Settings › Calendars › Edit (over the page)
+  - Edit: opened a dialog
+- `034.png` tablet: Settings › Calendars › Local calendar (switched)
+  - Local calendar: switched on, then back
+  - Show in other apps: opened another app or Android's own screen
+- `035.png` tablet: Settings › Calendars › + New calendar (over the page)
+  - + New calendar: opened a dialog
+- `036.png` tablet: Settings › Phone accounts
+  - Phone accounts: opened Phone accounts
+  - Show calendars from phone accounts: opened another app or Android's own screen
+  - Which calendars, 0 of 0: opened another app or Android's own screen
+- `037.png` tablet: Settings › Phone accounts › Pull down to refresh (switched)
+  - Pull down to refresh: switched on, then back
+  - Get DAVx⁵ (free on F-Droid): opened another app or Android's own screen
+  - Add an account: opened another app or Android's own screen
+- `038.png` tablet: Settings › New events and lists
+  - New events and lists: opened New events and lists
+- `039.png` tablet: Settings › New events and lists › Calendar for new events, Last used one (over the page)
+  - Calendar for new events, Last used one: opened a dialog
+- `040.png` tablet: Settings › New events and lists › Starts at, Next full hour (over the page)
+  - Starts at, Next full hour: opened a dialog
+- `041.png` tablet: Settings › New events and lists › Lasts, 1 hour (a list of 12)
+  - Lasts, 1 hour: opened a list of 12 choices
+- `042.png` tablet: Settings › New events and lists › Time zone for each event (switched)
+  - Time zone for each event: switched on, then back
+- `043.png` tablet: Settings › New events and lists › Tasks (switched)
+  - Tasks: switched on, then back
+- `044.png` tablet: Settings › New events and lists › Show past events from, 1 day (a list of 9)
+  - Show past events from, 1 day: opened a list of 9 choices
+- `045.png` tablet: Settings › New events and lists › Dim past events (switched)
+  - Dim past events: switched on, then back
+- `046.png` tablet: Settings › New events and lists › Dim ticked tasks (switched)
+  - Dim ticked tasks: switched on, then back
+- `047.png` tablet: Settings › New events and lists › Show descriptions (switched)
+  - Show descriptions: switched on, then back
+- `048.png` tablet: Settings › New events and lists › Description instead of place (switched)
+  - Description instead of place: switched on, then back
+- `049.png` tablet: Settings › Shifts
+  - Shifts: opened Shifts
+- `050.png` tablet: Settings › Shifts › Calendar for shifts, Calendar for new events (over the page)
+  - Calendar for shifts, Calendar for new events: opened a dialog
+- `051.png` tablet: Settings › Shifts › Reminder for shifts, Off (over the page)
+  - Reminder for shifts, Off: opened a dialog
+- `052.png` tablet: Settings › Shifts › + New shift
+  - + New shift: opened New shift
+- `053.png` tablet: Settings › Shifts › + New shift › Starts, 9:00 am (over the page)
+  - Starts, 9:00 am: opened a dialog
+- `054.png` tablet: Settings › Shifts › + New shift › Finishes, 5:00 pm (over the page)
+  - Finishes, 5:00 pm: opened a dialog
+- `055.png` tablet: Settings › Shifts › + New shift › Calendar, Calendar for shifts (over the page)
+  - Calendar, Calendar for shifts: opened a dialog
+- `056.png` tablet: Settings › Shifts › + New shift › Colour, Calendar's (a list of 18)
+  - Colour, Calendar's: opened a list of 18 choices
+- `057.png` tablet: Settings › Shifts › + New shift › Reminders, Reminder for shifts (a list of 13)
+  - Reminders, Reminder for shifts: opened a list of 13 choices
+  - (came back to Settings, not Shifts)
+  - (came back to Wednesday 16 December 2026, not Settings)
