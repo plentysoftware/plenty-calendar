@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plenty Calendar app icon. Written by plenty-fdroid/tools/make_icons.py. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group android:translateX="16.8" android:translateY="16.8" android:scaleX="0.62" android:scaleY="0.62">
+        <path android:pathData="M36,28h48a14,14 0 0 1 14,14v42a14,14 0 0 1 -14,14h-48a14,14 0 0 1 -14,-14v-42a14,14 0 0 1 14,-14z" android:fillColor="#FFFFF7EC" />
+        <path android:pathData="M22 42a14 14 0 0 1 14-14h48a14 14 0 0 1 14 14v8H22z" android:fillColor="#FFFF6B5B" />
+        <path android:pathData="M42.5,18h0a4.5,4.5 0 0 1 4.5,4.5v11a4.5,4.5 0 0 1 -4.5,4.5h-0a4.5,4.5 0 0 1 -4.5,-4.5v-11a4.5,4.5 0 0 1 4.5,-4.5z" android:fillColor="#FFFFF7EC" />
+        <path android:pathData="M77.5,18h0a4.5,4.5 0 0 1 4.5,4.5v11a4.5,4.5 0 0 1 -4.5,4.5h-0a4.5,4.5 0 0 1 -4.5,-4.5v-11a4.5,4.5 0 0 1 4.5,-4.5z" android:fillColor="#FFFFF7EC" />
+        <path android:pathData="M51 66l8-5v26" android:strokeColor="#FF2E2A6B" android:strokeWidth="7" android:strokeLineCap="round" android:strokeLineJoin="round" />
+        <path android:pathData="M77,80a6,6 0 1 0 12,0a6,6 0 1 0 -12,0z" android:fillColor="#FFFFC23D" />
+    </group>
+</vector>
