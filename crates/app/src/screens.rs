@@ -467,9 +467,10 @@ pub(crate) fn show_main(win: &CalendarWindow, st: &mut Ui, phone: &dyn AppPhone)
         }
         WEEKLY_VIEW | DAILY_VIEW => {
             let n = if view == DAILY_VIEW { 1 } else { day_count };
-            let start = if view == DAILY_VIEW {
-                d
-            } else if st.t().state.settings.on("start_week_with_current_day") || n != 7 {
+            let start = if view == DAILY_VIEW
+                || n != 7
+                || st.t().state.settings.on("start_week_with_current_day")
+            {
                 d
             } else {
                 time::week_start(d, first as i32)
@@ -1152,7 +1153,7 @@ fn show_form(win: &CalendarWindow, st: &mut Ui, phone: &dyn AppPhone) {
             2,
             &w("ca_shift_starts"),
             "",
-            &s.hours(h24).split(" – ").next().unwrap_or("").to_string(),
+            s.hours(h24).split(" – ").next().unwrap_or(""),
         ));
         keys.push(Key::ShStart);
         let fin = s.hours(h24).split(" – ").nth(1).unwrap_or("").to_string();
