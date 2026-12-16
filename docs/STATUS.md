@@ -85,3 +85,7 @@ The last code of part B is `c461d7b` (Build 49718419551 green; Plenty Core `cale
 
 - Server: a private `shifts` collection, listed in `hello.collections` (family answer 51).
 - Standard: Calendar's title is the date; the bar of actions with a centre +; Declan's five-extras exception (§19.6).
+
+## Screens pictures (17 Dec 2026)
+
+- Screens screenshots were black (the app hides itself from screenshots until "Allow screenshots?" is answered, and the check never answered it). Fixed on `rust` 0a90b49: `tools/screens_seed.sh` writes `files/rust/calendar-app.json` with screenshots allowed (and True black, a new install's look) before the first start, on the emulator's debug build only (run-as), so first open is still a new person's; a broken seed fails the check. Screens 49881362193 green; the pictures on ci-results `screens-rust*` show the app. Release builds still start hidden.
