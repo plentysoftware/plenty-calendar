@@ -6,7 +6,7 @@ Released: 0.20.4 (beta, Kotlin). In progress: **0.21.0, the Rust rewrite** on br
 
 ## Where part A got to
 
-- GitHub: green at app `19b6949`: Build 49701621126, Screens 49701621099, Household 49701621014; Plenty Core `calendar-core` a5e7710 (0.25.0 merged in), Check 49701597580 (green on a re-run: the flaky `two_phones_pair_sync_and_unpair` test). Core's release note is written for 0.26.0.
+- GitHub (part A): green at app `19b6949`: Build 49701621126, Screens 49701621099, Household 49701621014; Plenty Core `calendar-core` a5e7710 (0.25.0 merged in), Check 49701597580 (green on a re-run: the flaky `two_phones_pair_sync_and_unpair` test). Core's release note is written for 0.26.0.
 
 - `crates/calendar` (engine, 55 tests and 5 doc tests), `crates/logic` (17 tests), `crates/app` (Slint + shell), `android/`, workflows (Build, Screens, Household, Release on the Rust app). Core: `ui/calendar.slint` + `calendar.rs`, shell `calstore` (calendar store both ways) + `contacts`.
 - Part A2 (16 December): Sync with another device and through a folder (`logic/devices.rs`, `app/othersync.rs`, Other ways to sync shown again), the three widget set-up screens, Link for any calendar app, Print (PDF to Android's print screen), the snooze picker, Plays as and Keep ringing (Core's `calnotify`), linked calendars over plain http at home only (`logic/fetch.rs`), the full time zone list (`app/extras.rs`).
@@ -14,7 +14,7 @@ Released: 0.20.4 (beta, Kotlin). In progress: **0.21.0, the Rust rewrite** on br
 
 ## Where part B got to (16 December 2026, Pixel 9a, GitHub's debug APK with 0.20.4-shaped made-up data)
 
-Final sha and Build are at the end of this section. Screenshots (made-up data only): inbox `4-Apps/Calendar/20261216 Calendar 0.21.0 Pixel screenshots/`.
+The last code of part B is `c461d7b` (Build 49718419551 green; Plenty Core `calendar-core` d037ed3, Check 49718398915 green); the commit after it is STATUS only (its Build, Screens and Household runs are in the GitHub list). Screenshots (made-up data only): inbox `4-Apps/Calendar/20261216 Calendar 0.21.0 Pixel screenshots/`.
 
 **Checked and working**
 - **The takeover:** a 0.20.4-shaped `events.db` and `Prefs.xml` (two calendars, a repeat with an exception, a monthly event, an all-day event, a ticked task, made-up notes) placed before first open: everything came across (the exception day stayed empty, the ticked task stayed ticked, week numbers and the default duration kept), and the old files were only read. The first sync changing nothing is covered by the logic tests (no server on the phone).
