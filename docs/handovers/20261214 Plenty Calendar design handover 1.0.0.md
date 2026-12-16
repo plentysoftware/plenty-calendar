@@ -2,7 +2,7 @@
 
 # Plenty Calendar: design handover for the Rust rewrite
 
-**For:** Claude Code, building Plenty Calendar again in Rust on Plenty Core. **From:** the Plenty Calendar design chat, 14 December 2026, after reading the repo (`main` at ffdb1da, 0.20.4, and `ci-results`: `screens-p3-calendar-0204/` and `walkthrough-p3-calendar-0204/`), the shared code it uses (`plenty-apps` 3c7eaa8), the Standard 2.4.0, the app layout sheet 1.0.0, the new-app starter 2.4.0, the Plenty Calculator design handover 1.0.0, Plenty Core's look changes 1.2.0 (`plenty-core/docs/UI-CHANGES.md`), Plenty Core's `plenty-ui` (Settings and icons), the rewrite handover 1.1.0 and the app's card. **Replaces:** `20261212 Plenty Calendar rewrite handover 1.1.0.md`; move that one to `9-Old/`.
+**For:** the build session, building Plenty Calendar again in Rust on Plenty Core. **From:** the Plenty Calendar design chat, 14 December 2026, after reading the repo (`main` at ffdb1da, 0.20.4, and `ci-results`: `screens-p3-calendar-0204/` and `walkthrough-p3-calendar-0204/`), the shared code it uses (`plenty-apps` 3c7eaa8), the Standard 2.4.0, the app layout sheet 1.0.0, the new-app starter 2.4.0, the Plenty Calculator design handover 1.0.0, Plenty Core's look changes 1.2.0 (`plenty-core/docs/UI-CHANGES.md`), Plenty Core's `plenty-ui` (Settings and icons), the rewrite handover 1.1.0 and the app's card. **Replaces:** `20261212 Plenty Calendar rewrite handover 1.1.0.md`; move that one to `9-Old/`.
 
 Calendar is turn 9 of 14. Every app before it on Plenty Core set patterns this one copies (Calculator's Settings, tool screens and first open; To Do's and Warranty's full-screen form with one pinned Save; Weather's title exception). Where this handover and `plenty-ui` disagree, fix `plenty-ui` first (Standard §17 rule 9), not the app.
 
@@ -29,7 +29,7 @@ Calendar is turn 9 of 14. Every app before it on Plenty Core set patterns this o
 
 ## 1. Read this first
 
-- **Rules that never bend:** no Claude credit anywhere (no `Co-Authored-By`, no `Claude-Session`, nothing in commits, PRs, notes, files or comments); commits as `Declan Plenty <support@plentysoftware.org>`; hold new ideas and bugs in `docs/STATUS.md` under Held until Declan says "go"; plain Australian English, "people" never "users"; every document for Declan named `YYYYMMDD Title X.Y.Z` with the same as its first line; exact copy-paste commands with real values.
+- **Rules that never bend:** commits as `Declan Plenty <support@plentysoftware.org>`; hold new ideas and bugs in `docs/STATUS.md` under Held until Declan says "go"; plain Australian English, "people" never "users"; every document for Declan named `YYYYMMDD Title X.Y.Z` with the same as its first line; exact copy-paste commands with real values.
 - **Outline first.** Before writing code, give Declan the rewrite outline (Standard §17 rule 7): what you'll build, in what order, the crates (§11), how long. Wait for his go. This handover is what the outline is built from.
 - **Our own code.** Today's Kotlin (Fossify Calendar plus Plenty's layer) is a guide to what the app does. Don't copy it, or any other project's code, or Fossify's generated holiday files (§2). The RFC 5545 rules and the data on disk are facts, not code: the takeover must read today's database exactly (§9).
 - **Android first.** No iPhone work, designs or documents.
@@ -460,7 +460,7 @@ Candidates. Test each on the Pixel 9a, run `cargo deny`, credit each in About an
 - This handover → `/srv/plenty-inbox/4-Apps/Calendar/Handovers/`
 - The pictures → `/srv/plenty-inbox/4-Apps/Calendar/Designs/`
 - `20261212 Plenty Calendar rewrite handover 1.1.0.md` → `/srv/plenty-inbox/9-Old/`
-- The card (`README.md`) is updated by the Claude Code session that builds from this handover (it adds this handover to "In this folder" and a line to `Inbox-log.md`).
+- The card (`README.md`) is updated by the build session that builds from this handover (it adds this handover to "In this folder" and a line to `Inbox-log.md`).
 
 **The pictures** (390 px wide at 2×, true black theme):
 
