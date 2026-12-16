@@ -521,7 +521,7 @@ impl Kept {
         self.events.retain(|e| e.calendar != id);
         self.calendars.retain(|x| x.id != id);
         self.state.household.forget_calendar(id);
-        self.state.settings.set_shown(id, false);
+        self.set_calendar_shown(id, false);
         Ok(())
     }
 
@@ -585,7 +585,7 @@ impl Kept {
                 self.store.put_back(coll::CALENDAR, id)?;
                 let cid = c.id;
                 self.save_calendar(c, now)?;
-                self.state.settings.set_shown(cid, true);
+                self.set_calendar_shown(cid, true);
                 for v in inside {
                     if let Some(e) = Event::from_json(&v) {
                         self.save_event(e, now)?;
@@ -671,6 +671,23 @@ impl Kept {
         Ok(())
     }
 
+    /// Shows or hides a calendar in the views. A phone that never chose shows every calendar, so the first choice
+    /// starts from "every calendar" (it used to leave only the one just made: Manage holidays hid everything else).
+    pub fn set_calendar_shown(&mut self, id: i64, on: bool) {
+        if !self
+            .state
+            .settings
+            .values
+            .contains_key("display_event_types")
+        {
+            let all: Vec<i64> = self.calendars.iter().map(|c| c.id).collect();
+            for c in all {
+                self.state.settings.set_shown(c, true);
+            }
+        }
+        self.state.settings.set_shown(id, on);
+    }
+
     /// Calendars shown in the views. A phone that never chose shows every calendar.
     pub fn shown_calendars(&self) -> Vec<i64> {
         if self
@@ -728,9 +745,7 @@ impl Kept {
                 0xFF2E_2A6Bu32 as i32,
             );
             self.save_calendar(c, now)?;
-            self.state
-                .settings
-                .set_shown(calendar::model::LOCAL_CALENDAR_ID, true);
+            self.set_calendar_shown(calendar::model::LOCAL_CALENDAR_ID, true);
             self.save_state()?;
         }
         Ok(())

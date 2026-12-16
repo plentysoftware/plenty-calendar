@@ -116,7 +116,7 @@ pub fn save(k: &mut Kept, phone: &dyn Phone, mut e: Event, which: Which) -> Resu
         serde_json::json!(e.calendar),
     );
     if !k.shown_calendars().contains(&e.calendar) {
-        k.state.settings.set_shown(e.calendar, true);
+        k.set_calendar_shown(e.calendar, true);
     }
     k.save_state()?;
     let _ = now_secs(phone);
@@ -232,7 +232,7 @@ pub fn new_calendar(
     } else if calendar::status::is_shared(share) {
         k.state.household.shares.insert(id, share.to_string());
     }
-    k.state.settings.set_shown(id, true);
+    k.set_calendar_shown(id, true);
     k.save_state()?;
     Ok(id)
 }
@@ -272,13 +272,7 @@ pub fn delete_calendar(k: &mut Kept, phone: &dyn Phone, id: i64) -> Result<Undo,
 
 /// Shows or hides a calendar in the views (its tick box).
 pub fn show(k: &mut Kept, id: i64, on: bool) -> Result<(), Problem> {
-    if !k.state.settings.values.contains_key("display_event_types") {
-        let all: Vec<i64> = k.calendars.iter().map(|c| c.id).collect();
-        for c in all {
-            k.state.settings.set_shown(c, true);
-        }
-    }
-    k.state.settings.set_shown(id, on);
+    k.set_calendar_shown(id, on);
     k.save_state()
 }
 
@@ -335,7 +329,7 @@ pub fn add_shifts(
     if let Some(c) = used {
         k.state.settings.set("shift_calendar", serde_json::json!(c));
         if !k.shown_calendars().contains(&c) {
-            k.state.settings.set_shown(c, true);
+            k.set_calendar_shown(c, true);
         }
     }
     k.save_state()?;
@@ -367,7 +361,7 @@ pub fn kind_calendar(
     c.kind = kind;
     k.save_calendar(c, phone.now())?;
     k.state.household.local_only.insert(id);
-    k.state.settings.set_shown(id, true);
+    k.set_calendar_shown(id, true);
     k.save_state()?;
     Ok(id)
 }
@@ -518,6 +512,28 @@ mod tests {
         let mut k = Kept::open(&phone).unwrap();
         k.ensure_first_calendar(1).unwrap();
         (dir, phone, k)
+    }
+
+    #[test]
+    fn a_new_calendar_doesnt_hide_the_others() {
+        // a phone that never chose (0.20.4's data without a choice) shows every calendar; making one must keep that
+        let (_d, phone, mut k) = setup();
+        k.state.settings.values.remove("display_event_types");
+        let first: Vec<i64> = k.calendars.iter().map(|c| c.id).collect();
+        let id = new_calendar(
+            &mut k,
+            &phone,
+            "Test family",
+            0xFF00_00FF_u32 as i32,
+            true,
+            "",
+        )
+        .unwrap();
+        let shown = k.shown_calendars();
+        for c in first {
+            assert!(shown.contains(&c));
+        }
+        assert!(shown.contains(&id));
     }
 
     #[test]

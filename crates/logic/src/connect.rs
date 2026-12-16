@@ -600,7 +600,7 @@ impl Round<'_> {
             }
             None => {
                 let n = self.k.new_calendar_id();
-                self.k.state.settings.set_shown(n, true);
+                self.k.set_calendar_shown(n, true);
                 Calendar::new(n, &title, colour)
             }
         };
