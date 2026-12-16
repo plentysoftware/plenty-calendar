@@ -2,9 +2,11 @@
 
 ## Version
 
-Released: 0.20.4 (beta, Kotlin). In progress: **0.21.0, the Rust rewrite** on branch `rust` (VERSION_CODE 26 → 261/262/263), on Plenty Core branch `calendar-core` (Core 0.24.0 merged in, not version-bumped; its release note is written for 0.25.0). Part A and A2 (laptop) done 16 December 2026; part B (Pixel 9a) next. Outline: inbox `4-Apps/Calendar/20261216 Plenty Calendar Rust rewrite outline 1.0.0.md`. Inventory: `docs/REWRITE.md`.
+Released: 0.20.4 (beta, Kotlin). In progress: **0.21.0, the Rust rewrite** on branch `rust` (VERSION_CODE 26 → 261/262/263), on Plenty Core branch `calendar-core` (Core 0.25.0 merged in, not version-bumped; its release note is written for 0.26.0). Part A and A2 (laptop) done 16 December 2026; part B (Pixel 9a) next. Outline: inbox `4-Apps/Calendar/20261216 Plenty Calendar Rust rewrite outline 1.0.0.md`. Inventory: `docs/REWRITE.md`.
 
 ## Where part A got to
+
+- GitHub: green at app `19b6949`: Build 49701621126, Screens 49701621099, Household 49701621014; Plenty Core `calendar-core` a5e7710 (0.25.0 merged in), Check 49701597580 (green on a re-run: the flaky `two_phones_pair_sync_and_unpair` test). Core's release note is written for 0.26.0.
 
 - `crates/calendar` (engine, 55 tests and 5 doc tests), `crates/logic` (17 tests), `crates/app` (Slint + shell), `android/`, workflows (Build, Screens, Household, Release on the Rust app). Core: `ui/calendar.slint` + `calendar.rs`, shell `calstore` (calendar store both ways) + `contacts`.
 - Part A2 (16 December): Sync with another device and through a folder (`logic/devices.rs`, `app/othersync.rs`, Other ways to sync shown again), the three widget set-up screens, Link for any calendar app, Print (PDF to Android's print screen), the snooze picker, Plays as and Keep ringing (Core's `calnotify`), linked calendars over plain http at home only (`logic/fetch.rs`), the full time zone list (`app/extras.rs`).
