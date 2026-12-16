@@ -1,140 +1,96 @@
 # screens-rust: failure
 
-- commit: 3ab0ba1168b2cc3a60d26d1b7cd8e0eae078c644
+- commit: 80f9f47eb4c4c1ac81ac1eb096b073a7b41bd733
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/49689770504
-- time: 2026-12-16T01:15:17Z
+- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/49695058297
+- time: 2026-12-16T01:44:39Z
 
 ## Errors
 ```
-FAILURE: Build failed with an exception.
-
-* What went wrong:
-A problem occurred configuring root project 'plenty-calendar'.
-> Could not resolve all artifacts for configuration 'classpath'.
-   > Could not resolve org.jetbrains.kotlin:kotlin-stdlib:2.4.10.
-     Required by:
+error: could not compile `plenty-calendar` (lib) due to 1 previous error
+warning: unused dependency `plenty-web`
+  --> Cargo.toml:26:1
+   |
+26 | plenty-web = { path = "../../plenty-core/crates/plenty-web" }
 ```
 ## End of the log
 ```
-               > Could not GET 'https://repo.maven.apache.org/maven2/org/glassfish/jaxb/jaxb-runtime/2.3.2/jaxb-runtime-2.3.2.pom'.
-                  > Received status code 429 from server: Too Many Requests
-   > Could not resolve org.ow2.asm:asm:9.9.
-     Required by:
-         buildscript of root project 'plenty-calendar' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > com.android.tools.build:gradle-api:9.5.1
-         buildscript of root project 'plenty-calendar' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1
-         buildscript of root project 'plenty-calendar' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > com.android.tools.lint:lint-typedef-remover:32.5.1
-      > Could not resolve org.ow2.asm:asm:9.9.
-         > Could not get resource 'https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.9/asm-9.9.pom'.
-            > Could not GET 'https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.9/asm-9.9.pom'.
-               > Received status code 429 from server: Too Many Requests
-   > Could not resolve org.apache.httpcomponents:httpmime:4.5.6.
-     Required by:
-         buildscript of root project 'plenty-calendar' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1
-         buildscript of root project 'plenty-calendar' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > com.android.tools:sdklib:32.5.1
-         buildscript of root project 'plenty-calendar' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > com.android.tools.analytics-library:crash:32.5.1
-      > Could not resolve org.apache.httpcomponents:httpmime:4.5.6.
-         > Could not get resource 'https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpmime/4.5.6/httpmime-4.5.6.pom'.
-            > Could not GET 'https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpmime/4.5.6/httpmime-4.5.6.pom'.
-               > Received status code 429 from server: Too Many Requests
-   > Could not resolve commons-io:commons-io:2.16.1.
-     Required by:
-         buildscript of root project 'plenty-calendar' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1
-         buildscript of root project 'plenty-calendar' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > androidx.databinding:databinding-compiler-common:9.5.1
-      > Could not resolve commons-io:commons-io:2.16.1.
-         > Could not get resource 'https://repo.maven.apache.org/maven2/commons-io/commons-io/2.16.1/commons-io-2.16.1.pom'.
-            > Could not GET 'https://repo.maven.apache.org/maven2/commons-io/commons-io/2.16.1/commons-io-2.16.1.pom'.
-               > Received status code 429 from server: Too Many Requests
-   > Could not resolve org.ow2.asm:asm-analysis:9.9.
-     Required by:
-         buildscript of root project 'plenty-calendar' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1
-      > Could not resolve org.ow2.asm:asm-analysis:9.9.
-         > Could not get resource 'https://repo.maven.apache.org/maven2/org/ow2/asm/asm-analysis/9.9/asm-analysis-9.9.pom'.
-            > Could not GET 'https://repo.maven.apache.org/maven2/org/ow2/asm/asm-analysis/9.9/asm-analysis-9.9.pom'.
-               > Received status code 429 from server: Too Many Requests
-   > Could not resolve org.ow2.asm:asm-commons:9.9.
-     Required by:
-         buildscript of root project 'plenty-calendar' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1
-         buildscript of root project 'plenty-calendar' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > com.android.tools.build:builder:9.5.1
-      > Could not resolve org.ow2.asm:asm-commons:9.9.
-         > Could not get resource 'https://repo.maven.apache.org/maven2/org/ow2/asm/asm-commons/9.9/asm-commons-9.9.pom'.
-            > Could not GET 'https://repo.maven.apache.org/maven2/org/ow2/asm/asm-commons/9.9/asm-commons-9.9.pom'.
-               > Received status code 429 from server: Too Many Requests
-   > Could not resolve org.ow2.asm:asm-util:9.9.
-     Required by:
-         buildscript of root project 'plenty-calendar' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1
-      > Could not resolve org.ow2.asm:asm-util:9.9.
-         > Could not get resource 'https://repo.maven.apache.org/maven2/org/ow2/asm/asm-util/9.9/asm-util-9.9.pom'.
-            > Could not GET 'https://repo.maven.apache.org/maven2/org/ow2/asm/asm-util/9.9/asm-util-9.9.pom'.
-               > Received status code 429 from server: Too Many Requests
-   > Could not resolve net.sf.jopt-simple:jopt-simple:4.9.
-     Required by:
-         buildscript of root project 'plenty-calendar' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1
-      > Could not resolve net.sf.jopt-simple:jopt-simple:4.9.
-         > Could not get resource 'https://repo.maven.apache.org/maven2/net/sf/jopt-simple/jopt-simple/4.9/jopt-simple-4.9.pom'.
-            > Could not GET 'https://repo.maven.apache.org/maven2/net/sf/jopt-simple/jopt-simple/4.9/jopt-simple-4.9.pom'.
-               > Received status code 429 from server: Too Many Requests
-   > Could not resolve org.jetbrains.kotlin:kotlin-gradle-plugin:2.2.10.
-     Required by:
-         buildscript of root project 'plenty-calendar' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1
-      > Could not resolve org.jetbrains.kotlin:kotlin-gradle-plugin:2.2.10.
-         > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin/2.2.10/kotlin-gradle-plugin-2.2.10.pom'.
-            > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin/2.2.10/kotlin-gradle-plugin-2.2.10.pom'.
-               > Received status code 429 from server: Too Many Requests
-   > Could not resolve com.google.protobuf:protobuf-java:3.25.5.
-     Required by:
-         buildscript of root project 'plenty-calendar' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1
-         buildscript of root project 'plenty-calendar' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > com.android.tools.ddms:ddmlib:32.5.1
-         buildscript of root project 'plenty-calendar' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > com.android.tools:sdk-common:32.5.1
-         buildscript of root project 'plenty-calendar' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > com.android.tools.build:aaptcompiler:9.5.1
-         buildscript of root project 'plenty-calendar' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > com.android.tools.build:builder:9.5.1 > com.android.tools.analytics-library:tracker:32.5.1
-         buildscript of root project 'plenty-calendar' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > com.android.tools.build:aapt2-proto:9.5.1-16666295
-         buildscript of root project 'plenty-calendar' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > com.android.tools.analytics-library:shared:32.5.1 > com.android.tools.analytics-library:protos:32.5.1
-      > Could not resolve com.google.protobuf:protobuf-java:3.25.5.
-         > Could not get resource 'https://repo.maven.apache.org/maven2/com/google/protobuf/protobuf-java/3.25.5/protobuf-java-3.25.5.pom'.
-            > Could not GET 'https://repo.maven.apache.org/maven2/com/google/protobuf/protobuf-java/3.25.5/protobuf-java-3.25.5.pom'.
-               > Received status code 429 from server: Too Many Requests
-   > Could not resolve com.google.protobuf:protobuf-java-util:3.25.5.
-     Required by:
-         buildscript of root project 'plenty-calendar' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1
-      > Could not resolve com.google.protobuf:protobuf-java-util:3.25.5.
-         > Could not get resource 'https://repo.maven.apache.org/maven2/com/google/protobuf/protobuf-java-util/3.25.5/protobuf-java-util-3.25.5.pom'.
-            > Could not GET 'https://repo.maven.apache.org/maven2/com/google/protobuf/protobuf-java-util/3.25.5/protobuf-java-util-3.25.5.pom'.
-               > Received status code 429 from server: Too Many Requests
-   > Could not resolve com.google.code.gson:gson:2.11.0.
-     Required by:
-         buildscript of root project 'plenty-calendar' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1
-         buildscript of root project 'plenty-calendar' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > com.android.tools.build:builder:9.5.1
-         buildscript of root project 'plenty-calendar' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > com.android.tools.build:builder:9.5.1 > com.android.tools.build:manifest-merger:32.5.1
-         buildscript of root project 'plenty-calendar' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > com.android.tools:sdk-common:32.5.1
-         buildscript of root project 'plenty-calendar' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > com.android.tools:sdklib:32.5.1
-         buildscript of root project 'plenty-calendar' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > com.android.tools.analytics-library:shared:32.5.1
-         buildscript of root project 'plenty-calendar' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > androidx.databinding:databinding-compiler-common:9.5.1
-      > Could not resolve com.google.code.gson:gson:2.11.0.
-         > Could not get resource 'https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.11.0/gson-2.11.0.pom'.
-            > Could not GET 'https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.11.0/gson-2.11.0.pom'.
-               > Received status code 429 from server: Too Many Requests
-   > Could not resolve com.google.crypto.tink:tink:1.7.0.
-     Required by:
-         buildscript of root project 'plenty-calendar' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1
-      > Could not resolve com.google.crypto.tink:tink:1.7.0.
-         > Could not get resource 'https://repo.maven.apache.org/maven2/com/google/crypto/tink/tink/1.7.0/tink-1.7.0.pom'.
-            > Could not GET 'https://repo.maven.apache.org/maven2/com/google/crypto/tink/tink/1.7.0/tink-1.7.0.pom'.
-               > Received status code 429 from server: Too Many Requests
-   > Could not resolve org.tensorflow:tensorflow-lite-metadata:0.2.0.
-     Required by:
-         buildscript of root project 'plenty-calendar' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1
-      > Could not resolve org.tensorflow:tensorflow-lite-metadata:0.2.0.
-         > Could not get resource 'https://repo.maven.apache.org/maven2/org/tensorflow/tensorflow-lite-metadata/0.2.0/tensorflow-lite-metadata-0.2.0.pom'.
-            > Could not GET 'https://repo.maven.apache.org/maven2/org/tensorflow/tensorflow-lite-metadata/0.2.0/tensorflow-lite-metadata-0.2.0.pom'.
-               > Received status code 429 from server: Too Many Requests
-> There are 34 more failures with identical causes.
+warning: Environment variable `ANDROID_NDK_HOME = "/usr/local/lib/android/sdk/ndk/30.0.16248370"` doesn't match `ANDROID_NDK_ROOT = "/usr/local/lib/android/sdk/ndk/27.3.13750724"`
+    Building x86_64 (x86_64-linux-android)
+    Updating crates.io index
+     Locking 652 packages to highest compatible versions
+      Adding crypto-common v0.1.6 (available: v0.1.7)
+      Adding icu_collections v2.3.0 (available: v2.4.0)
+      Adding icu_decimal v2.3.0 (available: v2.4.0)
+      Adding icu_decimal_data v2.3.0 (available: v2.4.0)
+      Adding icu_locale_fallback v2.3.0 (available: v2.4.0)
+      Adding icu_locale_fallback_data v2.3.0 (available: v2.4.0)
+      Adding icu_normalizer v2.3.0 (available: v2.4.0)
+      Adding icu_normalizer_data v2.3.0 (available: v2.4.0)
+      Adding icu_plurals v2.3.0 (available: v2.4.0)
+      Adding icu_plurals_data v2.3.0 (available: v2.4.0)
+      Adding icu_properties v2.3.0 (available: v2.4.0)
+      Adding icu_properties_data v2.3.0 (available: v2.4.0)
+      Adding icu_segmenter v2.3.0 (available: v2.4.0)
+      Adding icu_segmenter_data v2.3.0 (available: v2.4.0)
+      Adding jiff v0.2.46 (available: v1.1.1)
+ Downloading crates ...
+  Downloaded jobserver v0.1.36
+   Compiling jobserver v0.1.36
+   Compiling plenty-crypto v0.24.0 (/home/runner/work/plenty-calendar/plenty-calendar/plenty-core/crates/plenty-crypto)
+   Compiling plenty-model v0.24.0 (/home/runner/work/plenty-calendar/plenty-calendar/plenty-core/crates/plenty-model)
+   Compiling plenty-protocol v0.24.0 (/home/runner/work/plenty-calendar/plenty-calendar/plenty-core/crates/plenty-protocol)
+   Compiling cc v1.14.0
+   Compiling accesskit_android v0.9.1 (/home/runner/work/plenty-calendar/plenty-calendar/plenty-core/vendor/accesskit_android-0.9.1)
+warning: i-slint-backend-android-activity@1.20.0: ANDROID_BUILD_TOOLS_VERSION environment variable is not set, using '37.0.0'.
+   Compiling plenty-pdf v0.24.0 (/home/runner/work/plenty-calendar/plenty-calendar/plenty-core/crates/plenty-pdf)
+   Compiling plenty-ui v0.24.0 (/home/runner/work/plenty-calendar/plenty-calendar/plenty-core/crates/plenty-ui)
+   Compiling plenty-audio v0.24.0 (/home/runner/work/plenty-calendar/plenty-calendar/plenty-core/crates/plenty-audio)
+   Compiling ring v0.17.14
+   Compiling android-activity v0.6.1
+   Compiling skia-bindings v0.157.0
+   Compiling libsqlite3-sys v0.35.0
+   Compiling skia-safe v0.157.0
+   Compiling calendar v0.21.0 (/home/runner/work/plenty-calendar/plenty-calendar/crates/calendar)
+   Compiling i-slint-renderer-skia v1.20.0 (/home/runner/work/_temp/slint/internal/renderers/skia)
+   Compiling i-slint-backend-android-activity v1.20.0 (/home/runner/work/_temp/slint/internal/backends/android-activity)
+   Compiling i-slint-backend-selector v1.20.0 (/home/runner/work/_temp/slint/internal/backends/selector)
+   Compiling plenty-calendar v0.21.0 (/home/runner/work/plenty-calendar/plenty-calendar/crates/app)
+   Compiling plenty-backup v0.24.0 (/home/runner/work/plenty-calendar/plenty-calendar/plenty-core/crates/plenty-backup)
+   Compiling rustls v0.23.49
+   Compiling slint v1.20.0 (/home/runner/work/_temp/slint/api/rs/slint)
+   Compiling rustls-webpki v0.103.17
+   Compiling ureq v3.6.0
+   Compiling plenty-sync v0.24.0 (/home/runner/work/plenty-calendar/plenty-calendar/plenty-core/crates/plenty-sync)
+   Compiling plenty-web v0.24.0 (/home/runner/work/plenty-calendar/plenty-calendar/plenty-core/crates/plenty-web)
+   Compiling rusqlite v0.37.0
+   Compiling plenty-store v0.24.0 (/home/runner/work/plenty-calendar/plenty-calendar/plenty-core/crates/plenty-store)
+   Compiling plenty-shell v0.24.0 (/home/runner/work/plenty-calendar/plenty-calendar/plenty-core/crates/plenty-shell)
+   Compiling calendar-logic v0.21.0 (/home/runner/work/plenty-calendar/plenty-calendar/crates/logic)
+error[E0599]: no method named `as_weak` found for reference `&slint_generatedCalendarWindow::CalendarWindow` in the current scope
+   --> src/extras.rs:252:20
+    |
+252 |     let weak = win.as_weak();
+    |                    ^^^^^^^ method not found in `&slint_generatedCalendarWindow::CalendarWindow`
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `ComponentHandle` which provides `as_weak` is implemented but not in scope; perhaps you want to import it
+    |
+  6 + use slint::ComponentHandle;
+    |
 
-* Try:
-> Run with --stacktrace option to get the stack trace.
-> Run with --info or --debug option to get more log output.
-> Run with --scan to get full insights from a Build Scan (powered by Develocity).
-> Get more help at https://help.gradle.org.
-
-BUILD FAILED in 13s
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `plenty-calendar` (lib) due to 1 previous error
+warning: unused dependency `plenty-web`
+  --> Cargo.toml:26:1
+   |
+26 | plenty-web = { path = "../../plenty-core/crates/plenty-web" }
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `plenty-web`
+warning: `plenty-calendar` (manifest) generated 1 warning
+note: If the build failed due to a missing target, you can run this command:
+note: 
+note:     rustup target install x86_64-linux-android
 ```
