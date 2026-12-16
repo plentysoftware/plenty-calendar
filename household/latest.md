@@ -1,133 +1,133 @@
 # household: success
 
-- commit: b7a0fae9bc33dc76c43a86d78c8e01f680a2471e
+- commit: 3341c035b7a02c0fd755b69c4405ee1f15b2d3f1
 - ref: main
-- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/49176024497
-- time: 2026-12-14T00:15:21Z
+- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/49726059809
+- time: 2026-12-16T05:49:12Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-- Settings > Calendars: opened a new screen
-- Settings > Calendars > New calendar: opened a dialog
-- Settings > Calendars > From your old phone (calendar). Synced: opened a dialog
-- Settings > Calendars > From your other phone (calendar) · your other phone. Yours, from another of your phones: opened a dialog
-- Settings > Calendars > Local calendar. Synced: opened a dialog
-- Settings > Calendars > Phone accounts: opened a new screen
-- Settings > Calendars > Phone accounts > Show calendars from phone accounts: opened a dialog
-- Settings > Calendars > Phone accounts > About Show calendars from phone accounts: opened a dialog
-- Settings > Calendars > Phone accounts > Get DAVx⁵ (free on F-Droid): opened another app (com.android.chrome)
-- Settings > Calendars > Phone accounts > Add an account: opened another app (com.android.settings)
-- Settings > Calendars > Family · Household. Household's · you can edit: opened a dialog
-- Settings > Calendars > Sam's footy · Sam. Sam's · you can edit: opened a dialog
-- Settings > Calendars > How sharing works: opened a dialog
-- Settings > Calendars > School terms · Household. Link · shared by Household: opened a dialog
-- Settings > Calendars > Add a linked calendar: opened a dialog
-- Settings > Calendars > Show in other apps: changed something on the page
-- Settings > Calendars > About Show in other apps: opened a dialog
-- Settings > Phone accounts: opened a new screen
-- Settings > Phone accounts > Show calendars from phone accounts: opened a dialog
-- Settings > Phone accounts > About Show calendars from phone accounts: opened a dialog
-- Settings > Phone accounts > Get DAVx⁵ (free on F-Droid): opened another app (com.android.chrome)
-- Settings > Phone accounts > Add an account: opened another app (com.android.settings)
-- Settings > New events and lists: opened a new screen
-- Settings > New events and lists > Calendar for new events, Last used one: opened a dialog
-- Settings > New events and lists > Starts at, Next full hour: opened a dialog
-- Settings > New events and lists > Lasts, 0 minutes: opened a dialog
-- Settings > New events and lists > Time zone for each event: changed something on the page
-- Settings > New events and lists > About Time zone for each event: opened a dialog
-- Settings > New events and lists > Tasks: changed something on the page
-- Settings > New events and lists > About Tasks: opened a dialog
-- Settings > New events and lists > Show past events from, 1 day: opened a dialog
-- Settings > New events and lists > Dim past events: changed something on the page
-- Settings > New events and lists > Dim ticked tasks: changed something on the page
-- Settings > New events and lists > Show descriptions: changed something on the page
-- Settings > New events and lists > Description instead of place: changed something on the page
-- Settings > New events and lists > About Description instead of place: opened a dialog
-- Settings > Views: opened a new screen
-- Settings > Views > Calendars: opened a new screen
-- Settings > Views > Calendars > New calendar: opened a dialog
-- Settings > Views > Calendars > From your old phone (calendar). Synced: opened a dialog
-- Settings > Views > Calendars > From your other phone (calendar) · your other phone. Yours, from another of your phones: opened a dialog
-- Settings > Views > Calendars > Local calendar. Synced: opened a dialog
-- Settings > Views > Calendars > Phone accounts: opened a new screen
-- Settings > Views > Calendars > Family · Household. Household's · you can edit: opened a dialog
-- Settings > Views > Calendars > Sam's footy · Sam. Sam's · you can edit: opened a dialog
-- Settings > Views > Calendars > How sharing works: opened a dialog
-- Settings > Views > Calendars > School terms · Household. Link · shared by Household: opened a dialog
-- Settings > Views > Calendars > Add a linked calendar: opened a dialog
-- Settings > Views > Calendars > Show in other apps: changed something on the page
-- Settings > Views > Calendars > About Show in other apps: opened a dialog
-- Settings > Views > Highlight weekends: changed something on the page
-- Settings > Views > Start the day at, 7 AM: opened a dialog
-- Settings > Views > Start the week with today: changed something on the page
-- Settings > Views > Change how many days show: changed something on the page
-- Settings > Views > About Change how many days show: opened a dialog
-- Settings > Views > All-night events at the top: changed something on the page
-- Settings > Views > About All-night events at the top: opened a dialog
-- Settings > Views > Week numbers: changed something on the page
-- Settings > Views > Grid lines: changed something on the page
-- Settings > Notifications: opened a new screen
-- Settings > Notifications > Same as the last event: changed something on the page
-- Settings > Notifications > About Same as the last event: opened a dialog
-- Settings > Notifications > Plays as, Notification: opened a dialog
-- Settings > Notifications > About Plays as: opened a dialog
-- Settings > Notifications > Vibrate: changed something on the page
-- Settings > Notifications > Keep ringing: changed something on the page
-- Settings > Notifications > About Keep ringing: opened a dialog
-- Settings > Notifications > Always snooze the same time: changed something on the page
-- Settings > Notifications > About Always snooze the same time: opened a dialog
-- Settings > Notifications > Snooze for, 10 minutes: opened a dialog
-- Settings > Notifications > Notification settings: opened another app (com.android.settings)
-- Settings > Notifications > About Notification settings: opened a dialog
-- Settings > Permissions: opened a new screen
-- Settings > Permissions > Notifications, Allowed: opened another app (com.android.settings)
-- Settings > Permissions > About Notifications: opened a dialog
-- Settings > Permissions > Contacts, Allowed: opened another app (com.android.settings)
-- Settings > Permissions > About Contacts: opened a dialog
-- Settings > Permissions > Camera, Allowed: opened another app (com.android.settings)
-- Settings > Permissions > About Camera: opened a dialog
-- Settings > Permissions > Calendar, Allowed: opened another app (com.android.settings)
-- Settings > Permissions > About Calendar: opened a dialog
-- Settings > Permissions > App permissions: opened another app (com.android.settings)
-- Settings > Permissions > About App permissions: opened a dialog
-- Settings > Make it yours: opened a new screen
-- Settings > Make it yours > Light or dark, Follow phone: opened a dialog
-- Settings > Make it yours > About Light or dark: opened a dialog
-- Settings > Make it yours > Style, Plenty: opened a dialog
-- Settings > Make it yours > About Style: opened a dialog
-- Settings > Make it yours > True black in dark mode: changed something on the page
-- Settings > Make it yours > About True black in dark mode: opened a dialog
-- Settings > Make it yours > Home Assistant colour, Teal #18BCF2: opened a dialog
-- Settings > Make it yours > About Home Assistant colour: opened a dialog
-- Settings > Make it yours > Use the Plenty Apps colours: changed something on the page
-- Settings > Make it yours > About Use the Plenty Apps colours: opened a dialog
-- Settings > Make it yours > Accent colour, Red #FF6B5B: opened a dialog
-- Settings > Make it yours > About Accent colour: opened a dialog
-- Settings > Make it yours > Theme colour, Blue #2E2A6B: opened a dialog
-- Settings > Make it yours > About Theme colour: opened a dialog
-- Settings > Make it yours > Corners, Round: opened a dialog
-- Settings > Make it yours > About Corners: opened a dialog
-- Settings > Make it yours > Spacing, Normal: opened a dialog
-- Settings > Make it yours > About Spacing: opened a dialog
-- Settings > Make it yours > Names under the tabs, Always: opened a dialog
-- Settings > Make it yours > About Names under the tabs: opened a dialog
-- Settings > Make it yours > Widget colours: opened a new screen
-- Settings > Make it yours > Widget colours > 15 Tuesday: **nothing happened**
-- Settings > Make it yours > Widget colours > Workout: **nothing happened**
-- Settings > Make it yours > Widget colours > Meeting with John: **nothing happened**
-- Settings > Make it yours > Widget colours > 16 Wednesday: **nothing happened**
-- Settings > Make it yours > Widget colours > Library: **nothing happened**
-- Settings > Make it yours > Widget colours > Lunch with Mary: **nothing happened**
-- Settings > Make it yours > Widget colours > Coffee time: **nothing happened**
-- Settings > Make it yours > Widget colours > OK: opened a new screen
+    Finished `release` profile [optimized] target(s) in 4m 06s
+     Copying libraries to /home/runner/work/plenty-calendar/plenty-calendar/crates/app/jniLibs
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :shell:preBuild UP-TO-DATE
+> Task :shell:preDebugBuild UP-TO-DATE
+> Task :shell:processDebugNavigationResources
+> Task :app:processDebugNavigationResources
+> Task :shell:generateDebugResources
+> Task :shell:packageDebugResources
+> Task :app:javaPreCompileDebug
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :shell:generateDebugAssets UP-TO-DATE
+> Task :shell:javaPreCompileDebug
+> Task :shell:mergeDebugAssets
+> Task :shell:parseDebugLocalResources
+> Task :app:mergeDebugAssets
+> Task :app:parseDebugLocalResources
+> Task :app:compressDebugAssets
+> Task :shell:generateDebugRFile
+> Task :app:generateDebugRFile
+> Task :app:generateDebugGlobalSynthetics
+> Task :shell:compileDebugKotlin NO-SOURCE
 
-## Scenarios (checked on the server)
+> Task :shell:compileDebugJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
 
-- first install, after the Plenty Connect app: {"devices": [["s1:5yRkniVqahdD0vpVycW2V4X03bdsFl906ACL2r1jnS9S-1tIwg", "dev_O8CGV7YS.", "removed", null], ["s1:6QVzubwWNNPSJdI7BQhDnYMY-RLrR-PXNBqPJHdFEVo5jmUtRjw", "dev_MLkrltbw.", "on", null], ["s1:Qn9xbYy-FW-MK6oo0-sGgapKw_KHymX1bMWJk8wgiz7Mos-VJDgeq_JPzhyEJmAgxjGYSklX", "dev_P1C0ttCD.", "on", null]], "records": {"calendars": {"dev_MLkrltbw.": 1, "dev_P1C0ttCD.": 2}, "events": {"dev_MLkrltbw.": 1, "dev_P1C0ttCD.": 1}}}
-- uninstalled and installed again: {"devices": [["s1:5yRkniVqahdD0vpVycW2V4X03bdsFl906ACL2r1jnS9S-1tIwg", "dev_O8CGV7YS.", "removed", null], ["s1:6QVzubwWNNPSJdI7BQhDnYMY-RLrR-PXNBqPJHdFEVo5jmUtRjw", "dev_MLkrltbw.", "on", null], ["s1:Qn9xbYy-FW-MK6oo0-sGgapKw_KHymX1bMWJk8wgiz7Mos-VJDgeq_JPzhyEJmAgxjGYSklX", "dev_P1C0ttCD.", "removed", "dev_CSATprTXIhsO"], ["s1:Qn9xbYy-FW-MK6oo0-sGgapKw_KHymX1bMWJk8wgiz7Mos-VJDgeq_JPzhyEJmAgxjGYSklX", "dev_CSATprTX.", "on", null]], "records": {"calendars": {"dev_CSATprTX.": 2, "dev_MLkrltbw.": 1}, "events": {"dev_CSATprTX.": 1, "dev_MLkrltbw.": 1}}}
-- left and joined again: {"devices": [["s1:5yRkniVqahdD0vpVycW2V4X03bdsFl906ACL2r1jnS9S-1tIwg", "dev_O8CGV7YS.", "removed", null], ["s1:6QVzubwWNNPSJdI7BQhDnYMY-RLrR-PXNBqPJHdFEVo5jmUtRjw", "dev_MLkrltbw.", "on", null], ["s1:Qn9xbYy-FW-MK6oo0-sGgapKw_KHymX1bMWJk8wgiz7Mos-VJDgeq_JPzhyEJmAgxjGYSklX", "dev_P1C0ttCD.", "removed", "dev_CSATprTXIhsO"], ["s1:Qn9xbYy-FW-MK6oo0-sGgapKw_KHymX1bMWJk8wgiz7Mos-VJDgeq_JPzhyEJmAgxjGYSklX", "dev_CSATprTX.", "on", null]], "records": {"calendars": {"dev_CSATprTX.": 2, "dev_MLkrltbw.": 1}, "events": {"dev_CSATprTX.": 1, "dev_MLkrltbw.": 1}}}
-7 problems
+> Task :shell:compressDebugJavaRes NO-SOURCE
+> Task :shell:bundleLibCompileToJarDebug
+> Task :app:compileDebugKotlin NO-SOURCE
+> Task :app:checkDebugDuplicateClasses
+> Task :app:compileDebugJavaWithJavac
+> Task :app:compressDebugJavaRes NO-SOURCE
+> Task :app:desugarDebugFileDependencies
+> Task :app:mergeDebugJavaResource
+> Task :app:mapDebugSourceSetPaths
+> Task :shell:writeDebugAarMetadata
+> Task :shell:bundleLibRuntimeToDirDebug
+> Task :app:compileDebugNavigationResources
+> Task :app:checkDebugAarMetadata
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :shell:extractDeepLinksDebug
+
+> Task :shell:processDebugManifest
+/home/runner/work/plenty-calendar/plenty-calendar/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:79:9-80:96 Warning:
+	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:79 to replace other declarations but no other declaration present
+
+> Task :app:mergeDebugResources
+
+> Task :app:processDebugMainManifest
+/home/runner/work/plenty-calendar/plenty-calendar/android/app/src/main/AndroidManifest.xml:31:37-70 Warning:
+	android:extractNativeLibs should not be specified in this source AndroidManifest.xml file. See https://d.android.com/guide/topics/manifest/application-element#extractNativeLibs for more information.
+The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml file and update the build file accordingly. See https://d.android.com/studio/build/agp-upgrade-assistant for more information.
+/home/runner/work/plenty-calendar/plenty-calendar/android/app/src/debug/AndroidManifest.xml Warning:
+	uses-permission#android.permission.USE_FINGERPRINT was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
+/home/runner/work/plenty-calendar/plenty-calendar/android/app/src/debug/AndroidManifest.xml Warning:
+	uses-permission#android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
+
+> Task :app:processDebugManifest
+> Task :shell:mapDebugSourceSetPaths
+> Task :shell:compileDebugLibraryResources
+> Task :app:processDebugManifestForPackage
+> Task :app:mergeLibDexDebug
+> Task :app:mergeExtDexDebug
+> Task :app:mergeDebugJniLibFolders
+> Task :shell:mergeDebugJniLibFolders
+> Task :shell:mergeDebugNativeLibs NO-SOURCE
+> Task :shell:copyDebugJniLibsProjectOnly
+> Task :app:processDebugResources
+> Task :app:validateSigningDebug
+> Task :app:dexBuilderDebug
+> Task :app:mergeProjectDexDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+> Task :shell:checkDebugAarMetadata
+> Task :shell:stripDebugDebugSymbols NO-SOURCE
+> Task :shell:copyDebugJniLibsProjectAndLocalJars
+> Task :app:mergeDebugNativeLibs
+> Task :shell:extractDebugAnnotations
+> Task :shell:extractDeepLinksForAarDebug
+> Task :shell:mergeDebugGeneratedProguardFiles
+> Task :shell:mergeDebugConsumerProguardFiles
+> Task :shell:prepareDebugArtProfile
+> Task :shell:prepareLintJarForPublish
+> Task :shell:mergeDebugJavaResource
+> Task :shell:syncDebugLibJars
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libplenty_calendar.so. Run with --info option to learn more.
+
+> Task :shell:bundleDebugAar
+> Task :shell:assembleDebug
+
+> Task :app:packageDebug
+There are no .so files available to package in the APK for arm64-v8a.
+There are no .so files available to package in the APK for armeabi-v7a.
+
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797398931276.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/plenty-calendar/plenty-calendar/android/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 1m 11s
+63 actionable tasks: 63 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
+61 screenshots, 0 problems: out/report.md
 ```
