@@ -1,0 +1,137 @@
+# Screens check: org.plentysoftware.calendar.debug
+
+## Problems
+
+- A button with no words at (32, 1088, 688, 1200) (a screen reader can't name it)
+
+## small-phone
+
+- `001.png` small-phone: first open 1
+- `002.png` small-phone: main screen
+- `003.png` small-phone: Settings
+- `004.png` small-phone: Settings › Plenty Connect
+  - Plenty Connect: opened Plenty Connect
+  - Scan the QR code: opened another app or Android's own screen
+- `005.png` small-phone: Settings › Plenty Connect › OK (over the page)
+  - OK: changed the page
+- `006.png` small-phone: Settings › Plenty Connect › Paste a join link (over the page)
+  - Paste a join link: opened a dialog
+- `007.png` small-phone: Settings › Other ways to sync
+  - Other ways to sync: opened Other ways to sync
+- `008.png` small-phone: Settings › Other ways to sync › Sync with another device, Off
+  - Sync with another device, Off: opened Sync with another device
+- `009.png` small-phone: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+  - Pair a device: opened Pair a device
+- `010.png` small-phone: Settings › Other ways to sync › Sync through a folder, Off
+  - Sync through a folder, Off: opened Sync through a folder
+  - Choose folder, None: opened another app or Android's own screen
+- `011.png` small-phone: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
+  - Lock the sync files, With the backup password: opened a dialog
+- `012.png` small-phone: Settings › Your data
+  - Your data: opened Your data
+  - Choose what to export: did nothing on screen
+  - Choose what to import: did nothing on screen
+- `013.png` small-phone: Settings › Your data › Transfer between devices
+  - Transfer between devices: opened Move your data
+  - Save to a folder: did nothing on screen
+  - Share: did nothing on screen
+  - Send to a device nearby: did nothing on screen
+  - From a file: did nothing on screen
+  - Scan another device's code: did nothing on screen
+- `014.png` small-phone: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too
+  - Save events to a file. Pick calendars, events and tasks, and whether past ones go too: opened Save events to a file
+- `015.png` small-phone: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Local calendar (switched)
+  - Local calendar: switched (no change shown), then back
+- `016.png` small-phone: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Events (switched)
+  - Events: switched (no change shown), then back
+- `017.png` small-phone: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Tasks (switched)
+  - Tasks: switched (no change shown), then back
+- `018.png` small-phone: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Past ones too (switched)
+  - Past ones too: switched (no change shown), then back
+  - Save: opened another app or Android's own screen
+  - Bring in calendar files. One .ics file or many at once: opened another app or Android's own screen
+- `019.png` small-phone: Settings › Your data › What's stored (over the page)
+  - What's stored: opened a dialog
+- `020.png` small-phone: Settings › Backups
+  - Backups: opened Backups
+  - Backup folder, Not chosen: opened another app or Android's own screen
+- `021.png` small-phone: Settings › Backups › How often, Off (over the page)
+  - How often, Off: opened a dialog
+- `022.png` small-phone: Settings › Backups › Keep, The newest 7 (a list of 9)
+  - Keep, The newest 7: opened a list of 9 choices
+- `023.png` small-phone: Settings › Backups › Password for backups (switched)
+  - Password for backups: switched on, then back
+- `024.png` small-phone: Settings › Backups › Cancel (over the page)
+  - Cancel: changed the page
+- `025.png` small-phone: Settings › Backups › Back up now, Never (over the page)
+  - Back up now, Never: changed the page
+- `026.png` small-phone: Settings › Recycle bin
+  - Recycle bin: opened Recycle bin
+- `027.png` small-phone: Settings › Recycle bin › Use the recycle bin (switched)
+  - Use the recycle bin: switched on, then back
+- `028.png` small-phone: Settings › Recycle bin › Cancel (over the page)
+  - Cancel: changed the page
+- `029.png` small-phone: Settings › Calendars
+  - Calendars: opened Calendars
+- `030.png` small-phone: Settings › Calendars › More options (over the page)
+  - More options: changed the page
+- `031.png` small-phone: Settings › Calendars › Show all (over the page)
+  - Show all: changed the page
+- `032.png` small-phone: Settings › Calendars › Local calendar, On this phone · not connected to a server (over the page)
+  - Local calendar, On this phone · not connected to a server: changed the page
+- `033.png` small-phone: Settings › Calendars › Edit (over the page)
+  - Edit: opened a dialog
+- `034.png` small-phone: Settings › Calendars › Local calendar (switched)
+  - Local calendar: switched on, then back
+  - Show in other apps: opened another app or Android's own screen
+- `035.png` small-phone: Settings › Calendars › + New calendar (over the page)
+  - + New calendar: opened a dialog
+- `036.png` small-phone: Settings › Phone accounts
+  - Phone accounts: opened Phone accounts
+  - Show calendars from phone accounts: opened another app or Android's own screen
+  - Which calendars, 0 of 0: opened another app or Android's own screen
+- `037.png` small-phone: Settings › Phone accounts › Pull down to refresh (switched)
+  - Pull down to refresh: switched on, then back
+  - Get DAVx⁵ (free on F-Droid): opened another app or Android's own screen
+  - Add an account: opened another app or Android's own screen
+- `038.png` small-phone: Settings › New events and lists
+  - New events and lists: opened New events and lists
+- `039.png` small-phone: Settings › New events and lists › Calendar for new events, Last used one (over the page)
+  - Calendar for new events, Last used one: opened a dialog
+- `040.png` small-phone: Settings › New events and lists › Starts at, Next full hour (over the page)
+  - Starts at, Next full hour: opened a dialog
+- `041.png` small-phone: Settings › New events and lists › Lasts, 1 hour (a list of 9)
+  - Lasts, 1 hour: opened a list of 9 choices
+- `042.png` small-phone: Settings › New events and lists › Time zone for each event (switched)
+  - Time zone for each event: switched on, then back
+- `043.png` small-phone: Settings › New events and lists › Tasks (switched)
+  - Tasks: switched on, then back
+- `044.png` small-phone: Settings › New events and lists › Show past events from, 1 day (a list of 9)
+  - Show past events from, 1 day: opened a list of 9 choices
+- `045.png` small-phone: Settings › New events and lists › Dim past events (switched)
+  - Dim past events: switched on, then back
+- `046.png` small-phone: Settings › New events and lists › Dim ticked tasks (switched)
+  - Dim ticked tasks: switched on, then back
+- `047.png` small-phone: Settings › New events and lists › Show descriptions (switched)
+  - Show descriptions: switched on, then back
+- `048.png` small-phone: Settings › New events and lists › Description instead of place (switched)
+  - Description instead of place: switched on, then back
+- `049.png` small-phone: Settings › Shifts
+  - Shifts: opened Shifts
+- `050.png` small-phone: Settings › Shifts › Calendar for shifts, Calendar for new events (over the page)
+  - Calendar for shifts, Calendar for new events: opened a dialog
+- `051.png` small-phone: Settings › Shifts › Reminder for shifts, Off (over the page)
+  - Reminder for shifts, Off: opened a dialog
+- `052.png` small-phone: Settings › Shifts › + New shift
+  - + New shift: opened New shift
+- `053.png` small-phone: Settings › Shifts › + New shift › Starts, 9:00 am (over the page)
+  - Starts, 9:00 am: opened a dialog
+- `054.png` small-phone: Settings › Shifts › + New shift › Finishes, 5:00 pm (over the page)
+  - Finishes, 5:00 pm: opened a dialog
+- `055.png` small-phone: Settings › Shifts › + New shift › Calendar, Calendar for shifts (over the page)
+  - Calendar, Calendar for shifts: opened a dialog
+- `056.png` small-phone: Settings › Shifts › + New shift › Colour, Calendar's (a list of 18)
+  - Colour, Calendar's: opened a list of 18 choices
+  - Reminders, Reminder for shifts: did nothing on screen
+  - (came back to Settings, not Shifts)
+  - (came back to Wed 16 Dec 2026, not Settings)
