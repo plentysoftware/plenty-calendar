@@ -4,7 +4,8 @@ name: Screens
 # small phone, a tablet, sideways and dark. The app is built once for the
 # emulator (x86_64), then checked on each screen. Screenshots and a report go to the
 # ci-results branch: "screens" and "screens-<variant>" for main, "screens-<branch>" and "screens-<branch>-<variant>"
-# for a work branch (rust).
+# for a work branch (rust). Before the first start, tools/screens_seed.sh has the made-up person allow screenshots
+# (a new install hides itself from them until asked), so the pictures show the app; a broken seed fails the check.
 on:
   workflow_dispatch:
   push:
@@ -102,6 +103,7 @@ jobs:
           script: |
             adb install -r screens.apk
             for p in POST_NOTIFICATIONS; do adb shell pm grant org.plentysoftware.calendar.debug android.permission.$p || true; done
+            bash -c 'set -o pipefail; bash tools/screens_seed.sh org.plentysoftware.calendar.debug 2>&1 | tee -a build.log'
             bash -c 'set -o pipefail; PLENTY_SCREEN_VARIANTS=${{ matrix.variant }} python3 plenty-core/tools/screens.py org.plentysoftware.calendar.debug out 2>&1 | tee -a build.log'
       - name: Save the screenshots and report
         if: always()
