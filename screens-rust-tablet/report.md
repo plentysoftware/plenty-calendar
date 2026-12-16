@@ -41,13 +41,13 @@ None.
 - `014.png` tablet: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too
   - Save events to a file. Pick calendars, events and tasks, and whether past ones go too: opened Save events to a file
 - `015.png` tablet: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Local calendar (switched)
-  - Local calendar: switched (no change shown), then back
+  - Local calendar: switched on, then back
 - `016.png` tablet: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Events (switched)
-  - Events: switched (no change shown), then back
+  - Events: switched on, then back
 - `017.png` tablet: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Tasks (switched)
-  - Tasks: switched (no change shown), then back
+  - Tasks: switched on, then back
 - `018.png` tablet: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Past ones too (switched)
-  - Past ones too: switched (no change shown), then back
+  - Past ones too: switched on, then back
   - Save: opened another app or Android's own screen
   - Bring in calendar files. One .ics file or many at once: opened another app or Android's own screen
 - `019.png` tablet: Settings › Your data › What's stored (over the page)
