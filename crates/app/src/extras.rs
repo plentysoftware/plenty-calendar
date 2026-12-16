@@ -11,13 +11,16 @@ use slint::{Color, ComponentHandle, ModelRc, SharedString, VecModel};
 
 use crate::{choose, confirm, push, say, AppPhone, CalendarWindow, PRow, Place, Ui};
 
+/// What the server said about a calendar's link: the link, none, or why it couldn't say.
+type Answer = Result<Option<Value>, String>;
+
 /// What these pages remember while they're open.
 #[derive(Default)]
 struct Here {
     /// The widget being set up: its number and its provider.
     widget: Option<(i32, String)>,
     /// Link for any calendar app: the calendar, and what the server last said (None: still asking).
-    feed: Option<(i64, Option<Result<Option<Value>, String>>)>,
+    feed: Option<(i64, Option<Answer>)>,
     /// The reminder being snoozed: (event, start).
     snooze: Option<(i64, i64)>,
 }
@@ -595,10 +598,11 @@ pub(crate) fn chose(
         }
         "feed_days" | "feed_days_renew" => {
             let days: i64 = v.parse().unwrap_or(0);
-            let mut body = serde_json::json!({ "expiresDays": days });
-            if what == "feed_days_renew" {
-                body["renew"] = Value::Bool(true);
-            }
+            let body = if what == "feed_days_renew" {
+                serde_json::json!({ "expiresDays": days, "renew": true })
+            } else {
+                serde_json::json!({ "expiresDays": days })
+            };
             asking_again();
             show_feed(win, st, phone);
             ask_feed(win, st, phone, "POST", Some(body));
