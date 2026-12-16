@@ -309,6 +309,27 @@
     "fm_hours#one": "%d hour",
     "fm_hours#other": "%d hours",
     "fm_days#one": "%d day",
-    "fm_days#other": "%d days"
+    "fm_days#other": "%d days",
+    "ca_link_plain_http": "Plain http only goes to a calendar on your own network. Use https, or check the address.",
+    "ca_link_redirects": "That address kept sending the calendar somewhere else, so it wasn't fetched.",
+    "ca_snoozed": "Snoozed for %1$s",
+    "ca_widget_setup_title": "Set up the widget",
+    "ca_widget_background": "Background",
+    "ca_widget_background_info": "How much of your wallpaper shows through. Its colour follows Widget style.",
+    "ca_widget_solid": "Solid",
+    "ca_widget_clear": "See-through",
+    "ca_widget_shows": "Shows",
+    "ca_widget_today": "Today",
+    "ca_widget_week": "The next week",
+    "ca_widget_month_ahead": "The next month",
+    "ca_widget_three_months": "The next three months",
+    "ca_widget_year": "The next year",
+    "ca_widget_header": "Show the date at the top",
+    "ca_widget_done": "Add the widget",
+    "ca_zone_phone": "The phone's time zone",
+    "ca_zone_search": "Search for a city or region",
+    "ca_print_title": "Calendar",
+    "ca_zone_chosen": "In use",
+    "ca_feed_none": "This calendar isn't on your Plenty Connect server yet. Sync, then try again."
   }
 }

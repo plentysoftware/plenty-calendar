@@ -192,6 +192,9 @@ pub struct State {
     pub snoozed: Vec<(i64, i64, i64)>,
     /// Reminders already shown: (event id, occurrence start, minutes) as a key, so none goes off twice.
     pub shown: Vec<String>,
+    /// Each placed widget's own set-up, by its number: `alpha` (its background, 0 to 100), and for the list widget
+    /// `period` (seconds ahead, -1 today) and `header`.
+    pub widgets: Map<String, Value>,
 }
 
 impl State {
@@ -264,6 +267,7 @@ impl State {
                         .collect()
                 })
                 .unwrap_or_default(),
+            widgets: objv("widgets"),
         }
     }
 
@@ -283,6 +287,7 @@ impl State {
             "nextCalendar": self.next_calendar,
             "snoozed": self.snoozed.iter().map(|(a, b, c)| json!([a, b, c])).collect::<Vec<_>>(),
             "shown": self.shown,
+            "widgets": Value::Object(self.widgets.clone()),
         })
         .to_string()
     }

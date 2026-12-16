@@ -31,7 +31,7 @@ pub fn app() -> App {
         name: "Calendar".into(),
         description: w("ca_settings_line"),
         connect: true,
-        other_sync: false,
+        other_sync: true,
         backups: true,
         bin: true,
         own: vec![make::section(
@@ -573,7 +573,13 @@ pub fn set(k: &mut Kept, key: &str, v: &Value) -> bool {
         Value::Int(i) => serde_json::json!(i),
         Value::Text(t) => serde_json::json!(t),
     };
+    let before = k.state.settings.values.get(key).cloned();
     k.state.settings.set(key, j);
+    if (key == "vibrate" || key == "reminder_audio_stream")
+        && before != k.state.settings.values.get(key).cloned()
+    {
+        crate::remind::new_channels(k);
+    }
     let _ = k.save_state();
     true
 }

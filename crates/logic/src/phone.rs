@@ -26,6 +26,14 @@ pub trait Phone {
     fn widgets_changed(&self) {}
     /// Runs a background job soon (a sync after a change).
     fn run_job(&self, _job: &str, _network: bool) {}
+    /// Runs a background job in `secs` seconds (Sync with another device's next round).
+    fn run_later(&self, _job: &str, _secs: i64) {}
+    /// Makes a calendar's reminder channel on the chosen stream ("Plays as"), vibrating or not.
+    fn reminder_channel(&self, id: &str, name: &str, _stream: i64, _vibrate: bool, _colour: i32) {
+        self.make_channel(id, name);
+    }
+    /// Takes away reminder channels starting with `prefix` that aren't in `keep`.
+    fn tidy_channels(&self, _prefix: &str, _keep: &[String]) {}
     /// Sets the whole reminders plan (Plenty Core's reminders).
     fn plan_reminders(&self, _plan: &[plenty_shell::remind::Reminder]) {}
     /// Makes a notification channel (0.20.4's per-calendar reminder channels).

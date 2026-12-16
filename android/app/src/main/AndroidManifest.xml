@@ -301,6 +301,22 @@
         <activity android:name="org.plentysoftware.shell.PlentyWidgetTap" android:exported="false"
             android:excludeFromRecents="true" android:noHistory="true" android:taskAffinity=""
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <!-- the three widgets' set-up screens: 0.20.4's names, plenty-shell's PlentyWidgetSetup inside -->
+        <activity android:name="org.fossify.calendar.activities.WidgetMonthlyConfigureActivity" android:exported="true"
+            android:excludeFromRecents="true" android:noHistory="true" android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" /></intent-filter>
+        </activity>
+        <activity android:name="org.fossify.calendar.activities.WidgetListConfigureActivity" android:exported="true"
+            android:excludeFromRecents="true" android:noHistory="true" android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" /></intent-filter>
+        </activity>
+        <activity android:name="org.fossify.calendar.activities.WidgetDateConfigureActivity" android:exported="true"
+            android:excludeFromRecents="true" android:noHistory="true" android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" /></intent-filter>
+        </activity>
         <!-- the Quick Settings tile "New event" (new in 0.21.0) -->
         <service android:name="org.plentysoftware.calendar.NewEventTile" android:exported="true"
             android:label="@string/cal_tile" android:icon="@drawable/cal_sc_event"

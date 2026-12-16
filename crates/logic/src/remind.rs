@@ -36,6 +36,14 @@ pub fn parse_id(id: &str) -> Option<(i64, i64)> {
     Some((p.next()?.parse().ok()?, p.next()?.parse().ok()?))
 }
 
+/// The notification number of an event's reminder at `start` (to take it away after Snooze).
+pub fn note_for(event: i64, start: i64) -> i32 {
+    note_of(&format!("{event}:{start}"))
+}
+
+/// Snooze's choices (minutes), as 0.20.4's picker offered them.
+pub const SNOOZE_CHOICES: [i64; 7] = [5, 10, 15, 20, 30, 60, 1440];
+
 fn note_of(id: &str) -> i32 {
     // Java's hash code, as the shell's other apps use for notification numbers
     id.encode_utf16()
@@ -120,10 +128,13 @@ fn reminder_for(
     };
     r.channel = channel(k, e.calendar);
     r.open = format!("event:{}:{start}", e.id);
-    let mut buttons = vec![Button::new(
-        &format!("snooze:{}:{start}", e.id),
-        &w("ca_snooze"),
-    )];
+    let snooze_id = format!("snooze:{}:{start}", e.id);
+    // Always snooze the same time: straight from the notification; otherwise the app opens with the picker
+    let mut buttons = vec![if k.state.settings.on("use_same_snooze") {
+        Button::new(&snooze_id, &w("ca_snooze"))
+    } else {
+        Button::opens(&snooze_id, &w("ca_snooze"), &snooze_id)
+    }];
     if e.is_task() {
         buttons.push(Button::new(
             &format!("done:{}:{start}", e.id),
@@ -162,10 +173,29 @@ pub fn shown(k: &mut Kept, phone: &dyn Phone, id: &str) {
 }
 
 /// Makes every calendar's channel (named after the calendar, as 0.20.4).
+/// Each on the stream chosen in Plays as, vibrating or not, as 0.20.4 made them; channels of older choices go.
 pub fn make_channels(k: &Kept, phone: &dyn Phone) {
+    let stream = k.state.settings.int("reminder_audio_stream");
+    let vibrate = k.state.settings.on("vibrate");
+    let mut keep = Vec::new();
     for c in &k.calendars {
-        phone.make_channel(&channel(k, c.id), &c.shown());
+        let id = channel(k, c.id);
+        phone.reminder_channel(&id, &c.shown(), stream, vibrate, c.color);
+        keep.push(id);
     }
+    phone.tidy_channels(CHANNEL_PREFIX, &keep);
+}
+
+/// The start of every reminder channel's id.
+pub const CHANNEL_PREFIX: &str = "simple_calendar_";
+
+/// A new Plays as or Vibrate choice: Android keeps a channel's sound as first made, so the channels get new ids (as
+/// 0.20.4 did).
+pub fn new_channels(k: &mut Kept) {
+    let n = k.state.settings.int("last_reminder_channel_ID");
+    k.state
+        .settings
+        .set("last_reminder_channel_ID", serde_json::json!(n + 1));
 }
 
 #[cfg(test)]

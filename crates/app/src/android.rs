@@ -4,6 +4,7 @@
 
 use std::path::PathBuf;
 use std::rc::Rc;
+use std::sync::atomic::AtomicBool;
 use std::sync::{Arc, OnceLock};
 
 use calendar_logic::phone::{jobs, Phone};
@@ -109,6 +110,29 @@ impl Phone for Android<'_> {
     }
     fn make_channel(&self, id: &str, name: &str) {
         let _ = plenty_shell::notify::channel(self.0, id, name, true);
+    }
+    fn run_later(&self, job: &str, secs: i64) {
+        let _ = plenty_shell::background::schedule(
+            self.0,
+            job,
+            plenty_shell::background::When::Once(secs.max(0)),
+            false,
+        );
+    }
+    fn reminder_channel(&self, id: &str, name: &str, stream: i64, vibrate: bool, colour: i32) {
+        let _ = plenty_shell::calnotify::reminder_channel(
+            self.0,
+            &plenty_shell::calnotify::ReminderChannel {
+                id: id.into(),
+                name: name.into(),
+                stream,
+                vibrate,
+                colour,
+            },
+        );
+    }
+    fn tidy_channels(&self, prefix: &str, keep: &[String]) {
+        let _ = plenty_shell::calnotify::tidy_channels(self.0, prefix, keep);
     }
     fn set_shortcuts(&self, list: &[plenty_shell::shortcut::Shortcut]) {
         let _ = plenty_shell::shortcut::set(self.0, list);
@@ -360,21 +384,182 @@ impl crate::AppPhone for Android<'static> {
     fn fetch(&self, url: &str) -> Result<Vec<u8>, String> {
         fetch_link(url)
     }
+    fn print_pdf(&self, name: &str, bytes: &[u8]) -> Result<(), String> {
+        if !plenty_shell::print::available(self.0) {
+            return Err(calendar_logic::w("ca_print_nothing"));
+        }
+        let path = write_shared(self.0, "plenty-calendar.pdf", bytes)?;
+        plenty_shell::print::print(self.0, &path, name)
+    }
+    fn cancel_note(&self, note: i32) {
+        let _ = plenty_shell::notify::cancel(self.0, note);
+    }
+    fn done_setting_up(&self) {
+        plenty_shell::widget::done_setting_up(self.0);
+    }
+    fn share_text(&self, title: &str, words: &str) {
+        let _ = plenty_shell::files::share_text(self.0, title, words);
+    }
+    fn widget_provider(&self, widget: i32) -> String {
+        plenty_shell::widget::provider_of(self.0, widget).unwrap_or_default()
+    }
+    fn sync_keep(&self) -> Option<Arc<plenty_sync::phone::keep::Keep>> {
+        sync_keep(self.0)
+    }
+    fn other_sync(
+        &self,
+        listen_ms: i64,
+        manual: bool,
+        then: Box<dyn FnOnce(plenty_sync::phone::runner::Ran) + Send>,
+    ) {
+        let p = self.0;
+        std::thread::spawn(move || then(other_sync_here(p, listen_ms, manual)));
+    }
+    fn pair(
+        &self,
+        scanned: Option<String>,
+        show: Box<dyn Fn(String) + Send + Sync>,
+        check: Box<dyn Fn(String, String) -> bool + Send + Sync>,
+        stop: Arc<AtomicBool>,
+        then: Box<dyn FnOnce(Result<String, plenty_sync::phone::runner::PairProblem>) + Send>,
+    ) {
+        use plenty_sync::phone::runner::{pair_scan, pair_show, PairProblem};
+        let p = self.0;
+        std::thread::spawn(move || {
+            let (Some(keep), Ok(wifi)) = (sync_keep(p), plenty_shell::nearby::Wifi::new(p)) else {
+                then(Err(PairProblem::NoWifi));
+                return;
+            };
+            let name = plenty_shell::phone::device_name(p);
+            let ask = |n: &str, c: &str| check(n.to_string(), c.to_string());
+            let r = match scanned {
+                Some(text) => pair_scan(
+                    &keep,
+                    calendar_logic::devices::APP,
+                    &name,
+                    &wifi,
+                    &text,
+                    &ask,
+                    &now,
+                ),
+                None => pair_show(
+                    &keep,
+                    calendar_logic::devices::APP,
+                    &name,
+                    &wifi,
+                    &|l| show(l.to_string()),
+                    &ask,
+                    &stop,
+                    &now,
+                ),
+            };
+            then(r);
+        });
+    }
+    fn pair_offers(
+        &self,
+        mine: Vec<String>,
+        then: Box<dyn FnOnce(Vec<plenty_sync::family::PairOffer>) + Send>,
+    ) {
+        let p = self.0;
+        std::thread::spawn(move || then(plenty_shell::family::pair_offers(p, &mine)));
+    }
+    fn pair_used_by(&self, id: String, then: Box<dyn FnOnce(Vec<String>) + Send>) {
+        let p = self.0;
+        std::thread::spawn(move || then(plenty_shell::family::pair_used_by(p, &id)));
+    }
+    fn unpair_everywhere(&self, id: String) {
+        let p = self.0;
+        std::thread::spawn(move || plenty_shell::family::unpair_everywhere(p, &id));
+    }
+    fn stop_folder(&self) {
+        if let Some(keep) = sync_keep(self.0) {
+            let tree = keep.status().folder;
+            let folder = tree
+                .as_deref()
+                .map(|t| plenty_shell::files::TreeFolder::new(self.0, t));
+            plenty_sync::phone::runner::stop_folder(
+                &keep,
+                calendar_logic::devices::APP,
+                folder
+                    .as_ref()
+                    .map(|f| f as &dyn plenty_sync::phone::folder::Folder),
+            );
+        }
+    }
 }
 
-/// A linked calendar's address fetched: https on the internet only (every address it names checked), 10 MB at most.
-fn fetch_link(url: &str) -> Result<Vec<u8>, String> {
-    use std::net::ToSocketAddrs;
-    let url = calendar::links::clean(url);
-    let resolve = |host: &str| -> Option<Vec<std::net::IpAddr>> {
-        (host, 443)
-            .to_socket_addrs()
-            .ok()
-            .map(|a| a.map(|s| s.ip()).collect())
+/// Other ways to sync's place (0.20.4's `<no-backup>/plenty_sync`), made once, 0.20.4's status taken over.
+fn sync_keep(p: &ShellPhone) -> Option<Arc<plenty_sync::phone::keep::Keep>> {
+    static KEEP: OnceLock<Arc<plenty_sync::phone::keep::Keep>> = OnceLock::new();
+    if let Some(k) = KEEP.get() {
+        return Some(k.clone());
+    }
+    let dir = p.no_backup()?.join("plenty_sync");
+    let sealer = plenty_shell::secret::KeystoreSealer::sync(p).ok()?;
+    let keep = plenty_sync::phone::keep::Keep::new(dir, Box::new(sealer));
+    if !keep.has_status() {
+        let xml = p
+            .files()
+            .and_then(|f| {
+                f.parent()
+                    .map(|d| d.join("shared_prefs/plenty_connect_othersync.xml"))
+            })
+            .and_then(|f| std::fs::read_to_string(f).ok());
+        let prefs: serde_json::Map<String, serde_json::Value> = xml
+            .and_then(|x| plenty_store::takeover::read_prefs(&x).ok())
+            .map(|m| m.iter().map(|(k, v)| (k.clone(), v.plain())).collect())
+            .unwrap_or_default();
+        keep.take_over(&prefs);
+    }
+    Some(KEEP.get_or_init(|| Arc::new(keep)).clone())
+}
+
+/// One sync with your other devices and the folder, here and now.
+fn other_sync_here(
+    p: &ShellPhone,
+    listen_ms: i64,
+    manual: bool,
+) -> plenty_sync::phone::runner::Ran {
+    let (Some(keep), Ok(wifi)) = (sync_keep(p), plenty_shell::nearby::Wifi::new(p)) else {
+        return plenty_sync::phone::runner::Ran::default();
     };
-    let address = plenty_web::next_hop(&url, None, &resolve)
-        .map_err(|_| calendar_logic::w("cl_bad_address"))?;
-    plenty_sync::http::fetch(&address, calendar::links::MAX_BYTES as u64)
+    let phone = Hook(p);
+    let k = kept::kept(&phone);
+    let open = |tree: &str| -> Option<Box<dyn plenty_sync::phone::folder::Folder + '_>> {
+        Some(Box::new(plenty_shell::files::TreeFolder::new(p, tree)))
+    };
+    let password = || plenty_shell::secret::backup_password(p);
+    let name = plenty_shell::phone::device_name(p);
+    let joined = client(p).is_some_and(|c| c.is_joined());
+    let ran = calendar_logic::devices::run(
+        &phone, &k, &keep, &wifi, &open, &password, &name, joined, listen_ms, manual,
+    );
+    if ran.changed > 0 {
+        plan(p);
+        kept::refresh_ui();
+    }
+    ran
+}
+
+/// A linked calendar's address fetched: https anywhere, plain http only to an address on your own network (the
+/// same rule as Plenty Files), every hop checked, 10 MB at most.
+fn fetch_link(url: &str) -> Result<Vec<u8>, String> {
+    use plenty_sync::http::{fetch_hop, FetchLimits, Hop};
+    let limits = FetchLimits {
+        connect: std::time::Duration::from_secs(10),
+        total: std::time::Duration::from_secs(60),
+        max_bytes: calendar::links::MAX_BYTES as u64,
+    };
+    let hop = |at: &str, plain: Option<&str>| -> Result<calendar_logic::fetch::Got, String> {
+        match fetch_hop(at, limits, &[("User-Agent", "Plenty Calendar")], plain) {
+            Ok(Hop::Redirect(l)) => Ok(calendar_logic::fetch::Got::Redirect(l)),
+            Ok(Hop::Page { body, .. }) => Ok(calendar_logic::fetch::Got::Page(body)),
+            Err(e) => Err(e.to_string()),
+        }
+    };
+    let safe = |u: &str| plenty_sync::net::safe_to_connect(u, &plenty_sync::net::system_resolve);
+    calendar_logic::fetch::fetch_link(url, &hop, &safe)
 }
 
 /// Every linked calendar that's due (or all, with `all`), fetched and its events replaced.
@@ -430,6 +615,14 @@ fn background_hook(job: &str, p: &ShellPhone) -> bool {
         refresh_links(p, true);
         return true;
     }
+    if job == calendar_logic::devices::JOB {
+        other_sync_here(p, plenty_sync::phone::runner::BACKGROUND_MS, false);
+        if let Some(keep) = sync_keep(p) {
+            let minutes = kept::lock(&k).state.own.sync_minutes;
+            calendar_logic::devices::schedule(&phone, &keep, minutes);
+        }
+        return true;
+    }
     if job == jobs::MIRROR {
         let t = kept::lock(&k);
         let _ = calendar_logic::accounts::mirror(&t, &phone);
@@ -442,6 +635,9 @@ fn background_hook(job: &str, p: &ShellPhone) -> bool {
             kept::sync(&phone, &c, &k);
         }
         refresh_links(p, false);
+        if sync_keep(p).is_some_and(|keep| keep.is_set_up(now())) {
+            other_sync_here(p, plenty_sync::phone::runner::QUICK_MS, false);
+        }
         if kept::lock(&k).state.own.mirror_on {
             let t = kept::lock(&k);
             let _ = calendar_logic::accounts::mirror(&t, &phone);
@@ -510,6 +706,15 @@ fn reminder_hook(event: &plenty_shell::remind::Event, p: &ShellPhone) {
     {
         let mut t = kept::lock(&k);
         calendar_logic::remind::shown(&mut t, &phone, id);
+        // Keep ringing: the sound repeats until the reminder is dismissed (0.20.4's insistent notification)
+        if t.state.settings.on("loop_reminders") {
+            if let Some((event, start)) = calendar_logic::remind::parse_id(id) {
+                let _ = plenty_shell::calnotify::insist(
+                    p,
+                    calendar_logic::remind::note_for(event, start),
+                );
+            }
+        }
     }
     plan(p);
 }
@@ -526,7 +731,7 @@ fn widget_hook(
     let t = kept::lock(&k);
     let accounts = calendar_logic::accounts::account_events(&t, &phone);
     Some(calendar_logic::widgets::view(
-        &t, &phone, &provider, &accounts,
+        &t, &phone, &provider, widget, &accounts,
     ))
 }
 
@@ -598,10 +803,14 @@ impl plenty_sync::family::Door for CalendarDoor<'_> {
         kept::refresh_ui();
     }
     fn pairings(&self) -> Vec<plenty_sync::family::Pairing> {
-        Vec::new()
+        sync_keep(self.0)
+            .map(|k| plenty_sync::phone::runner::pairings(&k, now()))
+            .unwrap_or_default()
     }
-    fn unpair(&self, _id: &str) -> bool {
-        false
+    fn unpair(&self, id: &str) -> bool {
+        sync_keep(self.0)
+            .and_then(|k| k.remove_pair(id, true, now()))
+            .is_some()
     }
     fn interval(&self, minutes: i32) {
         let k = kept::kept(&Hook(self.0));
