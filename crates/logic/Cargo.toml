@@ -1,0 +1,25 @@
+[package]
+name = "calendar-logic"
+description = "Plenty Calendar's app logic without screens: what's kept in Plenty Core's store, the takeover of 0.20.4's database and settings, the changes people make (with the bin and Undo), what each view shows, reminders, Plenty Connect's round, phone accounts and Show in other apps, linked calendars, Your data, the Settings pages, the widgets and shortcuts, all testable on a computer through the Phone trait"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+calendar = { path = "../calendar" }
+jiff = { version = "0.2", default-features = false, features = ["std", "tzdb-bundle-always"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+sha2 = "0.10"
+# reading 0.20.4's Room database once, for the takeover (bundled SQLite, as Plenty Core's store and Gallery)
+rusqlite = { version = "0.37", features = ["bundled"] }
+plenty-store = { path = "../../plenty-core/crates/plenty-store" }
+plenty-model = { path = "../../plenty-core/crates/plenty-model" }
+plenty-ui = { path = "../../plenty-core/crates/plenty-ui" }
+plenty-shell = { path = "../../plenty-core/crates/plenty-shell" }
+plenty-backup = { path = "../../plenty-core/crates/plenty-backup" }
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints]
+workspace = true
