@@ -8,6 +8,7 @@ use std::sync::{Arc, OnceLock};
 
 use calendar_logic::phone::{jobs, Phone};
 use plenty_shell::phone::Phone as ShellPhone;
+use plenty_sync::calendar_bridge::Zone as _;
 use plenty_sync::{AppInfo, Client, SystemClock};
 
 use crate::kept;

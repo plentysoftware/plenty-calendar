@@ -275,7 +275,6 @@ pub(crate) struct Ui {
     pub(crate) ptime: plenty_ui::pick::Time,
     pub(crate) date_for: String,
     pub(crate) time_for: String,
-    pub(crate) colour_for: String,
     pub(crate) join_link: Option<plenty_sync::link::JoinLink>,
     pub(crate) pass_for: String,
     pub(crate) sync_now: SyncNow,
@@ -309,7 +308,7 @@ impl Ui {
         phone.client().is_some_and(|c| c.is_joined())
     }
 
-    fn ctx(&self, phone: &dyn AppPhone) -> Ctx {
+    fn ctx(&self, _phone: &dyn AppPhone) -> Ctx {
         let t = self.t();
         let mut app = calendar_logic::pages::app();
         app.widgets
@@ -1295,7 +1294,6 @@ pub fn run(win: &CalendarWindow, phone: Rc<dyn AppPhone>, opened_at: Option<Stri
         ptime: plenty_ui::pick::Time::new(9, 0),
         date_for: String::new(),
         time_for: String::new(),
-        colour_for: String::new(),
         join_link: None,
         pass_for: String::new(),
         sync_now: SyncNow::Idle,

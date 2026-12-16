@@ -117,7 +117,6 @@ pub(crate) struct ViewState {
     pub(crate) export_calendars: Vec<i64>,
     pub(crate) export_flags: (bool, bool, bool),
     pub(crate) link_draft: (String, String),
-    pub(crate) holiday_country: String,
     pub(crate) calendar_draft: Option<(i64, String, i32, bool)>,
     pub(crate) accounts: (Vec<Calendar>, Vec<Event>),
 }
@@ -145,7 +144,6 @@ impl ViewState {
             export_calendars: Vec::new(),
             export_flags: (true, true, true),
             link_draft: (String::new(), String::new()),
-            holiday_country: String::new(),
             calendar_draft: None,
             accounts: (Vec::new(), Vec::new()),
         }
@@ -1621,7 +1619,6 @@ fn form_row(win: &CalendarWindow, st: &mut Ui, phone: &dyn AppPhone, key: Key) {
             );
         }
         Key::Colour | Key::ShColour => {
-            st.colour_for = "f_colour".into();
             let now = shift.as_ref().map(|s| s.colour).unwrap_or(e.color);
             crate::open_colour(
                 win,
@@ -3098,7 +3095,6 @@ pub(crate) fn text_done(
             if let Some(d) = st.v.calendar_draft.as_mut() {
                 d.1 = text.trim().to_string();
             }
-            st.colour_for = "calendar_colour".into();
             let c = st.v.calendar_draft.as_ref().map(|d| d.2).unwrap_or(0);
             crate::open_colour(
                 win,
@@ -3290,7 +3286,6 @@ pub(crate) fn settings_action(
             );
         }
         "weekend_colour" => {
-            st.colour_for = "weekend".into();
             let c = st.t().state.settings.int("highlight_weekends_color") as i32;
             crate::open_colour(
                 win,
@@ -4204,7 +4199,6 @@ fn page_tapped(
         }
         k if k.starts_with("country:") => {
             let c = k.trim_start_matches("country:").to_string();
-            st.v.holiday_country = c.clone();
             let key = format!("holiday:{c}");
             push(st, Place::Page(key.clone()));
             show_page(win, st, phone, &key);
