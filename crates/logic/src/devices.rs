@@ -308,7 +308,7 @@ fn write_calendar(
         Some(c) => c,
         None => {
             let id = t.new_calendar_id();
-            t.state.settings.set_shown(id, true);
+            t.set_calendar_shown(id, true);
             Calendar::new(id, &name, 0xFF2E_2A6Bu32 as i32)
         }
     };
@@ -451,7 +451,7 @@ fn write_link(
     };
     t.save_calendar(Calendar::new(cal_id, &title, color), now)
         .map_err(|p| p.0)?;
-    t.state.settings.set_shown(cal_id, true);
+    t.set_calendar_shown(cal_id, true);
     t.state.household.local_only.insert(cal_id);
     let id = local
         .map(str::to_string)

@@ -2,7 +2,7 @@
 
 ## Version
 
-Released: 0.20.4 (beta, Kotlin). In progress: **0.21.0, the Rust rewrite** on branch `rust` (VERSION_CODE 26 → 261/262/263), on Plenty Core branch `calendar-core` (Core 0.25.0 merged in, not version-bumped; its release note is written for 0.26.0). Part A and A2 (laptop) done 16 December 2026; part B (Pixel 9a) next. Outline: inbox `4-Apps/Calendar/20261216 Plenty Calendar Rust rewrite outline 1.0.0.md`. Inventory: `docs/REWRITE.md`.
+Released: 0.20.4 (beta, Kotlin). In progress: **0.21.0, the Rust rewrite** on branch `rust` (VERSION_CODE 26 → 261/262/263), on Plenty Core branch `calendar-core` (Core 0.25.0 merged in, not version-bumped; its release note is written for 0.26.0). Part A and A2 (laptop) done 16 December 2026; **part B (Pixel 9a) done 16 December 2026** (below), waiting for Declan's go to release. Outline: inbox `4-Apps/Calendar/20261216 Plenty Calendar Rust rewrite outline 1.0.0.md`. Inventory: `docs/REWRITE.md`.
 
 ## Where part A got to
 
@@ -11,6 +11,45 @@ Released: 0.20.4 (beta, Kotlin). In progress: **0.21.0, the Rust rewrite** on br
 - `crates/calendar` (engine, 55 tests and 5 doc tests), `crates/logic` (17 tests), `crates/app` (Slint + shell), `android/`, workflows (Build, Screens, Household, Release on the Rust app). Core: `ui/calendar.slint` + `calendar.rs`, shell `calstore` (calendar store both ways) + `contacts`.
 - Part A2 (16 December): Sync with another device and through a folder (`logic/devices.rs`, `app/othersync.rs`, Other ways to sync shown again), the three widget set-up screens, Link for any calendar app, Print (PDF to Android's print screen), the snooze picker, Plays as and Keep ringing (Core's `calnotify`), linked calendars over plain http at home only (`logic/fetch.rs`), the full time zone list (`app/extras.rs`).
 - Still for part B: events in Home Assistant two-way sends checked on a real server.
+
+## Where part B got to (16 December 2026, Pixel 9a, GitHub's debug APK with 0.20.4-shaped made-up data)
+
+Final sha and Build are at the end of this section. Screenshots (made-up data only): inbox `4-Apps/Calendar/20261216 Calendar 0.21.0 Pixel screenshots/`.
+
+**Checked and working**
+- **The takeover:** a 0.20.4-shaped `events.db` and `Prefs.xml` (two calendars, a repeat with an exception, a monthly event, an all-day event, a ticked task, made-up notes) placed before first open: everything came across (the exception day stayed empty, the ticked task stayed ticked, week numbers and the default duration kept), and the old files were only read. The first sync changing nothing is covered by the logic tests (no server on the phone).
+- **Every view:** Month, Week, Day, Agenda, Year; search; the bar's View, Add and Menu menus (Go to date, Print, Manage holidays); the Calendars screen and its menus; event details (Duplicate, Send a copy, Delete); the event and task forms (one pinned Save, "Save your changes?" on leaving), the time zone list and its search (Brisbane), Add shifts (made the usual four, added shifts to two days), Manage holidays (Queensland and Australia ticked: Christmas Day, Boxing Day and the extra day came), delete with Undo and Bring it back from the bin.
+- **Reminders:** an event 2 minutes ahead fired on the minute on 0.20.4's channel names (`simple_calendar_0_5_1`); Snooze straight from the notification (same time, 10 minutes later) and through the picker (5 minutes); Mark as done on a task's notification ticked the task; Plays as Alarm made the channel `USAGE_ALARM`; Keep ringing set Android's insistent flag; Snooze and Mark as done buttons are where the design has them.
+- **Print:** Menu, Print opened Android's print screen with the agenda as a list; Save as PDF into `Download/plenty-test` made a PDF (removed afterwards, and its media-index entry).
+- **Settings:** every page opened and Back worked (Plenty Connect, Other ways to sync (opened only), Your data, Backups, Recycle bin, Calendars, New events and lists, Shifts, Views, Notifications, Make it yours, Accessibility, Language and region, Format, Privacy and security, About: App 0.21.0, Core 0.25.0). App lock: set a PIN, turned it off again.
+- **Shortcuts:** `am start` on the launcher component with `plenty_open` = new_event, new_task and add_shifts opened the right form or screen.
+
+**Fixed (batch 1 in `368708b`, batch 2 below)**
+- Lists were stretched or cut off: rows on the Calendars screen and Calendar's own pages, cards on event details, search results, Add shifts' buttons (all grew to fill the screen, or sat as one huge button); the notes on those pages ran off the sides without wrapping; the section titles on Manage holidays and the notes were squashed to nothing; the tick boxes on Manage holidays sat in the middle and did nothing when tapped. Rows now start at the top and take their own height (`alignment: start`; `PRowView` is a layout).
+- The agenda cards cut off the place line; ticked tasks showed a box with a dark square instead of a tick (Core `EventCard`).
+- The week's title ("Monday 14 December – Sunday 20 December") pushed the Later arrow off the screen: now "14 – 20 December".
+- The Permissions row opened Settings again (Calendar never gave Core its page): the page now has Notifications, Phone calendars and Birthdays and anniversaries, each with its reason (rows for the last two ask for the permission only when tapped).
+- Reminder times in the notification were 12-hour on a 24-hour phone: they follow the Format choice, else the phone.
+- The year view's days sat off their weekday letters in the first and last rows of a month (Core `YearGrid`), and a month with five rows started higher than one with six.
+- A menu left open (a long-pressed day's New event / Add a shift) stayed over the next screen: screens now close menus.
+- Print opened on an index card (Android's pick when the first printer is a photo printer): Core's `PlentyPrint` starts on A4 (Letter in the US and Canada).
+- **Batch 2:** adding a calendar (Manage holidays, a link, an import, a server calendar, a device's) when the phone had never chosen which calendars show hid every other calendar (only the new one stayed shown). Now it starts from "all shown". The small month on Add shifts had uneven columns where a day had words under it (Core `MonthGrid`).
+
+**Not checked** (and why)
+- Anything that needs the phone's Calendar or Contacts permission (Show in other apps, phone accounts, Add contact birthdays and anniversaries, Clock seeing holidays): Declan's own events are on this phone, so the debug app was never given the permission. The Permissions page was opened and left alone.
+- The widgets (placing one, its set-up screens; the home screen isn't touched) and the Quick Settings tile (it opens the same screens as the shortcuts, which work).
+- Pairing with a second phone and a folder sync, Home Assistant two-way sends, Link for any calendar app, a linked calendar on plain http at home: logic tests only.
+- Help and Send feedback (they leave the app), Plenty Software, What's new.
+- The notification-permission ask: the debug build was given Notifications by `pm grant`; the Permissions page row is the way people ask.
+
+**Seen, not changed (held, with a suggested answer)**
+- Ticking both Australia and Queensland on Manage holidays puts the national days in twice (each state's list already holds them). Suggested: leave as is and say "Includes the national days" under each state.
+- After Edit on an event's details, Back goes to the views, not back to the details. Suggested: back to the details.
+- Format shows "Time format: Region default: 12-hour" on a phone set to 24-hour (the views follow the phone); Core's Format page, for the Plenty Connect chat.
+- The form's Starts and Ends rows have an unnamed time row under them (a screen reader reads ", 18:00").
+- The Agenda's tick buttons are all named "Mark as done", also on a ticked task.
+
+**Phone slips (told plainly):** the first APK downloaded was a leftover Plenty Recorder debug build in the scratch folder (not Calendar's); it was installed for a moment and uninstalled again, touching nothing else. A tap in a loop of taps long-pressed a day in the month and opened the New event menu; it was closed. Reminders rang on the Alarm stream for a few minutes (Keep ringing); each was dismissed by tapping its notification.
 
 ## Decisions made for Declan (16 December 2026)
 
@@ -29,16 +68,17 @@ Released: 0.20.4 (beta, Kotlin). In progress: **0.21.0, the Rust rewrite** on br
 
 ## Held (waiting for Declan's go)
 
+- Part B's four small things (national days twice when a state is ticked, Back after Edit, Format's 12-hour default, unnamed time rows) are listed under "Seen, not changed" in part B above, each with a suggested answer.
+
 - **Holidays fallback** (handover §15): the crate has no regions. Suggested: keep our own regional rules for Australia's states (built), credit the state governments' lists; other countries national only. Fossify had regional files for some other countries that this lacks.
 - **Print** as shell code (handover §15): suggested yes, **built** (a PDF of the view through Core's print, as Notes); say no and it goes back to sharing an .ics.
 
-## Click-test first (part B)
+## Still to click-test (a later session, with the right phone or server)
 
-- The takeover on a phone with 0.20.4's data: calendars, events with repeats and exceptions, ticked tasks, links, shares; the first sync changes nothing.
-- Month, Week, Day, Agenda, Year, search; the bar's menus; event details and the form; Add shifts; the Calendars screen; Settings pages.
-- Reminders go off on time on the old channels; Snooze (both ways) and Mark as done; Plays as on Alarm, and Keep ringing; widgets and shortcuts still work, and placing a new widget opens its set-up screen.
-- Pair with a second phone (a 0.20.4 phone too) and a folder sync; Print to Save as PDF; Link for any calendar app on a test server; a linked calendar on plain http at home; the time zone list's search.
-- Show in other apps, then Clock sees holidays; a settings file from another phone doesn't change which calendars show.
+- Pair with a second phone (a 0.20.4 phone too) and a folder sync; Link for any calendar app on a test server; a linked calendar on plain http at home; Home Assistant two-way sends on a real server.
+- With Calendar and Contacts allowed on a phone that has no real events: Show in other apps, then Clock sees holidays; Add contact birthdays and anniversaries; phone accounts' events and deleting one; a settings file from another phone doesn't change which calendars show.
+- Placing the three widgets (their set-up screens open) and the Quick Settings tile; the list widget's how-far-ahead and header carried over from 0.20.4.
+- A real 0.20.4 phone's data (links, shares, bin) rather than the made-up file; the first sync changes nothing against a server.
 
 ## For the Plenty Connect chat
 

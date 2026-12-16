@@ -111,7 +111,7 @@ pub fn import(k: &mut Kept, phone: &dyn Phone, v: &Value, what: What) -> Result<
             }
             c.id = k.new_calendar_id();
             map.insert(old, c.id);
-            k.state.settings.set_shown(c.id, true);
+            k.set_calendar_shown(c.id, true);
             k.save_calendar(c, now)?;
         }
         for e in v
@@ -315,7 +315,7 @@ pub fn link_refreshed(
         let id = k.new_calendar_id();
         k.save_calendar(Calendar::new(id, &link.name, link.color), now)
             .map_err(|e| e.0)?;
-        k.state.settings.set_shown(id, true);
+        k.set_calendar_shown(id, true);
         id
     };
     let old: Vec<i64> = k
