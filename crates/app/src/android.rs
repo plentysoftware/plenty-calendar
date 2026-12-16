@@ -80,6 +80,9 @@ impl Phone for Android<'_> {
     fn zone(&self) -> String {
         plenty_shell::zone::PhoneZone::new(self.0).id()
     }
+    fn clock_24(&self) -> Option<bool> {
+        Some(plenty_shell::phone::uses_24_hour(self.0))
+    }
     fn seed(&self) -> Vec<u8> {
         let mut b = [0u8; 16];
         let _ = random(&mut b);

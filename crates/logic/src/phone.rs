@@ -12,6 +12,10 @@ pub trait Phone {
     fn now(&self) -> i64;
     /// The phone's time zone (an IANA name, "Australia/Brisbane").
     fn zone(&self) -> String;
+    /// The phone's clock is 24-hour (None when it isn't known).
+    fn clock_24(&self) -> Option<bool> {
+        None
+    }
     /// Random bytes for new ids.
     fn seed(&self) -> Vec<u8> {
         self.now().to_le_bytes().to_vec()

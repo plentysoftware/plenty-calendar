@@ -601,11 +601,7 @@ pub(crate) fn show_main(win: &CalendarWindow, st: &mut Ui, phone: &dyn AppPhone)
                     calendar::format::day_long(d, today.year())
                 } else {
                     let last = columns.last().copied().unwrap_or(start);
-                    format!(
-                        "{} – {}",
-                        calendar::format::day_long(start, today.year()),
-                        calendar::format::day_long(last, today.year())
-                    )
+                    calendar::format::range_title(start, last, today.year())
                 }
                 .into(),
             );

@@ -675,6 +675,46 @@ fn own_page(st: &Ui, phone: &dyn AppPhone, id: &str) -> Option<Page> {
         return Some(p);
     }
     match id {
+        ids::PERMISSIONS => {
+            let need =
+                |id: &'static str, title: &str, why: &str, perm: &str| plenty_ui::settings::Need {
+                    id,
+                    title: calendar_logic::w(title),
+                    why: calendar_logic::w(why),
+                    allowed: phone.allowed(perm),
+                };
+            Some(plenty_ui::settings::permissions_grouped(
+                &[
+                    plenty_ui::settings::NeedGroup {
+                        label: calendar_logic::w("ca_perm_group_reminders"),
+                        needs: vec![need(
+                            "notifications",
+                            "plenty_perm_notifications",
+                            "ca_perm_notifications_why",
+                            "notifications",
+                        )],
+                    },
+                    plenty_ui::settings::NeedGroup {
+                        label: calendar_logic::w("ca_perm_group_extras"),
+                        needs: vec![
+                            need(
+                                "calendar",
+                                "ca_perm_calendar",
+                                "ca_perm_calendar_why",
+                                "calendar",
+                            ),
+                            need(
+                                "contacts",
+                                "ca_perm_contacts",
+                                "ca_perm_contacts_why",
+                                "contacts",
+                            ),
+                        ],
+                    },
+                ],
+                Some(calendar_logic::w("ca_perm_note")),
+            ))
+        }
         ids::BACKUPS => Some(calendar_logic::pages::backups_page(
             &t,
             phone.has_backup_password(),
@@ -1821,6 +1861,13 @@ fn settings_action(win: &CalendarWindow, st: &mut Ui, phone: &dyn AppPhone, id: 
                 phone.open_system("app");
             } else {
                 phone.ask("camera");
+            }
+        }
+        "calendar" | "contacts" => {
+            if phone.allowed(id) {
+                phone.open_system("app");
+            } else {
+                phone.ask(id);
             }
         }
         "android_permissions" => phone.open_system("app"),
