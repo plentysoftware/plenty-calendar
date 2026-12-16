@@ -1,5 +1,1 @@
-**Plenty Calendar  0.20.4 (beta)**
-
-- Your settings are kept on your Plenty Connect server, privately (needs Plenty Connect 0.21.3): a new phone gets them back, and a change on one phone reaches your others.
-- About has a Privacy row, the same in every Plenty app.
-- Sync now says when it's done, and big backups, exports and moves never run the phone out of memory.
+Rewritten in Rust on Plenty Core. Everything is where it was. Tap an event to see it before changing it, add an event from the Quick Settings tile, undo a delete straight away, and save your shifts to add a whole roster in a few taps. New events now last an hour to start with.
