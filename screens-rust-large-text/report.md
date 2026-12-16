@@ -2,7 +2,7 @@
 
 ## Problems
 
-- A button with no words at (16, 544, 304, 600) (a screen reader can't name it)
+None.
 
 ## large-text
 
@@ -129,7 +129,9 @@
 - `054.png` large-text: Settings › Shifts › + New shift › Finishes, 5:00 pm (over the page)
   - Finishes, 5:00 pm: opened a dialog
   - Calendar, Calendar for shifts: did nothing on screen
-- `055.png` large-text: Settings › Shifts › + New shift › Colour, Calendar's (a list of 18)
+- `055.png` large-text: Settings › Shifts › + New shift › Save (over the page)
+  - Save: changed the page
+- `056.png` large-text: Settings › Shifts › + New shift › Colour, Calendar's (a list of 18)
   - Colour, Calendar's: opened a list of 18 choices
   - Reminders, Reminder for shifts: did nothing on screen
   - (came back to Settings, not Shifts)
