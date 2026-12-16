@@ -1,96 +1,133 @@
-# screens-rust: failure
+# screens-rust: cancelled
 
-- commit: 80f9f47eb4c4c1ac81ac1eb096b073a7b41bd733
+- commit: 493b21688d207fdec777611a84069ca4d83feadc
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/49695058297
-- time: 2026-12-16T01:44:39Z
+- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/49695796335
+- time: 2026-12-16T01:54:11Z
 
 ## Errors
 ```
-error: could not compile `plenty-calendar` (lib) due to 1 previous error
-warning: unused dependency `plenty-web`
-  --> Cargo.toml:26:1
-   |
-26 | plenty-web = { path = "../../plenty-core/crates/plenty-web" }
 ```
 ## End of the log
 ```
-warning: Environment variable `ANDROID_NDK_HOME = "/usr/local/lib/android/sdk/ndk/30.0.16248370"` doesn't match `ANDROID_NDK_ROOT = "/usr/local/lib/android/sdk/ndk/27.3.13750724"`
-    Building x86_64 (x86_64-linux-android)
-    Updating crates.io index
-     Locking 652 packages to highest compatible versions
-      Adding crypto-common v0.1.6 (available: v0.1.7)
-      Adding icu_collections v2.3.0 (available: v2.4.0)
-      Adding icu_decimal v2.3.0 (available: v2.4.0)
-      Adding icu_decimal_data v2.3.0 (available: v2.4.0)
-      Adding icu_locale_fallback v2.3.0 (available: v2.4.0)
-      Adding icu_locale_fallback_data v2.3.0 (available: v2.4.0)
-      Adding icu_normalizer v2.3.0 (available: v2.4.0)
-      Adding icu_normalizer_data v2.3.0 (available: v2.4.0)
-      Adding icu_plurals v2.3.0 (available: v2.4.0)
-      Adding icu_plurals_data v2.3.0 (available: v2.4.0)
-      Adding icu_properties v2.3.0 (available: v2.4.0)
-      Adding icu_properties_data v2.3.0 (available: v2.4.0)
-      Adding icu_segmenter v2.3.0 (available: v2.4.0)
-      Adding icu_segmenter_data v2.3.0 (available: v2.4.0)
-      Adding jiff v0.2.46 (available: v1.1.1)
- Downloading crates ...
-  Downloaded jobserver v0.1.36
-   Compiling jobserver v0.1.36
-   Compiling plenty-crypto v0.24.0 (/home/runner/work/plenty-calendar/plenty-calendar/plenty-core/crates/plenty-crypto)
-   Compiling plenty-model v0.24.0 (/home/runner/work/plenty-calendar/plenty-calendar/plenty-core/crates/plenty-model)
-   Compiling plenty-protocol v0.24.0 (/home/runner/work/plenty-calendar/plenty-calendar/plenty-core/crates/plenty-protocol)
-   Compiling cc v1.14.0
-   Compiling accesskit_android v0.9.1 (/home/runner/work/plenty-calendar/plenty-calendar/plenty-core/vendor/accesskit_android-0.9.1)
-warning: i-slint-backend-android-activity@1.20.0: ANDROID_BUILD_TOOLS_VERSION environment variable is not set, using '37.0.0'.
-   Compiling plenty-pdf v0.24.0 (/home/runner/work/plenty-calendar/plenty-calendar/plenty-core/crates/plenty-pdf)
-   Compiling plenty-ui v0.24.0 (/home/runner/work/plenty-calendar/plenty-calendar/plenty-core/crates/plenty-ui)
-   Compiling plenty-audio v0.24.0 (/home/runner/work/plenty-calendar/plenty-calendar/plenty-core/crates/plenty-audio)
-   Compiling ring v0.17.14
-   Compiling android-activity v0.6.1
-   Compiling skia-bindings v0.157.0
-   Compiling libsqlite3-sys v0.35.0
-   Compiling skia-safe v0.157.0
-   Compiling calendar v0.21.0 (/home/runner/work/plenty-calendar/plenty-calendar/crates/calendar)
-   Compiling i-slint-renderer-skia v1.20.0 (/home/runner/work/_temp/slint/internal/renderers/skia)
-   Compiling i-slint-backend-android-activity v1.20.0 (/home/runner/work/_temp/slint/internal/backends/android-activity)
-   Compiling i-slint-backend-selector v1.20.0 (/home/runner/work/_temp/slint/internal/backends/selector)
-   Compiling plenty-calendar v0.21.0 (/home/runner/work/plenty-calendar/plenty-calendar/crates/app)
-   Compiling plenty-backup v0.24.0 (/home/runner/work/plenty-calendar/plenty-calendar/plenty-core/crates/plenty-backup)
-   Compiling rustls v0.23.49
-   Compiling slint v1.20.0 (/home/runner/work/_temp/slint/api/rs/slint)
-   Compiling rustls-webpki v0.103.17
-   Compiling ureq v3.6.0
-   Compiling plenty-sync v0.24.0 (/home/runner/work/plenty-calendar/plenty-calendar/plenty-core/crates/plenty-sync)
-   Compiling plenty-web v0.24.0 (/home/runner/work/plenty-calendar/plenty-calendar/plenty-core/crates/plenty-web)
-   Compiling rusqlite v0.37.0
-   Compiling plenty-store v0.24.0 (/home/runner/work/plenty-calendar/plenty-calendar/plenty-core/crates/plenty-store)
-   Compiling plenty-shell v0.24.0 (/home/runner/work/plenty-calendar/plenty-calendar/plenty-core/crates/plenty-shell)
    Compiling calendar-logic v0.21.0 (/home/runner/work/plenty-calendar/plenty-calendar/crates/logic)
-error[E0599]: no method named `as_weak` found for reference `&slint_generatedCalendarWindow::CalendarWindow` in the current scope
-   --> src/extras.rs:252:20
-    |
-252 |     let weak = win.as_weak();
-    |                    ^^^^^^^ method not found in `&slint_generatedCalendarWindow::CalendarWindow`
-    |
-    = help: items from traits can only be used if the trait is in scope
-help: trait `ComponentHandle` which provides `as_weak` is implemented but not in scope; perhaps you want to import it
-    |
-  6 + use slint::ComponentHandle;
-    |
+    Finished `release` profile [optimized] target(s) in 2m 23s
+     Copying libraries to /home/runner/work/plenty-calendar/plenty-calendar/crates/app/jniLibs
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :shell:preBuild UP-TO-DATE
+> Task :shell:preDebugBuild UP-TO-DATE
+> Task :shell:processDebugNavigationResources
+> Task :app:processDebugNavigationResources
+> Task :shell:generateDebugResources
+> Task :shell:packageDebugResources
+> Task :shell:javaPreCompileDebug
+> Task :app:javaPreCompileDebug
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :shell:generateDebugAssets UP-TO-DATE
+> Task :shell:parseDebugLocalResources
+> Task :shell:mergeDebugAssets
+> Task :app:parseDebugLocalResources
+> Task :app:generateDebugRFile
+> Task :shell:generateDebugRFile
+> Task :app:mergeDebugAssets
+> Task :shell:compileDebugKotlin NO-SOURCE
 
-For more information about this error, try `rustc --explain E0599`.
-error: could not compile `plenty-calendar` (lib) due to 1 previous error
-warning: unused dependency `plenty-web`
-  --> Cargo.toml:26:1
-   |
-26 | plenty-web = { path = "../../plenty-core/crates/plenty-web" }
-   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-   |
-   = note: `cargo::unused_dependencies` is set to `warn` by default
-help: consider removing the dependency on `plenty-web`
-warning: `plenty-calendar` (manifest) generated 1 warning
-note: If the build failed due to a missing target, you can run this command:
-note: 
-note:     rustup target install x86_64-linux-android
+> Task :shell:compileDebugJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app:compressDebugAssets
+> Task :shell:bundleLibCompileToJarDebug
+> Task :app:generateDebugGlobalSynthetics
+> Task :app:compileDebugKotlin NO-SOURCE
+> Task :app:compileDebugJavaWithJavac
+> Task :app:compressDebugJavaRes NO-SOURCE
+> Task :shell:compressDebugJavaRes NO-SOURCE
+> Task :app:mergeDebugJavaResource
+> Task :app:desugarDebugFileDependencies
+> Task :app:checkDebugDuplicateClasses
+> Task :shell:writeDebugAarMetadata
+> Task :app:mapDebugSourceSetPaths
+> Task :shell:bundleLibRuntimeToDirDebug
+> Task :app:checkDebugAarMetadata
+> Task :app:compileDebugNavigationResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :shell:extractDeepLinksDebug
+
+> Task :shell:processDebugManifest
+/home/runner/work/plenty-calendar/plenty-calendar/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:79:9-80:96 Warning:
+	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:79 to replace other declarations but no other declaration present
+
+> Task :app:mergeDebugResources
+
+> Task :app:processDebugMainManifest
+/home/runner/work/plenty-calendar/plenty-calendar/android/app/src/main/AndroidManifest.xml:31:37-70 Warning:
+	android:extractNativeLibs should not be specified in this source AndroidManifest.xml file. See https://d.android.com/guide/topics/manifest/application-element#extractNativeLibs for more information.
+The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml file and update the build file accordingly. See https://d.android.com/studio/build/agp-upgrade-assistant for more information.
+/home/runner/work/plenty-calendar/plenty-calendar/android/app/src/debug/AndroidManifest.xml Warning:
+	uses-permission#android.permission.USE_FINGERPRINT was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
+/home/runner/work/plenty-calendar/plenty-calendar/android/app/src/debug/AndroidManifest.xml Warning:
+	uses-permission#android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
+
+> Task :app:mergeLibDexDebug
+> Task :app:processDebugManifest
+> Task :shell:mapDebugSourceSetPaths
+> Task :app:processDebugManifestForPackage
+> Task :shell:compileDebugLibraryResources
+> Task :app:mergeDebugJniLibFolders
+> Task :app:mergeExtDexDebug
+> Task :shell:mergeDebugJniLibFolders
+> Task :shell:mergeDebugNativeLibs NO-SOURCE
+> Task :shell:copyDebugJniLibsProjectOnly
+> Task :app:processDebugResources
+> Task :app:validateSigningDebug
+> Task :app:dexBuilderDebug
+> Task :app:mergeProjectDexDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+> Task :shell:checkDebugAarMetadata
+> Task :shell:stripDebugDebugSymbols NO-SOURCE
+> Task :shell:copyDebugJniLibsProjectAndLocalJars
+> Task :app:mergeDebugNativeLibs
+> Task :shell:extractDebugAnnotations
+> Task :shell:extractDeepLinksForAarDebug
+> Task :shell:mergeDebugGeneratedProguardFiles
+> Task :shell:mergeDebugConsumerProguardFiles
+> Task :shell:prepareDebugArtProfile
+> Task :shell:prepareLintJarForPublish
+> Task :shell:mergeDebugJavaResource
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libplenty_calendar.so. Run with --info option to learn more.
+
+> Task :shell:syncDebugLibJars
+> Task :shell:bundleDebugAar
+> Task :shell:assembleDebug
+
+> Task :app:packageDebug
+There are no .so files available to package in the APK for armeabi-v7a.
+There are no .so files available to package in the APK for arm64-v8a.
+
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797385822081.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/plenty-calendar/plenty-calendar/android/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 1m 12s
+63 actionable tasks: 63 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 ```
