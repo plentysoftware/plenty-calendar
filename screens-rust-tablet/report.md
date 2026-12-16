@@ -2,7 +2,7 @@
 
 ## Problems
 
-- A button with no words at (32, 1712, 1568, 1824) (a screen reader can't name it)
+None.
 
 ## tablet
 
@@ -134,5 +134,7 @@
   - Colour, Calendar's: opened a list of 18 choices
 - `057.png` tablet: Settings › Shifts › + New shift › Reminders, Reminder for shifts (a list of 13)
   - Reminders, Reminder for shifts: opened a list of 13 choices
+- `058.png` tablet: Settings › Shifts › + New shift › Save (over the page)
+  - Save: changed the page
   - (came back to Settings, not Shifts)
   - (came back to Wednesday 16 December 2026, not Settings)
