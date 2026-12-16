@@ -133,6 +133,7 @@ None.
   - Save: changed the page
 - `056.png` large-text: Settings › Shifts › + New shift › Colour, Calendar's (a list of 18)
   - Colour, Calendar's: opened a list of 18 choices
-  - Reminders, Reminder for shifts: did nothing on screen
+- `057.png` large-text: Settings › Shifts › + New shift › Reminders, Reminder for shifts (a list of 9)
+  - Reminders, Reminder for shifts: opened a list of 9 choices
   - (came back to Settings, not Shifts)
   - (came back to Wed 16 Dec 2026, not Settings)
