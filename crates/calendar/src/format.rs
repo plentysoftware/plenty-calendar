@@ -121,6 +121,41 @@ pub fn day_long(d: Date, this_year: i16) -> String {
     }
 }
 
+/// A run of days as a title: "14 – 20 December", "28 December – 3 January", and with years when they differ from
+/// `this_year` ("28 December 2026 – 3 January 2027"). Short enough to leave room for the arrows beside it.
+pub fn range_title(first: Date, last: Date, this_year: i16) -> String {
+    let year = |d: Date| {
+        if d.year() == this_year && first.year() == last.year() {
+            String::new()
+        } else {
+            format!(" {}", d.year())
+        }
+    };
+    if first.year() == last.year() && first.month() == last.month() {
+        format!(
+            "{} – {} {}{}",
+            first.day(),
+            last.day(),
+            month_name(last.month()),
+            year(last)
+        )
+    } else {
+        format!(
+            "{} {}{} – {} {}{}",
+            first.day(),
+            month_name(first.month()),
+            if first.year() == last.year() {
+                String::new()
+            } else {
+                year(first)
+            },
+            last.day(),
+            month_name(last.month()),
+            year(last)
+        )
+    }
+}
+
 /// "December" (with the year when it isn't `this_year`).
 pub fn month_title(year: i16, month: i8, this_year: i16) -> String {
     if year == this_year {
@@ -382,6 +417,26 @@ mod tests {
             "Tomorrow · Tuesday 15 December"
         );
         assert_eq!(day_long(date(2027, 1, 2), 2026), "Saturday 2 January 2027");
+    }
+
+    #[test]
+    fn a_run_of_days_is_a_short_title() {
+        assert_eq!(
+            range_title(date(2026, 12, 14), date(2026, 12, 20), 2026),
+            "14 – 20 December"
+        );
+        assert_eq!(
+            range_title(date(2026, 11, 30), date(2026, 12, 6), 2026),
+            "30 November – 6 December"
+        );
+        assert_eq!(
+            range_title(date(2026, 12, 28), date(2027, 1, 3), 2026),
+            "28 December 2026 – 3 January 2027"
+        );
+        assert_eq!(
+            range_title(date(2027, 3, 1), date(2027, 3, 7), 2026),
+            "1 – 7 March 2027"
+        );
     }
 
     #[test]

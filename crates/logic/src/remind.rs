@@ -58,7 +58,12 @@ pub fn plan(
 ) -> Vec<Reminder> {
     let z = tz(phone);
     let now = now_secs(phone);
-    let h24 = false;
+    // the clock the person sees: their Format choice, else the phone's
+    let h24 = match k.state.shared.region.hours.as_str() {
+        "24" => true,
+        "12" => false,
+        _ => phone.clock_24().unwrap_or(false),
+    };
     let src = views::source(k, accounts);
     let mut out = Vec::new();
     for e in src.events.iter().filter(|e| !e.reminders().is_empty()) {
