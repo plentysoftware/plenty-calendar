@@ -2,11 +2,11 @@
 
 ## Version
 
-Released: **0.21.0 (beta), rewritten in Rust** (16 Dec 2026), on `main` and `rust`, VERSION_CODE 26 (APKs 261, 262, 263), on **Plenty Core 0.26.0** (50a33e7, Calendar's pieces released). Before it: 0.20.4 (beta), Kotlin. Part A and A2 (laptop) and part B (Pixel 9a) done 16 December 2026 (below). Outline: inbox `4-Apps/Calendar/20261216 Plenty Calendar Rust rewrite outline 1.0.0.md`. Inventory: `docs/REWRITE.md`.
+Released: **0.21.0 (beta), rewritten in Rust** (16 Dec 2026, `v0.21.0 at 3341c03`), on `main` and `rust`, VERSION_CODE 26 (APKs 261, 262, 263), on **Plenty Core 0.26.0** (50a33e7, Calendar's pieces released). Before it: 0.20.4 (beta), Kotlin. Part A and A2 (laptop) and part B (Pixel 9a) done 16 December 2026 (below). Outline: inbox `4-Apps/Calendar/20261216 Plenty Calendar Rust rewrite outline 1.0.0.md`. Inventory: `docs/REWRITE.md`.
 
 ## Where part A got to
 
-- GitHub (part A): green at app `19b6949`: Build 49701621126, Screens 49701621099, Household 49701621014; Plenty Core `calendar-core` a5e7710 (0.25.0 merged in), Check 49701597580 (green on a re-run: the flaky `two_phones_pair_sync_and_unpair` test). Core's release note is written for 0.26.0.
+- GitHub (part A): green at app `19b6949`: Build 49701621126, Screens 49701621099, Household 49701621014; Plenty Core `calendar-core` a5e7710 (0.25.0 merged in), Check 49701597580 (green on a re-run: the flaky `two_phones_pair_sync_and_unpair` test). `calendar-core` was merged and released as Plenty Core 0.26.0 (50a33e7).
 
 - `crates/calendar` (engine, 55 tests and 5 doc tests), `crates/logic` (17 tests), `crates/app` (Slint + shell), `android/`, workflows (Build, Screens, Household, Release on the Rust app). Core: `ui/calendar.slint` + `calendar.rs`, shell `calstore` (calendar store both ways) + `contacts`.
 - Part A2 (16 December): Sync with another device and through a folder (`logic/devices.rs`, `app/othersync.rs`, Other ways to sync shown again), the three widget set-up screens, Link for any calendar app, Print (PDF to Android's print screen), the snooze picker, Plays as and Keep ringing (Core's `calnotify`), linked calendars over plain http at home only (`logic/fetch.rs`), the full time zone list (`app/extras.rs`).
