@@ -4,6 +4,12 @@
 
 Released: 0.20.4 (beta, Kotlin). In progress: **0.21.0, the Rust rewrite** on branch `rust` (VERSION_CODE 26 → 261/262/263), on Plenty Core branch `calendar-core` (from Core 0.22.0, not version-bumped). Part A (laptop) done 16 December 2026; part B (Pixel 9a) next. Outline: inbox `4-Apps/Calendar/20261216 Plenty Calendar Rust rewrite outline 1.0.0.md`. Inventory: `docs/REWRITE.md`.
 
+## Paused (16 December 2026, laptop warm) — exactly where part A is
+
+- `rust` at 57fe085 (pushed): Build 49686824177 at 64bf749 failed only on two clippy findings, fixed in 57fe085; its Build was running when paused. Plenty Core `calendar-core` at 3f19d14 (origin/main 0.23.0 merged in, no version bump; Check at d595fce green, 49682412242).
+- Next on resume: read the Build for 57fe085 (`gh run list --branch rust --workflow Build`); fix anything it finds; check Core's Check on 3f19d14; then the inbox log row, card run ids, clear `target/` folders (`~/plenty/plenty-calendar/target`), report.
+- No local work is running.
+
 ## Where part A got to
 
 - `crates/calendar` (engine, 58 tests), `crates/logic` (12 tests), `crates/app` (Slint + shell), `android/`, workflows (Build, Screens, Household, Release on the Rust app). Core: `ui/calendar.slint` + `calendar.rs`, shell `calstore` (calendar store both ways) + `contacts`.
