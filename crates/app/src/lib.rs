@@ -37,7 +37,9 @@ plenty_ui::lock_glue!(CalendarWindow);
 
 #[cfg(target_os = "android")]
 mod android;
+mod extras;
 pub mod kept;
+mod othersync;
 mod screens;
 
 /// Calendar's own icons (`ui/icons`, converted from 0.20.4's drawings), by name.
@@ -237,6 +239,72 @@ pub trait AppPhone: Phone {
     fn print_pdf(&self, _name: &str, _bytes: &[u8]) -> Result<(), String> {
         Err(w("ca_print_nothing"))
     }
+    /// Takes a notification away (a reminder snoozed from the app).
+    fn cancel_note(&self, _note: i32) {}
+    /// Shares words through Android's share sheet.
+    fn share_text(&self, _title: &str, _words: &str) {}
+    /// Which of the three widgets `widget` is (its provider's class name).
+    fn widget_provider(&self, _widget: i32) -> String {
+        String::new()
+    }
+    /// A widget's set-up is done: back to the home screen.
+    fn done_setting_up(&self) {}
+    /// Other ways to sync's place; None on a computer.
+    fn sync_keep(&self) -> Option<Arc<plenty_sync::phone::keep::Keep>> {
+        None
+    }
+    /// One sync with your other devices and the folder, away from the screen.
+    fn other_sync(
+        &self,
+        _listen_ms: i64,
+        _manual: bool,
+        then: Box<dyn FnOnce(plenty_sync::phone::runner::Ran) + Send>,
+    ) {
+        then(plenty_sync::phone::runner::Ran::default());
+    }
+    /// Pairs with another device.
+    fn pair(
+        &self,
+        _scanned: Option<String>,
+        _show: Box<dyn Fn(String) + Send + Sync>,
+        _check: Box<dyn Fn(String, String) -> bool + Send + Sync>,
+        _stop: Arc<std::sync::atomic::AtomicBool>,
+        then: Box<dyn FnOnce(Result<String, plenty_sync::phone::runner::PairProblem>) + Send>,
+    ) {
+        then(Err(plenty_sync::phone::runner::PairProblem::NoWifi));
+    }
+    /// Pairings in Calendar's sister apps on this phone that this one hasn't got.
+    fn pair_offers(
+        &self,
+        _mine: Vec<String>,
+        then: Box<dyn FnOnce(Vec<plenty_sync::family::PairOffer>) + Send>,
+    ) {
+        then(Vec::new());
+    }
+    /// The other Plenty apps here that use the pairing `id`.
+    fn pair_used_by(&self, _id: String, then: Box<dyn FnOnce(Vec<String>) + Send>) {
+        then(Vec::new());
+    }
+    /// Unpairs `id` in every Plenty app here.
+    fn unpair_everywhere(&self, _id: String) {}
+    /// Stops syncing through the folder.
+    fn stop_folder(&self) {}
+}
+
+/// Shows a QR code to scan (pairing), with Done to close it.
+pub(crate) fn show_code(win: &CalendarWindow, title: &str, link: &str, hint: &str) {
+    win.set_so_title(title.into());
+    let qr = plenty_ui::qr::rgba(link, 6);
+    win.set_so_has_code(qr.is_some());
+    if let Some((wd, ht, px)) = qr {
+        let buf = slint::SharedPixelBuffer::<slint::Rgba8Pixel>::clone_from_slice(&px, wd, ht);
+        win.set_so_code(slint::Image::from_rgba8(buf));
+    }
+    win.set_so_code_label(w("plenty_sync_pair_title").into());
+    win.set_so_line(hint.into());
+    win.set_so_another(w("plenty_done").into());
+    win.set_so_done(w("cancel").into());
+    win.set_dialog(13);
 }
 
 /// Where Back goes.
@@ -585,6 +653,9 @@ pub(crate) fn to_views(win: &CalendarWindow, st: &mut Ui, phone: &dyn AppPhone) 
 
 /// The pages Calendar fills, or None for Plenty Core to build.
 fn own_page(st: &Ui, phone: &dyn AppPhone, id: &str) -> Option<Page> {
+    if let Some(p) = othersync::page(st, phone, id) {
+        return Some(p);
+    }
     let client = phone.client();
     let joined = client.as_ref().is_some_and(|c| c.is_joined());
     let h24 = st.region(phone).use_24_hour();
@@ -814,7 +885,10 @@ fn set_value(
         let o = &mut t.state.own;
         let mut done = true;
         match (key, v) {
-            ("sync_minutes", Value::Int(m)) => o.sync_minutes = *m,
+            ("sync_minutes", Value::Int(m)) => {
+                o.sync_minutes = *m;
+                othersync::schedule(phone, *m);
+            }
             ("every", Value::Text(e)) => o.backup_every = e.clone(),
             ("keep", Value::Int(n)) => o.backup_keep = usize::try_from(*n).ok(),
             ("to_connect", Value::Bool(on)) => o.backup_to_connect = *on,
@@ -1155,7 +1229,11 @@ fn open_at(win: &CalendarWindow, st: &mut Ui, phone: &dyn AppPhone, place: &str)
             win.set_screen(1);
         }
         p => {
-            if let Some(rest) = p.strip_prefix("event:") {
+            if let Some(id) = plenty_shell::widget::setting_up(p) {
+                extras::open_widget_setup(win, st, phone, id);
+            } else if let Some(rest) = p.strip_prefix("snooze:") {
+                extras::open_snooze(win, st, phone, rest);
+            } else if let Some(rest) = p.strip_prefix("event:") {
                 let mut parts = rest.split(':');
                 let id = parts
                     .next()
@@ -1370,6 +1448,8 @@ pub fn run(win: &CalendarWindow, phone: Rc<dyn AppPhone>, opened_at: Option<Stri
 }
 
 fn wire(win: &CalendarWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>) {
+    othersync::set_screen(win, st, phone);
+    othersync::schedule(phone.as_ref(), st.borrow().t().state.own.sync_minutes);
     screens::wire(win, st, phone);
     wire_dialogs(win, st, phone);
     wire_settings(win, st, phone);
@@ -1397,11 +1477,18 @@ fn wire(win: &CalendarWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>) {
 
 fn wire_dialogs(win: &CalendarWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>) {
     on!(win, st, phone, on_dialog_back, || {
+        let d = win.get_dialog();
+        if d == 13 {
+            othersync::code_closed();
+        }
         if let Ok(mut s) = st.try_borrow_mut() {
-            if win.get_dialog() == 1 {
+            if d == 1 {
                 s.choosing = None;
             }
-            s.confirming = None;
+            let was = s.confirming.take();
+            if d == 5 {
+                othersync::cancelled(was.as_deref());
+            }
         }
         win.set_dialog(0);
     });
@@ -1421,6 +1508,9 @@ fn wire_dialogs(win: &CalendarWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPh
             let Some(v) = usize::try_from(i).ok().and_then(|i| values.get(i)).cloned() else {
                 return;
             };
+            if othersync::chose(&win, &mut s, phone.as_ref(), &what, &v) {
+                return;
+            }
             screens::chose(&win, &mut s, phone.as_ref(), &what, &v);
             return;
         }
@@ -1441,7 +1531,8 @@ fn wire_dialogs(win: &CalendarWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPh
         screens::confirmed_other(&win, &mut s, phone.as_ref(), &what);
     });
     on!(win, st, phone, on_confirm_cancelled, || {
-        take!(st).confirming = None;
+        let was = take!(st).confirming.take();
+        othersync::cancelled(was.as_deref());
     });
     on!(win, st, phone, on_text_done, |text| {
         let mut s = take!(st);
@@ -1486,12 +1577,21 @@ fn wire_dialogs(win: &CalendarWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPh
     });
     on!(win, st, phone, on_so_another_way, || {
         win.set_dialog(0);
+        othersync::code_closed();
     });
-    on!(win, st, phone, on_so_closed, || {});
+    on!(win, st, phone, on_so_closed, || {
+        othersync::code_closed();
+    });
     on!(win, st, phone, on_pw_done, |text| {
         let mut s = take!(st);
         let what = s.pass_for.clone();
-        if what == "backup_password" {
+        if what == "folder_pw" {
+            if text.trim().is_empty() {
+                return;
+            }
+            win.set_dialog(0);
+            othersync::folder_password(&win, &s, phone.as_ref(), &text);
+        } else if what == "backup_password" {
             if text.trim().is_empty() {
                 return;
             }
@@ -1524,7 +1624,7 @@ fn wire_dialogs(win: &CalendarWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPh
 }
 
 fn confirmed(win: &CalendarWindow, st: &mut Ui, phone: &dyn AppPhone, what: &str) {
-    if screens::confirmed(win, st, phone, what) {
+    if othersync::confirmed(win, st, phone, what) || screens::confirmed(win, st, phone, what) {
         return;
     }
     match what {
@@ -1615,7 +1715,7 @@ fn do_action(win: &CalendarWindow, st: &mut Ui, phone: &dyn AppPhone, d: plenty_
 }
 
 fn settings_action(win: &CalendarWindow, st: &mut Ui, phone: &dyn AppPhone, id: &str) {
-    if screens::settings_action(win, st, phone, id) {
+    if othersync::action(win, st, phone, id) || screens::settings_action(win, st, phone, id) {
         return;
     }
     match id {
@@ -1847,7 +1947,11 @@ fn wire_settings(win: &CalendarWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppP
                 win.set_dialog(1);
             }
             Tapped::Set(k, v) => set_value(&win, &mut s, phone.as_ref(), &k, &v, Some(&row)),
-            Tapped::Action(id) => settings_action(&win, &mut s, phone.as_ref(), &id),
+            Tapped::Action(id) => {
+                if !othersync::row_action(&win, &mut s, phone.as_ref(), &id, r as usize) {
+                    settings_action(&win, &mut s, phone.as_ref(), &id)
+                }
+            }
             Tapped::Colour => {
                 if let Row::Colour {
                     title,
@@ -2186,6 +2290,8 @@ mod tests {
         let sources = [
             include_str!("lib.rs"),
             include_str!("screens.rs"),
+            include_str!("othersync.rs"),
+            include_str!("extras.rs"),
             include_str!("../../logic/src/pages.rs"),
         ];
         let mut missing = Vec::new();

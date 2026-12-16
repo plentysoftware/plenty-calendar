@@ -28,6 +28,45 @@ pub fn known_zone(name: &str) -> bool {
     !name.trim().is_empty() && TimeZone::get(name.trim()).is_ok()
 }
 
+/// Every time zone jiff's bundled database knows (the full IANA list), sorted, for the event form's time zone list.
+/// Old names kept only for links ("US/Eastern", "Etc/GMT+3") are left out; "UTC" stays.
+pub fn all_zones() -> Vec<String> {
+    let mut out: Vec<String> = jiff::tz::db()
+        .available()
+        .map(|n| n.as_str().to_string())
+        .filter(|n| {
+            n == "UTC"
+                || (n.contains('/')
+                    && !n.starts_with("Etc/")
+                    && !n.starts_with("US/")
+                    && !n.starts_with("SystemV/"))
+        })
+        .collect();
+    out.sort();
+    out.dedup();
+    out
+}
+
+/// A zone as the list shows it: "Australia/Brisbane" as "Brisbane (Australia)".
+///
+/// ```
+/// assert_eq!(calendar::time::zone_label("America/Argentina/Buenos_Aires"), "Buenos Aires (America, Argentina)");
+/// assert_eq!(calendar::time::zone_label("UTC"), "UTC");
+/// ```
+pub fn zone_label(name: &str) -> String {
+    let parts: Vec<&str> = name.split('/').collect();
+    match parts.split_last() {
+        Some((city, rest)) if !rest.is_empty() => {
+            format!(
+                "{} ({})",
+                city.replace('_', " "),
+                rest.join(", ").replace('_', " ")
+            )
+        }
+        _ => name.replace('_', " "),
+    }
+}
+
 /// A moment (seconds) on the clock in `tz`.
 pub fn zoned(ts: i64, tz: &TimeZone) -> Zoned {
     Timestamp::from_second(ts)
@@ -140,6 +179,22 @@ mod tests {
         assert_eq!(from_code("20261214"), Some(d));
         assert_eq!(from_code("2026121"), None);
         assert_eq!(from_code("20261332"), None);
+    }
+
+    #[test]
+    fn the_full_zone_list() {
+        let z = all_zones();
+        assert!(z.len() > 300, "{}", z.len());
+        for n in [
+            "Australia/Brisbane",
+            "Pacific/Chatham",
+            "Asia/Kolkata",
+            "UTC",
+        ] {
+            assert!(z.iter().any(|x| x == n), "{n}");
+            assert!(known_zone(n));
+        }
+        assert!(!z.iter().any(|x| x.starts_with("Etc/")));
     }
 
     #[test]

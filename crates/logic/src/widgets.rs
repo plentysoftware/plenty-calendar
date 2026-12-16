@@ -8,6 +8,8 @@ use calendar::time;
 use plenty_shell::shortcut::{Shortcut, ShortcutIcon};
 use plenty_shell::widget::{Backdrop, WidgetRow, WidgetView};
 
+use serde_json::Value;
+
 use crate::keep::Kept;
 use crate::phone::{now_secs, today, tz, Phone};
 use crate::{views, w, BAR};
@@ -31,19 +33,72 @@ fn backdrop(k: &Kept) -> Backdrop {
     Backdrop::from_word(&word, BAR)
 }
 
-/// What a widget shows (`provider`: its class name).
+/// The see-through choices on a widget's set-up screen (its background's opacity, in percent).
+pub const ALPHAS: [i64; 5] = [100, 75, 50, 25, 0];
+/// How far ahead the list widget looks (seconds; -1 today only), as 0.20.4's set-up offered.
+pub const PERIODS: [i64; 5] = [-1, 7 * 86_400, 30 * 86_400, 90 * 86_400, 365 * 86_400];
+
+/// One of a widget's own settings (`alpha`, `period`, `header`), if set.
+pub fn setting(k: &Kept, widget: i32, key: &str) -> Option<Value> {
+    k.state
+        .widgets
+        .get(&widget.to_string())
+        .and_then(|w| w.get(key))
+        .cloned()
+}
+
+/// Sets one of a widget's own settings.
+pub fn set(k: &mut Kept, widget: i32, key: &str, v: Value) {
+    let entry = k
+        .state
+        .widgets
+        .entry(widget.to_string())
+        .or_insert_with(|| Value::Object(serde_json::Map::new()));
+    if let Value::Object(o) = entry {
+        o.insert(key.to_string(), v);
+    }
+    let _ = k.save_state();
+}
+
+/// How far ahead a list widget looks (seconds; -1 today only).
+pub fn period(k: &Kept, widget: i32) -> i64 {
+    setting(k, widget, "period")
+        .and_then(|v| v.as_i64())
+        .filter(|p| *p == -1 || *p > 0)
+        .unwrap_or(30 * 86_400)
+}
+
+/// Whether a list widget shows its header.
+pub fn header(k: &Kept, widget: i32) -> bool {
+    setting(k, widget, "header")
+        .and_then(|v| v.as_bool())
+        .unwrap_or(true)
+}
+
+/// A widget's background: its own see-through choice on Widget style's colour, or Widget style's own.
+fn root(v: WidgetView, k: &Kept, widget: i32, b: Backdrop) -> WidgetView {
+    match setting(k, widget, "alpha").and_then(|a| a.as_i64()) {
+        Some(a) => {
+            let a = (a.clamp(0, 100) * 255 / 100) as u32;
+            v.background("root", (b.background() & 0x00FF_FFFF) | (a << 24))
+        }
+        None => v.backdrop("root", b),
+    }
+}
+
+/// What a widget shows (`provider`: its class name; `widget`: its number).
 pub fn view(
     k: &Kept,
     phone: &dyn Phone,
     provider: &str,
+    widget: i32,
     accounts: &(Vec<calendar::model::Calendar>, Vec<calendar::model::Event>),
 ) -> WidgetView {
     let z = tz(phone);
     let d = today(phone);
     let b = backdrop(k);
     if provider.ends_with("MyWidgetDateProvider") {
-        return WidgetView::new("cal_widget_date")
-            .backdrop("root", b)
+        return root(WidgetView::new("cal_widget_date"), k, widget, b)
             .text("day", &d.day().to_string())
             .text("weekday", calendar::format::day_name(time::iso_day(d)))
             .text(
@@ -72,8 +127,7 @@ pub fn view(
             .unwrap_or(d);
         let a = time::start_of_day(from, &z);
         let list = views::occurrences(k, &src, a, a + 42 * 86_400, "", phone);
-        let mut v = WidgetView::new("cal_widget_month")
-            .backdrop("root", b)
+        let mut v = root(WidgetView::new("cal_widget_month"), k, widget, b)
             .text(
                 "title",
                 &calendar::format::month_title(d.year(), d.month(), d.year()),
@@ -120,7 +174,11 @@ pub fn view(
     }
     // the list widget: upcoming events
     let now = now_secs(phone);
-    let list = views::occurrences(k, &src, now, now + 30 * 86_400, "", phone);
+    let to = match period(k, widget) {
+        -1 => time::end_of_day(d, &z),
+        p => now + p,
+    };
+    let list = views::occurrences(k, &src, now, to, "", phone);
     let open_view = match k.state.settings.int("list_widget_view_to_open") {
         LAST_VIEW => k.state.settings.int("view"),
         0 => DAILY_VIEW,
@@ -148,8 +206,8 @@ pub fn view(
                 .open("row", &format!("event:{}:{}", o.id, o.start))
         })
         .collect();
-    WidgetView::new("cal_widget_list")
-        .backdrop("root", b)
+    root(WidgetView::new("cal_widget_list"), k, widget, b)
+        .shown("header_bar", header(k, widget))
         .text("header", &calendar::format::title(d))
         .text_colour("header", b.text())
         .open("header", &format!("view:{open_view}"))
@@ -212,7 +270,7 @@ mod tests {
         k.ensure_first_calendar(1).unwrap();
         let acc = (Vec::new(), Vec::new());
         for p in [MONTH, LIST, DATE] {
-            assert!(!view(&k, &phone, p, &acc).encode().is_empty());
+            assert!(!view(&k, &phone, p, 3, &acc).encode().is_empty());
         }
         assert_eq!(shortcuts(&k).len(), 2);
         assert_eq!(place_of("shortcut_new_task"), "new_task");

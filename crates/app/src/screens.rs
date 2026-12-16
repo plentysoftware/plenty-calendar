@@ -948,37 +948,7 @@ fn bar_picked(win: &CalendarWindow, st: &mut Ui, phone: &dyn AppPhone, what: &st
 }
 
 fn print_view(win: &CalendarWindow, st: &mut Ui, phone: &dyn AppPhone) {
-    // Print (held for Declan's yes as shell code, handover §15): the events on screen as an .ics a print app or
-    // Save as PDF can take, through the share sheet, until Plenty Core's print takes a calendar page
-    let text = {
-        let t = st.t();
-        let ids: Vec<i64> = st.v.occ.iter().map(|o| o.id).collect();
-        let list: Vec<Event> = t
-            .events
-            .iter()
-            .filter(|e| ids.contains(&e.id))
-            .cloned()
-            .collect();
-        let info = |id: i64| {
-            t.calendar(id).map(|c| calendar::ics::CalendarInfo {
-                title: c.title.clone(),
-                color: c.color,
-            })
-        };
-        calendar::ics::write(
-            &list,
-            &info,
-            calendar_logic::phone::now_secs(phone),
-            &tz(phone),
-        )
-    };
-    if let Err(e) = phone.share_files(&[(
-        "calendar.ics".into(),
-        "text/calendar".into(),
-        text.into_bytes(),
-    )]) {
-        say(win, Some(e));
-    }
+    crate::extras::print(win, st, phone);
 }
 
 // ---------------------------------------------------------------- the form
@@ -1116,7 +1086,7 @@ fn field(kind: i32, label: &str, text: &str, value: &str) -> FField {
     }
 }
 
-fn show_form(win: &CalendarWindow, st: &mut Ui, phone: &dyn AppPhone) {
+pub(crate) fn show_form(win: &CalendarWindow, st: &mut Ui, phone: &dyn AppPhone) {
     let z = tz(phone);
     let h24 = h24(st, phone);
     let today = crate::today_date();
@@ -1541,39 +1511,7 @@ fn form_row(win: &CalendarWindow, st: &mut Ui, phone: &dyn AppPhone, key: Key) {
                 }),
             );
         }
-        Key::Zone => {
-            let zones: Vec<(String, String)> = [
-                "",
-                "Australia/Brisbane",
-                "Australia/Sydney",
-                "Australia/Melbourne",
-                "Australia/Adelaide",
-                "Australia/Darwin",
-                "Australia/Perth",
-                "Australia/Hobart",
-                "Pacific/Auckland",
-                "Europe/London",
-                "Europe/Paris",
-                "America/New_York",
-                "America/Los_Angeles",
-                "Asia/Tokyo",
-                "Asia/Singapore",
-                "UTC",
-            ]
-            .iter()
-            .map(|z| {
-                (
-                    z.to_string(),
-                    if z.is_empty() {
-                        "—".to_string()
-                    } else {
-                        z.replace('_', " ")
-                    },
-                )
-            })
-            .collect();
-            choose(win, st, "f_zone", &w("ca_time_zone"), zones, &e.time_zone);
-        }
+        Key::Zone => crate::extras::open_zones(win, st),
         Key::Repeat => {
             let opts = vec![
                 ("0".to_string(), w("fm_no_repeat")),
@@ -2102,6 +2040,9 @@ pub(crate) fn show_calendars(win: &CalendarWindow, st: &mut Ui, phone: &dyn AppP
 
 /// One of Calendar's pages: `shifts`, `holidays`, `holiday:<country>`, `accounts`, `link:<id>`, `export`.
 pub(crate) fn show_page(win: &CalendarWindow, st: &mut Ui, phone: &dyn AppPhone, key: &str) {
+    if crate::extras::show_page(win, st, phone, key) {
+        return;
+    }
     let h24 = h24(st, phone);
     let mut rows = Vec::new();
     let mut keys = Vec::new();
@@ -2371,9 +2312,12 @@ pub(crate) fn ics_opened(win: &CalendarWindow, st: &mut Ui, phone: &dyn AppPhone
     }
 }
 
-fn calendar_menu(win: &CalendarWindow, st: &mut Ui, id: i64) {
+fn calendar_menu(win: &CalendarWindow, st: &mut Ui, phone: &dyn AppPhone, id: i64) {
     let is_link = st.t().state.links.iter().any(|l| l.calendar_id == id);
     let mut items = vec![(w("ca_edit"), format!("edit:{id}"), false)];
+    if crate::extras::feed_possible(st, phone, id) {
+        items.push((w("cs_link_row"), format!("feed:{id}"), false));
+    }
     if is_link {
         items.push((w("ca_link_settings"), format!("link:{id}"), false));
     }
@@ -2573,6 +2517,7 @@ pub(crate) fn menu_picked(
                         show_page(win, st, phone, &key);
                     }
                 }
+                "feed" => crate::extras::open_feed(win, st, phone, id),
                 "send" => {
                     let text = {
                         let t = st.t();
@@ -2736,6 +2681,9 @@ pub(crate) fn menu_picked(
 }
 
 pub(crate) fn chose(win: &CalendarWindow, st: &mut Ui, phone: &dyn AppPhone, what: &str, v: &str) {
+    if crate::extras::chose(win, st, phone, what, v) {
+        return;
+    }
     let z = tz(phone);
     if let Some(f) = st.v.form.as_mut() {
         let e = &mut f.e;
@@ -2980,6 +2928,9 @@ pub(crate) fn confirmed(
     phone: &dyn AppPhone,
     what: &str,
 ) -> bool {
+    if crate::extras::confirmed(win, st, phone, what) {
+        return true;
+    }
     if let Some(id) = what.strip_prefix("delete_calendar:") {
         let id: i64 = id.parse().unwrap_or(0);
         let r = {
@@ -3815,6 +3766,9 @@ pub(crate) fn wire(win: &CalendarWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn Ap
     // Calendars and Calendar's pages
     on!(win, st, phone, on_page_back, || {
         let mut s = take!(st);
+        if crate::extras::page_back(&win, &mut s, phone.as_ref()) {
+            return;
+        }
         s.v.page_search.clear();
         crate::go_back(&win, &mut s, phone.as_ref());
     });
@@ -3835,6 +3789,9 @@ pub(crate) fn wire(win: &CalendarWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn Ap
     });
     on!(win, st, phone, on_page_main_pressed, || {
         let mut s = take!(st);
+        if crate::extras::main_pressed(&win, &mut s, phone.as_ref()) {
+            return;
+        }
         match s.here.clone() {
             Place::Calendars => new_calendar(&win, &mut s, phone.as_ref()),
             Place::Page(k) if k == "shifts" => edit_shift(&win, &mut s, phone.as_ref(), ""),
@@ -3911,7 +3868,7 @@ pub(crate) fn wire(win: &CalendarWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn Ap
             return;
         };
         if let Some(id) = key.strip_prefix("cal:").and_then(|x| x.parse::<i64>().ok()) {
-            calendar_menu(&win, &mut s, id);
+            calendar_menu(&win, &mut s, phone.as_ref(), id);
         } else if let Some(id) = key.strip_prefix("shift:") {
             let items = vec![
                 (w("ca_edit"), format!("change:{id}"), false),
@@ -4046,6 +4003,9 @@ fn page_tapped(
     key: &str,
     toggled: Option<bool>,
 ) {
+    if crate::extras::page_tapped(win, st, phone, key, toggled) {
+        return;
+    }
     if let Some(id) = key.strip_prefix("cal:").and_then(|x| x.parse::<i64>().ok()) {
         if id < 0 {
             // a phone account's calendar: its tick is Which calendars
@@ -4066,7 +4026,7 @@ fn page_tapped(
             let mut t = st.t();
             let _ = act::show(&mut t, id, on);
         } else {
-            calendar_menu(win, st, id);
+            calendar_menu(win, st, phone, id);
             return;
         }
         changed(st, phone);

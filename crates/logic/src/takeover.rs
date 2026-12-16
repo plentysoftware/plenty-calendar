@@ -74,8 +74,8 @@ fn rows(
 /// A table's rows, column → value.
 pub type Rows = Vec<Map<String, Value>>;
 
-/// Reads 0.20.4's database: (events, calendars, tasks) rows.
-pub fn read_database(db_file: &Path, scratch: &Path) -> Option<(Rows, Rows, Rows)> {
+/// Reads 0.20.4's database: (events, calendars, tasks, placed widgets) rows.
+pub fn read_database(db_file: &Path, scratch: &Path) -> Option<(Rows, Rows, Rows, Rows)> {
     if !db_file.exists() {
         return None;
     }
@@ -94,11 +94,12 @@ pub fn read_database(db_file: &Path, scratch: &Path) -> Option<(Rows, Rows, Rows
     let events = rows(&db, "events").unwrap_or_default();
     let calendars = rows(&db, "event_types").unwrap_or_default();
     let tasks = rows(&db, "tasks").unwrap_or_default();
+    let widgets = rows(&db, "widgets").unwrap_or_default();
     drop(db);
     for ext in ["", "-wal", "-shm"] {
         let _ = fs::remove_file(scratch.join(format!("events-takeover.db{ext}")));
     }
-    Some((events, calendars, tasks))
+    Some((events, calendars, tasks, widgets))
 }
 
 fn plain(m: &std::collections::BTreeMap<String, Pref>) -> Map<String, Value> {
@@ -167,9 +168,24 @@ pub fn take_over(kept: &mut Kept, phone: &dyn Phone) -> Result<Report, Problem> 
     };
     let now = phone.now();
     // the database
-    if let Some((events, calendars, tasks)) =
+    if let Some((events, calendars, tasks, widgets)) =
         read_database(&app.join("databases").join("events.db"), kept.dir())
     {
+        // each placed list widget's own set-up (how far ahead, the header)
+        for w in widgets {
+            let Some(id) = w.get("widget_id").and_then(Value::as_i64) else {
+                continue;
+            };
+            let header = match w.get("header") {
+                Some(Value::Bool(b)) => *b,
+                Some(v) => v.as_i64() != Some(0),
+                None => true,
+            };
+            kept.state.widgets.insert(
+                id.to_string(),
+                json!({"period": w.get("period").and_then(Value::as_i64).unwrap_or(-1), "header": header}),
+            );
+        }
         let t = calendar::takeover::take(&events, &calendars, &tasks);
         r.skipped += t.skipped;
         r.account_copies = t.account_copies;

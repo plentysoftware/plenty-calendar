@@ -15,6 +15,9 @@
 //! - [`data`]: Your data (the app's own export, .ics in and out), the settings file, What's stored.
 //! - [`pages`]: Calendar's own Settings pages and what the shared ones need.
 //! - [`widgets`]: the three widgets, the shortcuts and the tile.
+//! - [`devices`]: Sync with another device and through a folder (0.20.4's `CalendarPhoneSync`), on Plenty Core's runner.
+//! - [`fetch`]: fetching a linked calendar: https anywhere, plain http only on your own network, every hop checked.
+//! - [`print`]: the view on screen as a PDF for Android's print screen.
 
 #![cfg_attr(
     test,
@@ -30,9 +33,12 @@ pub mod accounts;
 pub mod act;
 pub mod connect;
 pub mod data;
+pub mod devices;
+pub mod fetch;
 pub mod keep;
 pub mod pages;
 pub mod phone;
+pub mod print;
 pub mod remind;
 pub mod takeover;
 pub mod views;
