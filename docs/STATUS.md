@@ -2,7 +2,7 @@
 
 ## Version
 
-Released: 0.20.4 (beta, Kotlin). In progress: **0.21.0, the Rust rewrite** on branch `rust` (VERSION_CODE 26 → 261/262/263), on Plenty Core branch `calendar-core` (Core 0.25.0 merged in, not version-bumped; its release note is written for 0.26.0). Part A and A2 (laptop) done 16 December 2026; **part B (Pixel 9a) done 16 December 2026** (below), waiting for Declan's go to release. Outline: inbox `4-Apps/Calendar/20261216 Plenty Calendar Rust rewrite outline 1.0.0.md`. Inventory: `docs/REWRITE.md`.
+Released: **0.21.0 (beta), rewritten in Rust** (16 Dec 2026), on `main` and `rust`, VERSION_CODE 26 (APKs 261, 262, 263), on **Plenty Core 0.26.0** (50a33e7, Calendar's pieces released). Before it: 0.20.4 (beta), Kotlin. Part A and A2 (laptop) and part B (Pixel 9a) done 16 December 2026 (below). Outline: inbox `4-Apps/Calendar/20261216 Plenty Calendar Rust rewrite outline 1.0.0.md`. Inventory: `docs/REWRITE.md`.
 
 ## Where part A got to
 
