@@ -65,6 +65,7 @@ The last code of part B is `c461d7b` (Build 49718419551 green; Plenty Core `cale
 - **Widget set-up:** background see-through (solid, 75, 50, 25 %, see-through; colour from Widget style) for all three; the list widget's how far ahead (today, a week, a month, three months, a year) and its header. 0.20.4's `widgets` table (period, header) is taken over.
 - **Link for any calendar app** is in a calendar's ⋮ menu (beside Edit), for your own calendars on the server.
 - **Print** prints the view's days as a list (a heading per day), not a drawn month grid.
+- 16 Dec: the old Kotlin app/ removed (Declan); main gets it at the next release, when Build checks it. The root settings.gradle.kts, build.gradle.kts and gradle/libs.versions.toml went with it (the Rust build uses android/'s own); gradlew, gradle/wrapper and gradle.properties stay. tools/words.py read app/'s strings once; to run it again, take them from the old tag.
 
 ## Held (waiting for Declan's go)
 
