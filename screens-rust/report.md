@@ -2,7 +2,7 @@
 
 ## Problems
 
-- A button with no words at (16, 544, 304, 600) (a screen reader can't name it)
+None.
 
 ## normal
 
@@ -133,5 +133,7 @@
 - `056.png` normal: Settings › Shifts › + New shift › Colour, Calendar's (a list of 18)
   - Colour, Calendar's: opened a list of 18 choices
   - Reminders, Reminder for shifts: did nothing on screen
+- `057.png` normal: Settings › Shifts › + New shift › Save (over the page)
+  - Save: changed the page
   - (came back to Settings, not Shifts)
   - (came back to Wed 16 Dec 2026, not Settings)
