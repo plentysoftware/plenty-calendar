@@ -1,0 +1,137 @@
+# Screens check: org.plentysoftware.calendar.debug
+
+## Problems
+
+- A button with no words at (16, 544, 304, 600) (a screen reader can't name it)
+
+## dark
+
+- `001.png` dark: first open 1
+- `002.png` dark: main screen
+- `003.png` dark: Settings
+- `004.png` dark: Settings › Plenty Connect
+  - Plenty Connect: opened Plenty Connect
+  - Scan the QR code: opened another app or Android's own screen
+- `005.png` dark: Settings › Plenty Connect › OK (over the page)
+  - OK: changed the page
+- `006.png` dark: Settings › Plenty Connect › Paste a join link (over the page)
+  - Paste a join link: opened a dialog
+- `007.png` dark: Settings › Other ways to sync
+  - Other ways to sync: opened Other ways to sync
+- `008.png` dark: Settings › Other ways to sync › Sync with another device, Off
+  - Sync with another device, Off: opened Sync with another device
+- `009.png` dark: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+  - Pair a device: opened Pair a device
+- `010.png` dark: Settings › Other ways to sync › Sync through a folder, Off
+  - Sync through a folder, Off: opened Sync through a folder
+  - Choose folder, None: opened another app or Android's own screen
+- `011.png` dark: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
+  - Lock the sync files, With the backup password: opened a dialog
+- `012.png` dark: Settings › Your data
+  - Your data: opened Your data
+  - Choose what to export: did nothing on screen
+  - Choose what to import: did nothing on screen
+- `013.png` dark: Settings › Your data › Transfer between devices
+  - Transfer between devices: opened Move your data
+  - Save to a folder: did nothing on screen
+  - Share: did nothing on screen
+  - Send to a device nearby: did nothing on screen
+  - From a file: did nothing on screen
+  - Scan another device's code: did nothing on screen
+- `014.png` dark: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too
+  - Save events to a file. Pick calendars, events and tasks, and whether past ones go too: opened Save events to a file
+- `015.png` dark: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Local calendar (switched)
+  - Local calendar: switched (no change shown), then back
+- `016.png` dark: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Events (switched)
+  - Events: switched (no change shown), then back
+- `017.png` dark: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Tasks (switched)
+  - Tasks: switched (no change shown), then back
+- `018.png` dark: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Past ones too (switched)
+  - Past ones too: switched (no change shown), then back
+  - Save: opened another app or Android's own screen
+  - Bring in calendar files. One .ics file or many at once: opened another app or Android's own screen
+- `019.png` dark: Settings › Your data › What's stored (over the page)
+  - What's stored: opened a dialog
+- `020.png` dark: Settings › Backups
+  - Backups: opened Backups
+  - Backup folder, Not chosen: opened another app or Android's own screen
+- `021.png` dark: Settings › Backups › How often, Off (over the page)
+  - How often, Off: opened a dialog
+- `022.png` dark: Settings › Backups › Keep, The newest 7 (a list of 9)
+  - Keep, The newest 7: opened a list of 9 choices
+- `023.png` dark: Settings › Backups › Password for backups (switched)
+  - Password for backups: switched on, then back
+- `024.png` dark: Settings › Backups › Cancel (over the page)
+  - Cancel: changed the page
+- `025.png` dark: Settings › Backups › Back up now, Never (over the page)
+  - Back up now, Never: changed the page
+- `026.png` dark: Settings › Recycle bin
+  - Recycle bin: opened Recycle bin
+- `027.png` dark: Settings › Recycle bin › Use the recycle bin (switched)
+  - Use the recycle bin: switched on, then back
+- `028.png` dark: Settings › Recycle bin › Cancel (over the page)
+  - Cancel: changed the page
+- `029.png` dark: Settings › Calendars
+  - Calendars: opened Calendars
+- `030.png` dark: Settings › Calendars › More options (over the page)
+  - More options: changed the page
+- `031.png` dark: Settings › Calendars › Show all (over the page)
+  - Show all: changed the page
+- `032.png` dark: Settings › Calendars › Local calendar, On this phone · not connected to a server (over the page)
+  - Local calendar, On this phone · not connected to a server: changed the page
+- `033.png` dark: Settings › Calendars › Edit (over the page)
+  - Edit: opened a dialog
+- `034.png` dark: Settings › Calendars › Local calendar (switched)
+  - Local calendar: switched on, then back
+  - Show in other apps: opened another app or Android's own screen
+- `035.png` dark: Settings › Calendars › + New calendar (over the page)
+  - + New calendar: opened a dialog
+- `036.png` dark: Settings › Phone accounts
+  - Phone accounts: opened Phone accounts
+  - Show calendars from phone accounts: opened another app or Android's own screen
+  - Which calendars, 0 of 0: opened another app or Android's own screen
+- `037.png` dark: Settings › Phone accounts › Pull down to refresh (switched)
+  - Pull down to refresh: switched on, then back
+  - Get DAVx⁵ (free on F-Droid): opened another app or Android's own screen
+  - Add an account: opened another app or Android's own screen
+- `038.png` dark: Settings › New events and lists
+  - New events and lists: opened New events and lists
+- `039.png` dark: Settings › New events and lists › Calendar for new events, Last used one (over the page)
+  - Calendar for new events, Last used one: opened a dialog
+- `040.png` dark: Settings › New events and lists › Starts at, Next full hour (over the page)
+  - Starts at, Next full hour: opened a dialog
+- `041.png` dark: Settings › New events and lists › Lasts, 1 hour (a list of 9)
+  - Lasts, 1 hour: opened a list of 9 choices
+- `042.png` dark: Settings › New events and lists › Time zone for each event (switched)
+  - Time zone for each event: switched on, then back
+- `043.png` dark: Settings › New events and lists › Tasks (switched)
+  - Tasks: switched on, then back
+- `044.png` dark: Settings › New events and lists › Show past events from, 1 day (a list of 9)
+  - Show past events from, 1 day: opened a list of 9 choices
+- `045.png` dark: Settings › New events and lists › Dim past events (switched)
+  - Dim past events: switched on, then back
+- `046.png` dark: Settings › New events and lists › Dim ticked tasks (switched)
+  - Dim ticked tasks: switched on, then back
+- `047.png` dark: Settings › New events and lists › Show descriptions (switched)
+  - Show descriptions: switched on, then back
+- `048.png` dark: Settings › New events and lists › Description instead of place (switched)
+  - Description instead of place: switched on, then back
+- `049.png` dark: Settings › Shifts
+  - Shifts: opened Shifts
+- `050.png` dark: Settings › Shifts › Calendar for shifts, Calendar for new events (over the page)
+  - Calendar for shifts, Calendar for new events: opened a dialog
+- `051.png` dark: Settings › Shifts › Reminder for shifts, Off (over the page)
+  - Reminder for shifts, Off: opened a dialog
+- `052.png` dark: Settings › Shifts › + New shift
+  - + New shift: opened New shift
+- `053.png` dark: Settings › Shifts › + New shift › Starts, 9:00 am (over the page)
+  - Starts, 9:00 am: opened a dialog
+- `054.png` dark: Settings › Shifts › + New shift › Finishes, 5:00 pm (over the page)
+  - Finishes, 5:00 pm: opened a dialog
+- `055.png` dark: Settings › Shifts › + New shift › Calendar, Calendar for shifts (over the page)
+  - Calendar, Calendar for shifts: opened a dialog
+- `056.png` dark: Settings › Shifts › + New shift › Colour, Calendar's (a list of 18)
+  - Colour, Calendar's: opened a list of 18 choices
+  - Reminders, Reminder for shifts: did nothing on screen
+  - (came back to Settings, not Shifts)
+  - (came back to Wed 16 Dec 2026, not Settings)
