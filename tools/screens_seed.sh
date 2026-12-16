@@ -8,7 +8,9 @@ set -euo pipefail
 pkg="${1:?the package of the app}"
 file=files/rust/calendar-app.json
 kept='{"Prefs":{"plenty_theme_mode":3,"plenty_screenshots_asked":true,"plenty_secure_screen":false}}'
-printf '%s' "$kept" | adb exec-in "run-as $pkg sh -c 'mkdir -p ${file%/*} && cat > $file'"
+# handed over as base64 inside the command (adb exec-in's stdin didn't reach run-as on the emulator)
+b64="$(printf '%s' "$kept" | base64 -w0)"
+adb shell "echo $b64 | run-as $pkg sh -c 'mkdir -p ${file%/*} && base64 -d > $file'"
 back="$(adb exec-out run-as "$pkg" cat "$file")"
 if [ "$back" != "$kept" ]; then
   echo "screenshots not allowed: $file reads '$back'"
