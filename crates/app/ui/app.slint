@@ -231,6 +231,7 @@ export component CalendarWindow inherits PlentyWindow {
     in property <string> w-earlier: "Earlier";
     in property <string> w-later: "Later";
     in property <string> w-mark-done: "Mark as done";
+    in property <string> w-mark-not-done: "Mark as not done";
     Timer {
         interval: 60s;
         running: root.screen == 0;
@@ -599,7 +600,7 @@ export component CalendarWindow inherits PlentyWindow {
                         spacing: 8px;
                         padding-top: 8px;
                         padding-bottom: 8px;
-                        for e in root.day-events: EventCard { event: e; tick-label: root.w-mark-done; tapped => { root.event-tapped(e.index); } ticked => { root.event-ticked(e.index); } }
+                        for e in root.day-events: EventCard { event: e; tick-label: e.done ? root.w-mark-not-done : root.w-mark-done; tapped => { root.event-tapped(e.index); } ticked => { root.event-ticked(e.index); } }
                     }
                 }
             }
@@ -630,7 +631,7 @@ export component CalendarWindow inherits PlentyWindow {
                     for g in root.groups: VerticalLayout {
                         spacing: 8px;
                         SectionTitle { text: g.label; }
-                        for e in g.events: EventCard { event: e; tick-label: root.w-mark-done; tapped => { root.event-tapped(e.index); } ticked => { root.event-ticked(e.index); } }
+                        for e in g.events: EventCard { event: e; tick-label: e.done ? root.w-mark-not-done : root.w-mark-done; tapped => { root.event-tapped(e.index); } ticked => { root.event-ticked(e.index); } }
                     }
                 }
             }

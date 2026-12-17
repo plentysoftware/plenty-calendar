@@ -1364,6 +1364,7 @@ fn words(win: &CalendarWindow) {
     win.set_w_cancel(w("cancel").into());
     win.set_w_edit(w("ca_edit").into());
     win.set_w_mark_done(w("ca_mark_done").into());
+    win.set_w_mark_not_done(w("ca_mark_not_done").into());
     win.set_confirm_cancel(w("cancel").into());
     win.set_qr_done(w("plenty_done").into());
     win.set_search_hint(w("ca_search_events").into());
