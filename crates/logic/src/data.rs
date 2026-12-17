@@ -7,7 +7,7 @@ use calendar::ics::{self, CalendarInfo};
 use calendar::model::{Calendar, Event};
 use serde_json::{json, Value};
 
-use crate::keep::{Kept, Problem};
+use crate::keep::{coll, Kept, Problem};
 use crate::phone::{now_secs, tz, Phone};
 use crate::{count, fill, w, APP, VERSION};
 
@@ -64,6 +64,7 @@ pub fn export(k: &Kept, what: What, now_ms: i64) -> Value {
             "phone_only",
             json!(k.state.household.local_only.iter().collect::<Vec<_>>()),
         );
+        crate::put(&mut v, "bin", bin_out(k));
     }
     if what.links {
         crate::put(
@@ -138,6 +139,7 @@ pub fn import(k: &mut Kept, phone: &dyn Phone, v: &Value, what: What) -> Result<
             k.save_event(e, now)?;
             added += 1;
         }
+        bin_back(k, v, &map, now)?;
     }
     if what.links {
         for l in v
@@ -171,6 +173,151 @@ pub fn import(k: &mut Kept, phone: &dyn Phone, v: &Value, what: What) -> Result<
     }
     k.save_state()?;
     Ok(count("ci_events", added))
+}
+
+/// The bin's collections an export carries.
+const BIN_COLLS: [&str; 3] = [coll::EVENT, coll::CALENDAR, coll::ALL];
+/// How long something waits in the bin.
+const BIN_MS: i64 = 30 * 86_400_000;
+
+/// The bin, for an export: `{"coll", "at" (when it was deleted), "data"}` each, as `bin` (0.20.4 and older builds
+/// pass over it).
+fn bin_out(k: &Kept) -> Value {
+    let mut list = Vec::new();
+    for c in BIN_COLLS {
+        for s in k.store.bin(c).unwrap_or_default() {
+            list.push(json!({"coll": c, "at": s.deleted_at.unwrap_or(0), "data": s.data}));
+        }
+    }
+    Value::Array(list)
+}
+
+/// A new number for an event coming back into the bin, in calendar `cal`: (its number, its data).
+fn renumbered(k: &mut Kept, mut e: Event, cal: i64) -> (i64, Value) {
+    e.id = k.new_event_id();
+    e.parent_id = 0;
+    e.calendar = cal;
+    (e.id, e.to_json())
+}
+
+/// Puts an export's bin back in the bin, each with the time it was deleted and new numbers (as everything brought
+/// in gets), calendars matched as `map` says. Left out: ones already here (an event with the same title and start
+/// in the bin or among the events, a calendar of the same name in the bin, the same "every event") and ones that
+/// have waited 30 days. Nothing binned comes back as a live one. Gives back how many went in.
+fn bin_back(
+    k: &mut Kept,
+    v: &Value,
+    map: &std::collections::BTreeMap<i64, i64>,
+    now: i64,
+) -> Result<usize, Problem> {
+    let list = v
+        .get("bin")
+        .and_then(Value::as_array)
+        .cloned()
+        .unwrap_or_default();
+    let binned: Vec<(String, i64)> = k
+        .store
+        .bin(coll::EVENT)?
+        .iter()
+        .filter_map(|s| Event::from_json(&s.data))
+        .map(|e| (e.title, e.start_ts))
+        .collect();
+    let binned_calendars: Vec<String> = k
+        .store
+        .bin(coll::CALENDAR)?
+        .iter()
+        .filter_map(|s| {
+            s.data
+                .get("title")
+                .and_then(Value::as_str)
+                .map(str::to_string)
+        })
+        .collect();
+    let mut added = 0;
+    for b in list {
+        let at = b.get("at").and_then(Value::as_i64).unwrap_or(0);
+        let Some(data) = b.get("data") else {
+            continue;
+        };
+        if at <= 0 || now - at >= BIN_MS {
+            continue;
+        }
+        match b.get("coll").and_then(Value::as_str) {
+            Some(coll::EVENT) => {
+                let Some(e) = Event::from_json(data) else {
+                    continue;
+                };
+                let cal = map
+                    .get(&e.calendar)
+                    .copied()
+                    .unwrap_or_else(|| k.default_calendar());
+                if binned
+                    .iter()
+                    .any(|(t, s)| *t == e.title && *s == e.start_ts)
+                    || k.events.iter().any(|x| {
+                        x.title == e.title && x.start_ts == e.start_ts && x.calendar == cal
+                    })
+                {
+                    continue;
+                }
+                let (n, out) = renumbered(k, e, cal);
+                let id = n.to_string();
+                k.store.put(coll::EVENT, &id, out, now)?;
+                k.store.delete(coll::EVENT, &id, at)?;
+            }
+            Some(coll::CALENDAR) => {
+                let mut data = data.clone();
+                let inside = data
+                    .as_object_mut()
+                    .and_then(|o| o.remove("_events"))
+                    .and_then(|v| v.as_array().cloned())
+                    .unwrap_or_default();
+                let Some(mut c) = Calendar::from_json(&data) else {
+                    continue;
+                };
+                if binned_calendars.contains(&c.title) {
+                    continue;
+                }
+                c.id = k.new_calendar_id();
+                let mut events = Vec::new();
+                for e in inside.iter().filter_map(Event::from_json) {
+                    events.push(renumbered(k, e, c.id).1);
+                }
+                let mut out = c.to_json();
+                if let Value::Object(o) = &mut out {
+                    o.insert("_events".into(), Value::Array(events));
+                }
+                let id = c.id.to_string();
+                k.store.put(coll::CALENDAR, &id, out, now)?;
+                k.store.delete(coll::CALENDAR, &id, at)?;
+            }
+            Some(coll::ALL) => {
+                let id = format!("all-{at}");
+                if k.store.get(coll::ALL, &id)?.is_some() {
+                    continue;
+                }
+                let inside = data
+                    .get("events")
+                    .and_then(Value::as_array)
+                    .cloned()
+                    .unwrap_or_default();
+                let mut events = Vec::new();
+                for e in inside.iter().filter_map(Event::from_json) {
+                    let cal = map
+                        .get(&e.calendar)
+                        .copied()
+                        .unwrap_or_else(|| k.default_calendar());
+                    events.push(renumbered(k, e, cal).1);
+                }
+                k.store
+                    .put(coll::ALL, &id, json!({ "events": events }), now)?;
+                k.store.delete(coll::ALL, &id, at)?;
+            }
+            _ => continue,
+        }
+        added += 1;
+    }
+    Ok(added)
 }
 
 /// Events for a file: the picked calendars, events and/or tasks, past ones or not.
@@ -390,5 +537,47 @@ mod tests {
         import(&mut k2, &phone2, &v, What::default()).unwrap();
         assert_eq!(k2.events.len(), 1);
         assert!(!whats_stored(&k2).is_empty());
+    }
+
+    #[test]
+    fn the_bin_goes_in_the_backup_and_comes_back_to_the_bin() {
+        let dir = tempfile::tempdir().unwrap();
+        let phone = Fake::new(dir.path().to_path_buf());
+        let now = phone.now;
+        let mut k = Kept::open(&phone).unwrap();
+        k.ensure_first_calendar(1).unwrap();
+        k.state.shared.use_bin = true;
+        let cal = k.default_calendar();
+        for (title, start) in [("Kept", 1_797_300_000), ("Binned", 1_797_400_000)] {
+            let e = Event {
+                id: k.new_event_id(),
+                title: title.into(),
+                start_ts: start,
+                end_ts: start + 3600,
+                calendar: cal,
+                ..Event::default()
+            };
+            k.save_event(e, 1).unwrap();
+        }
+        let gone = k.events.iter().find(|e| e.title == "Binned").unwrap().id;
+        k.delete_event(gone, now - 1000).unwrap();
+        let v = export(&k, What::default(), now);
+        let dir2 = tempfile::tempdir().unwrap();
+        let phone2 = Fake::new(dir2.path().to_path_buf());
+        let mut k2 = Kept::open(&phone2).unwrap();
+        import(&mut k2, &phone2, &v, What::default()).unwrap();
+        assert_eq!(k2.events.len(), 1, "the live one is live");
+        assert_eq!(k2.events[0].title, "Kept");
+        let bin = k2.store.bin(coll::EVENT).unwrap();
+        assert_eq!(bin.len(), 1, "the binned one is back in the bin");
+        assert_eq!(bin[0].deleted_at, Some(now - 1000), "with the same time");
+        assert_eq!(Event::from_json(&bin[0].data).unwrap().title, "Binned");
+        // again: nothing new
+        import(&mut k2, &phone2, &v, What::default()).unwrap();
+        assert_eq!(k2.store.bin(coll::EVENT).unwrap().len(), 1);
+        assert_eq!(k2.events.len(), 1);
+        // and it comes back from the bin
+        assert!(k2.put_back(coll::EVENT, &bin[0].id, now).unwrap());
+        assert_eq!(k2.events.len(), 2);
     }
 }

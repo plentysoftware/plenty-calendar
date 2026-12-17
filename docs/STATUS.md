@@ -66,6 +66,7 @@ The last code of part B is `c461d7b` (Build 49718419551 green; Plenty Core `cale
 - **Link for any calendar app** is in a calendar's ⋮ menu (beside Edit), for your own calendars on the server.
 - **Print** prints the view's days as a list (a heading per day), not a drawn month grid.
 - 16 Dec: the old Kotlin app/ removed (Declan); main gets it at the next release, when Build checks it. The root settings.gradle.kts, build.gradle.kts and gradle/libs.versions.toml went with it (the Rust build uses android/'s own); gradlew, gradle/wrapper and gradle.properties stay. tools/words.py read app/'s strings once; to run it again, take them from the old tag.
+- 17 Dec, Declan ("all yes"): **every app's backup carries the bin.** The backup file gains a top-level `bin` list (each binned event, calendar with its events, or "every event", with when it was deleted), which 0.20.4 passes over; bringing it in puts each back in the bin with its deletion time and new numbers (as everything brought in gets), leaving out ones already here (same title and start, same calendar name) and ones 30 days old. Live events always come in under new numbers, so none in this phone's bin is revived. Also: Screens pictures keep showing the app already set up for first open; the privacy round's design calls are accepted as in Plenty Core's STATUS.
 
 ## Held (waiting for Declan's go)
 
