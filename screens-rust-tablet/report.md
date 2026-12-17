@@ -137,4 +137,4 @@ None.
 - `058.png` tablet: Settings › Shifts › + New shift › Save (over the page)
   - Save: changed the page
   - (came back to Settings, not Shifts)
-  - (came back to Wednesday 16 December 2026, not Settings)
+  - (came back to Thursday 17 December 2026, not Settings)
