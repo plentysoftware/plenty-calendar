@@ -1,5 +1,10 @@
 # Plenty Calendar: status
 
+## Alignment round (18 Dec, on `rust`, goes out with 0.22.0)
+
+- For screen readers: a ticked task's tick says "Mark as not done" (every tick said "Mark as done"). ded441d: Build 50075393245, Screens 50075393176, Household 50075393047 green.
+- Still open: the form's unnamed start and end time rows (needs a spoken name on Plenty Core's Row), Back after Edit going to the views.
+
 ## Version
 
 Released: **0.21.0 (beta), rewritten in Rust** (16 Dec 2026, `v0.21.0 at 3341c03`), on `main` and `rust`, VERSION_CODE 26 (APKs 261, 262, 263), on **Plenty Core 0.26.0** (50a33e7, Calendar's pieces released). Before it: 0.20.4 (beta), Kotlin. Part A and A2 (laptop) and part B (Pixel 9a) done 16 December 2026 (below). Outline: inbox `4-Apps/Calendar/20261216 Plenty Calendar Rust rewrite outline 1.0.0.md`. Inventory: `docs/REWRITE.md`.
