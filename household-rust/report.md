@@ -144,7 +144,7 @@ None.
 - `061.png` normal: Settings › Shifts › + New shift › Save (over the page)
   - Save: changed the page
   - (came back to Settings, not Shifts)
-  - (came back to Wed 16 Dec 2026, not Settings)
+  - (came back to Thu 17 Dec 2026, not Settings)
 
 ## Server log
 ```
