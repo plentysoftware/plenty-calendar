@@ -239,13 +239,7 @@ impl crate::AppPhone for Android<'static> {
         join: Box<dyn Fn(plenty_sync::link::JoinLink, bool) -> Result<(), String>>,
         syncs: Vec<String>,
     ) -> Option<Rc<dyn plenty_ui::join_start::Host>> {
-        let host = plenty_shell::join::ShellJoin::new(
-            self.0,
-            app,
-            move || joined(),
-            move |l, now| join(l, now),
-        )
-        .with_syncs(syncs);
+        let host = plenty_shell::join::ShellJoin::new(self.0, app, joined, join).with_syncs(syncs);
         Some(Rc::new(host))
     }
     fn genuine(&self) -> Option<bool> {

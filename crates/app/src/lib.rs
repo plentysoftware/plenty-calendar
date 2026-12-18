@@ -1512,7 +1512,7 @@ pub fn run(win: &CalendarWindow, phone: Rc<dyn AppPhone>, opened_at: Option<Stri
         let app = move || st2.borrow().ctx(p1.as_ref()).app;
         let p2 = phone.clone();
         let open_link = move |u: &str| {
-            let _ = p2.open_link(u);
+            p2.open_link(u);
         };
         help::wire(win, app, open_link, |w: &CalendarWindow, t: String| {
             say(w, Some(t))
