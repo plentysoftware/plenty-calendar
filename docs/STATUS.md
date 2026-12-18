@@ -1,6 +1,33 @@
 # Plenty Calendar: status
 
-## Alignment round (18 Dec, on `rust`, goes out with 0.22.0)
+## Alignment round (18 Dec): 0.22.0 ready on `rust` (not released)
+
+**0.22.0 ready:** on Plenty Core 0.32.0 (Core `main` 43bf3ad), `VERSION_CODE` 27, release note `.github/release-note.md`. Runs on `rust`: Build 50252778114 green at 245e12f (`android/gradle.properties` gives Gradle 4 GB). **Paused (18 Dec, the laptop's drive at 58°C).** Screens and Household were running at 245e12f; they need Core v0.32.0 with the screens check's dialog fix (Plenty Clock's STATUS)..
+
+- **Transfer between devices works.** Save to a folder, Share, Send to a device nearby, From a file and Scan another device's code all did nothing in Calendar (Plenty Core 0.32.0's finding). `crates/app/src/transfer.rs` answers them through `Tapped::Move`: Calendar's file (the one Backups write) saved, shared, or offered once over the Wi-Fi with a code; one brought in from a file or another device's code as Bring in does.
+- **Back after Edit** returns to the event's details (the form now returns to where it opened: the details, the shifts after New shift, the views after New event).
+- **For screen readers:** the start and end time rows under Starts and Ends say "Start time, 18:00" and "End time, 19:00" (they said ", 18:00"); a ticked task's tick says "Mark as not done" (first pass).
+- **Core 0.32.0 (from 0.26.0):** Help, Plenty Software and the privacy policy through `Tapped::Open`; `export` says Calendar's file has no password and no Plenty Connect details; licence `GPL-3.0-only`; Slint from `plenty-core/tools/slint.sh`; Screens with 180 minutes a screen. With it, the large-text bottom bar keeps clear of the gesture bar ("Calendars", not "Calend"). With the move come Plenty Core's fixes for every app: About shows the Core version and Privacy is last; wrapped rows no longer drawn over the next; scrolling shared pages keep clear of the gesture bar; tap to type (a swipe over a text box no longer opens the keyboard); first open's buttons scroll with the words at large text; bottom-bar labels keep their room; the screens walk reaches Settings' end and reports one that stops early.
+- **GitHub's description** says "your calendar and the family's", as the website (it said "your calendars and the household's"; alignment 8). F-Droid's summary is the main session's listing step.
+
+### Feature parity (0.22.0)
+
+Against 0.20.4 (Fossify Calendar) and everything agreed since; REWRITE.md's inventory is all ticked.
+
+- [x] Day, week, month, agenda and year views; events and tasks; repeats; reminders; time zones
+- [x] Local calendars, phone accounts (DAVx5), linked calendars (a link for any calendar app), shared and family calendars through Plenty Connect
+- [x] Shifts; holidays (Australia's states, national days elsewhere); contact birthdays and anniversaries
+- [x] Bring in and send .ics; print; widgets (month, list, date) and the tile; Home Assistant both ways
+- [x] Sync with another device and through a folder; Your data, Backups (the bin in backups, 17 Dec), the recycle bin, App lock
+
+### Left, and why
+
+- Join with the camera denied (finding 1): left for Core 0.33.0's one Join Plenty Connect flow.
+- National days twice when Australia and a state are both ticked; Format's 12-hour default (Core's Format now reads the region table); the holidays fallback for other countries: part B's suggestions, waiting for Declan's go.
+- The month grid's cells say only "N events" to a screen reader (finding 2) and the view switcher sits behind the "Month" button (finding 4): design questions for the phone round.
+- Shifts on Plenty Connect wait for Plenty Connect 0.35.0 (a private `shifts` collection).
+
+## Alignment round, first pass (18 Dec)
 
 - For screen readers: a ticked task's tick says "Mark as not done" (every tick said "Mark as done"). ded441d: Build 50075393245, Screens 50075393176, Household 50075393047 green.
 - Still open: the form's unnamed start and end time rows (needs a spoken name on Plenty Core's Row), Back after Edit going to the views.
