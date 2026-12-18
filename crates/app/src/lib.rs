@@ -41,6 +41,7 @@ mod extras;
 pub mod kept;
 mod othersync;
 mod screens;
+mod transfer;
 
 /// Calendar's own icons (`ui/icons`, converted from 0.20.4's drawings), by name.
 pub(crate) fn app_icon(name: &str) -> Option<&'static [u8]> {
@@ -173,6 +174,11 @@ pub trait AppPhone: Phone {
     /// Scans a QR code with the camera.
     fn scan_code(&self, _prompt: &str, then: GotText) {
         then(None);
+    }
+    /// This phone's address on the Wi-Fi and the app's package, for Transfer's Send to a device nearby; None off
+    /// the Wi-Fi.
+    fn nearby(&self) -> Option<(String, String)> {
+        None
     }
     /// Android's fingerprint prompt for App lock: 1 recognised, 0 cancelled, -1 none set up.
     fn ask_fingerprint(&self, then: Box<dyn FnOnce(i32) + Send>) {
@@ -387,13 +393,14 @@ impl Ui {
             accent: ACCENT,
             phone_country: self.country.clone(),
             today: today(),
-            licence: "GPL-3.0".into(),
+            licence: "GPL-3.0-only".into(),
             credits: calendar_logic::pages::credits(),
             internet: true,
             your_data: calendar_logic::pages::your_data(),
             lock: (t.state.lock.on, t.state.lock.after_ms),
             online: calendar_logic::pages::online(&t),
             phone_first_day: self.first_day.get(),
+            privacy: Default::default(),
         }
     }
 }
@@ -1001,7 +1008,7 @@ fn set_value(
 /// Writes a backup into a folder: (folder, bytes, name, local time, how many to keep).
 pub type BackupInto<'a> = dyn Fn(&str, &[u8], &str, &str, usize) -> Result<(), String> + 'a;
 
-fn local_stamp(phone: &dyn Phone) -> String {
+pub(crate) fn local_stamp(phone: &dyn Phone) -> String {
     let d = jiff::Timestamp::from_millisecond(phone.now())
         .map(|t| t.to_zoned(calendar_logic::phone::tz(phone)).datetime())
         .unwrap_or_default();
@@ -1757,7 +1764,10 @@ fn do_action(win: &CalendarWindow, st: &mut Ui, phone: &dyn AppPhone, d: plenty_
 }
 
 fn settings_action(win: &CalendarWindow, st: &mut Ui, phone: &dyn AppPhone, id: &str) {
-    if othersync::action(win, st, phone, id) || screens::settings_action(win, st, phone, id) {
+    if othersync::action(win, st, phone, id)
+        || transfer::action(win, st, phone, id)
+        || screens::settings_action(win, st, phone, id)
+    {
         return;
     }
     match id {
@@ -2013,6 +2023,10 @@ fn wire_settings(win: &CalendarWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppP
                     open_colour(&win, &title, key, &palette, chosen);
                 }
             }
+            // Transfer between devices' buttons and What's stored (Plenty Core 0.32.0): Calendar's answers
+            Tapped::Move(m) => settings_action(&win, &mut s, phone.as_ref(), m.id()),
+            // Help and About's links (Plenty Software, Help, the privacy policy)
+            Tapped::Open(url) => phone.open_link(&url),
             Tapped::Nothing => {}
         }
         if win.get_screen() == 1 {

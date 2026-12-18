@@ -1,1 +1,20 @@
-Rewritten in Rust on Plenty Core. Everything is where it was. Tap an event to see it before changing it, add an event from the Quick Settings tile, undo a delete straight away, and save your shifts to add a whole roster in a few taps. New events now last an hour to start with. Print now goes straight to your phone's print screen, on A4 to start with, the time zone list has every place in the world, and your saved shifts and calendar links travel to your other devices too. Settings has a Permissions page that says what each permission is for, and reminders show their times the way your phone does.
+**Plenty Calendar 0.22.0 (beta)**
+
+A fix-up release, on the same shared code as every other Plenty app. Your calendars, events, tasks, shifts and settings stay as they are when you update.
+
+Fixed:
+
+- **Transfer between devices** works: Save to a folder, Share, Send to a device nearby, From a file and Scan another device's code all did nothing before.
+- **Back after Edit** returns to the event's details, not the month. Back from a new shift returns to your shifts.
+- **For screen readers**: the start and end times in an event say what they are ("Start time, 18:00"), and a ticked task's tick says "Mark as not done".
+- **Help, Plenty Software and the privacy policy** in Settings open their pages.
+- **Large text**: the bottom bar keeps clear of the gesture bar and its labels aren't cut short ("Calendars", not "Calend").
+- Long rows no longer overlap the next one, and swiping over a text box no longer brings up the keyboard; tap it to type.
+
+New:
+
+- **About** shows the version of the shared Plenty code, and Privacy is the last row.
+- **Backups** keep the recycle bin, so an event brought back from a backup goes back to the bin if that's where it was.
+- Transfer between devices says plainly that Calendar's file has no password and no Plenty Connect details.
+
+Which file to download: most phones take the **arm64** APK.

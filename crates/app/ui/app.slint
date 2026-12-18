@@ -126,6 +126,8 @@ component Fields inherits VerticalLayout {
             line-danger: f.problem != "";
             opens: true;
             initial: f.has-colour ? "●" : "";
+            // a row with no words on the screen (the start and end times) is named for a screen reader by its text
+            accessible-label: f.label == "" && f.text != "" ? f.text + ", " + f.value : (f.value == "" ? f.label : f.label + ", " + f.value) + (f.problem == "" ? "" : ". " + f.problem);
             clicked => { root.row-tapped(i); }
         }
         if f.kind == 3: HorizontalLayout {

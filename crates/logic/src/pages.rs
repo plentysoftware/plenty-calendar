@@ -64,6 +64,11 @@ pub fn app() -> App {
             make::note("Touch and hold the Calendar icon for New event, New task and Add shifts."),
         ],
         bottom_bar: true,
+        // Calendar's file (Backups, Transfer) holds no password and no Plenty Connect details
+        export: plenty_ui::settings::Export {
+            password: false,
+            connect: false,
+        },
     }
 }
 
