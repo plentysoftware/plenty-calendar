@@ -2148,8 +2148,14 @@ pub(crate) fn show_page(win: &CalendarWindow, st: &mut Ui, phone: &dyn AppPhone,
             if !regions.is_empty() {
                 rows.push(prow(1, &w("ca_regional_holidays"), ""));
                 keys.push(String::new());
+                // Australia's states list the national days too: said, so ticking both isn't needed
+                let line = if country == "Australia" {
+                    "Includes the national days"
+                } else {
+                    ""
+                };
                 for p in regions {
-                    let mut r = prow(5, &p.name, "");
+                    let mut r = prow(5, &p.name, line);
                     r.on = on(&p.key);
                     rows.push(r);
                     keys.push(format!("place:{}", p.key));
