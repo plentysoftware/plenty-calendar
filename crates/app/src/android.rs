@@ -232,6 +232,13 @@ fn permission_of(name: &str) -> Vec<&'static str> {
 }
 
 impl crate::AppPhone for Android<'static> {
+    fn genuine(&self) -> Option<bool> {
+        match plenty_privacy::genuine::verdict(&plenty_shell::signer::digests(self.0)) {
+            plenty_privacy::genuine::Genuine::Yes => Some(true),
+            plenty_privacy::genuine::Genuine::NotOurs => Some(false),
+            plenty_privacy::genuine::Genuine::Unknown => None,
+        }
+    }
     fn nearby(&self) -> Option<(String, String)> {
         let host = plenty_shell::net::local_address(self.0)?.to_string();
         Some((host, plenty_shell::phone::package(self.0)?))
@@ -612,6 +619,9 @@ fn plan(p: &ShellPhone) {
 
 /// Calendar's background jobs: a sync, a backup when one is due, linked calendars, Show in other apps, the widgets.
 fn background_hook(job: &str, p: &ShellPhone) -> bool {
+    // offline mode, the proxy and What this app sent hold for a job run without the app open too
+    crate::sent_dir(p.files());
+    let _ = crate::apply_outside(&kept::lock(&kept::kept(&Hook(p))).state.shared);
     let phone = Hook(p);
     let k = kept::kept(&phone);
     if job == jobs::WIDGETS {
@@ -894,6 +904,7 @@ fn android_main(app: slint::android::AndroidApp) {
     let Ok(phone) = ShellPhone::kept(&app2) else {
         return;
     };
+    crate::sent_dir(phone.files());
     let opened = opened_place(phone);
     if let Ok(w) = CalendarWindow::new() {
         crate::run(&w, Rc::new(Android(phone)), opened);

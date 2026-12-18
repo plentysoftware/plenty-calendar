@@ -103,6 +103,10 @@ pub type GotText = Box<dyn FnOnce(Option<String>) + Send>;
 
 /// What the screens need from the phone besides what Calendar's logic needs (the shell on Android).
 pub trait AppPhone: Phone {
+    /// Is this app genuine? (About): Some(true) signed with the Plenty app key, Some(false) not, None unknown.
+    fn genuine(&self) -> Option<bool> {
+        None
+    }
     /// Opens a link.
     fn open_link(&self, _url: &str) {}
     /// One of Android's own settings pages (`notifications`, `app`, `accessibility`, `add_account`).
@@ -332,6 +336,8 @@ pub(crate) enum Place {
 
 /// What's on screen besides what's kept.
 pub(crate) struct Ui {
+    /// Is this app genuine? (About), asked once at the start.
+    genuine: Option<bool>,
     pub(crate) k: Arc<Mutex<Kept>>,
     pub(crate) nav: Nav,
     pub(crate) places: Vec<Place>,
@@ -400,7 +406,7 @@ impl Ui {
             lock: (t.state.lock.on, t.state.lock.after_ms),
             online: calendar_logic::pages::online(&t),
             phone_first_day: self.first_day.get(),
-            privacy: Default::default(),
+            privacy: privacy_now(self.genuine),
         }
     }
 }
@@ -987,6 +993,16 @@ fn set_value(
         if key == "plenty_secure_screen" {
             phone.secure_screen(st.t().state.shared.hide_screens);
         }
+        if key == "plenty_offline"
+            || key == "plenty_proxy"
+            || key.starts_with("plenty_share")
+            || key == "plenty_plain_names"
+        {
+            let problem = apply_outside(&st.t().state.shared);
+            if problem.is_some() {
+                say(win, problem);
+            }
+        }
         if key == "plenty_widget_style" || key == "plenty_bar_color" || key == "plenty_accent_color"
         {
             phone.widgets_changed();
@@ -1404,6 +1420,7 @@ pub fn run(win: &CalendarWindow, phone: Rc<dyn AppPhone>, opened_at: Option<Stri
     let _ = ZONE.set(phone.zone());
     let k = kept::kept(phone.as_ref());
     let st = Rc::new(RefCell::new(Ui {
+        genuine: phone.genuine(),
         k: k.clone(),
         nav: Nav::default(),
         places: Vec::new(),
@@ -1427,6 +1444,8 @@ pub fn run(win: &CalendarWindow, phone: Rc<dyn AppPhone>, opened_at: Option<Stri
         welcome: None,
         first_day: std::cell::Cell::new(None),
     }));
+    // offline mode, the proxy, What this app sent and the sharing switches, from the start
+    let _ = apply_outside(&st.borrow().t().state.shared);
     let first = {
         let mut t = kept::lock(&k);
         let _ = t.store.empty_bin(phone.now(), false);
@@ -1764,6 +1783,10 @@ fn do_action(win: &CalendarWindow, st: &mut Ui, phone: &dyn AppPhone, d: plenty_
 }
 
 fn settings_action(win: &CalendarWindow, st: &mut Ui, phone: &dyn AppPhone, id: &str) {
+    if id == plenty_ui::privacy::CLEAR_SENT {
+        clear_sent();
+        return;
+    }
     if othersync::action(win, st, phone, id)
         || transfer::action(win, st, phone, id)
         || screens::settings_action(win, st, phone, id)
@@ -2337,6 +2360,103 @@ fn wire_start(win: &CalendarWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhon
         let mut s = take!(st);
         go_back(&win, &mut s, phone.as_ref());
     });
+}
+
+// ---------------------------------------------------------------- the privacy round
+
+/// What this app sent's list, in the app's files folder (never synced or sent).
+const SENT_FILE: &str = "privacy-sent.json";
+static SENT_DIR: std::sync::OnceLock<std::path::PathBuf> = std::sync::OnceLock::new();
+/// Share privately and plain file names, as last set (read where files are shared).
+static SHARE_SWITCHES: std::sync::Mutex<(bool, bool)> = std::sync::Mutex::new((true, true));
+
+/// Where What this app sent's list is kept: the app's files folder (from the phone, once).
+pub(crate) fn sent_dir(dir: Option<std::path::PathBuf>) {
+    if let Some(d) = dir {
+        let _ = SENT_DIR.set(d);
+    }
+}
+
+/// Offline mode and the proxy from the settings, What this app sent's recorder, and the sharing switches: at the
+/// start, when they change, and before a background job. A proxy that can't be used is refused and said.
+pub(crate) fn apply_outside(shared: &plenty_ui::shared::Shared) -> Option<String> {
+    if let Ok(mut s) = SHARE_SWITCHES.lock() {
+        *s = (shared.share_privately, shared.plain_names);
+    }
+    let problem = plenty_sync::outside::set(shared.offline, &shared.proxy)
+        .err()
+        .map(|e| e.to_string());
+    plenty_sync::outside::set_recorder(SENT_DIR.get().map(|d| {
+        let p = d.join(SENT_FILE);
+        Box::new(move |address: &str| {
+            let now = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .map(|d| i64::try_from(d.as_millis()).unwrap_or(0))
+                .unwrap_or(0);
+            let _ = plenty_privacy::sent::record_in(&p, address, now);
+        }) as Box<dyn Fn(&str) + Send + Sync>
+    }));
+    problem
+}
+
+/// (Share privately, plain file names), as last set.
+#[allow(dead_code)]
+pub(crate) fn share_switches() -> (bool, bool) {
+    SHARE_SWITCHES.lock().map(|s| *s).unwrap_or((true, true))
+}
+
+/// What this app sent's Clear this list.
+fn clear_sent() {
+    if let Some(d) = SENT_DIR.get() {
+        let _ = std::fs::remove_file(d.join(SENT_FILE));
+    }
+}
+
+/// The privacy round's pieces this app turns on (Plenty Core's docs/PRIVACY-ROUND.md), Is this app genuine? and
+/// What this app sent: Calendar goes online for Plenty Connect, linked calendars, holidays and Home Assistant; what it shares is its own .ics.
+fn privacy_now(genuine: Option<bool>) -> plenty_ui::privacy::Privacy {
+    let sent = SENT_DIR
+        .get()
+        .map(|d| plenty_privacy::sent::SentLog::load(&d.join(SENT_FILE)).summary())
+        .unwrap_or_default()
+        .into_iter()
+        .map(|x| plenty_ui::privacy::SentLine {
+            host: x.host,
+            times: x.times,
+            last: x.last,
+        })
+        .collect();
+    let now = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| i64::try_from(d.as_millis()).unwrap_or(0))
+        .unwrap_or(0);
+    let offset = jiff::Timestamp::from_millisecond(now)
+        .ok()
+        .and_then(|t| {
+            zone_name()
+                .and_then(|z| jiff::tz::TimeZone::get(&z).ok())
+                .map(|tz| t.to_zoned(tz))
+        })
+        .map(|z| i64::from(z.offset().seconds()) * 1000)
+        .unwrap_or(0);
+    plenty_ui::privacy::Privacy {
+        pieces: plenty_ui::privacy::Pieces {
+            offline: true,
+            proxy: true,
+            sent: true,
+            share_privately: false,
+            plain_names: false,
+            ..Default::default()
+        },
+        genuine,
+        sent,
+        now: (now, offset),
+    }
+}
+
+#[allow(non_snake_case)]
+fn zone_name() -> Option<String> {
+    None
 }
 
 #[cfg(test)]
