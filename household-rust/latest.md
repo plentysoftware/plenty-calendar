@@ -1,17 +1,16 @@
-# household-rust: cancelled
+# household-rust: success
 
-- commit: 2210274bba9365e0554ce8c1f57c247c9724299c
+- commit: 245e12fb8eb2d49bba76ced816e8927e9a25a38e
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/50247920635
-- time: 2026-12-18T07:43:03Z
+- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/50252778090
+- time: 2026-12-18T08:55:24Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-warning: `plenty-calendar` (lib) generated 1 warning
-    Finished `release` profile [optimized] target(s) in 1m 44s
+    Finished `release` profile [optimized] target(s) in 1m 48s
      Copying libraries to /home/runner/work/plenty-calendar/plenty-calendar/crates/app/jniLibs
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
@@ -28,15 +27,15 @@ Daemon will be stopped at the end of the build
 > Task :shell:packageDebugResources
 > Task :shell:javaPreCompileDebug
 > Task :app:generateDebugAssets UP-TO-DATE
-> Task :app:javaPreCompileDebug
 > Task :shell:generateDebugAssets UP-TO-DATE
-> Task :shell:parseDebugLocalResources
+> Task :app:javaPreCompileDebug
 > Task :shell:mergeDebugAssets
+> Task :shell:parseDebugLocalResources
 > Task :app:parseDebugLocalResources
 > Task :app:mergeDebugAssets
-> Task :app:compressDebugAssets
-> Task :app:generateDebugRFile
 > Task :shell:generateDebugRFile
+> Task :app:generateDebugRFile
+> Task :app:compressDebugAssets
 > Task :shell:compileDebugKotlin NO-SOURCE
 
 > Task :shell:compileDebugJavaWithJavac
@@ -54,18 +53,19 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app:checkDebugDuplicateClasses
 > Task :shell:writeDebugAarMetadata
 > Task :shell:bundleLibRuntimeToDirDebug
-> Task :app:checkDebugAarMetadata
 > Task :app:mapDebugSourceSetPaths
+> Task :app:checkDebugAarMetadata
 > Task :app:compileDebugNavigationResources
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug
 > Task :shell:extractDeepLinksDebug
+> Task :app:mergeDebugResources
 
 > Task :shell:processDebugManifest
 /home/runner/work/plenty-calendar/plenty-calendar/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:95:9-96:96 Warning:
 	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:95 to replace other declarations but no other declaration present
 
-> Task :app:mergeDebugResources
+> Task :shell:mapDebugSourceSetPaths
 
 > Task :app:processDebugMainManifest
 /home/runner/work/plenty-calendar/plenty-calendar/android/app/src/main/AndroidManifest.xml:31:37-70 Warning:
@@ -77,11 +77,10 @@ The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml 
 	uses-permission#android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
 
 > Task :app:processDebugManifest
-> Task :shell:mapDebugSourceSetPaths
-> Task :app:processDebugManifestForPackage
 > Task :shell:compileDebugLibraryResources
-> Task :app:mergeDebugJniLibFolders
+> Task :app:processDebugManifestForPackage
 > Task :app:mergeLibDexDebug
+> Task :app:mergeDebugJniLibFolders
 > Task :shell:mergeDebugJniLibFolders
 > Task :shell:mergeDebugNativeLibs NO-SOURCE
 > Task :shell:copyDebugJniLibsProjectOnly
@@ -92,14 +91,10 @@ The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml 
 > Task :app:mergeProjectDexDebug
 > Task :app:writeDebugAppMetadata
 > Task :app:writeDebugSigningConfigVersions
-> Task :app:mergeDebugNativeLibs
 > Task :shell:checkDebugAarMetadata
 > Task :shell:stripDebugDebugSymbols NO-SOURCE
 > Task :shell:copyDebugJniLibsProjectAndLocalJars
-
-> Task :app:stripDebugDebugSymbols
-Unable to strip the following libraries, packaging them as they are: libplenty_calendar.so. Run with --info option to learn more.
-
+> Task :app:mergeDebugNativeLibs
 > Task :shell:extractDebugAnnotations
 > Task :shell:extractDeepLinksForAarDebug
 > Task :shell:mergeDebugGeneratedProguardFiles
@@ -107,17 +102,21 @@ Unable to strip the following libraries, packaging them as they are: libplenty_c
 > Task :shell:prepareDebugArtProfile
 > Task :shell:prepareLintJarForPublish
 > Task :shell:mergeDebugJavaResource
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libplenty_calendar.so. Run with --info option to learn more.
+
 > Task :shell:syncDebugLibJars
 > Task :shell:bundleDebugAar
 > Task :shell:assembleDebug
 
 > Task :app:packageDebug
-There are no .so files available to package in the APK for armeabi-v7a.
 There are no .so files available to package in the APK for arm64-v8a.
+There are no .so files available to package in the APK for armeabi-v7a.
 
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797578947864.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797581236544.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-calendar/plenty-calendar/android/build/reports/problems/problems-report.html
 
@@ -127,7 +126,8 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 36s
+BUILD SUCCESSFUL in 40s
 63 actionable tasks: 63 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
+112 screenshots, 0 problems: out/report.md
 ```
