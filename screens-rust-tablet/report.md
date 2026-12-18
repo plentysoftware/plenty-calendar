@@ -4,137 +4,276 @@
 
 None.
 
+The app's language: en-AU.
+
 ## tablet
 
 - `001.png` tablet: first open 1
-- `002.png` tablet: main screen
-- `003.png` tablet: Settings
-- `004.png` tablet: Settings › Plenty Connect
+- `002.png` tablet: first open 2
+- `003.png` tablet: Join Plenty Connect
+- `004.png` tablet: Join Plenty Connect › why the camera
+  - (Android asked for the camera: Don't allow)
+- `005.png` tablet: Join Plenty Connect, the camera refused or none
+  - Join Plenty Connect: Scan and Paste together; backed out to Plenty Connect
+- `006.png` tablet: main screen
+- `007.png` tablet: Settings
+- `008.png` tablet: Settings › Plenty Connect
   - Plenty Connect: opened Plenty Connect
-  - Scan the QR code: opened another app or Android's own screen
-- `005.png` tablet: Settings › Plenty Connect › OK (over the page)
-  - OK: changed the page
-- `006.png` tablet: Settings › Plenty Connect › Paste a join link (over the page)
-  - Paste a join link: opened a dialog
-- `007.png` tablet: Settings › Other ways to sync
+- `009.png` tablet: Settings › Plenty Connect › Join Plenty Connect
+  - Join Plenty Connect: opened Join Plenty Connect (walked on its own above), then back
+- `010.png` tablet: Settings › Other ways to sync
   - Other ways to sync: opened Other ways to sync
-- `008.png` tablet: Settings › Other ways to sync › Sync with another device, Off
+- `011.png` tablet: Settings › Other ways to sync › Sync with another device, Off
   - Sync with another device, Off: opened Sync with another device
-- `009.png` tablet: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+- `012.png` tablet: Settings › Other ways to sync › Sync with another device, Off › Pair a device
   - Pair a device: opened Pair a device
-- `010.png` tablet: Settings › Other ways to sync › Sync through a folder, Off
+- `013.png` tablet: Settings › Other ways to sync › Sync through a folder, Off
   - Sync through a folder, Off: opened Sync through a folder
   - Choose folder, None: opened another app or Android's own screen
-- `011.png` tablet: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
+- `014.png` tablet: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
   - Lock the sync files, With the backup password: opened a dialog
-- `012.png` tablet: Settings › Your data
+- `015.png` tablet: Settings › Your data
   - Your data: opened Your data
   - Choose what to export: did nothing on screen
   - Choose what to import: did nothing on screen
-- `013.png` tablet: Settings › Your data › Transfer between devices
+- `016.png` tablet: Settings › Your data › Transfer between devices
   - Transfer between devices: opened Move your data
-  - Save to a folder: did nothing on screen
-  - Share: did nothing on screen
-  - Send to a device nearby: did nothing on screen
-  - From a file: did nothing on screen
-  - Scan another device's code: did nothing on screen
-- `014.png` tablet: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too
+  - Save to a folder: opened another app or Android's own screen
+  - Share: opened another app or Android's own screen
+- `017.png` tablet: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+  - Send to a device nearby: opened a dialog
+  - From a file: opened another app or Android's own screen
+- `018.png` tablet: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too
   - Save events to a file. Pick calendars, events and tasks, and whether past ones go too: opened Save events to a file
-- `015.png` tablet: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Local calendar (switched)
+- `019.png` tablet: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Local calendar (switched)
   - Local calendar: switched on, then back
-- `016.png` tablet: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Events (switched)
+- `020.png` tablet: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Events (switched)
   - Events: switched on, then back
-- `017.png` tablet: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Tasks (switched)
+- `021.png` tablet: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Tasks (switched)
   - Tasks: switched on, then back
-- `018.png` tablet: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Past ones too (switched)
+- `022.png` tablet: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Past ones too (switched)
   - Past ones too: switched on, then back
   - Save: opened another app or Android's own screen
   - Bring in calendar files. One .ics file or many at once: opened another app or Android's own screen
-- `019.png` tablet: Settings › Your data › What's stored (over the page)
+- `023.png` tablet: Settings › Your data › What's stored (over the page)
   - What's stored: opened a dialog
-- `020.png` tablet: Settings › Backups
+- `024.png` tablet: Settings › Backups
   - Backups: opened Backups
   - Backup folder, Not chosen: opened another app or Android's own screen
-- `021.png` tablet: Settings › Backups › How often, Off (over the page)
+- `025.png` tablet: Settings › Backups › How often, Off (over the page)
   - How often, Off: opened a dialog
-- `022.png` tablet: Settings › Backups › Keep, The newest 7 (a list of 9)
+- `026.png` tablet: Settings › Backups › Keep, The newest 7 (a list of 9)
   - Keep, The newest 7: opened a list of 9 choices
-- `023.png` tablet: Settings › Backups › Password for backups (switched)
+- `027.png` tablet: Settings › Backups › Password for backups (switched)
   - Password for backups: switched on, then back
-- `024.png` tablet: Settings › Backups › Cancel (over the page)
+- `028.png` tablet: Settings › Backups › Cancel (over the page)
   - Cancel: changed the page
-- `025.png` tablet: Settings › Backups › Back up now, Never (over the page)
+- `029.png` tablet: Settings › Backups › Back up now, Never (over the page)
   - Back up now, Never: changed the page
-- `026.png` tablet: Settings › Recycle bin
+- `030.png` tablet: Settings › Recycle bin
   - Recycle bin: opened Recycle bin
-- `027.png` tablet: Settings › Recycle bin › Use the recycle bin (switched)
+- `031.png` tablet: Settings › Recycle bin › Use the recycle bin (switched)
   - Use the recycle bin: switched on, then back
-- `028.png` tablet: Settings › Recycle bin › Cancel (over the page)
+- `032.png` tablet: Settings › Recycle bin › Cancel (over the page)
   - Cancel: changed the page
-- `029.png` tablet: Settings › Calendars
+- `033.png` tablet: Settings › Calendars
   - Calendars: opened Calendars
-- `030.png` tablet: Settings › Calendars › More options (over the page)
+- `034.png` tablet: Settings › Calendars › More options (over the page)
   - More options: changed the page
-- `031.png` tablet: Settings › Calendars › Show all (over the page)
+- `035.png` tablet: Settings › Calendars › Show all (over the page)
   - Show all: changed the page
-- `032.png` tablet: Settings › Calendars › Local calendar, On this phone · not connected to a server (over the page)
+- `036.png` tablet: Settings › Calendars › Local calendar, On this phone · not connected to a server (over the page)
   - Local calendar, On this phone · not connected to a server: changed the page
-- `033.png` tablet: Settings › Calendars › Edit (over the page)
+- `037.png` tablet: Settings › Calendars › Edit (over the page)
   - Edit: opened a dialog
-- `034.png` tablet: Settings › Calendars › Local calendar (switched)
+- `038.png` tablet: Settings › Calendars › Local calendar (switched)
   - Local calendar: switched on, then back
   - Show in other apps: opened another app or Android's own screen
-- `035.png` tablet: Settings › Calendars › + New calendar (over the page)
+- `039.png` tablet: Settings › Calendars › + New calendar (over the page)
   - + New calendar: opened a dialog
-- `036.png` tablet: Settings › Phone accounts
+- `040.png` tablet: Settings › Phone accounts
   - Phone accounts: opened Phone accounts
   - Show calendars from phone accounts: opened another app or Android's own screen
   - Which calendars, 0 of 0: opened another app or Android's own screen
-- `037.png` tablet: Settings › Phone accounts › Pull down to refresh (switched)
+- `041.png` tablet: Settings › Phone accounts › Pull down to refresh (switched)
   - Pull down to refresh: switched on, then back
   - Get DAVx⁵ (free on F-Droid): opened another app or Android's own screen
   - Add an account: opened another app or Android's own screen
-- `038.png` tablet: Settings › New events and lists
+- `042.png` tablet: Settings › New events and lists
   - New events and lists: opened New events and lists
-- `039.png` tablet: Settings › New events and lists › Calendar for new events, Last used one (over the page)
+- `043.png` tablet: Settings › New events and lists › Calendar for new events, Last used one (over the page)
   - Calendar for new events, Last used one: opened a dialog
-- `040.png` tablet: Settings › New events and lists › Starts at, Next full hour (over the page)
+- `044.png` tablet: Settings › New events and lists › Starts at, Next full hour (over the page)
   - Starts at, Next full hour: opened a dialog
-- `041.png` tablet: Settings › New events and lists › Lasts, 1 hour (a list of 12)
+- `045.png` tablet: Settings › New events and lists › Lasts, 1 hour (a list of 12)
   - Lasts, 1 hour: opened a list of 12 choices
-- `042.png` tablet: Settings › New events and lists › Time zone for each event (switched)
+- `046.png` tablet: Settings › New events and lists › Time zone for each event (switched)
   - Time zone for each event: switched on, then back
-- `043.png` tablet: Settings › New events and lists › Tasks (switched)
+- `047.png` tablet: Settings › New events and lists › Tasks (switched)
   - Tasks: switched on, then back
-- `044.png` tablet: Settings › New events and lists › Show past events from, 1 day (a list of 9)
+- `048.png` tablet: Settings › New events and lists › Show past events from, 1 day (a list of 9)
   - Show past events from, 1 day: opened a list of 9 choices
-- `045.png` tablet: Settings › New events and lists › Dim past events (switched)
+- `049.png` tablet: Settings › New events and lists › Dim past events (switched)
   - Dim past events: switched on, then back
-- `046.png` tablet: Settings › New events and lists › Dim ticked tasks (switched)
+- `050.png` tablet: Settings › New events and lists › Dim ticked tasks (switched)
   - Dim ticked tasks: switched on, then back
-- `047.png` tablet: Settings › New events and lists › Show descriptions (switched)
+- `051.png` tablet: Settings › New events and lists › Show descriptions (switched)
   - Show descriptions: switched on, then back
-- `048.png` tablet: Settings › New events and lists › Description instead of place (switched)
+- `052.png` tablet: Settings › New events and lists › Description instead of place (switched)
   - Description instead of place: switched on, then back
-- `049.png` tablet: Settings › Shifts
+- `053.png` tablet: Settings › Shifts
   - Shifts: opened Shifts
-- `050.png` tablet: Settings › Shifts › Calendar for shifts, Calendar for new events (over the page)
+- `054.png` tablet: Settings › Shifts › Calendar for shifts, Calendar for new events (over the page)
   - Calendar for shifts, Calendar for new events: opened a dialog
-- `051.png` tablet: Settings › Shifts › Reminder for shifts, Off (over the page)
+- `055.png` tablet: Settings › Shifts › Reminder for shifts, Off (over the page)
   - Reminder for shifts, Off: opened a dialog
-- `052.png` tablet: Settings › Shifts › + New shift
+- `056.png` tablet: Settings › Shifts › + New shift
   - + New shift: opened New shift
-- `053.png` tablet: Settings › Shifts › + New shift › Starts, 9:00 am (over the page)
+- `057.png` tablet: Settings › Shifts › + New shift › Starts, 9:00 am (over the page)
   - Starts, 9:00 am: opened a dialog
-- `054.png` tablet: Settings › Shifts › + New shift › Finishes, 5:00 pm (over the page)
+- `058.png` tablet: Settings › Shifts › + New shift › Finishes, 5:00 pm (over the page)
   - Finishes, 5:00 pm: opened a dialog
-- `055.png` tablet: Settings › Shifts › + New shift › Calendar, Calendar for shifts (over the page)
+- `059.png` tablet: Settings › Shifts › + New shift › Calendar, Calendar for shifts (over the page)
   - Calendar, Calendar for shifts: opened a dialog
-- `056.png` tablet: Settings › Shifts › + New shift › Colour, Calendar's (a list of 18)
+- `060.png` tablet: Settings › Shifts › + New shift › Colour, Calendar's (a list of 18)
   - Colour, Calendar's: opened a list of 18 choices
-- `057.png` tablet: Settings › Shifts › + New shift › Reminders, Reminder for shifts (a list of 13)
+- `061.png` tablet: Settings › Shifts › + New shift › Reminders, Reminder for shifts (a list of 13)
   - Reminders, Reminder for shifts: opened a list of 13 choices
-- `058.png` tablet: Settings › Shifts › + New shift › Save (over the page)
+- `062.png` tablet: Settings › Shifts › + New shift › Save (over the page)
   - Save: changed the page
-  - (came back to Settings, not Shifts)
-  - (came back to Thursday 17 December 2026, not Settings)
+- `063.png` tablet: Settings › Views
+  - Views: opened Views
+- `064.png` tablet: Settings › Views › Text size in views, Medium (over the page)
+  - Text size in views, Medium: opened a dialog
+- `065.png` tablet: Settings › Views › Highlight weekends (switched)
+  - Highlight weekends: switched on, then back
+- `066.png` tablet: Settings › Views › Start the day at, 7 am (a list of 14)
+  - Start the day at, 7 am: opened a list of 14 choices
+- `067.png` tablet: Settings › Views › Start the week with today (switched)
+  - Start the week with today: switched on, then back
+- `068.png` tablet: Settings › Views › Change how many days show (switched)
+  - Change how many days show: switched on, then back
+- `069.png` tablet: Settings › Views › All-night events at the top (switched)
+  - All-night events at the top: switched on, then back
+- `070.png` tablet: Settings › Views › Week numbers (switched)
+  - Week numbers: switched on, then back
+- `071.png` tablet: Settings › Views › Grid lines (switched)
+  - Grid lines: switched on, then back
+  - Notifications: did nothing on screen
+- `072.png` tablet: Settings › Permissions
+  - Permissions: opened Permissions
+  - Notifications, Allowed. To show your event and task reminders, with Snooze and Mark as done.: opened another app or Android's own screen
+  - Phone calendars, Not allowed. To show the calendars already on this phone (Google, DAVx⁵) and add events to them. Without it, only the calendars kept here show.: opened another app or Android's own screen
+  - Birthdays and anniversaries, Not allowed. To read your contacts' birthdays and anniversaries into a calendar of their own.: opened another app or Android's own screen
+  - App permissions: opened another app or Android's own screen
+- `073.png` tablet: Settings › Make it yours
+  - Make it yours: opened Make it yours
+- `074.png` tablet: Settings › Make it yours › The list widget opens, Day (a list of 9)
+  - The list widget opens, Day: opened a list of 9 choices
+  - Add the month widget: opened another app or Android's own screen
+  - Add the list widget: opened another app or Android's own screen
+  - Add the date widget: opened another app or Android's own screen
+- `075.png` tablet: Settings › Make it yours › Add the Quick Settings tile (over the page)
+  - Add the Quick Settings tile: changed the page
+- `076.png` tablet: Settings › Make it yours › Widget style, Match the app (over the page)
+  - Widget style, Match the app: opened a dialog
+- `077.png` tablet: Settings › Make it yours › Theme, True black (over the page)
+  - Theme, True black: opened a dialog
+- `078.png` tablet: Settings › Make it yours › App colour (a list of 10)
+  - App colour: opened a list of 10 choices
+- `079.png` tablet: Settings › Make it yours › Accent (a list of 10)
+  - Accent: opened a list of 10 choices
+- `080.png` tablet: Settings › Make it yours › Same colours in every Plenty app (switched)
+  - Same colours in every Plenty app: switched on, then back
+- `081.png` tablet: Settings › Make it yours › Home Assistant colour (over the page)
+  - Home Assistant colour: opened a dialog
+- `082.png` tablet: Settings › Make it yours › Style, Plenty (over the page)
+  - Style, Plenty: opened a dialog
+- `083.png` tablet: Settings › Make it yours › Corners, Round (over the page)
+  - Corners, Round: opened a dialog
+- `084.png` tablet: Settings › Make it yours › Spacing, Normal (over the page)
+  - Spacing, Normal: opened a dialog
+- `085.png` tablet: Settings › Make it yours › Names under the tabs, Always (over the page)
+  - Names under the tabs, Always: opened a dialog
+- `086.png` tablet: Settings › Accessibility
+  - Accessibility: opened Accessibility
+- `087.png` tablet: Settings › Accessibility › Text size, Normal (over the page)
+  - Text size, Normal: opened a dialog
+- `088.png` tablet: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+  - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
+- `089.png` tablet: Settings › Accessibility › Bold text (switched)
+  - Bold text: switched on, then back
+- `090.png` tablet: Settings › Accessibility › High contrast (switched)
+  - High contrast: switched on, then back
+- `091.png` tablet: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+  - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
+- `092.png` tablet: Settings › Accessibility › Easier reading spacing (switched)
+  - Easier reading spacing: switched on, then back
+- `093.png` tablet: Settings › Accessibility › Show ticks on switches (switched)
+  - Show ticks on switches: switched on, then back
+- `094.png` tablet: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+  - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
+- `095.png` tablet: Settings › Accessibility › Bigger buttons (switched)
+  - Bigger buttons: switched on, then back
+- `096.png` tablet: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+  - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
+- `097.png` tablet: Settings › Accessibility › No swiping (switched)
+  - No swiping: switched on, then back
+- `098.png` tablet: Settings › Accessibility › Less motion (switched)
+  - Less motion: switched on, then back
+- `099.png` tablet: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+  - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
+- `100.png` tablet: Settings › Accessibility › Messages stay longer (switched)
+  - Messages stay longer: switched on, then back
+  - Phone's accessibility settings: opened another app or Android's own screen
+- `101.png` tablet: Settings › Language and region
+  - Language and region: opened Language and region
+- `102.png` tablet: Settings › Language and region › Language, English (over the page)
+  - Language, English: opened a dialog
+- `103.png` tablet: Settings › Language and region › Region, As the phone: Australia (a list of 14)
+  - Region, As the phone: Australia: opened a list of 14 choices
+- `104.png` tablet: Settings › Language and region › Format
+  - Format: opened Format
+- `105.png` tablet: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+  - Units, Region default: Metric: opened a dialog
+- `106.png` tablet: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
+  - Temperature, Region default: Celsius (°C): opened a dialog
+- `107.png` tablet: Settings › Language and region › Format › Currency, Region default: AUD (a list of 14)
+  - Currency, Region default: AUD: opened a list of 14 choices
+- `108.png` tablet: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+  - Thousands marks, $1,234.00: opened a dialog
+- `109.png` tablet: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+  - Energy, Region default: Kilojoules (kJ): opened a dialog
+- `110.png` tablet: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (a list of 10)
+  - Date format, Region default: 18/12/2026: opened a list of 10 choices
+- `111.png` tablet: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+  - Time format, Region default: 12-hour: opened a dialog
+- `112.png` tablet: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+  - First day of the week, Region default: Monday: opened a dialog
+- `113.png` tablet: Settings › Format
+  - Format: opened Format
+- `114.png` tablet: Settings › Privacy and security
+  - Privacy and security: opened Privacy and security
+- `115.png` tablet: Settings › Privacy and security › App lock, Off (a list of 16)
+  - App lock, Off: opened a list of 16 choices
+- `116.png` tablet: Settings › Privacy and security › Hide from screenshots (switched)
+  - Hide from screenshots: switched on, then back
+- `117.png` tablet: Settings › Privacy and security › Offline mode (switched)
+  - Offline mode: switched on, then back
+- `118.png` tablet: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+  - Use a proxy or Tor, Off: opened a dialog
+- `119.png` tablet: Settings › Privacy and security › What this app sent. Nothing this month
+  - What this app sent. Nothing this month: opened What this app sent
+- `120.png` tablet: Settings › Help (over the page)
+  - Help: opened a dialog
+- `121.png` tablet: Settings › About
+  - About: opened About
+- `122.png` tablet: Settings › About › App version, 0.22.0 (over the page)
+  - App version, 0.22.0: changed the page
+- `123.png` tablet: Settings › About › Core version, 0.33.0 (over the page)
+  - Core version, 0.33.0: changed the page
+  - Made by, Plenty Software: opened another app or Android's own screen
+  - What's new: opened another app or Android's own screen
+  - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
+  - Privacy: did nothing on screen
+  - Plenty Software: opened another app or Android's own screen
