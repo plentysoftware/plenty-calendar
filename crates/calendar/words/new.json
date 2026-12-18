@@ -192,6 +192,7 @@
     "ca_days_showing": "%1$d days",
     "ca_week_n": "Week %1$d",
     "ca_more_n": "+%1$d",
+    "ca_nothing_on": "nothing on",
     "ca_n_events#one": "%d event",
     "ca_n_events#other": "%d events",
     "ca_added_events": "Added %1$s to %2$s",
