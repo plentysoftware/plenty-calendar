@@ -3543,8 +3543,14 @@ pub(crate) fn wire(win: &CalendarWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn Ap
         else {
             return;
         };
-        push(&mut s, Place::Details(o.id, o.start));
+        // two columns: another event tapped beside the details takes their place (Back still goes to the views)
+        if win.get_screen() == 11 && matches!(s.here, Place::Details(..)) {
+            s.here = Place::Details(o.id, o.start);
+        } else {
+            push(&mut s, Place::Details(o.id, o.start));
+        }
         show_details(&win, &mut s, phone.as_ref(), o.id, o.start);
+        win.invoke_take_back_focus();
     });
     on!(win, st, phone, on_block_tapped, |i| {
         let mut s = take!(st);
@@ -3555,8 +3561,14 @@ pub(crate) fn wire(win: &CalendarWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn Ap
         else {
             return;
         };
-        push(&mut s, Place::Details(o.id, o.start));
+        // two columns: another event tapped beside the details takes their place (Back still goes to the views)
+        if win.get_screen() == 11 && matches!(s.here, Place::Details(..)) {
+            s.here = Place::Details(o.id, o.start);
+        } else {
+            push(&mut s, Place::Details(o.id, o.start));
+        }
         show_details(&win, &mut s, phone.as_ref(), o.id, o.start);
+        win.invoke_take_back_focus();
     });
     on!(win, st, phone, on_event_ticked, |i| {
         let mut s = take!(st);

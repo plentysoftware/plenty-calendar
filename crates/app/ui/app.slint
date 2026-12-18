@@ -220,6 +220,11 @@ export component CalendarWindow inherits PlentyWindow {
     // 0 the views, 1 settings, 2 first open, 5 the bin, 7 joining, 8 use Plenty Connect?, 9 blocked for privacy,
     // 10 Calendars, 11 event details, 12 the form, 13 Add shifts, 14 a page of rows
     in-out property <int> screen: 2;
+    // two columns on a tablet or sideways (Plenty Core 0.33.0's ListDetail sizes): the views stay on the left while an
+    // event's details are open on the right
+    property <bool> wide: root.width >= 840px || (root.width >= 600px && root.width > root.height);
+    property <length> list-w: clamp(root.width * 0.38, 300px, 420px);
+    property <bool> two-col: root.wide && root.screen == 11;
     callback screen-back();
     // 0 none, 1 a choice, 5 confirm, 6 colour, 9 a QR code, 13 send once, 14 a password, 20 time, 21 date, 22 words,
     // 30 a bar menu
@@ -551,7 +556,9 @@ export component CalendarWindow inherits PlentyWindow {
     callback file-in(string);
 
     // ---------------------------------------------------------------- the views' screen
-    if root.screen == 0: Rectangle {
+    if root.screen == 0 || root.two-col: Rectangle {
+        x: 0px;
+        width: root.two-col ? root.list-w : parent.width;
         background: PlentyTheme.page;
         VerticalLayout {
             TopBar {
@@ -719,7 +726,14 @@ export component CalendarWindow inherits PlentyWindow {
     }
 
     // ---------------------------------------------------------------- event details
+    if root.two-col: Rectangle {
+        x: root.list-w;
+        width: 1px;
+        background: PlentyTheme.card;
+    }
     if root.screen == 11: Rectangle {
+        x: root.two-col ? root.list-w + 1px : 0px;
+        width: root.two-col ? parent.width - root.list-w - 1px : parent.width;
         background: PlentyTheme.page;
         VerticalLayout {
             TopBar {
