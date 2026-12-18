@@ -2,7 +2,7 @@
 
 ## Alignment round (18 Dec): 0.22.0 ready on `rust` (not released)
 
-**0.22.0 ready:** on Plenty Core 0.32.0 (Core `main` 43bf3ad), `VERSION_CODE` 27, release note `.github/release-note.md`. Runs on `rust`: Build 50252778114 green at 245e12f (`android/gradle.properties` gives Gradle 4 GB). **Paused (18 Dec, the laptop's drive at 58°C).** Screens and Household were running at 245e12f; they need Core v0.32.0 with the screens check's dialog fix (Plenty Clock's STATUS)..
+**0.22.0 ready:** on Plenty Core v0.33.0 (the submodule at the tag, b75dbcd), `VERSION_CODE` 27, release note `.github/release-note.md`. **All green on `rust` c949dba (19 Dec):** Build 50381652174, Screens 50381652463 (all six screens), Household 50381652391. `android/gradle.properties` gives Gradle 4 GB. The bar's view tab names the view you're on (Day, Week, Month, Agenda, Year; both month views are Month), as 0.20.4's did; tapping it opens the view menu.
 
 - **Transfer between devices works.** Save to a folder, Share, Send to a device nearby, From a file and Scan another device's code all did nothing in Calendar (Plenty Core 0.32.0's finding). `crates/app/src/transfer.rs` answers them through `Tapped::Move`: Calendar's file (the one Backups write) saved, shared, or offered once over the Wi-Fi with a code; one brought in from a file or another device's code as Bring in does.
 - **Back after Edit** returns to the event's details (the form now returns to where it opened: the details, the shifts after New shift, the views after New event).
