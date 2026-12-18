@@ -24,7 +24,7 @@ The app's language: en-AU.
 - `009.png` normal: Settings › Plenty Connect › Calendars and events on this phone (switched)
   - Calendars and events on this phone: switched on, then back
 - `010.png` normal: Settings › Plenty Connect › Calendar's settings (switched)
-  - Calendar's settings: switched on, then back
+  - Calendar's settings: switched (no change shown), then back
 - `011.png` normal: Settings › Other ways to sync
   - Other ways to sync: opened Other ways to sync
 - `012.png` normal: Settings › Other ways to sync › Sync with another device, Off
@@ -126,7 +126,7 @@ The app's language: en-AU.
 - `052.png` normal: Settings › New events and lists › Dim ticked tasks (switched)
   - Dim ticked tasks: switched on, then back
 - `053.png` normal: Settings › New events and lists › Show descriptions (switched)
-  - Show descriptions: switched (no change shown), then back
+  - Show descriptions: switched on, then back
 - `054.png` normal: Settings › New events and lists › Description instead of place (switched)
   - Description instead of place: switched on, then back
 - `055.png` normal: Settings › Shifts
@@ -167,7 +167,7 @@ The app's language: en-AU.
 - `072.png` normal: Settings › Views › Week numbers (switched)
   - Week numbers: switched on, then back
 - `073.png` normal: Settings › Views › Grid lines (switched)
-  - Grid lines: switched (no change shown), then back
+  - Grid lines: switched on, then back
 - `074.png` normal: Settings › Notifications
   - Notifications: opened Notification sound and style
 - `075.png` normal: Settings › Notifications › Same as the last event (switched)
@@ -247,17 +247,29 @@ The app's language: en-AU.
   - First day of the week, Region default: Monday: opened a dialog
 - `109.png` normal: Settings › Format
   - Format: opened Format
-  - Privacy and security: did nothing on screen
+- `110.png` normal: Settings › Privacy and security
+  - Privacy and security: opened Privacy and security
+- `111.png` normal: Settings › Privacy and security › App lock, Off (a list of 16)
+  - App lock, Off: opened a list of 16 choices
+- `112.png` normal: Settings › Privacy and security › Hide from screenshots (switched)
+  - Hide from screenshots: switched on, then back
+- `113.png` normal: Settings › Privacy and security › Offline mode (switched)
+  - Offline mode: switched on, then back
+- `114.png` normal: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+  - Use a proxy or Tor, Off: opened a dialog
+- `115.png` normal: Settings › Privacy and security › What this app sent. Nothing this month
+  - What this app sent. Nothing this month: opened What this app sent
   - Help: opened another app or Android's own screen
-- `110.png` normal: Settings › About
+- `116.png` normal: Settings › About
   - About: opened About
-- `111.png` normal: Settings › About › App version, 0.22.0 (over the page)
+- `117.png` normal: Settings › About › App version, 0.22.0 (over the page)
   - App version, 0.22.0: changed the page
-- `112.png` normal: Settings › About › Core version, 0.31.2 (over the page)
+- `118.png` normal: Settings › About › Core version, 0.31.2 (over the page)
   - Core version, 0.31.2: changed the page
   - Made by, Plenty Software: opened another app or Android's own screen
   - What's new: opened another app or Android's own screen
-  - Privacy: opened another app or Android's own screen
+  - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
+  - Privacy: did nothing on screen
   - Plenty Software: opened another app or Android's own screen
 
 ## Server log
