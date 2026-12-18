@@ -1,133 +1,133 @@
 # screens-rust-large-text: success
 
-- commit: ded441d54808803b46477c6fa8daa47fd446ed75
+- commit: c949dbab83b4631ba26510650e42051e21f788bf
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/50075393176
-- time: 2026-12-17T14:51:54Z
+- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/50381652463
+- time: 2026-12-18T22:15:17Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-     Copying libraries to /home/runner/work/plenty-calendar/plenty-calendar/crates/app/jniLibs
-To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
-Daemon will be stopped at the end of the build 
-> Task :app:preBuild UP-TO-DATE
-> Task :app:preDebugBuild UP-TO-DATE
-> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
-> Task :app:generateDebugResources
-> Task :app:packageDebugResources
-> Task :shell:preBuild UP-TO-DATE
-> Task :shell:preDebugBuild UP-TO-DATE
-> Task :shell:processDebugNavigationResources
-> Task :app:processDebugNavigationResources
-> Task :shell:generateDebugResources
-> Task :shell:packageDebugResources
-> Task :shell:javaPreCompileDebug
-> Task :app:javaPreCompileDebug
-> Task :app:generateDebugAssets UP-TO-DATE
-> Task :shell:generateDebugAssets UP-TO-DATE
-> Task :shell:mergeDebugAssets
-> Task :shell:parseDebugLocalResources
-> Task :app:mergeDebugAssets
-> Task :app:parseDebugLocalResources
-> Task :app:compressDebugAssets
-> Task :app:generateDebugRFile
-> Task :shell:generateDebugRFile
-> Task :app:generateDebugGlobalSynthetics
-> Task :shell:compileDebugKotlin NO-SOURCE
-
-> Task :shell:compileDebugJavaWithJavac
-Note: Some input files use or override a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
-
-> Task :shell:compressDebugJavaRes NO-SOURCE
-> Task :shell:bundleLibCompileToJarDebug
-> Task :app:compileDebugKotlin NO-SOURCE
-> Task :app:checkDebugDuplicateClasses
-> Task :app:compileDebugJavaWithJavac
-> Task :app:compressDebugJavaRes NO-SOURCE
-> Task :app:desugarDebugFileDependencies
-> Task :app:mergeDebugJavaResource
-> Task :shell:writeDebugAarMetadata
-> Task :app:mapDebugSourceSetPaths
-> Task :shell:bundleLibRuntimeToDirDebug
-> Task :app:checkDebugAarMetadata
-> Task :app:compileDebugNavigationResources
-> Task :app:createDebugCompatibleScreenManifests
-> Task :app:extractDeepLinksDebug
-> Task :shell:extractDeepLinksDebug
-> Task :app:mergeDebugResources
-> Task :shell:mapDebugSourceSetPaths
-
-> Task :shell:processDebugManifest
-/home/runner/work/plenty-calendar/plenty-calendar/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:79:9-80:96 Warning:
-	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:79 to replace other declarations but no other declaration present
-
-> Task :shell:compileDebugLibraryResources
-
-> Task :app:processDebugMainManifest
-/home/runner/work/plenty-calendar/plenty-calendar/android/app/src/main/AndroidManifest.xml:31:37-70 Warning:
-	android:extractNativeLibs should not be specified in this source AndroidManifest.xml file. See https://d.android.com/guide/topics/manifest/application-element#extractNativeLibs for more information.
-The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml file and update the build file accordingly. See https://d.android.com/studio/build/agp-upgrade-assistant for more information.
-/home/runner/work/plenty-calendar/plenty-calendar/android/app/src/debug/AndroidManifest.xml Warning:
-	uses-permission#android.permission.USE_FINGERPRINT was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
-/home/runner/work/plenty-calendar/plenty-calendar/android/app/src/debug/AndroidManifest.xml Warning:
-	uses-permission#android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
-
-> Task :app:processDebugManifest
-> Task :app:mergeDebugJniLibFolders
-> Task :shell:mergeDebugJniLibFolders
-> Task :shell:mergeDebugNativeLibs NO-SOURCE
-> Task :shell:copyDebugJniLibsProjectOnly
-> Task :app:processDebugManifestForPackage
-> Task :app:mergeDebugNativeLibs
-
-> Task :app:stripDebugDebugSymbols
-Unable to strip the following libraries, packaging them as they are: libplenty_calendar.so. Run with --info option to learn more.
-
-> Task :app:processDebugResources
-> Task :app:mergeExtDexDebug
-> Task :app:validateSigningDebug
-> Task :app:mergeLibDexDebug
-> Task :app:dexBuilderDebug
-> Task :app:writeDebugAppMetadata
-> Task :app:mergeProjectDexDebug
-> Task :app:writeDebugSigningConfigVersions
-> Task :shell:stripDebugDebugSymbols NO-SOURCE
-> Task :shell:copyDebugJniLibsProjectAndLocalJars
-> Task :shell:checkDebugAarMetadata
-> Task :shell:extractDebugAnnotations
-> Task :shell:extractDeepLinksForAarDebug
-> Task :shell:mergeDebugGeneratedProguardFiles
-> Task :shell:mergeDebugConsumerProguardFiles
-> Task :shell:prepareDebugArtProfile
-> Task :shell:prepareLintJarForPublish
-> Task :shell:mergeDebugJavaResource
-
-> Task :app:packageDebug
-There are no .so files available to package in the APK for armeabi-v7a.
-There are no .so files available to package in the APK for arm64-v8a.
-
-> Task :app:createDebugApkListingFileRedirect
-> Task :app:assembleDebug
-> Task :shell:syncDebugLibJars
-> Task :shell:bundleDebugAar
-> Task :shell:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797517769741.json
-
-[Incubating] Problems report is available at: file:///home/runner/work/plenty-calendar/plenty-calendar/android/build/reports/problems/problems-report.html
-
-Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
-
-You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
-
-For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
-
-BUILD SUCCESSFUL in 22s
-63 actionable tasks: 63 executed
-Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-screenshots allowed (files/rust/calendar-app.json)
-56 screenshots, 0 problems: out/report.md
+walk: large-text: Settings › Backups
+walk: large-text: Settings › Backups › Backup folder, Not chosen
+walk: large-text: Settings › Backups › How often, Off
+walk: large-text: Settings › Backups › Keep, The newest 7
+walk: large-text: Settings › Backups › Password for backups
+walk: large-text: Settings › Backups › Cancel
+walk: large-text: Settings › Backups › Back up now, Never
+walk: large-text: Settings › Recycle bin
+walk: large-text: Settings › Recycle bin › Use the recycle bin
+walk: large-text: Settings › Recycle bin › Cancel
+walk: large-text: Settings › Calendars
+walk: large-text: Settings › Calendars › More options
+walk: large-text: Settings › Calendars › Show all
+walk: large-text: Settings › Calendars › Local calendar, On this phone · not connected to a server
+walk: large-text: Settings › Calendars › Edit
+walk: large-text: Settings › Calendars › Local calendar
+walk: large-text: Settings › Calendars › Show in other apps
+walk: large-text: Settings › Calendars › + New calendar
+walk: large-text: Settings › Phone accounts
+walk: large-text: Settings › Phone accounts › Show calendars from phone accounts
+walk: large-text: Settings › Phone accounts › Which calendars, 0 of 0
+walk: large-text: Settings › Phone accounts › Pull down to refresh
+walk: large-text: Settings › Phone accounts › Get DAVx⁵ (free on F-Droid)
+walk: large-text: Settings › Phone accounts › Add an account
+walk: large-text: Settings › New events and lists
+walk: large-text: Settings › New events and lists › Calendar for new events, Last used one
+walk: large-text: Settings › New events and lists › Starts at, Next full hour
+walk: large-text: Settings › New events and lists › Lasts, 1 hour
+walk: large-text: Settings › New events and lists › Time zone for each event
+walk: large-text: Settings › New events and lists › Tasks
+walk: large-text: Settings › New events and lists › Show past events from, 1 day
+walk: large-text: Settings › New events and lists › Dim past events
+walk: large-text: Settings › New events and lists › Dim ticked tasks
+walk: large-text: Settings › New events and lists › Show descriptions
+walk: large-text: Settings › New events and lists › Description instead of place
+walk: large-text: Settings › Shifts
+walk: large-text: Settings › Shifts › Calendar for shifts, Calendar for new events
+walk: large-text: Settings › Shifts › Reminder for shifts, Off
+walk: large-text: Settings › Shifts › + New shift
+walk: large-text: Settings › Shifts › + New shift › Starts, 9:00 am
+walk: large-text: Settings › Shifts › + New shift › Finishes, 5:00 pm
+walk: large-text: Settings › Shifts › + New shift › Calendar, Calendar for shifts
+walk: large-text: Settings › Shifts › + New shift › Save
+walk: large-text: Settings › Shifts › + New shift › Colour, Calendar's
+walk: large-text: Settings › Shifts › + New shift › Reminders, Reminder for shifts
+walk: large-text: Settings › Shifts › Calendar for new events
+walk: large-text: Settings › Shifts › Local calendar
+walk: large-text: Settings › Shifts › Cancel
+walk: large-text: Settings › Shifts › Use
+walk: large-text: Settings › Views
+walk: large-text: Settings › Notifications
+walk: large-text: Settings › Notifications › Same as the last event
+walk: large-text: Settings › Notifications › Plays as, Notifications
+walk: large-text: Settings › Notifications › Vibrate
+walk: large-text: Settings › Notifications › Keep ringing
+walk: large-text: Settings › Notifications › Always snooze the same time
+walk: large-text: Settings › Notifications › Snooze for, 10 minutes
+walk: large-text: Settings › Notifications › Notification sound and style
+walk: large-text: Settings › Permissions
+walk: large-text: Settings › Make it yours
+walk: large-text: Settings › Make it yours › The list widget opens, Day
+walk: large-text: Settings › Make it yours › Add the month widget
+walk: large-text: Settings › Make it yours › Add the list widget
+walk: large-text: Settings › Make it yours › Add the date widget
+walk: large-text: Settings › Make it yours › Add the Quick Settings tile
+walk: large-text: Settings › Make it yours › Widget style, Match the app
+walk: large-text: Settings › Make it yours › Theme, True black
+walk: large-text: Settings › Make it yours › App colour
+walk: large-text: Settings › Make it yours › Accent
+walk: large-text: Settings › Make it yours › Same colours in every Plenty app
+walk: large-text: Settings › Make it yours › Home Assistant colour
+walk: large-text: Settings › Make it yours › Style, Plenty
+walk: large-text: Settings › Make it yours › Corners, Round
+walk: large-text: Settings › Make it yours › Spacing, Normal
+walk: large-text: Settings › Make it yours › Names under the tabs, Always
+walk: large-text: Settings › Accessibility
+walk: large-text: Settings › Accessibility › Text size, Normal
+walk: large-text: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read.
+walk: large-text: Settings › Accessibility › Bold text
+walk: large-text: Settings › Accessibility › High contrast
+walk: large-text: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia.
+walk: large-text: Settings › Accessibility › Easier reading spacing
+walk: large-text: Settings › Accessibility › Show ticks on switches
+walk: large-text: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized.
+walk: large-text: Settings › Accessibility › Bigger buttons
+walk: large-text: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead.
+walk: large-text: Settings › Accessibility › No swiping
+walk: large-text: Settings › Accessibility › Less motion
+walk: large-text: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer.
+walk: large-text: Settings › Accessibility › Messages stay longer
+walk: large-text: Settings › Accessibility › Phone's accessibility settings
+walk: large-text: Settings › Language and region
+walk: large-text: Settings › Language and region › Language, English
+walk: large-text: Settings › Language and region › Region, As the phone: Australia
+walk: large-text: Settings › Language and region › Format
+walk: large-text: Settings › Language and region › Format › Units, Region default: Metric
+walk: large-text: Settings › Language and region › Format › Temperature, Region default: Celsius (°C)
+walk: large-text: Settings › Language and region › Format › Currency, Region default: AUD
+walk: large-text: Settings › Language and region › Format › Thousands marks, $1,234.00
+walk: large-text: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
+walk: large-text: Settings › Language and region › Format › Date format, Region default: 18/12/2026
+walk: large-text: Settings › Language and region › Format › Time format, Region default: 12-hour
+walk: large-text: Settings › Language and region › Format › First day of the week, Region default: Monday
+walk: large-text: Settings › Format
+walk: large-text: Settings › Privacy and security
+walk: large-text: Settings › Privacy and security › App lock, Off
+walk: large-text: Settings › Privacy and security › Hide from screenshots
+walk: large-text: Settings › Privacy and security › Offline mode
+walk: large-text: Settings › Privacy and security › Use a proxy or Tor, Off
+walk: large-text: Settings › Privacy and security › What this app sent. Nothing this month
+walk: large-text: Settings › Help
+walk: large-text: Settings › About
+walk: large-text: Settings › About › App version, 0.22.0
+walk: large-text: Settings › About › Core version, 0.33.0
+walk: large-text: Settings › About › Made by, Plenty Software
+walk: large-text: Settings › About › What's new
+walk: large-text: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
+walk: large-text: Settings › About › Privacy
+walk: large-text: Settings › Plenty Software
+117 screenshots, 0 problems: out/report.md
 ```

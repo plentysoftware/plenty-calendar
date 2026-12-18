@@ -4,135 +4,271 @@
 
 None.
 
+The app's language: en-AU.
+
 ## large-text
 
 - `001.png` large-text: first open 1
-- `002.png` large-text: main screen
-- `003.png` large-text: Settings
-- `004.png` large-text: Settings › Plenty Connect
+- `002.png` large-text: first open 2
+- `003.png` large-text: Join Plenty Connect
+- `004.png` large-text: Join Plenty Connect › why the camera
+  - (Android asked for the camera: Don't allow)
+- `005.png` large-text: Join Plenty Connect, the camera refused or none
+  - Join Plenty Connect: Scan and Paste together; backed out to Plenty Connect
+- `006.png` large-text: main screen
+- `007.png` large-text: Settings
+- `008.png` large-text: Settings › Plenty Connect
   - Plenty Connect: opened Plenty Connect
-  - Scan the QR code: opened another app or Android's own screen
-- `005.png` large-text: Settings › Plenty Connect › OK (over the page)
-  - OK: changed the page
-- `006.png` large-text: Settings › Plenty Connect › Paste a join link (over the page)
-  - Paste a join link: opened a dialog
-- `007.png` large-text: Settings › Other ways to sync
+- `009.png` large-text: Settings › Plenty Connect › Join Plenty Connect
+  - Join Plenty Connect: opened Join Plenty Connect (walked on its own above), then back
+- `010.png` large-text: Settings › Other ways to sync
   - Other ways to sync: opened Other ways to sync
-- `008.png` large-text: Settings › Other ways to sync › Sync with another device, Off
+- `011.png` large-text: Settings › Other ways to sync › Sync with another device, Off
   - Sync with another device, Off: opened Sync with another device
-- `009.png` large-text: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+- `012.png` large-text: Settings › Other ways to sync › Sync with another device, Off › Pair a device
   - Pair a device: opened Pair a device
-- `010.png` large-text: Settings › Other ways to sync › Sync through a folder, Off
+- `013.png` large-text: Settings › Other ways to sync › Sync through a folder, Off
   - Sync through a folder, Off: opened Sync through a folder
   - Choose folder, None: opened another app or Android's own screen
-- `011.png` large-text: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
+- `014.png` large-text: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
   - Lock the sync files, With the backup password: opened a dialog
-- `012.png` large-text: Settings › Your data
+- `015.png` large-text: Settings › Your data
   - Your data: opened Your data
   - Choose what to export: did nothing on screen
   - Choose what to import: did nothing on screen
-- `013.png` large-text: Settings › Your data › Transfer between devices
+- `016.png` large-text: Settings › Your data › Transfer between devices
   - Transfer between devices: opened Move your data
-  - Save to a folder: did nothing on screen
-  - Share: did nothing on screen
-  - Send to a device nearby: did nothing on screen
-  - From a file: did nothing on screen
-  - Scan another device's code: did nothing on screen
-- `014.png` large-text: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too
+  - Save to a folder: opened another app or Android's own screen
+  - Share: opened another app or Android's own screen
+- `017.png` large-text: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+  - Send to a device nearby: opened a dialog
+  - From a file: opened another app or Android's own screen
+- `018.png` large-text: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too
   - Save events to a file. Pick calendars, events and tasks, and whether past ones go too: opened Save events to a file
-- `015.png` large-text: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Local calendar (switched)
+- `019.png` large-text: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Local calendar (switched)
   - Local calendar: switched on, then back
-- `016.png` large-text: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Events (switched)
+- `020.png` large-text: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Events (switched)
   - Events: switched on, then back
-- `017.png` large-text: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Tasks (switched)
+- `021.png` large-text: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Tasks (switched)
   - Tasks: switched on, then back
-- `018.png` large-text: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Past ones too (switched)
+- `022.png` large-text: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Past ones too (switched)
   - Past ones too: switched on, then back
   - Save: opened another app or Android's own screen
   - Bring in calendar files. One .ics file or many at once: opened another app or Android's own screen
-- `019.png` large-text: Settings › Your data › What's stored (over the page)
-  - What's stored: opened a dialog
-- `020.png` large-text: Settings › Backups
+  - What's stored: did nothing on screen
+- `023.png` large-text: Settings › Backups
   - Backups: opened Backups
   - Backup folder, Not chosen: opened another app or Android's own screen
-- `021.png` large-text: Settings › Backups › How often, Off (over the page)
+- `024.png` large-text: Settings › Backups › How often, Off (over the page)
   - How often, Off: opened a dialog
-- `022.png` large-text: Settings › Backups › Keep, The newest 7 (a list of 9)
+- `025.png` large-text: Settings › Backups › Keep, The newest 7 (a list of 9)
   - Keep, The newest 7: opened a list of 9 choices
-- `023.png` large-text: Settings › Backups › Password for backups (switched)
+- `026.png` large-text: Settings › Backups › Password for backups (switched)
   - Password for backups: switched on, then back
-- `024.png` large-text: Settings › Backups › Cancel (over the page)
+- `027.png` large-text: Settings › Backups › Cancel (over the page)
   - Cancel: changed the page
-- `025.png` large-text: Settings › Backups › Back up now, Never (over the page)
+- `028.png` large-text: Settings › Backups › Back up now, Never (over the page)
   - Back up now, Never: changed the page
-- `026.png` large-text: Settings › Recycle bin
+- `029.png` large-text: Settings › Recycle bin
   - Recycle bin: opened Recycle bin
-- `027.png` large-text: Settings › Recycle bin › Use the recycle bin (switched)
+- `030.png` large-text: Settings › Recycle bin › Use the recycle bin (switched)
   - Use the recycle bin: switched on, then back
-- `028.png` large-text: Settings › Recycle bin › Cancel (over the page)
+- `031.png` large-text: Settings › Recycle bin › Cancel (over the page)
   - Cancel: changed the page
-- `029.png` large-text: Settings › Calendars
+- `032.png` large-text: Settings › Calendars
   - Calendars: opened Calendars
-- `030.png` large-text: Settings › Calendars › More options (over the page)
+- `033.png` large-text: Settings › Calendars › More options (over the page)
   - More options: changed the page
-- `031.png` large-text: Settings › Calendars › Show all (over the page)
+- `034.png` large-text: Settings › Calendars › Show all (over the page)
   - Show all: changed the page
-- `032.png` large-text: Settings › Calendars › Local calendar, On this phone · not connected to a server (over the page)
+- `035.png` large-text: Settings › Calendars › Local calendar, On this phone · not connected to a server (over the page)
   - Local calendar, On this phone · not connected to a server: changed the page
-- `033.png` large-text: Settings › Calendars › Edit (over the page)
+- `036.png` large-text: Settings › Calendars › Edit (over the page)
   - Edit: opened a dialog
-- `034.png` large-text: Settings › Calendars › Local calendar (switched)
+- `037.png` large-text: Settings › Calendars › Local calendar (switched)
   - Local calendar: switched on, then back
   - Show in other apps: opened another app or Android's own screen
-- `035.png` large-text: Settings › Calendars › + New calendar (over the page)
+- `038.png` large-text: Settings › Calendars › + New calendar (over the page)
   - + New calendar: opened a dialog
-- `036.png` large-text: Settings › Phone accounts
+- `039.png` large-text: Settings › Phone accounts
   - Phone accounts: opened Phone accounts
   - Show calendars from phone accounts: opened another app or Android's own screen
   - Which calendars, 0 of 0: opened another app or Android's own screen
-- `037.png` large-text: Settings › Phone accounts › Pull down to refresh (switched)
+- `040.png` large-text: Settings › Phone accounts › Pull down to refresh (switched)
   - Pull down to refresh: switched on, then back
   - Get DAVx⁵ (free on F-Droid): opened another app or Android's own screen
   - Add an account: opened another app or Android's own screen
-- `038.png` large-text: Settings › New events and lists
+- `041.png` large-text: Settings › New events and lists
   - New events and lists: opened New events and lists
-- `039.png` large-text: Settings › New events and lists › Calendar for new events, Last used one (over the page)
+- `042.png` large-text: Settings › New events and lists › Calendar for new events, Last used one (over the page)
   - Calendar for new events, Last used one: opened a dialog
-- `040.png` large-text: Settings › New events and lists › Starts at, Next full hour (over the page)
+- `043.png` large-text: Settings › New events and lists › Starts at, Next full hour (over the page)
   - Starts at, Next full hour: opened a dialog
-- `041.png` large-text: Settings › New events and lists › Lasts, 1 hour (a list of 9)
-  - Lasts, 1 hour: opened a list of 9 choices
-- `042.png` large-text: Settings › New events and lists › Time zone for each event (switched)
+  - Lasts, 1 hour: did nothing on screen
+- `044.png` large-text: Settings › New events and lists › Time zone for each event (switched)
   - Time zone for each event: switched on, then back
-- `043.png` large-text: Settings › New events and lists › Tasks (switched)
+- `045.png` large-text: Settings › New events and lists › Tasks (switched)
   - Tasks: switched on, then back
-- `044.png` large-text: Settings › New events and lists › Show past events from, 1 day (over the page)
-  - Show past events from, 1 day: opened a dialog
-- `045.png` large-text: Settings › New events and lists › Dim past events (switched)
+  - Show past events from, 1 day: did nothing on screen
+- `046.png` large-text: Settings › New events and lists › Dim past events (switched)
   - Dim past events: switched on, then back
-- `046.png` large-text: Settings › New events and lists › Dim ticked tasks (switched)
+- `047.png` large-text: Settings › New events and lists › Dim ticked tasks (switched)
   - Dim ticked tasks: switched on, then back
-- `047.png` large-text: Settings › New events and lists › Show descriptions (switched)
+- `048.png` large-text: Settings › New events and lists › Show descriptions (switched)
   - Show descriptions: switched on, then back
-- `048.png` large-text: Settings › New events and lists › Description instead of place (switched)
+- `049.png` large-text: Settings › New events and lists › Description instead of place (switched)
   - Description instead of place: switched on, then back
-- `049.png` large-text: Settings › Shifts
+- `050.png` large-text: Settings › Shifts
   - Shifts: opened Shifts
-- `050.png` large-text: Settings › Shifts › Calendar for shifts, Calendar for new events (over the page)
+- `051.png` large-text: Settings › Shifts › Calendar for shifts, Calendar for new events (over the page)
   - Calendar for shifts, Calendar for new events: opened a dialog
-- `051.png` large-text: Settings › Shifts › Reminder for shifts, Off (over the page)
+- `052.png` large-text: Settings › Shifts › Reminder for shifts, Off (over the page)
   - Reminder for shifts, Off: opened a dialog
-- `052.png` large-text: Settings › Shifts › + New shift
+- `053.png` large-text: Settings › Shifts › + New shift
   - + New shift: opened New shift
-- `053.png` large-text: Settings › Shifts › + New shift › Starts, 9:00 am (over the page)
+- `054.png` large-text: Settings › Shifts › + New shift › Starts, 9:00 am (over the page)
   - Starts, 9:00 am: opened a dialog
-- `054.png` large-text: Settings › Shifts › + New shift › Finishes, 5:00 pm (over the page)
+- `055.png` large-text: Settings › Shifts › + New shift › Finishes, 5:00 pm (over the page)
   - Finishes, 5:00 pm: opened a dialog
   - Calendar, Calendar for shifts: did nothing on screen
-- `055.png` large-text: Settings › Shifts › + New shift › Save (over the page)
+- `056.png` large-text: Settings › Shifts › + New shift › Save (over the page)
   - Save: changed the page
-- `056.png` large-text: Settings › Shifts › + New shift › Colour, Calendar's (a list of 18)
+- `057.png` large-text: Settings › Shifts › + New shift › Colour, Calendar's (a list of 18)
   - Colour, Calendar's: opened a list of 18 choices
-  - Reminders, Reminder for shifts: did nothing on screen
-  - (came back to Settings, not Shifts)
-  - (came back to Thu 17 Dec 2026, not Settings)
+- `058.png` large-text: Settings › Shifts › + New shift › Reminders, Reminder for shifts (a list of 9)
+  - Reminders, Reminder for shifts: opened a list of 9 choices
+- `059.png` large-text: Settings › Shifts › Calendar for new events (switched)
+  - Calendar for new events: switched (no change shown), then back
+- `060.png` large-text: Settings › Shifts › Local calendar (switched)
+  - Local calendar: switched on, then back
+- `061.png` large-text: Settings › Shifts › Cancel (over the page)
+  - Cancel: changed the page
+- `062.png` large-text: Settings › Shifts › Use (over the page)
+  - Use: changed the page
+  - (came back to Shifts, not Settings)
+  - (Back brought the walk to Settings again: carrying on)
+  - Views: did nothing on screen
+- `063.png` large-text: Settings › Notifications
+  - Notifications: opened Notification sound and style
+- `064.png` large-text: Settings › Notifications › Same as the last event (switched)
+  - Same as the last event: switched on, then back
+- `065.png` large-text: Settings › Notifications › Plays as, Notifications (over the page)
+  - Plays as, Notifications: opened a dialog
+- `066.png` large-text: Settings › Notifications › Vibrate (switched)
+  - Vibrate: switched on, then back
+- `067.png` large-text: Settings › Notifications › Keep ringing (switched)
+  - Keep ringing: switched on, then back
+- `068.png` large-text: Settings › Notifications › Always snooze the same time (switched)
+  - Always snooze the same time: switched on, then back
+- `069.png` large-text: Settings › Notifications › Snooze for, 10 minutes (over the page)
+  - Snooze for, 10 minutes: opened a dialog
+  - Notification sound and style: opened another app or Android's own screen
+  - Permissions: did nothing on screen
+- `070.png` large-text: Settings › Make it yours
+  - Make it yours: opened Make it yours
+- `071.png` large-text: Settings › Make it yours › The list widget opens, Day (over the page)
+  - The list widget opens, Day: opened a dialog
+  - Add the month widget: opened another app or Android's own screen
+  - Add the list widget: opened another app or Android's own screen
+  - Add the date widget: opened another app or Android's own screen
+- `072.png` large-text: Settings › Make it yours › Add the Quick Settings tile (over the page)
+  - Add the Quick Settings tile: changed the page
+- `073.png` large-text: Settings › Make it yours › Widget style, Match the app (over the page)
+  - Widget style, Match the app: opened a dialog
+- `074.png` large-text: Settings › Make it yours › Theme, True black (over the page)
+  - Theme, True black: opened a dialog
+  - App colour: did nothing on screen
+- `075.png` large-text: Settings › Make it yours › Accent (a list of 10)
+  - Accent: opened a list of 10 choices
+- `076.png` large-text: Settings › Make it yours › Same colours in every Plenty app (switched)
+  - Same colours in every Plenty app: switched on, then back
+  - Home Assistant colour: did nothing on screen
+- `077.png` large-text: Settings › Make it yours › Style, Plenty (over the page)
+  - Style, Plenty: opened a dialog
+- `078.png` large-text: Settings › Make it yours › Corners, Round (over the page)
+  - Corners, Round: opened a dialog
+  - Spacing, Normal: did nothing on screen
+- `079.png` large-text: Settings › Make it yours › Names under the tabs, Always (over the page)
+  - Names under the tabs, Always: opened a dialog
+- `080.png` large-text: Settings › Accessibility
+  - Accessibility: opened Accessibility
+- `081.png` large-text: Settings › Accessibility › Text size, Normal (over the page)
+  - Text size, Normal: opened a dialog
+- `082.png` large-text: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+  - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
+- `083.png` large-text: Settings › Accessibility › Bold text (switched)
+  - Bold text: switched on, then back
+- `084.png` large-text: Settings › Accessibility › High contrast (switched)
+  - High contrast: switched (no change shown), then back
+- `085.png` large-text: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+  - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
+- `086.png` large-text: Settings › Accessibility › Easier reading spacing (switched)
+  - Easier reading spacing: switched on, then back
+- `087.png` large-text: Settings › Accessibility › Show ticks on switches (switched)
+  - Show ticks on switches: switched on, then back
+- `088.png` large-text: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+  - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
+- `089.png` large-text: Settings › Accessibility › Bigger buttons (switched)
+  - Bigger buttons: switched on, then back
+- `090.png` large-text: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+  - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
+- `091.png` large-text: Settings › Accessibility › No swiping (switched)
+  - No swiping: switched on, then back
+- `092.png` large-text: Settings › Accessibility › Less motion (switched)
+  - Less motion: switched on, then back
+- `093.png` large-text: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+  - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
+- `094.png` large-text: Settings › Accessibility › Messages stay longer (switched)
+  - Messages stay longer: switched on, then back
+  - Phone's accessibility settings: opened another app or Android's own screen
+- `095.png` large-text: Settings › Language and region
+  - Language and region: opened Language and region
+- `096.png` large-text: Settings › Language and region › Language, English (over the page)
+  - Language, English: opened a dialog
+- `097.png` large-text: Settings › Language and region › Region, As the phone: Australia (a list of 9)
+  - Region, As the phone: Australia: opened a list of 9 choices
+- `098.png` large-text: Settings › Language and region › Format
+  - Format: opened Format
+- `099.png` large-text: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+  - Units, Region default: Metric: opened a dialog
+- `100.png` large-text: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
+  - Temperature, Region default: Celsius (°C): opened a dialog
+- `101.png` large-text: Settings › Language and region › Format › Currency, Region default: AUD (a list of 9)
+  - Currency, Region default: AUD: opened a list of 9 choices
+- `102.png` large-text: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+  - Thousands marks, $1,234.00: opened a dialog
+- `103.png` large-text: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+  - Energy, Region default: Kilojoules (kJ): opened a dialog
+- `104.png` large-text: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (a list of 9)
+  - Date format, Region default: 18/12/2026: opened a list of 9 choices
+- `105.png` large-text: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+  - Time format, Region default: 12-hour: opened a dialog
+- `106.png` large-text: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+  - First day of the week, Region default: Monday: opened a dialog
+- `107.png` large-text: Settings › Format
+  - Format: opened Format
+- `108.png` large-text: Settings › Privacy and security
+  - Privacy and security: opened Privacy and security
+- `109.png` large-text: Settings › Privacy and security › App lock, Off (a list of 16)
+  - App lock, Off: opened a list of 16 choices
+- `110.png` large-text: Settings › Privacy and security › Hide from screenshots (switched)
+  - Hide from screenshots: switched on, then back
+- `111.png` large-text: Settings › Privacy and security › Offline mode (switched)
+  - Offline mode: switched on, then back
+- `112.png` large-text: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+  - Use a proxy or Tor, Off: opened a dialog
+- `113.png` large-text: Settings › Privacy and security › What this app sent. Nothing this month
+  - What this app sent. Nothing this month: opened What this app sent
+- `114.png` large-text: Settings › Help (over the page)
+  - Help: opened a dialog
+- `115.png` large-text: Settings › About
+  - About: opened About
+- `116.png` large-text: Settings › About › App version, 0.22.0 (over the page)
+  - App version, 0.22.0: changed the page
+- `117.png` large-text: Settings › About › Core version, 0.33.0 (over the page)
+  - Core version, 0.33.0: changed the page
+  - Made by, Plenty Software: opened another app or Android's own screen
+  - What's new: opened another app or Android's own screen
+  - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
+  - Privacy: did nothing on screen
+  - Plenty Software: opened another app or Android's own screen
