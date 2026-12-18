@@ -232,12 +232,24 @@ fn permission_of(name: &str) -> Vec<&'static str> {
 }
 
 impl crate::AppPhone for Android<'static> {
+    fn join_host(
+        &self,
+        app: &str,
+        joined: Box<dyn Fn() -> bool>,
+        join: Box<dyn Fn(plenty_sync::link::JoinLink, bool) -> Result<(), String>>,
+        syncs: Vec<String>,
+    ) -> Option<Rc<dyn plenty_ui::join_start::Host>> {
+        let host = plenty_shell::join::ShellJoin::new(
+            self.0,
+            app,
+            move || joined(),
+            move |l, now| join(l, now),
+        )
+        .with_syncs(syncs);
+        Some(Rc::new(host))
+    }
     fn genuine(&self) -> Option<bool> {
-        match plenty_privacy::genuine::verdict(&plenty_shell::signer::digests(self.0)) {
-            plenty_privacy::genuine::Genuine::Yes => Some(true),
-            plenty_privacy::genuine::Genuine::NotOurs => Some(false),
-            plenty_privacy::genuine::Genuine::Unknown => None,
-        }
+        plenty_shell::privacy_round::genuine(self.0)
     }
     fn nearby(&self) -> Option<(String, String)> {
         let host = plenty_shell::net::local_address(self.0)?.to_string();
@@ -620,8 +632,8 @@ fn plan(p: &ShellPhone) {
 /// Calendar's background jobs: a sync, a backup when one is due, linked calendars, Show in other apps, the widgets.
 fn background_hook(job: &str, p: &ShellPhone) -> bool {
     // offline mode, the proxy and What this app sent hold for a job run without the app open too
-    crate::sent_dir(p.files());
-    let _ = crate::apply_outside(&kept::lock(&kept::kept(&Hook(p))).state.shared);
+    plenty_shell::privacy_round::start(p.files(), crate::privacy_pieces());
+    let _ = plenty_shell::privacy_round::apply(&kept::lock(&kept::kept(&Hook(p))).state.shared);
     let phone = Hook(p);
     let k = kept::kept(&phone);
     if job == jobs::WIDGETS {
@@ -904,7 +916,7 @@ fn android_main(app: slint::android::AndroidApp) {
     let Ok(phone) = ShellPhone::kept(&app2) else {
         return;
     };
-    crate::sent_dir(phone.files());
+    plenty_shell::privacy_round::start(phone.files(), crate::privacy_pieces());
     let opened = opened_place(phone);
     if let Ok(w) = CalendarWindow::new() {
         crate::run(&w, Rc::new(Android(phone)), opened);

@@ -18,3 +18,10 @@ await web('PUT', '/api/v1/web/addresses', { home: `10.0.2.2:${new URL(T.base).po
 const inv = await web('POST', '/api/v1/web/invite', { person: s.json.person.id });
 if (inv.status !== 200) throw new Error(`invite: ${JSON.stringify(inv.json)}`);
 console.log(inv.json.link);
+// a code joins once and lasts 15 minutes, so the walk after a reinstall (about 50 minutes later) asks for a new one
+// for the same person (tools/household-code-again.mjs): kept here for it, the web page's sign-in and the person
+const keep = process.env.PLENTY_HOUSEHOLD_STATE;
+if (keep) {
+  const { writeFileSync } = await import('node:fs');
+  writeFileSync(keep, JSON.stringify({ base: T.base, cookie: T.cookie, person: s.json.person.id }));
+}
