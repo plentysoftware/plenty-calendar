@@ -3,7 +3,6 @@
 //! Wi-Fi with a code to scan; and one brought in from a file or from the other device's code, as Your data's Bring in
 //! does. Before 0.22.0 these five buttons did nothing in Calendar (the alignment findings, 17 Dec 2026).
 
-use calendar_logic::phone::Phone;
 use plenty_ui::words::{fill, word};
 use slint::ComponentHandle;
 
