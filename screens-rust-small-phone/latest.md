@@ -1,133 +1,133 @@
-# screens-rust-small-phone: cancelled
+# screens-rust-small-phone: success
 
-- commit: 245e12fb8eb2d49bba76ced816e8927e9a25a38e
+- commit: c949dbab83b4631ba26510650e42051e21f788bf
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/50252778123
-- time: 2026-12-18T09:02:51Z
+- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/50381652463
+- time: 2026-12-18T21:50:11Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-    Finished `release` profile [optimized] target(s) in 1m 53s
-     Copying libraries to /home/runner/work/plenty-calendar/plenty-calendar/crates/app/jniLibs
-To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
-Daemon will be stopped at the end of the build 
-> Task :app:preBuild UP-TO-DATE
-> Task :app:preDebugBuild UP-TO-DATE
-> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
-> Task :app:generateDebugResources
-> Task :app:packageDebugResources
-> Task :shell:preBuild UP-TO-DATE
-> Task :shell:preDebugBuild UP-TO-DATE
-> Task :shell:processDebugNavigationResources
-> Task :app:processDebugNavigationResources
-> Task :shell:generateDebugResources
-> Task :shell:packageDebugResources
-> Task :shell:javaPreCompileDebug
-> Task :app:generateDebugAssets UP-TO-DATE
-> Task :shell:generateDebugAssets UP-TO-DATE
-> Task :app:javaPreCompileDebug
-> Task :shell:mergeDebugAssets
-> Task :shell:parseDebugLocalResources
-> Task :app:parseDebugLocalResources
-> Task :app:mergeDebugAssets
-> Task :app:compressDebugAssets
-> Task :app:generateDebugRFile
-> Task :shell:generateDebugRFile
-> Task :app:generateDebugGlobalSynthetics
-> Task :shell:compileDebugKotlin NO-SOURCE
-
-> Task :shell:compileDebugJavaWithJavac
-Note: Some input files use or override a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
-
-> Task :shell:compressDebugJavaRes NO-SOURCE
-> Task :shell:bundleLibCompileToJarDebug
-> Task :app:checkDebugDuplicateClasses
-> Task :app:compileDebugKotlin NO-SOURCE
-> Task :app:compileDebugJavaWithJavac
-> Task :app:compressDebugJavaRes NO-SOURCE
-> Task :app:desugarDebugFileDependencies
-> Task :app:mergeDebugJavaResource
-> Task :shell:writeDebugAarMetadata
-> Task :app:mapDebugSourceSetPaths
-> Task :shell:bundleLibRuntimeToDirDebug
-> Task :app:checkDebugAarMetadata
-> Task :app:compileDebugNavigationResources
-> Task :app:createDebugCompatibleScreenManifests
-> Task :app:extractDeepLinksDebug
-> Task :shell:extractDeepLinksDebug
-
-> Task :shell:processDebugManifest
-/home/runner/work/plenty-calendar/plenty-calendar/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:95:9-96:96 Warning:
-	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:95 to replace other declarations but no other declaration present
-
-> Task :app:mergeDebugResources
-
-> Task :app:processDebugMainManifest
-/home/runner/work/plenty-calendar/plenty-calendar/android/app/src/main/AndroidManifest.xml:31:37-70 Warning:
-	android:extractNativeLibs should not be specified in this source AndroidManifest.xml file. See https://d.android.com/guide/topics/manifest/application-element#extractNativeLibs for more information.
-The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml file and update the build file accordingly. See https://d.android.com/studio/build/agp-upgrade-assistant for more information.
-/home/runner/work/plenty-calendar/plenty-calendar/android/app/src/debug/AndroidManifest.xml Warning:
-	uses-permission#android.permission.USE_FINGERPRINT was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
-/home/runner/work/plenty-calendar/plenty-calendar/android/app/src/debug/AndroidManifest.xml Warning:
-	uses-permission#android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
-
-> Task :app:processDebugManifest
-> Task :shell:mapDebugSourceSetPaths
-> Task :app:processDebugManifestForPackage
-> Task :shell:compileDebugLibraryResources
-> Task :app:mergeLibDexDebug
-> Task :app:mergeDebugJniLibFolders
-> Task :shell:mergeDebugJniLibFolders
-> Task :shell:mergeDebugNativeLibs NO-SOURCE
-> Task :shell:copyDebugJniLibsProjectOnly
-> Task :app:processDebugResources
-> Task :app:mergeExtDexDebug
-> Task :app:validateSigningDebug
-> Task :app:dexBuilderDebug
-> Task :app:mergeProjectDexDebug
-> Task :app:writeDebugAppMetadata
-> Task :app:writeDebugSigningConfigVersions
-> Task :shell:stripDebugDebugSymbols NO-SOURCE
-> Task :shell:checkDebugAarMetadata
-> Task :shell:copyDebugJniLibsProjectAndLocalJars
-> Task :app:mergeDebugNativeLibs
-> Task :shell:extractDebugAnnotations
-> Task :shell:extractDeepLinksForAarDebug
-> Task :shell:mergeDebugGeneratedProguardFiles
-> Task :shell:mergeDebugConsumerProguardFiles
-> Task :shell:prepareDebugArtProfile
-> Task :shell:prepareLintJarForPublish
-> Task :shell:mergeDebugJavaResource
-
-> Task :app:stripDebugDebugSymbols
-Unable to strip the following libraries, packaging them as they are: libplenty_calendar.so. Run with --info option to learn more.
-
-> Task :shell:syncDebugLibJars
-> Task :shell:bundleDebugAar
-> Task :shell:assembleDebug
-
-> Task :app:packageDebug
-There are no .so files available to package in the APK for arm64-v8a.
-There are no .so files available to package in the APK for armeabi-v7a.
-
-> Task :app:createDebugApkListingFileRedirect
-> Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797582260666.json
-
-[Incubating] Problems report is available at: file:///home/runner/work/plenty-calendar/plenty-calendar/android/build/reports/problems/problems-report.html
-
-Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
-
-You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
-
-For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
-
-BUILD SUCCESSFUL in 35s
-63 actionable tasks: 63 executed
-Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-screenshots allowed (files/rust/calendar-app.json)
+walk: small-phone: Settings › Other ways to sync › Sync with another device, Off
+walk: small-phone: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+walk: small-phone: Settings › Other ways to sync › Sync through a folder, Off
+walk: small-phone: Settings › Other ways to sync › Sync through a folder, Off › Choose folder, None
+walk: small-phone: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password
+walk: small-phone: Settings › Your data
+walk: small-phone: Settings › Your data › Choose what to export
+walk: small-phone: Settings › Your data › Choose what to import
+walk: small-phone: Settings › Your data › Transfer between devices
+walk: small-phone: Settings › Your data › Transfer between devices › Save to a folder
+walk: small-phone: Settings › Your data › Transfer between devices › Share
+walk: small-phone: Settings › Your data › Transfer between devices › Send to a device nearby
+walk: small-phone: Settings › Your data › Transfer between devices › From a file
+walk: small-phone: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too
+walk: small-phone: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Local calendar
+walk: small-phone: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Events
+walk: small-phone: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Tasks
+walk: small-phone: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Past ones too
+walk: small-phone: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Save
+walk: small-phone: Settings › Your data › Bring in calendar files. One .ics file or many at once
+walk: small-phone: Settings › Your data › What's stored
+walk: small-phone: Settings › Backups
+walk: small-phone: Settings › Backups › Backup folder, Not chosen
+walk: small-phone: Settings › Backups › How often, Off
+walk: small-phone: Settings › Backups › Keep, The newest 7
+walk: small-phone: Settings › Backups › Password for backups
+walk: small-phone: Settings › Backups › Cancel
+walk: small-phone: Settings › Backups › Back up now, Never
+walk: small-phone: Settings › Recycle bin
+walk: small-phone: Settings › Recycle bin › Use the recycle bin
+walk: small-phone: Settings › Recycle bin › Cancel
+walk: small-phone: Settings › Calendars
+walk: small-phone: Settings › Calendars › More options
+walk: small-phone: Settings › Calendars › Show all
+walk: small-phone: Settings › Calendars › Local calendar, On this phone · not connected to a server
+walk: small-phone: Settings › Calendars › Edit
+walk: small-phone: Settings › Calendars › Local calendar
+walk: small-phone: Settings › Calendars › Show in other apps
+walk: small-phone: Settings › Calendars › + New calendar
+walk: small-phone: Settings › Phone accounts
+walk: small-phone: Settings › Phone accounts › Show calendars from phone accounts
+walk: small-phone: Settings › Phone accounts › Which calendars, 0 of 0
+walk: small-phone: Settings › Phone accounts › Pull down to refresh
+walk: small-phone: Settings › Phone accounts › Get DAVx⁵ (free on F-Droid)
+walk: small-phone: Settings › Phone accounts › Add an account
+walk: small-phone: Settings › New events and lists
+walk: small-phone: Settings › New events and lists › Calendar for new events, Last used one
+walk: small-phone: Settings › New events and lists › Starts at, Next full hour
+walk: small-phone: Settings › New events and lists › Lasts, 1 hour
+walk: small-phone: Settings › New events and lists › Time zone for each event
+walk: small-phone: Settings › New events and lists › Tasks
+walk: small-phone: Settings › New events and lists › Show past events from, 1 day
+walk: small-phone: Settings › New events and lists › Dim past events
+walk: small-phone: Settings › New events and lists › Dim ticked tasks
+walk: small-phone: Settings › New events and lists › Show descriptions
+walk: small-phone: Settings › New events and lists › Description instead of place
+walk: small-phone: Settings › Shifts
+walk: small-phone: Settings › Shifts › Calendar for shifts, Calendar for new events
+walk: small-phone: Settings › Shifts › Reminder for shifts, Off
+walk: small-phone: Settings › Shifts › + New shift
+walk: small-phone: Settings › Shifts › + New shift › Starts, 9:00 am
+walk: small-phone: Settings › Shifts › + New shift › Finishes, 5:00 pm
+walk: small-phone: Settings › Shifts › + New shift › Calendar, Calendar for shifts
+walk: small-phone: Settings › Shifts › + New shift › Colour, Calendar's
+walk: small-phone: Settings › Shifts › + New shift › Reminders, Reminder for shifts
+walk: small-phone: Settings › Shifts › + New shift › Save
+walk: small-phone: Settings › Views
+walk: small-phone: Settings › Notifications
+walk: small-phone: Settings › Notifications › Same as the last event
+walk: small-phone: Settings › Notifications › Plays as, Notifications
+walk: small-phone: Settings › Notifications › Vibrate
+walk: small-phone: Settings › Notifications › Keep ringing
+walk: small-phone: Settings › Notifications › Always snooze the same time
+walk: small-phone: Settings › Notifications › Snooze for, 10 minutes
+walk: small-phone: Settings › Notifications › Notification sound and style
+walk: small-phone: Settings › Permissions
+walk: small-phone: Settings › Permissions › Notifications, Allowed. To show your event and task reminders, with Snooze and Mark as done.
+walk: small-phone: Settings › Permissions › Phone calendars, Not allowed. To show the calendars already on this phone (Google, DAVx⁵) and add events to them. Without it, only the calendars kept here show.
+walk: small-phone: Settings › Permissions › Birthdays and anniversaries, Not allowed. To read your contacts' birthdays and anniversaries into a calendar of their own.
+walk: small-phone: Settings › Permissions › App permissions
+walk: small-phone: Settings › Make it yours
+walk: small-phone: Settings › Accessibility
+walk: small-phone: Settings › Accessibility › Text size, Normal
+walk: small-phone: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read.
+walk: small-phone: Settings › Accessibility › Bold text
+walk: small-phone: Settings › Accessibility › High contrast
+walk: small-phone: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia.
+walk: small-phone: Settings › Accessibility › Easier reading spacing
+walk: small-phone: Settings › Accessibility › Show ticks on switches
+walk: small-phone: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized.
+walk: small-phone: Settings › Accessibility › Bigger buttons
+walk: small-phone: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead.
+walk: small-phone: Settings › Accessibility › No swiping
+walk: small-phone: Settings › Accessibility › Less motion
+walk: small-phone: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer.
+walk: small-phone: Settings › Accessibility › Messages stay longer
+walk: small-phone: Settings › Accessibility › Phone's accessibility settings
+walk: small-phone: Settings › Language and region
+walk: small-phone: Settings › Language and region › Language, English
+walk: small-phone: Settings › Language and region › Region, As the phone: Australia
+walk: small-phone: Settings › Language and region › Format
+walk: small-phone: Settings › Language and region › Format › Units, Region default: Metric
+walk: small-phone: Settings › Language and region › Format › Temperature, Region default: Celsius (°C)
+walk: small-phone: Settings › Language and region › Format › Currency, Region default: AUD
+walk: small-phone: Settings › Language and region › Format › Thousands marks, $1,234.00
+walk: small-phone: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
+walk: small-phone: Settings › Language and region › Format › Date format, Region default: 18/12/2026
+walk: small-phone: Settings › Language and region › Format › Time format, Region default: 12-hour
+walk: small-phone: Settings › Language and region › Format › First day of the week, Region default: Monday
+walk: small-phone: Settings › Format
+walk: small-phone: Settings › Privacy and security
+walk: small-phone: Settings › Privacy and security › App lock, Off
+walk: small-phone: Settings › Privacy and security › Hide from screenshots
+walk: small-phone: Settings › Privacy and security › Offline mode
+walk: small-phone: Settings › Privacy and security › Use a proxy or Tor, Off
+walk: small-phone: Settings › Privacy and security › What this app sent. Nothing this month
+walk: small-phone: Settings › Help
+walk: small-phone: Settings › About
+walk: small-phone: Settings › Plenty Software
+104 screenshots, 0 problems: out/report.md
 ```

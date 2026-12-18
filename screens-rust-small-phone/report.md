@@ -4,136 +4,235 @@
 
 None.
 
+The app's language: en-AU.
+
 ## small-phone
 
 - `001.png` small-phone: first open 1
-- `002.png` small-phone: main screen
-- `003.png` small-phone: Settings
-- `004.png` small-phone: Settings › Plenty Connect
+- `002.png` small-phone: first open 2
+- `003.png` small-phone: Join Plenty Connect
+- `004.png` small-phone: Join Plenty Connect › why the camera
+  - (Android asked for the camera: Don't allow)
+- `005.png` small-phone: Join Plenty Connect, the camera refused or none
+  - Join Plenty Connect: Scan and Paste together; backed out to Plenty Connect
+- `006.png` small-phone: main screen
+- `007.png` small-phone: Settings
+- `008.png` small-phone: Settings › Plenty Connect
   - Plenty Connect: opened Plenty Connect
-  - Scan the QR code: opened another app or Android's own screen
-- `005.png` small-phone: Settings › Plenty Connect › OK (over the page)
-  - OK: changed the page
-- `006.png` small-phone: Settings › Plenty Connect › Paste a join link (over the page)
-  - Paste a join link: opened a dialog
-- `007.png` small-phone: Settings › Other ways to sync
+- `009.png` small-phone: Settings › Plenty Connect › Join Plenty Connect
+  - Join Plenty Connect: opened Join Plenty Connect (walked on its own above), then back
+- `010.png` small-phone: Settings › Other ways to sync
   - Other ways to sync: opened Other ways to sync
-- `008.png` small-phone: Settings › Other ways to sync › Sync with another device, Off
+- `011.png` small-phone: Settings › Other ways to sync › Sync with another device, Off
   - Sync with another device, Off: opened Sync with another device
-- `009.png` small-phone: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+- `012.png` small-phone: Settings › Other ways to sync › Sync with another device, Off › Pair a device
   - Pair a device: opened Pair a device
-- `010.png` small-phone: Settings › Other ways to sync › Sync through a folder, Off
+- `013.png` small-phone: Settings › Other ways to sync › Sync through a folder, Off
   - Sync through a folder, Off: opened Sync through a folder
   - Choose folder, None: opened another app or Android's own screen
-- `011.png` small-phone: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
+- `014.png` small-phone: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
   - Lock the sync files, With the backup password: opened a dialog
-- `012.png` small-phone: Settings › Your data
+- `015.png` small-phone: Settings › Your data
   - Your data: opened Your data
   - Choose what to export: did nothing on screen
   - Choose what to import: did nothing on screen
-- `013.png` small-phone: Settings › Your data › Transfer between devices
+- `016.png` small-phone: Settings › Your data › Transfer between devices
   - Transfer between devices: opened Move your data
-  - Save to a folder: did nothing on screen
+  - Save to a folder: opened another app or Android's own screen
   - Share: did nothing on screen
-  - Send to a device nearby: did nothing on screen
-  - From a file: did nothing on screen
-  - Scan another device's code: did nothing on screen
-- `014.png` small-phone: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too
+- `017.png` small-phone: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+  - Send to a device nearby: opened a dialog
+  - From a file: opened another app or Android's own screen
+- `018.png` small-phone: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too
   - Save events to a file. Pick calendars, events and tasks, and whether past ones go too: opened Save events to a file
-- `015.png` small-phone: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Local calendar (switched)
+- `019.png` small-phone: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Local calendar (switched)
   - Local calendar: switched on, then back
-- `016.png` small-phone: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Events (switched)
+- `020.png` small-phone: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Events (switched)
   - Events: switched on, then back
-- `017.png` small-phone: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Tasks (switched)
+- `021.png` small-phone: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Tasks (switched)
   - Tasks: switched on, then back
-- `018.png` small-phone: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Past ones too (switched)
+- `022.png` small-phone: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Past ones too (switched)
   - Past ones too: switched on, then back
   - Save: opened another app or Android's own screen
   - Bring in calendar files. One .ics file or many at once: opened another app or Android's own screen
-- `019.png` small-phone: Settings › Your data › What's stored (over the page)
+- `023.png` small-phone: Settings › Your data › What's stored (over the page)
   - What's stored: opened a dialog
-- `020.png` small-phone: Settings › Backups
+- `024.png` small-phone: Settings › Backups
   - Backups: opened Backups
   - Backup folder, Not chosen: opened another app or Android's own screen
-- `021.png` small-phone: Settings › Backups › How often, Off (over the page)
+- `025.png` small-phone: Settings › Backups › How often, Off (over the page)
   - How often, Off: opened a dialog
-- `022.png` small-phone: Settings › Backups › Keep, The newest 7 (a list of 9)
+- `026.png` small-phone: Settings › Backups › Keep, The newest 7 (a list of 9)
   - Keep, The newest 7: opened a list of 9 choices
-- `023.png` small-phone: Settings › Backups › Password for backups (switched)
+- `027.png` small-phone: Settings › Backups › Password for backups (switched)
   - Password for backups: switched on, then back
-- `024.png` small-phone: Settings › Backups › Cancel (over the page)
+- `028.png` small-phone: Settings › Backups › Cancel (over the page)
   - Cancel: changed the page
-- `025.png` small-phone: Settings › Backups › Back up now, Never (over the page)
+- `029.png` small-phone: Settings › Backups › Back up now, Never (over the page)
   - Back up now, Never: changed the page
-- `026.png` small-phone: Settings › Recycle bin
+- `030.png` small-phone: Settings › Recycle bin
   - Recycle bin: opened Recycle bin
-- `027.png` small-phone: Settings › Recycle bin › Use the recycle bin (switched)
+- `031.png` small-phone: Settings › Recycle bin › Use the recycle bin (switched)
   - Use the recycle bin: switched on, then back
-- `028.png` small-phone: Settings › Recycle bin › Cancel (over the page)
+- `032.png` small-phone: Settings › Recycle bin › Cancel (over the page)
   - Cancel: changed the page
-- `029.png` small-phone: Settings › Calendars
+- `033.png` small-phone: Settings › Calendars
   - Calendars: opened Calendars
-- `030.png` small-phone: Settings › Calendars › More options (over the page)
+- `034.png` small-phone: Settings › Calendars › More options (over the page)
   - More options: changed the page
-- `031.png` small-phone: Settings › Calendars › Show all (over the page)
+- `035.png` small-phone: Settings › Calendars › Show all (over the page)
   - Show all: changed the page
-- `032.png` small-phone: Settings › Calendars › Local calendar, On this phone · not connected to a server (over the page)
+- `036.png` small-phone: Settings › Calendars › Local calendar, On this phone · not connected to a server (over the page)
   - Local calendar, On this phone · not connected to a server: changed the page
-- `033.png` small-phone: Settings › Calendars › Edit (over the page)
+- `037.png` small-phone: Settings › Calendars › Edit (over the page)
   - Edit: opened a dialog
-- `034.png` small-phone: Settings › Calendars › Local calendar (switched)
+- `038.png` small-phone: Settings › Calendars › Local calendar (switched)
   - Local calendar: switched on, then back
   - Show in other apps: opened another app or Android's own screen
-- `035.png` small-phone: Settings › Calendars › + New calendar (over the page)
+- `039.png` small-phone: Settings › Calendars › + New calendar (over the page)
   - + New calendar: opened a dialog
-- `036.png` small-phone: Settings › Phone accounts
+- `040.png` small-phone: Settings › Phone accounts
   - Phone accounts: opened Phone accounts
   - Show calendars from phone accounts: opened another app or Android's own screen
   - Which calendars, 0 of 0: opened another app or Android's own screen
-- `037.png` small-phone: Settings › Phone accounts › Pull down to refresh (switched)
+- `041.png` small-phone: Settings › Phone accounts › Pull down to refresh (switched)
   - Pull down to refresh: switched on, then back
   - Get DAVx⁵ (free on F-Droid): opened another app or Android's own screen
   - Add an account: opened another app or Android's own screen
-- `038.png` small-phone: Settings › New events and lists
+- `042.png` small-phone: Settings › New events and lists
   - New events and lists: opened New events and lists
-- `039.png` small-phone: Settings › New events and lists › Calendar for new events, Last used one (over the page)
+- `043.png` small-phone: Settings › New events and lists › Calendar for new events, Last used one (over the page)
   - Calendar for new events, Last used one: opened a dialog
-- `040.png` small-phone: Settings › New events and lists › Starts at, Next full hour (over the page)
+- `044.png` small-phone: Settings › New events and lists › Starts at, Next full hour (over the page)
   - Starts at, Next full hour: opened a dialog
-- `041.png` small-phone: Settings › New events and lists › Lasts, 1 hour (a list of 9)
+- `045.png` small-phone: Settings › New events and lists › Lasts, 1 hour (a list of 9)
   - Lasts, 1 hour: opened a list of 9 choices
-- `042.png` small-phone: Settings › New events and lists › Time zone for each event (switched)
+- `046.png` small-phone: Settings › New events and lists › Time zone for each event (switched)
   - Time zone for each event: switched on, then back
-- `043.png` small-phone: Settings › New events and lists › Tasks (switched)
+- `047.png` small-phone: Settings › New events and lists › Tasks (switched)
   - Tasks: switched on, then back
-- `044.png` small-phone: Settings › New events and lists › Show past events from, 1 day (a list of 9)
+- `048.png` small-phone: Settings › New events and lists › Show past events from, 1 day (a list of 9)
   - Show past events from, 1 day: opened a list of 9 choices
-- `045.png` small-phone: Settings › New events and lists › Dim past events (switched)
+- `049.png` small-phone: Settings › New events and lists › Dim past events (switched)
   - Dim past events: switched on, then back
-- `046.png` small-phone: Settings › New events and lists › Dim ticked tasks (switched)
+- `050.png` small-phone: Settings › New events and lists › Dim ticked tasks (switched)
   - Dim ticked tasks: switched on, then back
-- `047.png` small-phone: Settings › New events and lists › Show descriptions (switched)
+- `051.png` small-phone: Settings › New events and lists › Show descriptions (switched)
   - Show descriptions: switched on, then back
-- `048.png` small-phone: Settings › New events and lists › Description instead of place (switched)
+- `052.png` small-phone: Settings › New events and lists › Description instead of place (switched)
   - Description instead of place: switched on, then back
-- `049.png` small-phone: Settings › Shifts
+- `053.png` small-phone: Settings › Shifts
   - Shifts: opened Shifts
-- `050.png` small-phone: Settings › Shifts › Calendar for shifts, Calendar for new events (over the page)
+- `054.png` small-phone: Settings › Shifts › Calendar for shifts, Calendar for new events (over the page)
   - Calendar for shifts, Calendar for new events: opened a dialog
-- `051.png` small-phone: Settings › Shifts › Reminder for shifts, Off (over the page)
+- `055.png` small-phone: Settings › Shifts › Reminder for shifts, Off (over the page)
   - Reminder for shifts, Off: opened a dialog
-- `052.png` small-phone: Settings › Shifts › + New shift
+- `056.png` small-phone: Settings › Shifts › + New shift
   - + New shift: opened New shift
-- `053.png` small-phone: Settings › Shifts › + New shift › Starts, 9:00 am (over the page)
+- `057.png` small-phone: Settings › Shifts › + New shift › Starts, 9:00 am (over the page)
   - Starts, 9:00 am: opened a dialog
-- `054.png` small-phone: Settings › Shifts › + New shift › Finishes, 5:00 pm (over the page)
+- `058.png` small-phone: Settings › Shifts › + New shift › Finishes, 5:00 pm (over the page)
   - Finishes, 5:00 pm: opened a dialog
-- `055.png` small-phone: Settings › Shifts › + New shift › Calendar, Calendar for shifts (over the page)
+- `059.png` small-phone: Settings › Shifts › + New shift › Calendar, Calendar for shifts (over the page)
   - Calendar, Calendar for shifts: opened a dialog
-- `056.png` small-phone: Settings › Shifts › + New shift › Colour, Calendar's (a list of 18)
+- `060.png` small-phone: Settings › Shifts › + New shift › Colour, Calendar's (a list of 18)
   - Colour, Calendar's: opened a list of 18 choices
   - Reminders, Reminder for shifts: did nothing on screen
-- `057.png` small-phone: Settings › Shifts › + New shift › Save (over the page)
+- `061.png` small-phone: Settings › Shifts › + New shift › Save (over the page)
   - Save: changed the page
-  - (came back to Settings, not Shifts)
-  - (came back to Thu 17 Dec 2026, not Settings)
+  - Views: did nothing on screen
+- `062.png` small-phone: Settings › Notifications
+  - Notifications: opened Notification sound and style
+- `063.png` small-phone: Settings › Notifications › Same as the last event (switched)
+  - Same as the last event: switched on, then back
+- `064.png` small-phone: Settings › Notifications › Plays as, Notifications (over the page)
+  - Plays as, Notifications: opened a dialog
+- `065.png` small-phone: Settings › Notifications › Vibrate (switched)
+  - Vibrate: switched on, then back
+- `066.png` small-phone: Settings › Notifications › Keep ringing (switched)
+  - Keep ringing: switched on, then back
+- `067.png` small-phone: Settings › Notifications › Always snooze the same time (switched)
+  - Always snooze the same time: switched (no change shown), then back
+- `068.png` small-phone: Settings › Notifications › Snooze for, 10 minutes (over the page)
+  - Snooze for, 10 minutes: opened a dialog
+  - Notification sound and style: opened another app or Android's own screen
+- `069.png` small-phone: Settings › Permissions
+  - Permissions: opened Permissions
+  - Notifications, Allowed. To show your event and task reminders, with Snooze and Mark as done.: opened another app or Android's own screen
+  - Phone calendars, Not allowed. To show the calendars already on this phone (Google, DAVx⁵) and add events to them. Without it, only the calendars kept here show.: opened another app or Android's own screen
+  - Birthdays and anniversaries, Not allowed. To read your contacts' birthdays and anniversaries into a calendar of their own.: opened another app or Android's own screen
+  - App permissions: opened another app or Android's own screen
+  - Make it yours: did nothing on screen
+- `070.png` small-phone: Settings › Accessibility
+  - Accessibility: opened Accessibility
+- `071.png` small-phone: Settings › Accessibility › Text size, Normal (over the page)
+  - Text size, Normal: opened a dialog
+- `072.png` small-phone: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+  - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
+- `073.png` small-phone: Settings › Accessibility › Bold text (switched)
+  - Bold text: switched on, then back
+- `074.png` small-phone: Settings › Accessibility › High contrast (switched)
+  - High contrast: switched on, then back
+- `075.png` small-phone: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+  - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
+- `076.png` small-phone: Settings › Accessibility › Easier reading spacing (switched)
+  - Easier reading spacing: switched on, then back
+- `077.png` small-phone: Settings › Accessibility › Show ticks on switches (switched)
+  - Show ticks on switches: switched on, then back
+- `078.png` small-phone: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+  - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
+- `079.png` small-phone: Settings › Accessibility › Bigger buttons (switched)
+  - Bigger buttons: switched on, then back
+- `080.png` small-phone: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+  - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
+- `081.png` small-phone: Settings › Accessibility › No swiping (switched)
+  - No swiping: switched on, then back
+- `082.png` small-phone: Settings › Accessibility › Less motion (switched)
+  - Less motion: switched on, then back
+- `083.png` small-phone: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+  - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
+- `084.png` small-phone: Settings › Accessibility › Messages stay longer (switched)
+  - Messages stay longer: switched on, then back
+  - Phone's accessibility settings: opened another app or Android's own screen
+- `085.png` small-phone: Settings › Language and region
+  - Language and region: opened Language and region
+- `086.png` small-phone: Settings › Language and region › Language, English (over the page)
+  - Language, English: opened a dialog
+- `087.png` small-phone: Settings › Language and region › Region, As the phone: Australia (a list of 9)
+  - Region, As the phone: Australia: opened a list of 9 choices
+- `088.png` small-phone: Settings › Language and region › Format
+  - Format: opened Format
+- `089.png` small-phone: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+  - Units, Region default: Metric: opened a dialog
+- `090.png` small-phone: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
+  - Temperature, Region default: Celsius (°C): opened a dialog
+- `091.png` small-phone: Settings › Language and region › Format › Currency, Region default: AUD (a list of 9)
+  - Currency, Region default: AUD: opened a list of 9 choices
+- `092.png` small-phone: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+  - Thousands marks, $1,234.00: opened a dialog
+- `093.png` small-phone: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+  - Energy, Region default: Kilojoules (kJ): opened a dialog
+- `094.png` small-phone: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (a list of 9)
+  - Date format, Region default: 18/12/2026: opened a list of 9 choices
+- `095.png` small-phone: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+  - Time format, Region default: 12-hour: opened a dialog
+- `096.png` small-phone: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+  - First day of the week, Region default: Monday: opened a dialog
+- `097.png` small-phone: Settings › Format
+  - Format: opened Format
+- `098.png` small-phone: Settings › Privacy and security
+  - Privacy and security: opened Privacy and security
+- `099.png` small-phone: Settings › Privacy and security › App lock, Off (a list of 16)
+  - App lock, Off: opened a list of 16 choices
+- `100.png` small-phone: Settings › Privacy and security › Hide from screenshots (switched)
+  - Hide from screenshots: switched on, then back
+- `101.png` small-phone: Settings › Privacy and security › Offline mode (switched)
+  - Offline mode: switched on, then back
+- `102.png` small-phone: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+  - Use a proxy or Tor, Off: opened a dialog
+- `103.png` small-phone: Settings › Privacy and security › What this app sent. Nothing this month
+  - What this app sent. Nothing this month: opened What this app sent
+- `104.png` small-phone: Settings › Help (over the page)
+  - Help: opened a dialog
+  - About: did nothing on screen
+  - Plenty Software: opened another app or Android's own screen
