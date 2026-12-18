@@ -284,11 +284,26 @@ fn day_cell(
     let wd = time::iso_day(d);
     CalDay {
         day: d.day().to_string().into(),
-        spoken: format!(
-            "{}, {}",
-            calendar::format::day_long(d, today.year()),
-            count("ca_n_events", on.len() as i64)
-        )
+        // what's on the day, for a screen reader (it said "0 events" for every day and never what was on)
+        spoken: if on.is_empty() {
+            format!(
+                "{}, {}",
+                calendar::format::day_long(d, today.year()),
+                w("ca_nothing_on")
+            )
+        } else {
+            let titles: Vec<String> = on.iter().take(3).map(|o| o.title.clone()).collect();
+            let extra = if on.len() > 3 {
+                format!(", {}", fill("ca_more_n", &[&(on.len() - 3).to_string()]))
+            } else {
+                String::new()
+            };
+            format!(
+                "{}: {}{extra}",
+                calendar::format::day_long(d, today.year()),
+                titles.join(", ")
+            )
+        }
         .into(),
         muted: !in_month,
         today: d == today,
@@ -3556,7 +3571,7 @@ pub(crate) fn wire(win: &CalendarWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn Ap
             push(&mut s, Place::Details(o.id, o.start));
         }
         show_details(&win, &mut s, phone.as_ref(), o.id, o.start);
-        win.invoke_take_back_focus();
+        win.invoke_back_focus();
     });
     on!(win, st, phone, on_block_tapped, |i| {
         let mut s = take!(st);
@@ -3574,7 +3589,7 @@ pub(crate) fn wire(win: &CalendarWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn Ap
             push(&mut s, Place::Details(o.id, o.start));
         }
         show_details(&win, &mut s, phone.as_ref(), o.id, o.start);
-        win.invoke_take_back_focus();
+        win.invoke_back_focus();
     });
     on!(win, st, phone, on_event_ticked, |i| {
         let mut s = take!(st);
