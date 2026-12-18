@@ -16,13 +16,9 @@ fn file_name(phone: &dyn AppPhone) -> String {
 
 /// Calendar's whole file, as Backups write it.
 fn file(st: &Ui, phone: &dyn AppPhone) -> Vec<u8> {
-    calendar_logic::data::export(
-        &st.t(),
-        calendar_logic::data::What::default(),
-        phone.now(),
-    )
-    .to_string()
-    .into_bytes()
+    calendar_logic::data::export(&st.t(), calendar_logic::data::What::default(), phone.now())
+        .to_string()
+        .into_bytes()
 }
 
 /// One of Transfer between devices' buttons; false when `id` isn't one.
@@ -53,7 +49,11 @@ pub(crate) fn action(win: &CalendarWindow, st: &mut Ui, phone: &dyn AppPhone, id
             );
         }
         "move_share" => {
-            let files = [(file_name(phone), "application/json".to_string(), file(st, phone))];
+            let files = [(
+                file_name(phone),
+                "application/json".to_string(),
+                file(st, phone),
+            )];
             if let Err(e) = phone.share_files(&files) {
                 say(win, Some(e));
             }
