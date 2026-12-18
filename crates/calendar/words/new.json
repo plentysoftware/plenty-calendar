@@ -68,6 +68,8 @@
     "ca_own_colour": "Its own",
     "ca_when": "When",
     "ca_starts": "Starts",
+    "ca_start_time_spoken": "Start time",
+    "ca_end_time_spoken": "End time",
     "ca_ends": "Ends",
     "ca_time_zone": "Time zone",
     "ca_repeat": "Repeat",

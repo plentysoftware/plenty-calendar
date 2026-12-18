@@ -232,6 +232,10 @@ fn permission_of(name: &str) -> Vec<&'static str> {
 }
 
 impl crate::AppPhone for Android<'static> {
+    fn nearby(&self) -> Option<(String, String)> {
+        let host = plenty_shell::net::local_address(self.0)?.to_string();
+        Some((host, plenty_shell::phone::package(self.0)?))
+    }
     fn open_link(&self, url: &str) {
         let _ = plenty_shell::files::open_link(self.0, url);
     }

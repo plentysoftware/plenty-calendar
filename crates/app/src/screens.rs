@@ -1055,6 +1055,10 @@ fn open_form(
     at: i64,
     shift: Option<Shift>,
 ) {
+    // Back (and Save) from the form return to where it was opened: an event's details after Edit, the shifts after
+    // New shift (before, Back went past the details to the views)
+    let here = st.here.clone();
+    crate::push(st, here);
     st.v.form = Some(Form {
         original: e.clone(),
         e,
@@ -1221,7 +1225,13 @@ pub(crate) fn show_form(win: &CalendarWindow, st: &mut Ui, phone: &dyn AppPhone)
     ));
     keys.push(Key::StartDate);
     if !e.all_day() {
-        out.push(field(2, "", "", &calendar::format::time_of(s.time(), h24)));
+        // no words on the screen (it sits under Starts); a screen reader says "Start time, 18:00"
+        out.push(field(
+            2,
+            "",
+            &w("ca_start_time_spoken"),
+            &calendar::format::time_of(s.time(), h24),
+        ));
         keys.push(Key::StartTime);
     }
     if !task {
@@ -1238,7 +1248,12 @@ pub(crate) fn show_form(win: &CalendarWindow, st: &mut Ui, phone: &dyn AppPhone)
         out.push(ed);
         keys.push(Key::EndDate);
         if !e.all_day() {
-            out.push(field(2, "", "", &calendar::format::time_of(en.time(), h24)));
+            out.push(field(
+                2,
+                "",
+                &w("ca_end_time_spoken"),
+                &calendar::format::time_of(en.time(), h24),
+            ));
             keys.push(Key::EndTime);
         }
     }
@@ -3394,7 +3409,8 @@ pub(crate) fn file_in(win: &CalendarWindow, st: &mut Ui, phone: &dyn AppPhone, t
             push(st, Place::Page("files".into()));
             show_page(win, st, phone, "files");
         }
-        "first:" => {
+        // first open's Bring in a backup, and Transfer between devices' From a file and Scan another device's code
+        "first:" | "move:" => {
             let Some(f) = got.into_iter().next() else {
                 return;
             };
