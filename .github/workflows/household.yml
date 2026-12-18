@@ -16,7 +16,7 @@ permissions:
 jobs:
   household:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
         with:
@@ -64,7 +64,10 @@ jobs:
         run: |
           PLENTY_TEST_FIXTURES=1 NODE_ENV=test nohup node --disable-warning=ExperimentalWarning test/blackbox/start-node.mjs 18990 > "$GITHUB_WORKSPACE/server.log" 2>&1 &
           for i in $(seq 1 50); do curl -sf http://127.0.0.1:18990/api/v1/health > /dev/null && break; sleep 0.5; done
-          link=$(PLENTY_TEST_URL=http://127.0.0.1:18990 PLENTY_CONNECT_DIR="$PWD" node "$GITHUB_WORKSPACE/tools/screens-household.mjs")
+          # the web page's sign-in is kept for the walk after a reinstall, which asks for a new code (a code joins once
+          # and lasts 15 minutes)
+          echo "PLENTY_HOUSEHOLD_STATE=$GITHUB_WORKSPACE/.household-state.json" >> "$GITHUB_ENV"
+          link=$(PLENTY_HOUSEHOLD_STATE="$GITHUB_WORKSPACE/.household-state.json" PLENTY_TEST_URL=http://127.0.0.1:18990 PLENTY_CONNECT_DIR="$PWD" node "$GITHUB_WORKSPACE/tools/screens-household.mjs")
           echo "PLENTY_SCREENS_JOIN=$link" >> "$GITHUB_ENV"
       - name: Join it and go through every screen
         uses: reactivecircus/android-emulator-runner@v2
@@ -77,7 +80,15 @@ jobs:
           script: |
             adb install -r household.apk
             for p in POST_NOTIFICATIONS; do adb shell pm grant org.plentysoftware.calendar.debug android.permission.$p || true; done
-            bash -c 'set -o pipefail; PLENTY_SCREEN_VARIANTS=normal python3 plenty-core/tools/screens.py org.plentysoftware.calendar.debug out 2>&1 | tee -a build.log'
+            bash -c 'set -o pipefail; PLENTY_SCREEN_VARIANTS=normal python3 plenty-core/tools/screens.py org.plentysoftware.calendar.debug out 2>&1 | tee -a build.log' || touch first-walk-problems
+            # Plenty Core 0.32.0: uninstalled, installed again and joined again (a new code for the same person), then walked
+            # again: the server knows the phone as the same device by its group and install, and your own things come back.
+            # The second walk runs whatever the first found; the first one's problems still fail the check at the end
+            adb uninstall org.plentysoftware.calendar.debug
+            adb install household.apk
+            for p in POST_NOTIFICATIONS; do adb shell pm grant org.plentysoftware.calendar.debug android.permission.$p || true; done
+            bash -c 'set -o pipefail; PLENTY_SCREENS_JOIN="$(node tools/household-code-again.mjs)" PLENTY_SCREEN_VARIANTS=normal python3 plenty-core/tools/screens.py org.plentysoftware.calendar.debug out-reinstall 2>&1 | tee -a build.log'
+            test ! -f first-walk-problems
       - name: Save the screenshots and report
         if: always()
         env:
@@ -85,6 +96,8 @@ jobs:
         run: |
           touch build.log
           [ -f out/report.md ] && cp out/report.md report.md
+          [ -f out-reinstall/report.md ] && { echo; echo '# After a reinstall, joined again'; cat out-reinstall/report.md; } >> report.md
+          [ -d out-reinstall/shots ] && for f in out-reinstall/shots/*; do cp "$f" "out/shots/reinstall-$(basename "$f")"; done
           [ -f server.log ] && { echo; echo '## Server log'; echo '```'; tail -50 server.log; echo '```'; } >> report.md
           kind='${{ github.ref_name == 'main' && 'household' || format('household-{0}', github.ref_name) }}'
           bash plenty-apps/tools/publish_ci_result.sh "$kind" "${{ job.status }}" build.log report.md out/shots
