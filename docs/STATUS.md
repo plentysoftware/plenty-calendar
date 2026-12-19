@@ -1,5 +1,13 @@
 # Plenty Calendar: status
 
+## 0.22.0 released (19 Dec 2026)
+
+- **Released:** https://github.com/plentysoftware/plenty-calendar/releases/tag/v0.22.0 (pre-release, beta), from `main` 64c100c, Release run 50434537852 (its first try hit Maven Central's "Too Many Requests"; the re-run of the failed job passed).
+- **Signing:** all three APKs (arm64, armv7, x86_64) checked with `apksigner verify --print-certs`: SHA-256 `1a5e1a45d5a311f2806e65d273ced968aea737f7d70c9c5c8eb4bfe62a45d83b`, the family key.
+- **F-Droid:** plenty-fdroid repo.yml 50440980641 green; https://apps.plentysoftware.org/repo/index-v1.json lists 0.22.0.
+- **Website:** plentysoftware.org deploy 50442605323 green; plentysoftware.org/apps/calendar/ shows 0.22.0.
+- **Old releases:** 0.20.4 deleted; 0.21.0 kept as the fallback. Tags kept.
+
 ## Alignment round (18 Dec): 0.22.0 ready on `rust` (not released)
 
 **0.22.0 ready:** on Plenty Core v0.33.0 (the submodule at the tag, b75dbcd), `VERSION_CODE` 27, release note `.github/release-note.md`. **All green on `rust` c949dba (19 Dec):** Build 50381652174, Screens 50381652463 (all six screens), Household 50381652391. `android/gradle.properties` gives Gradle 4 GB. The bar's view tab names the view you're on (Day, Week, Month, Agenda, Year; both month views are Month), as 0.20.4's did; tapping it opens the view menu.

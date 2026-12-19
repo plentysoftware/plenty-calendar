@@ -45,7 +45,7 @@ Plenty Calendar brings together the calendars on your phone, the ones you share 
 
 > **Beta.** Plenty Calendar is in beta (versions 0.x; the badge above shows the newest). It works and people use it every day, but expect the odd rough edge, and back up anything important. Releases are marked "(beta)".
 >
-> **0.22.0 (beta), next:** a fix-up release on Plenty Core 0.33.0, the same shared code as every other Plenty app. It is built and checked on GitHub, and not released yet.
+> **0.22.0 (beta):** a fix-up release on Plenty Core 0.33.0, the same shared code as every other Plenty app. Released 19 Dec 2026.
 
 ## What it does
 
