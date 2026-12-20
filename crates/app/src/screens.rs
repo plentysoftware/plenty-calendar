@@ -2390,9 +2390,11 @@ fn calendar_menu(win: &CalendarWindow, st: &mut Ui, phone: &dyn AppPhone, id: i6
 
 // ---------------------------------------------------------------- a calendar's tick square (CAL-02)
 
+/// The ticks not kept yet (calendar id, shown), newest last, and the quiet timer that keeps them.
+type Ticks = (Vec<(i64, bool)>, Option<slint::Timer>);
+
 thread_local! {
-    /// The ticks not kept yet (calendar id, shown), newest last, and the quiet timer that keeps them.
-    static TICKS: RefCell<(Vec<(i64, bool)>, Option<slint::Timer>)> = const { RefCell::new((Vec::new(), None)) };
+    static TICKS: RefCell<Ticks> = const { RefCell::new((Vec::new(), None)) };
 }
 
 /// How long after the last tap the ticks are kept and the reminders, widgets and sync brought up to date.
