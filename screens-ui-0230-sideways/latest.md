@@ -1,28 +1,15 @@
 # screens-ui-0230-sideways: success
 
-- commit: 7a6ddd8e6a3c1cfde00ae89b949ae6303a512f7e
+- commit: 83c62a5c6857be1121063b70095694848bcb2d91
 - ref: ui-0230
-- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/50560225799
-- time: 2026-12-20T01:25:41Z
+- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/50569121321
+- time: 2026-12-20T03:07:05Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-screenshots allowed (files/rust/calendar-app.json)
-walk: sideways: Settings › Plenty Connect
-walk: sideways: Settings › Plenty Connect › Join Plenty Connect
-walk: sideways: Settings › Other ways to sync
-walk: sideways: Settings › Other ways to sync › Sync with another device, Off
-walk: sideways: Settings › Other ways to sync › Sync with another device, Off › Pair a device
-walk: sideways: Settings › Other ways to sync › Sync through a folder, Off
-walk: sideways: Settings › Other ways to sync › Sync through a folder, Off › Choose folder, None
-walk: sideways: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password
-walk: sideways: Settings › Your data
-walk: sideways: Settings › Your data › Choose what to export
-walk: sideways: Settings › Your data › Choose what to import
-walk: sideways: Settings › Your data › Transfer between devices
 walk: sideways: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too
 walk: sideways: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Local calendar
 walk: sideways: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Events
@@ -39,8 +26,6 @@ walk: sideways: Settings › Backups › Password for backups
 walk: sideways: Settings › Backups › Cancel
 walk: sideways: Settings › Backups › Back up now, Never
 walk: sideways: Settings › Recycle bin
-walk: sideways: Settings › Recycle bin › Use the recycle bin
-walk: sideways: Settings › Recycle bin › Cancel
 walk: sideways: Settings › Calendars
 walk: sideways: Settings › Calendars › More options
 walk: sideways: Settings › Calendars › Show all
@@ -101,6 +86,21 @@ walk: sideways: Settings › Make it yours › Corners, Round
 walk: sideways: Settings › Make it yours › Spacing, Normal
 walk: sideways: Settings › Make it yours › Names under the tabs, Always
 walk: sideways: Settings › Accessibility
+walk: sideways: Settings › Accessibility › Text size, Normal
+walk: sideways: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read.
+walk: sideways: Settings › Accessibility › Bold text
+walk: sideways: Settings › Accessibility › High contrast
+walk: sideways: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia.
+walk: sideways: Settings › Accessibility › Easier reading spacing
+walk: sideways: Settings › Accessibility › Show ticks on switches
+walk: sideways: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized.
+walk: sideways: Settings › Accessibility › Bigger buttons
+walk: sideways: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead.
+walk: sideways: Settings › Accessibility › No swiping
+walk: sideways: Settings › Accessibility › Less motion
+walk: sideways: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer.
+walk: sideways: Settings › Accessibility › Messages stay longer
+walk: sideways: Settings › Accessibility › Phone's accessibility settings
 walk: sideways: Settings › Language and region
 walk: sideways: Settings › Language and region › Language, English
 walk: sideways: Settings › Language and region › Region, As the phone: Australia
@@ -129,5 +129,5 @@ walk: sideways: Settings › About › What's new
 walk: sideways: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: sideways: Settings › About › Privacy
 walk: sideways: Settings › Plenty Software
-92 screenshots, 0 problems: out/report.md
+110 screenshots, 0 problems: out/report.md
 ```
