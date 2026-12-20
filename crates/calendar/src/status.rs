@@ -1,12 +1,14 @@
-//! Where a calendar is kept, in a few words, the same everywhere it's listed (0.20.4's `CalendarStatus`), and the
-//! five groups the Calendars screen lists them in: account, shared, linked, Home Assistant, local.
+//! Where a calendar is kept, in a few words, the same everywhere it's listed (0.20.4's `CalendarStatus`), the line
+//! under each calendar's name on the Calendars screen ("Plenty Connect · Synced 20 minutes ago", "Local · Not
+//! synced"), and the six groups the Calendars screen lists them in: Plenty Connect, shared, linked, Home Assistant,
+//! phone accounts, local.
 
 use crate::household::Household;
 use crate::model::Calendar;
 use crate::words::{fill, w};
 
 /// Every word key used here.
-pub const KEYS: [&str; 22] = [
+pub const KEYS: [&str; 37] = [
     "cs_group_account",
     "cs_group_shared",
     "cs_group_linked",
@@ -29,12 +31,27 @@ pub const KEYS: [&str; 22] = [
     "cs_status_synced_shared",
     "cs_the_household_name",
     "ca_someone",
+    "cs_group_phone",
+    "cs_group_phone_note",
+    "cs_kind_connect",
+    "cs_kind_local",
+    "cs_kind_link",
+    "cs_kind_ha",
+    "cs_kind_phone_account",
+    "cs_row_synced",
+    "cs_row_not_synced_yet",
+    "cs_row_not_synced",
+    "cs_row_can_edit",
+    "cs_row_view_only",
+    "cs_row_this_phone_only",
+    "cs_row_shared_by",
+    "cs_row_shared_with",
 ];
 
 /// The groups, in the order they're listed.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum Group {
-    /// On an account: your Plenty Connect server, or a phone account (DAVx⁵).
+    /// Yours on your Plenty Connect server.
     Account,
     /// Shared: yours you've shared, others' shared with you.
     Shared,
@@ -42,6 +59,8 @@ pub enum Group {
     Linked,
     /// Home Assistant's.
     HomeAssistant,
+    /// A phone account's (DAVx⁵, Google), kept in step by its own app.
+    Phone,
     /// On this phone only.
     Local,
 }
@@ -54,6 +73,7 @@ impl Group {
             Group::Shared => "cs_group_shared",
             Group::Linked => "cs_group_linked",
             Group::HomeAssistant => "cs_group_ha",
+            Group::Phone => "cs_group_phone",
             Group::Local => "cs_group_local",
         })
     }
@@ -62,17 +82,19 @@ impl Group {
     pub fn note(self) -> String {
         match self {
             Group::Linked => w("cs_group_linked_note"),
+            Group::Phone => w("cs_group_phone_note"),
             Group::Local => w("cs_group_local_note"),
             _ => String::new(),
         }
     }
 
-    /// All five, in order.
-    pub const ALL: [Group; 5] = [
+    /// All six, in order.
+    pub const ALL: [Group; 6] = [
         Group::Account,
         Group::Shared,
         Group::Linked,
         Group::HomeAssistant,
+        Group::Phone,
         Group::Local,
     ];
 }
@@ -112,7 +134,7 @@ pub fn group_of(
     shared_by_you: bool,
 ) -> Group {
     if account {
-        Group::Account
+        Group::Phone
     } else if home_assistant {
         Group::HomeAssistant
     } else if link {
@@ -206,7 +228,12 @@ pub fn of(f: &Facts<'_>, c: &Calendar) -> String {
             return fill("cs_status_link_server", &[&who(f, &x.owner)]);
         }
         if x.owner.is_empty() {
-            return w("cs_status_other_phone");
+            // yours, made on another of your phones: simply yours ("Yours, from another of your phones" went, 20 Dec)
+            return w(if f.synced {
+                "cs_status_synced"
+            } else {
+                "cs_status_not_synced"
+            });
         }
         return fill(
             if x.edit {
@@ -236,6 +263,83 @@ pub fn of(f: &Facts<'_>, c: &Calendar) -> String {
     } else {
         w("cs_status_synced")
     }
+}
+
+/// The line under a calendar's name on the Calendars screen: its kind (Plenty Connect, Local, Web address, Home
+/// Assistant, Phone account), who else has it, then how it's synced. `account`: a phone account's calendar. `ago`:
+/// the last sync with Plenty Connect, already in words ("20 minutes ago"), or None if it hasn't synced yet.
+pub fn row_line(f: &Facts<'_>, c: &Calendar, account: bool, ago: Option<&str>) -> String {
+    let empty = Household::default();
+    let h = f.house.unwrap_or(&empty);
+    let synced = || match ago {
+        Some(a) => fill("cs_row_synced", &[a]),
+        None => w("cs_row_not_synced_yet"),
+    };
+    let parts: Vec<String> = if account || c.is_account() {
+        let who = if c.caldav_email.is_empty() {
+            &c.caldav_display_name
+        } else {
+            &c.caldav_email
+        };
+        let mut v = vec![w("cs_kind_phone_account")];
+        if !who.is_empty() {
+            v.push(who.clone());
+        }
+        v
+    } else if let Some(x) = h.ha_caps.get(&c.id) {
+        vec![
+            w("cs_kind_ha"),
+            w(if x.any() {
+                "cs_row_can_edit"
+            } else {
+                "cs_row_view_only"
+            }),
+        ]
+    } else if f.links.contains(&c.id) {
+        vec![w("cs_kind_link"), w("cs_row_this_phone_only")]
+    } else if let Some(x) = h.house_caps.get(&c.id) {
+        if x.kind == "link" {
+            vec![
+                w("cs_kind_link"),
+                fill("cs_row_shared_by", &[&who(f, &x.owner)]),
+                synced(),
+            ]
+        } else if x.owner.is_empty() {
+            vec![w("cs_kind_connect"), synced()]
+        } else {
+            vec![
+                w("cs_kind_connect"),
+                fill(
+                    if x.edit {
+                        "cs_status_theirs_edit"
+                    } else {
+                        "cs_status_theirs_view"
+                    },
+                    &[&who(f, &x.owner)],
+                ),
+                synced(),
+            ]
+        }
+    } else if h.local_only.contains(&c.id) || !f.joined {
+        vec![w("cs_kind_local"), w("cs_row_not_synced")]
+    } else {
+        let share = h.share_of(c.id);
+        let mut v = vec![w("cs_kind_connect")];
+        if is_shared(&share) {
+            let label = f
+                .share_label
+                .map(|l| l(&share))
+                .unwrap_or_else(|| share.clone());
+            v.push(fill("cs_row_shared_with", &[&label]));
+        }
+        v.push(if f.synced {
+            synced()
+        } else {
+            w("cs_row_not_synced_yet")
+        });
+        v
+    };
+    parts.join(" · ")
 }
 
 /// A phone account's calendar (read through Android's calendar store), in words: "Synced with <account>".
@@ -277,5 +381,16 @@ mod tests {
         assert!(!can_add(&f, &cal(9)));
         assert!(can_add(&f, &cal(7)));
         assert_eq!(of(&f, &cal(1)), w("cs_status_synced"));
+        // the Calendars screen's line: kind, then sync with its time
+        assert_eq!(
+            row_line(&f, &cal(1), false, Some("20 minutes ago")),
+            "Plenty Connect · Synced 20 minutes ago"
+        );
+        assert_eq!(row_line(&f, &cal(3), false, None), "Local · Not synced");
+        assert!(row_line(&f, &cal(7), false, Some("just now")).contains("Sam"));
+        assert_eq!(group(&f, &cal(1), true), Group::Phone);
+        for k in KEYS {
+            assert!(crate::words::has(k), "{k}");
+        }
     }
 }

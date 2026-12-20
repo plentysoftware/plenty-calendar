@@ -11,9 +11,10 @@ import { ScrollView } from "std-widgets.slint";
 export { PlentyTheme, SettingsSectionData, SettingsRowData, BinItem, MenuItem, Tab, CalDay, CalChip, CalHead, CalBlock, CalAllDay, CalMonth, CalEvent, CalGroup }
 export { PlentyJoin, HelpItem }
 
-// A row on the Calendars screen or one of Calendar's pages: 0 a calendar (dot, name, line, tick box, ⋮), 1 a group
-// label (with a note on the right), 2 a note, 3 a row that opens or does something, 4 a switch, 5 a tick row.
-export struct PRow { kind: int, label: string, line: string, value: string, colour: color, on: bool, danger: bool, has-more: bool, info: string }
+// A row on the Calendars screen or one of Calendar's pages: 0 a calendar (its tick square in its colour, name, line,
+// ⋮), 1 a group label (with a note on the right), 2 a note, 3 a row that opens or does something, 4 a switch, 5 a tick
+// row. `ink`: the tick's colour on a calendar's square (white on dark colours, near-black on light ones).
+export struct PRow { kind: int, label: string, line: string, value: string, colour: color, on: bool, danger: bool, has-more: bool, info: string, ink: color }
 // A line in a bar menu (Add, View, Menu): an icon, its words and a short line; ticked for the view you're on.
 export struct BarItem { icon: image, label: string, line: string, ticked: bool }
 // A card on event details: its label and its words.
@@ -26,53 +27,61 @@ export struct ShiftTile { name: string, hours: string, colour: color, picked: bo
 // Two tiles side by side.
 export struct ShiftPair { left: ShiftTile, right: ShiftTile, two: bool, at: int }
 
-// (a VerticalLayout, so a row is as tall and wide as its words: a Rectangle takes neither from what's inside it)
+// (a VerticalLayout, so a row is as tall and wide as its words: a Rectangle takes neither from what's inside it). It
+// sets no height of its own: a fixed min-height here replaced the height its words need, so a name or line that
+// wrapped was drawn over the next row (Declan's review, CAL-01). Each kind keeps its touch height inside instead.
 component PRowView inherits VerticalLayout {
     in property <PRow> r;
     in property <string> more-label;
     callback tapped();
     callback toggled(bool);
     callback more();
-    min-height: r.kind == 1 || r.kind == 2 ? 0px : PlentyTheme.touch + 8px;
+    // a calendar: tapping its square shows or hides it; the words aren't a button (only ⋮ opens its options, CAL-03)
     if r.kind == 0: HorizontalLayout {
-        padding-left: 12px;
-        spacing: 12px;
-        VerticalLayout { alignment: center; Rectangle { width: 14px; height: 14px; border-radius: 7px; background: r.colour; } }
-        Rectangle {
-            horizontal-stretch: 1;
-            accessible-role: button;
-            accessible-label: r.label + ", " + r.line;
-            accessible-action-default => { root.tapped(); }
-            TouchArea { clicked => { root.tapped(); } }
-            VerticalLayout {
-                alignment: center;
-                Text { text: r.label; color: PlentyTheme.text; font-size: 1.071rem; wrap: word-wrap; accessible-role: none; }
-                if r.line != "": Text { text: r.line; color: PlentyTheme.quiet; font-size: 0.857rem; wrap: word-wrap; accessible-role: none; }
-            }
-        }
+        spacing: 4px;
         Rectangle {
             width: PlentyTheme.touch;
+            min-height: PlentyTheme.touch + 8px;
             accessible-role: checkbox;
-            accessible-label: r.label;
+            accessible-label: r.line == "" ? r.label : r.label + ", " + r.line;
             accessible-checkable: true;
             accessible-checked: r.on;
             accessible-action-default => { root.toggled(!r.on); }
             Rectangle {
-                width: 22px;
-                height: 22px;
+                width: 24px;
+                height: 24px;
                 border-radius: 5px;
                 border-width: 2px;
                 border-color: r.colour;
                 background: r.on ? r.colour : transparent;
+                if r.on: Image {
+                    source: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/check.svg");
+                    colorize: r.ink;
+                    width: 20px;
+                    height: 20px;
+                    accessible-role: none;
+                }
             }
             TouchArea { clicked => { root.toggled(!r.on); } }
         }
-        if r.has-more: IconButton { icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/more.svg"); label: root.more-label; tint: PlentyTheme.text; clicked => { root.more(); } }
+        VerticalLayout {
+            horizontal-stretch: 1;
+            alignment: center;
+            padding-top: 6px;
+            padding-bottom: 6px;
+            spacing: 2px;
+            Text { text: r.label; color: PlentyTheme.text; font-size: 1.071rem; wrap: word-wrap; overflow: elide; accessible-role: none; }
+            if r.line != "": Text { text: r.line; color: PlentyTheme.quiet; font-size: 0.857rem; wrap: word-wrap; overflow: elide; accessible-role: none; }
+        }
+        if r.has-more: IconButton { icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/more.svg"); label: root.more-label + ", " + r.label; tint: PlentyTheme.text; clicked => { root.more(); } }
+        // a phone account's calendar has no ⋮: the same room on the right keeps the names lined up
+        if !r.has-more: Rectangle { width: PlentyTheme.touch; }
     }
     if r.kind == 1: HorizontalLayout {
         padding-top: 12px;
+        spacing: 8px;
         SectionTitle { text: r.label; horizontal-stretch: 1; }
-        if r.line != "": Text { text: r.line; color: PlentyTheme.quiet; font-size: 0.857rem; accessible-role: AccessibleRole.text; }
+        if r.line != "": Text { text: r.line; color: PlentyTheme.quiet; font-size: 0.857rem; vertical-alignment: center; horizontal-alignment: right; wrap: word-wrap; max-width: 12rem; accessible-role: AccessibleRole.text; }
     }
     if r.kind == 2: Text { text: r.label; color: PlentyTheme.quiet; font-size: 0.929rem; wrap: word-wrap; accessible-role: AccessibleRole.text; }
     if r.kind == 3: Row { label: r.label; line: r.line; value: r.value; danger: r.danger; opens: true; clicked => { root.tapped(); } }
@@ -81,32 +90,45 @@ component PRowView inherits VerticalLayout {
         VerticalLayout {
             horizontal-stretch: 1;
             alignment: center;
-            Text { text: r.label; color: PlentyTheme.text; font-size: 1.071rem; wrap: word-wrap; }
-            if r.line != "": Text { text: r.line; color: PlentyTheme.quiet; font-size: 0.857rem; wrap: word-wrap; }
+            padding-top: 6px;
+            padding-bottom: 6px;
+            Text { text: r.label; color: PlentyTheme.text; font-size: 1.071rem; wrap: word-wrap; overflow: elide; }
+            if r.line != "": Text { text: r.line; color: PlentyTheme.quiet; font-size: 0.857rem; wrap: word-wrap; overflow: elide; }
         }
-        Switch { on: r.on; label: r.label; toggled(v) => { root.toggled(v); } }
+        VerticalLayout { alignment: center; Switch { on: r.on; label: r.label; toggled(v) => { root.toggled(v); } } }
     }
+    // a tick row: the whole row is the tap, as tall as its words (the Rectangle takes its height from `tick-lay`)
     if r.kind == 5: Rectangle {
-        min-height: PlentyTheme.touch + 8px;
+        min-height: max(PlentyTheme.touch + 8px, tick-lay.min-height);
         accessible-role: checkbox;
         accessible-label: r.label;
         accessible-checkable: true;
         accessible-checked: r.on;
         accessible-action-default => { root.toggled(!r.on); }
         TouchArea { clicked => { root.toggled(!r.on); } }
-        HorizontalLayout {
+        tick-lay := HorizontalLayout {
             padding-left: 12px;
+            padding-top: 6px;
+            padding-bottom: 6px;
             spacing: 12px;
             if r.colour != transparent: VerticalLayout { alignment: center; Rectangle { width: 14px; height: 14px; border-radius: 7px; background: r.colour; } }
             VerticalLayout {
                 horizontal-stretch: 1;
                 alignment: center;
-                Text { text: r.label; color: PlentyTheme.text; font-size: 1.071rem; wrap: word-wrap; accessible-role: none; }
-                if r.line != "": Text { text: r.line; color: PlentyTheme.quiet; font-size: 0.857rem; wrap: word-wrap; accessible-role: none; }
+                Text { text: r.label; color: PlentyTheme.text; font-size: 1.071rem; wrap: word-wrap; overflow: elide; accessible-role: none; }
+                if r.line != "": Text { text: r.line; color: PlentyTheme.quiet; font-size: 0.857rem; wrap: word-wrap; overflow: elide; accessible-role: none; }
             }
             Rectangle {
                 width: PlentyTheme.touch;
-                Rectangle { width: 22px; height: 22px; border-radius: 5px; border-width: 2px; border-color: PlentyTheme.accent; background: r.on ? PlentyTheme.accent : transparent; }
+                Rectangle {
+                    width: 22px;
+                    height: 22px;
+                    border-radius: 5px;
+                    border-width: 2px;
+                    border-color: PlentyTheme.accent;
+                    background: r.on ? PlentyTheme.accent : transparent;
+                    if r.on: Image { source: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/check.svg"); colorize: PlentyTheme.on-accent; width: 18px; height: 18px; accessible-role: none; }
+                }
             }
         }
     }

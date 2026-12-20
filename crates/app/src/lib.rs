@@ -415,7 +415,7 @@ impl Ui {
             accent: ACCENT,
             phone_country: self.country.clone(),
             today: today(),
-            licence: "GPL-3.0-only".into(),
+            licence: "GPL-3.0-or-later".into(),
             credits: calendar_logic::pages::credits(),
             internet: true,
             your_data: calendar_logic::pages::your_data(),
@@ -810,7 +810,7 @@ pub(crate) fn show_settings(win: &CalendarWindow, st: &Ui, phone: &dyn AppPhone)
     win.set_settings_header(
         if st.nav.query.trim().is_empty() {
             if st.nav.stack.is_empty() {
-                "Calendar".to_string()
+                w("app_home_name")
             } else {
                 page.title.clone()
             }
@@ -980,6 +980,25 @@ fn set_value(
             );
         } else {
             let _ = phone.set_backup_password(None);
+        }
+        return;
+    }
+    if key == calendar_logic::pages::MIRROR {
+        // Show in other apps (Settings › Calendar › Phone accounts)
+        let on = matches!(v, Value::Bool(true));
+        if on && !phone.calendar_allowed() {
+            phone.ask("calendar");
+            say(win, Some(w("ca_needs_calendar")));
+            return;
+        }
+        {
+            let mut t = st.t();
+            t.state.own.mirror_on = on;
+            let _ = t.save_state();
+        }
+        phone.run_job(jobs::MIRROR, false);
+        if on {
+            say(win, Some(w("ca_turned_on")));
         }
         return;
     }

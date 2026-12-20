@@ -24,11 +24,13 @@ pub const NEW_EVENTS: &str = "cal_new_events";
 pub const SHIFTS: &str = "cal_shifts";
 /// Views.
 pub const VIEWS: &str = "cal_views";
+/// Show in other apps: a copy of every calendar in the phone's own calendar (a switch on Phone accounts).
+pub const MIRROR: &str = "mirror_on";
 
 /// The app's Settings description.
 pub fn app() -> App {
     App {
-        name: "Calendar".into(),
+        name: w("app_home_name"),
         description: w("ca_settings_line"),
         connect: true,
         other_sync: true,
@@ -215,6 +217,18 @@ pub fn page(
                 &w("ca_phone_accounts_line"),
                 vec![
                     make::section(None, rows),
+                    // the other way: Plenty's calendars into the phone's own calendar, for Clock, widgets and other
+                    // apps (it sat at the foot of the Calendars screen until 0.23.0, CAL-08)
+                    make::section(
+                        Some(&w("ca_phone_calendar")),
+                        vec![make::toggle(
+                            &w("ca_show_in_other_apps"),
+                            Some(&w("ca_show_in_other_apps_info")),
+                            MIRROR,
+                            k.state.own.mirror_on,
+                            None,
+                        )],
+                    ),
                     make::section(
                         Some("DAVx⁵"),
                         vec![
@@ -671,6 +685,24 @@ pub fn holidays_title(place: &str) -> String {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn settings_card_is_short_and_has_no_full_stop() {
+        let d = super::app().description;
+        assert!(!d.trim_end().ends_with('.'), "{d}");
+        assert!(!d.contains("Plenty "), "{d}");
+    }
+
+    #[test]
+    fn version_matches_android() {
+        let props = include_str!("../../../gradle.properties");
+        let name = props
+            .lines()
+            .find_map(|l| l.strip_prefix("VERSION_NAME="))
+            .unwrap()
+            .trim();
+        assert_eq!(crate::VERSION, name);
+    }
+
     use super::*;
 
     #[test]
@@ -688,6 +720,13 @@ mod tests {
         assert!(set(&mut k, "week_numbers", &Value::Bool(true)));
         assert!(k.state.settings.on("week_numbers"));
         assert!(!set(&mut k, "plenty_theme_mode", &Value::Int(1)));
+        // Show in other apps lives on Phone accounts now, not at the foot of the Calendars screen
+        let accounts = page(&k, ACCOUNTS, &[], false, false).unwrap();
+        assert!(accounts
+            .sections
+            .iter()
+            .flat_map(|s| s.rows.iter())
+            .any(|r| format!("{r:?}").contains(MIRROR)));
         let _ = plenty_ui::settings::main(&app());
     }
 }

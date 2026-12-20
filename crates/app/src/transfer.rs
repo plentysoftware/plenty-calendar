@@ -77,18 +77,32 @@ pub(crate) fn action(win: &CalendarWindow, st: &mut Ui, phone: &dyn AppPhone, id
 
 /// Send to a device nearby: the file offered once over the Wi-Fi, its code shown for the other device to scan.
 fn nearby(win: &CalendarWindow, st: &mut Ui, phone: &dyn AppPhone) {
+    let hint = fill("plenty_move_nearby_hint", &["Plenty Calendar"]);
+    send_nearby(
+        win,
+        phone,
+        word("plenty_move_nearby"),
+        &hint,
+        file(st, phone),
+    );
+}
+
+/// Offers `bytes` (Calendar's file, or one calendar as .ics) once over the Wi-Fi, with its code to scan on the other
+/// phone's Calendar (Transfer's Scan another device's code, or the Calendars screen's Scan a calendar's code).
+pub(crate) fn send_nearby(
+    win: &CalendarWindow,
+    phone: &dyn AppPhone,
+    title: &str,
+    hint: &str,
+    bytes: Vec<u8>,
+) {
     let Some((host, package)) = phone.nearby() else {
         say(win, Some(word("plenty_move_no_wifi").to_string()));
         return;
     };
-    match plenty_backup::lan::send(&host, &package, "Plenty Calendar", file(st, phone)) {
+    match plenty_backup::lan::send(&host, &package, "Plenty Calendar", bytes) {
         Ok((offer, sender)) => {
-            show_code(
-                win,
-                word("plenty_move_nearby"),
-                &offer.link(),
-                &fill("plenty_move_nearby_hint", &["Plenty Calendar"]),
-            );
+            show_code(win, title, &offer.link(), hint);
             win.set_so_code_label(word("plenty_move_nearby_qr").into());
             let w3 = win.as_weak();
             std::thread::spawn(move || {
@@ -110,7 +124,7 @@ fn nearby(win: &CalendarWindow, st: &mut Ui, phone: &dyn AppPhone) {
 }
 
 /// Scan another device's code: what it offers is fetched over the Wi-Fi and brought in as a file would be.
-fn scan(win: &CalendarWindow, phone: &dyn AppPhone) {
+pub(crate) fn scan(win: &CalendarWindow, phone: &dyn AppPhone) {
     let package = phone.nearby().map(|(_, p)| p).unwrap_or_default();
     let w3 = win.as_weak();
     phone.scan_code(

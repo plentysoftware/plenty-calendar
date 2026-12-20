@@ -18,7 +18,7 @@ use calendar_logic::phone::{jobs, tz};
 use calendar_logic::views::{self, Occ};
 use calendar_logic::{count, fill, w};
 use jiff::civil::{Date, Time};
-use slint::{Color, ComponentHandle, ModelRc, SharedString, VecModel};
+use slint::{Color, ComponentHandle, Model, ModelRc, SharedString, VecModel};
 
 use crate::{
     ask_date, ask_text, ask_time, changed, choose, confirm, menu, on, push, say, say_undo, take,
@@ -345,9 +345,11 @@ pub(crate) fn show_main(win: &CalendarWindow, st: &mut Ui, phone: &dyn AppPhone)
     bar(win, view);
     let d = st.v.at;
     let title = calendar::format::title(today);
+    // the room beside the back space, Search and Settings (about 136 px), at the bar title's own size (1.571rem,
+    // about 22 px): the long date wrapped onto two lines on the Pixel 3a's narrow screen (20 Dec)
     let room = plenty_ui::calendar::room(
-        win.window().size().width as f32 / win.window().scale_factor() - 120.0,
-        20.0,
+        win.window().size().width as f32 / win.window().scale_factor() - 136.0,
+        22.0,
     );
     let short = calendar::format::title_short(today);
     win.set_main_title(
@@ -1953,6 +1955,20 @@ fn prow(kind: i32, label: &str, line: &str) -> PRow {
         danger: false,
         has_more: false,
         info: SharedString::new(),
+        ink: Color::default(),
+    }
+}
+
+/// The tick's colour on a calendar's square: white on a dark colour, near-black on a light one, so it always shows.
+pub(crate) fn tick_ink(argb: i32) -> Color {
+    let c = (argb as u32) & 0xFF_FFFF;
+    let (r, g, b) = ((c >> 16) & 0xFF, (c >> 8) & 0xFF, c & 0xFF);
+    // perceived brightness (ITU-R BT.601), 0 to 255
+    let light = (299 * r + 587 * g + 114 * b) / 1000;
+    if light > 160 {
+        Color::from_rgb_u8(0x1C, 0x1B, 0x1F)
+    } else {
+        Color::from_rgb_u8(0xFF, 0xFF, 0xFF)
     }
 }
 
@@ -1976,8 +1992,12 @@ pub(crate) fn show_calendars(win: &CalendarWindow, st: &mut Ui, phone: &dyn AppP
             names,
             share_label: None,
         };
+        // "Synced 20 minutes ago": the last whole round with Plenty Connect
+        let ago = (t.state.own.last_sync > 0)
+            .then(|| plenty_ui::settings::ago(t.state.own.last_sync, phone.now()));
         let shown = t.shown_calendars();
         let picked = t.state.settings.account_calendars();
+        let waiting = ticks_waiting();
         let mut all: Vec<(calendar::status::Group, Calendar, String, bool)> = t
             .calendars
             .iter()
@@ -1985,16 +2005,16 @@ pub(crate) fn show_calendars(win: &CalendarWindow, st: &mut Ui, phone: &dyn AppP
                 (
                     calendar::status::group(&facts, c, false),
                     c.clone(),
-                    calendar::status::of(&facts, c),
+                    calendar::status::row_line(&facts, c, false, ago.as_deref()),
                     shown.contains(&c.id),
                 )
             })
             .collect();
         all.extend(st.v.accounts.0.iter().map(|c| {
             (
-                calendar::status::Group::Account,
+                calendar::status::Group::Phone,
                 c.clone(),
-                calendar::status::of_account(&c.caldav_email),
+                calendar::status::row_line(&facts, c, true, None),
                 picked.contains(&-c.id),
             )
         }));
@@ -2011,7 +2031,17 @@ pub(crate) fn show_calendars(win: &CalendarWindow, st: &mut Ui, phone: &dyn AppP
                         || x.2.to_lowercase().contains(&q)
                 })
                 .collect();
-            if list.is_empty() && (g == calendar::status::Group::HomeAssistant || !q.is_empty()) {
+            // an empty group is left out, except Shared, Linked and Local, whose notes say how to fill them
+            if list.is_empty()
+                && (!q.is_empty()
+                    || matches!(
+                        g,
+                        calendar::status::Group::Account
+                            | calendar::status::Group::HomeAssistant
+                            | calendar::status::Group::Phone
+                    )
+                    || (g == calendar::status::Group::Shared && !facts.joined))
+            {
                 continue;
             }
             rows.push(prow(1, &g.title(), &g.note()));
@@ -2031,24 +2061,19 @@ pub(crate) fn show_calendars(win: &CalendarWindow, st: &mut Ui, phone: &dyn AppP
             for (_, c, line, on) in list {
                 let mut r = prow(0, &c.shown(), line);
                 r.colour = col(c.color);
-                r.on = *on;
+                r.ink = tick_ink(c.color);
+                r.on = waiting
+                    .iter()
+                    .rev()
+                    .find(|x| x.0 == c.id)
+                    .map(|x| x.1)
+                    .unwrap_or(*on);
                 r.has_more = c.id > 0;
                 rows.push(r);
                 keys.push(format!("cal:{}", c.id));
             }
         }
-        if q.is_empty() {
-            rows.push(prow(1, &w("ca_other_apps"), ""));
-            keys.push(String::new());
-            let mut r = prow(
-                4,
-                &w("ca_show_in_other_apps"),
-                &w("ca_show_in_other_apps_line"),
-            );
-            r.on = t.state.own.mirror_on;
-            rows.push(r);
-            keys.push("mirror".into());
-        }
+        // "Show in other apps" is a setting now: Settings › Calendar › Calendars (CAL-08)
     }
     st.v.rows = keys;
     page_frame(
@@ -2204,8 +2229,13 @@ pub(crate) fn show_page(win: &CalendarWindow, st: &mut Ui, phone: &dyn AppPhone,
             let t = st.t();
             if let Some(l) = t.state.links.iter().find(|l| l.id == id) {
                 title = l.name.clone();
-                rows.push(prow(2, &calendar::links::shown(&l.url), ""));
-                keys.push(String::new());
+                // the web address it's followed from, changeable here ("Change web address", decision 12)
+                rows.push(prow(
+                    3,
+                    &w("ca_web_address"),
+                    &calendar::links::shown(&l.url),
+                ));
+                keys.push("link_address".into());
                 let last = if l.fetched == 0 {
                     w("cl_not_yet")
                 } else if let Some(p) = &l.problem {
@@ -2356,6 +2386,106 @@ fn calendar_menu(win: &CalendarWindow, st: &mut Ui, phone: &dyn AppPhone, id: i6
     items.push((w("ca_send_copy"), format!("send:{id}"), false));
     items.push((w("ca_delete_calendar"), format!("delete:{id}"), true));
     menu(win, st, "calendar", items);
+}
+
+// ---------------------------------------------------------------- a calendar's tick square (CAL-02)
+
+thread_local! {
+    /// The ticks not kept yet (calendar id, shown), newest last, and the quiet timer that keeps them.
+    static TICKS: RefCell<(Vec<(i64, bool)>, Option<slint::Timer>)> = const { RefCell::new((Vec::new(), None)) };
+}
+
+/// How long after the last tap the ticks are kept and the reminders, widgets and sync brought up to date.
+const TICK_QUIET_MS: u64 = 700;
+
+/// The ticks still waiting to be kept, so a screen drawn meanwhile shows them as tapped.
+fn ticks_waiting() -> Vec<(i64, bool)> {
+    TICKS.with(|t| t.borrow().0.clone())
+}
+
+/// A tap on a calendar's tick square. Quick taps once crashed the app (Declan's review, CAL-02): each tap kept the
+/// choice, re-planned every reminder, rebuilt the widgets, started a sync and swapped the whole list from inside the
+/// tapped row's own callback, and keeping the choice waited on the lock a sync round holds over the network. Now the
+/// one row flips at once, the choice waits in memory, and the work is done once, after a short quiet, never waiting
+/// on a sync.
+fn tick_calendar(
+    win: &CalendarWindow,
+    st: &Rc<RefCell<Ui>>,
+    phone: &Rc<dyn AppPhone>,
+    row: usize,
+    id: i64,
+    on: bool,
+) {
+    let rows = win.get_page_rows();
+    if let Some(mut r) = rows.row_data(row) {
+        r.on = on;
+        rows.set_row_data(row, r);
+    }
+    let w2 = win.as_weak();
+    let st2 = st.clone();
+    let phone2 = phone.clone();
+    TICKS.with(|t| {
+        let mut t = t.borrow_mut();
+        t.0.retain(|x| x.0 != id);
+        t.0.push((id, on));
+        let timer = t.1.get_or_insert_with(slint::Timer::default);
+        timer.start(
+            slint::TimerMode::SingleShot,
+            std::time::Duration::from_millis(TICK_QUIET_MS),
+            move || keep_ticks(&w2, &st2, &phone2),
+        );
+    });
+}
+
+/// Keeps the waiting ticks, then brings reminders, widgets and sync up to date once. If the screens or a sync are
+/// busy, it tries again a moment later rather than waiting.
+fn keep_ticks(w2: &slint::Weak<CalendarWindow>, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>) {
+    let again = {
+        let (w3, st3, phone3) = (w2.clone(), st.clone(), phone.clone());
+        move || {
+            slint::Timer::single_shot(std::time::Duration::from_millis(500), move || {
+                keep_ticks(&w3, &st3, &phone3)
+            })
+        }
+    };
+    let Ok(s) = st.try_borrow() else {
+        again();
+        return;
+    };
+    let k = s.k.clone();
+    let mut t = match k.try_lock() {
+        Ok(t) => t,
+        Err(std::sync::TryLockError::Poisoned(e)) => e.into_inner(),
+        Err(std::sync::TryLockError::WouldBlock) => {
+            drop(s);
+            again();
+            return;
+        }
+    };
+    let ticks = TICKS.with(|x| std::mem::take(&mut x.borrow_mut().0));
+    if ticks.is_empty() {
+        return;
+    }
+    for (id, on) in ticks {
+        if id < 0 {
+            // a phone account's calendar: its tick is Which calendars
+            let mut picked = t.state.settings.account_calendars();
+            picked.retain(|x| *x != -id);
+            if on {
+                picked.push(-id);
+            }
+            let text: Vec<String> = picked.iter().map(|x| x.to_string()).collect();
+            t.state.settings.set(
+                "caldav_synced_calendar_ids",
+                serde_json::json!(text.join(",")),
+            );
+        } else {
+            t.set_calendar_shown(id, on);
+        }
+    }
+    let _ = t.save_state();
+    drop(t);
+    changed(&s, phone.as_ref());
 }
 
 fn mirror_now(st: &Ui, phone: &dyn AppPhone) {
@@ -2551,33 +2681,33 @@ pub(crate) fn menu_picked(
                 }
                 "feed" => crate::extras::open_feed(win, st, phone, id),
                 "send" => {
-                    let text = {
-                        let t = st.t();
-                        calendar_logic::data::ics_out(&t, phone, &[id], true, true, true)
-                    };
-                    let name = st
-                        .t()
-                        .calendar(id)
-                        .map(|c| format!("{}.ics", c.title))
-                        .unwrap_or_else(|| "calendar.ics".into());
-                    if let Err(e) =
-                        phone.share_files(&[(name, "text/calendar".into(), text.into_bytes())])
-                    {
-                        say(win, Some(e));
-                    }
+                    // Send a copy: by QR code to another Plenty Calendar nearby, or as an .ics file (CAL-10)
+                    let items = vec![
+                        (w("ca_send_qr"), format!("qr:{id}"), false),
+                        (w("ca_send_file"), format!("file:{id}"), false),
+                    ];
+                    menu(win, st, "send_how", items);
                 }
                 "delete" => {
-                    let name = st
-                        .t()
-                        .calendar(id)
-                        .map(|c| c.title.clone())
-                        .unwrap_or_default();
+                    // a whole calendar is a big delete: it asks, saying what goes with it (Standard §6.5, 20 Dec)
+                    let (name, count) = {
+                        let t = st.t();
+                        (
+                            t.calendar(id).map(|c| c.title.clone()).unwrap_or_default(),
+                            t.events.iter().filter(|e| e.calendar == id).count(),
+                        )
+                    };
+                    let body = match count {
+                        0 => w("ca_delete_calendar_body_empty"),
+                        1 => w("ca_delete_calendar_body_one"),
+                        n => fill("ca_delete_calendar_body_many", &[&n.to_string()]),
+                    };
                     confirm(
                         win,
                         st,
                         &format!("delete_calendar:{id}"),
                         &fill("ca_delete_calendar_title", &[&name]),
-                        &w("ca_delete_calendar_body"),
+                        &body,
                         &w("ca_delete_calendar"),
                         &w("cancel"),
                         true,
@@ -2586,8 +2716,45 @@ pub(crate) fn menu_picked(
                 _ => {}
             }
         }
+        "send_how" => {
+            let (how, id) = v.split_once(':').unwrap_or((v, ""));
+            let Ok(id) = id.parse::<i64>() else {
+                return;
+            };
+            let (text, title) = {
+                let t = st.t();
+                (
+                    calendar_logic::data::ics_out(&t, phone, &[id], true, true, true),
+                    t.calendar(id).map(|c| c.title.clone()).unwrap_or_default(),
+                )
+            };
+            if how == "qr" {
+                crate::transfer::send_nearby(
+                    win,
+                    phone,
+                    &fill("ca_send_qr_title", &[&title]),
+                    &w("ca_send_qr_hint"),
+                    text.into_bytes(),
+                );
+            } else {
+                let name = if title.is_empty() {
+                    "calendar.ics".to_string()
+                } else {
+                    format!("{title}.ics")
+                };
+                if let Err(e) =
+                    phone.share_files(&[(name, "text/calendar".into(), text.into_bytes())])
+                {
+                    say(win, Some(e));
+                }
+            }
+        }
         "calendars_more" => {
             match v {
+                "scan" => {
+                    crate::transfer::scan(win, phone);
+                    return;
+                }
                 "show_all" | "hide_all" => {
                     {
                         let mut t = st.t();
@@ -3087,6 +3254,28 @@ pub(crate) fn text_done(
                 &PALETTE,
                 (c as u32) & 0xFF_FFFF,
             );
+        }
+        k if k.starts_with("link_address:") => {
+            if !calendar::links::looks_like_link(text) {
+                say(win, Some(w("cl_bad_address")));
+                return;
+            }
+            let id = k.trim_start_matches("link_address:").to_string();
+            let url = calendar::links::clean(text);
+            {
+                let mut t = st.t();
+                if let Some(l) = t.state.links.iter_mut().find(|l| l.id == id) {
+                    if l.url != url {
+                        l.url = url;
+                        l.fetched = 0;
+                        l.problem = None;
+                    }
+                }
+                let _ = t.save_state();
+            }
+            phone.run_job(jobs::LINKS, true);
+            say(win, Some(w("cl_refreshing")));
+            show_page(win, st, phone, &format!("link:{id}"));
         }
         "link_url" => {
             if !calendar::links::looks_like_link(text) {
@@ -3828,6 +4017,7 @@ pub(crate) fn wire(win: &CalendarWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn Ap
             (w("ca_show_all"), "show_all".to_string(), false),
             (w("ca_hide_all"), "hide_all".into(), false),
             (w("ca_refresh_links"), "refresh".into(), false),
+            (w("ca_scan_calendar"), "scan".into(), false),
             (w("ca_phone_accounts"), "accounts".into(), false),
         ];
         menu(&win, &mut s, "calendars_more", items);
@@ -3893,6 +4083,20 @@ pub(crate) fn wire(win: &CalendarWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn Ap
         page_tapped(&win, &mut s, phone.as_ref(), &key, None);
     });
     on!(win, st, phone, on_page_toggled, |i, v| {
+        let calendar = usize::try_from(i).ok().and_then(|row| {
+            let s = st.try_borrow().ok()?;
+            let id =
+                s.v.rows
+                    .get(row)?
+                    .strip_prefix("cal:")?
+                    .parse::<i64>()
+                    .ok()?;
+            Some((row, id))
+        });
+        if let Some((row, id)) = calendar {
+            tick_calendar(&win, &st, &phone, row, id, v);
+            return;
+        }
         let mut s = take!(st);
         let Some(key) = usize::try_from(i)
             .ok()
@@ -4051,52 +4255,9 @@ fn page_tapped(
     if crate::extras::page_tapped(win, st, phone, key, toggled) {
         return;
     }
-    if let Some(id) = key.strip_prefix("cal:").and_then(|x| x.parse::<i64>().ok()) {
-        if id < 0 {
-            // a phone account's calendar: its tick is Which calendars
-            let mut t = st.t();
-            let mut picked = t.state.settings.account_calendars();
-            if picked.contains(&-id) {
-                picked.retain(|x| *x != -id);
-            } else {
-                picked.push(-id);
-            }
-            let text: Vec<String> = picked.iter().map(|x| x.to_string()).collect();
-            t.state.settings.set(
-                "caldav_synced_calendar_ids",
-                serde_json::json!(text.join(",")),
-            );
-            let _ = t.save_state();
-        } else if let Some(on) = toggled {
-            let mut t = st.t();
-            let _ = act::show(&mut t, id, on);
-        } else {
-            calendar_menu(win, st, phone, id);
-            return;
-        }
-        changed(st, phone);
-        show_calendars(win, st, phone);
-        return;
-    }
-    if key == "mirror" {
-        let on = toggled.unwrap_or(false);
-        if on && !phone.calendar_allowed() {
-            phone.ask("calendar");
-            say(win, Some(w("ca_needs_calendar")));
-            show_calendars(win, st, phone);
-            return;
-        }
-        {
-            let mut t = st.t();
-            t.state.own.mirror_on = on;
-            let _ = t.save_state();
-        }
-        phone.run_job(jobs::MIRROR, false);
-        say(
-            win,
-            Some(if on { w("ca_turned_on") } else { String::new() }),
-        );
-        show_calendars(win, st, phone);
+    if key.starts_with("cal:") {
+        // a calendar's row: its tick square is answered in `tick_calendar` (wired below), and the row itself does
+        // nothing: only ⋮ opens a calendar's options (CAL-03)
         return;
     }
     if let Some(id) = key.strip_prefix("shift:") {
@@ -4133,6 +4294,31 @@ fn page_tapped(
             ],
             "24",
         ),
+        "link_address" => {
+            if let Place::Page(k) = st.here.clone() {
+                let id = k.trim_start_matches("link:").to_string();
+                let url = st
+                    .t()
+                    .state
+                    .links
+                    .iter()
+                    .find(|l| l.id == id)
+                    .map(|l| l.url.clone());
+                if let Some(url) = url {
+                    ask_text(
+                        win,
+                        st,
+                        &format!("link_address:{id}"),
+                        &w("ca_change_web_address"),
+                        &w("ca_change_web_address_body"),
+                        &w("cl_address"),
+                        &url,
+                        &w("ca_save"),
+                        false,
+                    );
+                }
+            }
+        }
         "link_refresh" => {
             phone.run_job(jobs::LINKS, true);
             say(win, Some(w("cl_refreshing")));

@@ -51,7 +51,7 @@ Plenty Calendar brings together the calendars on your phone, the ones you share 
 
 - **The bottom bar**: Calendars, the view you're on (tap to switch between Day, Week, Month, Agenda and Year), a + for a new event, task, calendar, linked calendar or files, Today, and Menu (go to a date, sync now, print, holidays, contact birthdays and anniversaries).
 - **The whole month**: Every day of the month with its events, swipe to the next month, or tap the handle for a smaller month with the day's events below.
-- **Calendars panel**: Every calendar you have: account, shared, linked (read only) and local (this phone only) calendars, each saying where it's kept. Tick to show or hide; tap ⋮ beside one to edit it, share it, send a copy or delete it (deleted calendars go to the recycle bin for 30 days).
+- **Calendars panel**: Every calendar you have, grouped: Plenty Connect, shared, linked (read only), phone accounts and local (this phone only), each saying where it's kept and when it last synced ("Plenty Connect · Synced 20 minutes ago"). Tap a calendar's coloured square to show or hide it (a tick shows it's on); tap ⋮ beside one to edit it, share it, send a copy (by QR code to another Plenty Calendar nearby, or as an .ics file) or delete it (it asks first; deleted calendars go to the recycle bin for 30 days).
 - **Every calendar**: Your server, this phone, DAVx⁵ and other phone accounts, side by side in their own colours.
 - **Linked calendars**: Subscribe to read-only calendar links (school terms, sport, public holidays), built in, no extra app needed. With Plenty Connect, **Share with family** hands a link to your server, which fetches it for everyone.
 - **Household calendars**: Share each calendar with the household or just some people (each can change it or only see it) through Plenty Connect, see theirs in your own colour, and give anyone a view-only link for their own calendar app (for a day, a week, a month, three months, a year, or until you turn it off).
@@ -106,7 +106,7 @@ Tap **+** and **Add a linked calendar**, then paste the web address (it usually 
 <details>
 <summary><b>How do I share a calendar with my household?</b></summary>
 
-Join Plenty Connect, then open the calendar's **Share**: everyone or picked people, each **Can edit** or **View only**. Each person sees it in their own colour. **Link for any calendar app** gives a view-only link for people using another calendar app (it works away from home once your server has an away address).
+Join Plenty Connect, then open the calendar's **Share**: everyone or picked people, each **Can edit** or **View only**. Each person sees it in their own colour. **Share a public link** (in a calendar's ⋮ menu) gives a view-only link for people using another calendar app (it works away from home once your server has an away address).
 
 </details>
 
@@ -120,7 +120,7 @@ Tap **Calendars** on the bottom bar, tap **⋮** beside the calendar, then **Del
 <details>
 <summary><b>Can Plenty Clock or other apps see my calendars?</b></summary>
 
-Yes, if you want them to: **Settings › Calendars › Show in other apps**. Plenty Calendar then keeps a read-only copy of every calendar in your phone's own calendar store (under "Plenty Calendar"), holidays as all-day events in the "Holidays" calendar, so Plenty Clock's next event and **Skip public holidays** find them. Any app you've allowed to read your calendar can read them too, so it's off until you turn it on. Turn it off and the copies go.
+Yes, if you want them to: **Settings › Phone accounts › Show in other apps**. Plenty Calendar then keeps a read-only copy of every calendar in your phone's own calendar store (under "Plenty Calendar"), holidays as all-day events in the "Holidays" calendar, so Plenty Clock's next event and **Skip public holidays** find them. Any app you've allowed to read your calendar can read them too, so it's off until you turn it on. Turn it off and the copies go.
 
 </details>
 

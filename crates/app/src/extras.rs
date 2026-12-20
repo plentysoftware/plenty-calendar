@@ -44,6 +44,7 @@ fn prow(kind: i32, label: &str, line: &str) -> PRow {
         danger: false,
         has_more: false,
         info: SharedString::new(),
+        ink: Color::default(),
     }
 }
 
