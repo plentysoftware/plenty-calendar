@@ -4,10 +4,7 @@
 
 ## Working on: 0.23.0 (UI round, outcome letter 1.1.0), branch `ui-0230`
 
-**Checks:**
-- 7a6ddd8: Screens 50560225799 green; Household 50560228218 running. Build 50560223269 was red only on Clippy's type-complexity.
-- 1b969a3: Build 50564425239 green, with that fix.
-- Next: one Build, Screens and Household on the head after the phone round's fixes.
+**Checks:** 7a6ddd8: Screens 50560225799 green, Household 50560228218 running, Build 50560223269 red only on Clippy (fixed; 1b969a3's Build 50564425239 green). Next: one Build, Screens and Household on the head.
 
 **Part one (Core 0.33.0):**
 - **Calendars screen:**
@@ -26,14 +23,11 @@
 
 **Pixel 3a check (20 Dec, debug build of 1b969a3, not joined, uninstalled after):**
 - **Working:** rows and ticks; 35 quick taps (no crash, kept over a force-stop); the QR code; the delete question; Show in other apps both ways; Change web address; Settings' last rows clear the gesture bar (that fault is withdrawn); About; the short title.
-- **Not checked:** receiving by QR (needs a second phone); the Plenty Connect line on a joined phone (unit-tested).
-- **To re-check on the next build:** New calendar.
+- **Not checked:** receiving by QR (needs a second phone); the Plenty Connect line on a joined phone (unit-tested). **Re-check next build:** New calendar.
 
 **Waits for Core 0.34.0 (part two):**
-- menus centred with the blur; the top bar's order; the loading bar;
-- one permission at a time (after allowing, Show in other apps still needs a second tap);
-- the join runner and honest "Synced", with Core's 15-minute default (Calendar's is already 15);
-- Add to calendar; Core's `ListRow` and tick; the layout check.
+- menus centred with the blur; the top bar's order; the loading bar; Add to calendar; Core's `ListRow` and tick; the layout check;
+- one permission at a time (after allowing, Show in other apps still needs a second tap); the join runner and honest "Synced", with Core's 15-minute default (Calendar's is already 15).
 - **Core matter:** "⋮" draws as a blank box in the font, likely in other apps too; 0.34.0's TopBar draws it as an icon. Calendar's words say "the three dots" meanwhile.
 - Also: Back from Phone accounts (opened from the Calendars menu) lands on Settings, not Calendars. Month chips cut long holiday names; the full name is in the day's list.
 
