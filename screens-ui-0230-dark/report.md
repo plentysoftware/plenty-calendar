@@ -1,0 +1,231 @@
+# Screens check: org.plentysoftware.calendar.debug
+
+## Problems
+
+None.
+
+The app's language: en-AU.
+
+## dark
+
+- `001.png` dark: first open 1
+- `002.png` dark: first open 2
+- `003.png` dark: Join Plenty Connect
+- `004.png` dark: Join Plenty Connect › why the camera
+  - (Android asked for the camera: Don't allow)
+- `005.png` dark: Join Plenty Connect, the camera refused or none
+  - Join Plenty Connect: Scan and Paste together; backed out to Plenty Connect
+- `006.png` dark: main screen
+- `007.png` dark: Settings
+- `008.png` dark: Settings › Plenty Connect
+  - Plenty Connect: opened Plenty Connect
+- `009.png` dark: Settings › Plenty Connect › Join Plenty Connect
+  - Join Plenty Connect: opened Join Plenty Connect (walked on its own above), then back
+- `010.png` dark: Settings › Other ways to sync
+  - Other ways to sync: opened Other ways to sync
+- `011.png` dark: Settings › Other ways to sync › Sync with another device, Off
+  - Sync with another device, Off: opened Sync with another device
+- `012.png` dark: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+  - Pair a device: opened Pair a device
+- `013.png` dark: Settings › Other ways to sync › Sync through a folder, Off
+  - Sync through a folder, Off: opened Sync through a folder
+  - Choose folder, None: opened another app or Android's own screen
+- `014.png` dark: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
+  - Lock the sync files, With the backup password: opened a dialog
+- `015.png` dark: Settings › Your data
+  - Your data: opened Your data
+  - Choose what to export: did nothing on screen
+  - Choose what to import: did nothing on screen
+- `016.png` dark: Settings › Your data › Transfer between devices
+  - Transfer between devices: opened Move your data
+  - Save to a folder: opened another app or Android's own screen
+  - Share: opened another app or Android's own screen
+- `017.png` dark: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+  - Send to a device nearby: opened a dialog
+  - From a file: opened another app or Android's own screen
+- `018.png` dark: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too
+  - Save events to a file. Pick calendars, events and tasks, and whether past ones go too: opened Save events to a file
+- `019.png` dark: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Local calendar (switched)
+  - Local calendar: switched on, then back
+- `020.png` dark: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Events (switched)
+  - Events: switched on, then back
+- `021.png` dark: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Tasks (switched)
+  - Tasks: switched on, then back
+- `022.png` dark: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Past ones too (switched)
+  - Past ones too: switched on, then back
+  - Save: opened another app or Android's own screen
+  - Bring in calendar files. One .ics file or many at once: opened another app or Android's own screen
+- `023.png` dark: Settings › Your data › What's stored (over the page)
+  - What's stored: opened a dialog
+- `024.png` dark: Settings › Backups
+  - Backups: opened Backups
+  - Backup folder, Not chosen: opened another app or Android's own screen
+- `025.png` dark: Settings › Backups › How often, Off (over the page)
+  - How often, Off: opened a dialog
+- `026.png` dark: Settings › Backups › Keep, The newest 7 (a list of 9)
+  - Keep, The newest 7: opened a list of 9 choices
+- `027.png` dark: Settings › Backups › Password for backups (switched)
+  - Password for backups: switched on, then back
+- `028.png` dark: Settings › Backups › Cancel (over the page)
+  - Cancel: changed the page
+- `029.png` dark: Settings › Backups › Back up now, Never (over the page)
+  - Back up now, Never: changed the page
+- `030.png` dark: Settings › Recycle bin
+  - Recycle bin: opened Recycle bin
+- `031.png` dark: Settings › Recycle bin › Use the recycle bin (switched)
+  - Use the recycle bin: switched on, then back
+- `032.png` dark: Settings › Recycle bin › Cancel (over the page)
+  - Cancel: changed the page
+- `033.png` dark: Settings › Calendars
+  - Calendars: opened Calendars
+- `034.png` dark: Settings › Calendars › More options (over the page)
+  - More options: opened a dialog
+- `035.png` dark: Settings › Calendars › Local calendar, Local · Not synced (switched)
+  - Local calendar, Local · Not synced: switched on, then back
+- `036.png` dark: Settings › Calendars › More options, Local calendar (over the page)
+  - More options, Local calendar: changed the page
+- `037.png` dark: Settings › Calendars › Edit (over the page)
+  - Edit: opened a dialog
+- `038.png` dark: Settings › Calendars › + New calendar (over the page)
+  - + New calendar: opened a dialog
+- `039.png` dark: Settings › Phone accounts
+  - Phone accounts: opened Phone accounts
+  - Show calendars from phone accounts: opened another app or Android's own screen
+  - Which calendars, 0 of 0: opened another app or Android's own screen
+- `040.png` dark: Settings › Phone accounts › Pull down to refresh (switched)
+  - Pull down to refresh: switched on, then back
+  - Show in other apps: opened another app or Android's own screen
+  - Get DAVx⁵ (free on F-Droid): opened another app or Android's own screen
+  - Add an account: opened another app or Android's own screen
+- `041.png` dark: Settings › New events and lists
+  - New events and lists: opened New events and lists
+- `042.png` dark: Settings › New events and lists › Calendar for new events, Last used one (over the page)
+  - Calendar for new events, Last used one: opened a dialog
+- `043.png` dark: Settings › New events and lists › Starts at, Next full hour (over the page)
+  - Starts at, Next full hour: opened a dialog
+- `044.png` dark: Settings › New events and lists › Lasts, 1 hour (a list of 9)
+  - Lasts, 1 hour: opened a list of 9 choices
+- `045.png` dark: Settings › New events and lists › Time zone for each event (switched)
+  - Time zone for each event: switched on, then back
+- `046.png` dark: Settings › New events and lists › Tasks (switched)
+  - Tasks: switched on, then back
+- `047.png` dark: Settings › New events and lists › Show past events from, 1 day (a list of 9)
+  - Show past events from, 1 day: opened a list of 9 choices
+- `048.png` dark: Settings › New events and lists › Dim past events (switched)
+  - Dim past events: switched on, then back
+- `049.png` dark: Settings › New events and lists › Dim ticked tasks (switched)
+  - Dim ticked tasks: switched on, then back
+- `050.png` dark: Settings › New events and lists › Show descriptions (switched)
+  - Show descriptions: switched (no change shown), then back
+- `051.png` dark: Settings › New events and lists › Description instead of place (switched)
+  - Description instead of place: switched on, then back
+  - Shifts: did nothing on screen
+- `052.png` dark: Settings › Views
+  - Views: opened Views
+- `053.png` dark: Settings › Views › Text size in views, Medium (over the page)
+  - Text size in views, Medium: opened a dialog
+- `054.png` dark: Settings › Views › Highlight weekends (switched)
+  - Highlight weekends: switched on, then back
+- `055.png` dark: Settings › Views › Weekend colour (a list of 18)
+  - Weekend colour: opened a list of 18 choices
+- `056.png` dark: Settings › Views › Start the day at, 7 am (a list of 9)
+  - Start the day at, 7 am: opened a list of 9 choices
+- `057.png` dark: Settings › Views › Start the week with today (switched)
+  - Start the week with today: switched on, then back
+- `058.png` dark: Settings › Views › Change how many days show (switched)
+  - Change how many days show: switched on, then back
+- `059.png` dark: Settings › Views › All-night events at the top (switched)
+  - All-night events at the top: switched on, then back
+- `060.png` dark: Settings › Views › Week numbers (switched)
+  - Week numbers: switched on, then back
+- `061.png` dark: Settings › Views › Grid lines (switched)
+  - Grid lines: switched on, then back
+- `062.png` dark: Settings › Notifications
+  - Notifications: opened Notification sound and style
+- `063.png` dark: Settings › Notifications › Same as the last event (switched)
+  - Same as the last event: switched on, then back
+- `064.png` dark: Settings › Notifications › Plays as, Notifications (over the page)
+  - Plays as, Notifications: opened a dialog
+- `065.png` dark: Settings › Notifications › Vibrate (switched)
+  - Vibrate: switched on, then back
+- `066.png` dark: Settings › Notifications › Keep ringing (switched)
+  - Keep ringing: switched on, then back
+- `067.png` dark: Settings › Notifications › Always snooze the same time (switched)
+  - Always snooze the same time: switched (no change shown), then back
+- `068.png` dark: Settings › Notifications › Snooze for, 10 minutes (over the page)
+  - Snooze for, 10 minutes: opened a dialog
+  - Notification sound and style: opened another app or Android's own screen
+- `069.png` dark: Settings › Permissions
+  - Permissions: opened Permissions
+  - Notifications, Allowed. To show your event and task reminders, with Snooze and Mark as done.: opened another app or Android's own screen
+  - Phone calendars, Not allowed. To show the calendars already on this phone (Google, DAVx⁵) and add events to them. Without it, only the calendars kept here show.: opened another app or Android's own screen
+  - Birthdays and anniversaries, Not allowed. To read your contacts' birthdays and anniversaries into a calendar of their own.: did nothing on screen
+  - App permissions: did nothing on screen
+- `070.png` dark: Settings › Make it yours
+  - Make it yours: opened Make it yours
+- `071.png` dark: Settings › Make it yours › The list widget opens, Day (a list of 9)
+  - The list widget opens, Day: opened a list of 9 choices
+  - Add the month widget: opened another app or Android's own screen
+  - Add the list widget: opened another app or Android's own screen
+  - Add the date widget: opened another app or Android's own screen
+- `072.png` dark: Settings › Make it yours › Add the Quick Settings tile (over the page)
+  - Add the Quick Settings tile: changed the page
+- `073.png` dark: Settings › Make it yours › Widget style, Match the app (over the page)
+  - Widget style, Match the app: opened a dialog
+- `074.png` dark: Settings › Make it yours › Theme, True black (over the page)
+  - Theme, True black: opened a dialog
+- `075.png` dark: Settings › Make it yours › App colour (a list of 10)
+  - App colour: opened a list of 10 choices
+  - Accent: did nothing on screen
+- `076.png` dark: Settings › Make it yours › Same colours in every Plenty app (switched)
+  - Same colours in every Plenty app: switched on, then back
+- `077.png` dark: Settings › Make it yours › Home Assistant colour (over the page)
+  - Home Assistant colour: opened a dialog
+- `078.png` dark: Settings › Make it yours › Style, Plenty (over the page)
+  - Style, Plenty: opened a dialog
+  - Corners, Round: did nothing on screen
+- `079.png` dark: Settings › Make it yours › Spacing, Normal (over the page)
+  - Spacing, Normal: opened a dialog
+- `080.png` dark: Settings › Make it yours › Names under the tabs, Always (over the page)
+  - Names under the tabs, Always: opened a dialog
+  - Accessibility: did nothing on screen
+- `081.png` dark: Settings › Language and region
+  - Language and region: opened Language and region
+- `082.png` dark: Settings › Language and region › Language, English (over the page)
+  - Language, English: opened a dialog
+- `083.png` dark: Settings › Language and region › Region, As the phone: Australia (a list of 9)
+  - Region, As the phone: Australia: opened a list of 9 choices
+- `084.png` dark: Settings › Language and region › Format
+  - Format: opened Format
+- `085.png` dark: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+  - Units, Region default: Metric: opened a dialog
+- `086.png` dark: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
+  - Temperature, Region default: Celsius (°C): opened a dialog
+- `087.png` dark: Settings › Language and region › Format › Currency, Region default: AUD (a list of 9)
+  - Currency, Region default: AUD: opened a list of 9 choices
+- `088.png` dark: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+  - Thousands marks, $1,234.00: opened a dialog
+- `089.png` dark: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+  - Energy, Region default: Kilojoules (kJ): opened a dialog
+- `090.png` dark: Settings › Language and region › Format › Date format, Region default: 20/12/2026 (a list of 9)
+  - Date format, Region default: 20/12/2026: opened a list of 9 choices
+- `091.png` dark: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+  - Time format, Region default: 12-hour: opened a dialog
+- `092.png` dark: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+  - First day of the week, Region default: Monday: opened a dialog
+- `093.png` dark: Settings › Format
+  - Format: opened Format
+  - Privacy and security: did nothing on screen
+- `094.png` dark: Settings › Help (over the page)
+  - Help: opened a dialog
+- `095.png` dark: Settings › About
+  - About: opened About
+- `096.png` dark: Settings › About › App version, 0.22.0 (over the page)
+  - App version, 0.22.0: changed the page
+- `097.png` dark: Settings › About › Core version, 0.33.0 (over the page)
+  - Core version, 0.33.0: changed the page
+  - Made by, Plenty Software: opened another app or Android's own screen
+  - What's new: opened another app or Android's own screen
+  - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
+  - Privacy: did nothing on screen
+  - Plenty Software: opened another app or Android's own screen
