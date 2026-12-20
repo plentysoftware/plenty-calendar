@@ -1,27 +1,15 @@
 # screens-ui-0230-large-text: success
 
-- commit: 7a6ddd8e6a3c1cfde00ae89b949ae6303a512f7e
+- commit: 83c62a5c6857be1121063b70095694848bcb2d91
 - ref: ui-0230
-- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/50560225799
-- time: 2026-12-20T01:39:24Z
+- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/50569121321
+- time: 2026-12-20T03:21:32Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-walk: large-text: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Tasks
-walk: large-text: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Past ones too
-walk: large-text: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Save
-walk: large-text: Settings › Your data › Bring in calendar files. One .ics file or many at once
-walk: large-text: Settings › Your data › What's stored
-walk: large-text: Settings › Backups
-walk: large-text: Settings › Backups › Backup folder, Not chosen
-walk: large-text: Settings › Backups › How often, Off
-walk: large-text: Settings › Backups › Keep, The newest 7
-walk: large-text: Settings › Backups › Password for backups
-walk: large-text: Settings › Backups › Cancel
-walk: large-text: Settings › Backups › Back up now, Never
 walk: large-text: Settings › Recycle bin
 walk: large-text: Settings › Recycle bin › Use the recycle bin
 walk: large-text: Settings › Recycle bin › Cancel
@@ -60,6 +48,14 @@ walk: large-text: Settings › Shifts › + New shift › Colour, Calendar's
 walk: large-text: Settings › Shifts › + New shift › Reminders, Reminder for shifts
 walk: large-text: Settings › Shifts › Reminder for shifts, Off
 walk: large-text: Settings › Views
+walk: large-text: Settings › Views › Text size in views, Medium
+walk: large-text: Settings › Views › Highlight weekends
+walk: large-text: Settings › Views › Start the day at, 7 am
+walk: large-text: Settings › Views › Start the week with today
+walk: large-text: Settings › Views › Change how many days show
+walk: large-text: Settings › Views › All-night events at the top
+walk: large-text: Settings › Views › Week numbers
+walk: large-text: Settings › Views › Grid lines
 walk: large-text: Settings › Notifications
 walk: large-text: Settings › Notifications › Same as the last event
 walk: large-text: Settings › Notifications › Plays as, Notifications
@@ -69,6 +65,10 @@ walk: large-text: Settings › Notifications › Always snooze the same time
 walk: large-text: Settings › Notifications › Snooze for, 10 minutes
 walk: large-text: Settings › Notifications › Notification sound and style
 walk: large-text: Settings › Permissions
+walk: large-text: Settings › Permissions › Notifications, Allowed. To show your event and task reminders, with Snooze and Mark as done.
+walk: large-text: Settings › Permissions › Phone calendars, Not allowed. To show the calendars already on this phone (Google, DAVx⁵) and add events to them. Without it, only the calendars kept here show.
+walk: large-text: Settings › Permissions › Birthdays and anniversaries, Not allowed. To read your contacts' birthdays and anniversaries into a calendar of their own.
+walk: large-text: Settings › Permissions › App permissions
 walk: large-text: Settings › Make it yours
 walk: large-text: Settings › Make it yours › The list widget opens, Day
 walk: large-text: Settings › Make it yours › Add the month widget
@@ -129,5 +129,5 @@ walk: large-text: Settings › About › What's new
 walk: large-text: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: large-text: Settings › About › Privacy
 walk: large-text: Settings › Plenty Software
-114 screenshots, 0 problems: out/report.md
+124 screenshots, 0 problems: out/report.md
 ```
