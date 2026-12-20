@@ -178,15 +178,15 @@ The app's language: en-AU.
   - Theme, True black: opened a dialog
 - `076.png` small-phone: Settings › Make it yours › App colour (a list of 10)
   - App colour: opened a list of 10 choices
-- `077.png` small-phone: Settings › Make it yours › Accent (a list of 10)
-  - Accent: opened a list of 10 choices
-- `078.png` small-phone: Settings › Make it yours › Same colours in every Plenty app (switched)
+  - Accent: did nothing on screen
+- `077.png` small-phone: Settings › Make it yours › Same colours in every Plenty app (switched)
   - Same colours in every Plenty app: switched on, then back
-- `079.png` small-phone: Settings › Make it yours › Home Assistant colour (over the page)
+- `078.png` small-phone: Settings › Make it yours › Home Assistant colour (over the page)
   - Home Assistant colour: opened a dialog
-- `080.png` small-phone: Settings › Make it yours › Style, Plenty (over the page)
+- `079.png` small-phone: Settings › Make it yours › Style, Plenty (over the page)
   - Style, Plenty: opened a dialog
-  - Corners, Round: did nothing on screen
+- `080.png` small-phone: Settings › Make it yours › Corners, Round (over the page)
+  - Corners, Round: opened a dialog
 - `081.png` small-phone: Settings › Make it yours › Spacing, Normal (over the page)
   - Spacing, Normal: opened a dialog
 - `082.png` small-phone: Settings › Make it yours › Names under the tabs, Always (over the page)
