@@ -1,5 +1,11 @@
 # Plenty Calendar: status
 
+## UI round 0.23.0 (branch `ui-0230`, from `rust` d683eb6): paused 20 Dec for laptop heat
+
+- **Where it is:** reading done (helper rules, Declan's review, outcome letter, audit CAL-*, sweeps plan, Pixel 3a notes, CAL-02 repro). No code changed yet; nothing pushed.
+- **Next (one push):** Calendars rows rebuilt (square with a tick on the left, name, "Plenty Connect"/"Local" with the sync line, ⋮ only; the row's own `min-height` stops overriding its words' height, CAL-01/03/06/07 wording); CAL-02 the tick flips its one row at once and the heavy work (reminders, widgets, sync) runs once after a short quiet, never waiting on the lock a sync round holds over the network; CAL-04 "Share a public link" / "Change web address"; CAL-08 "Show in other apps" to Settings; CAL-10 Send a copy by QR; W1, W4, W5, W6, W10, W11 (one event: bin with Undo, no question); small-screen fixes (Settings foot, top-bar title, month cells); STATUS rewritten under 40 lines (P4).
+- **Waits for Core 0.34.0:** centred menus with the blur, top-bar order, loading bar, one permission at a time, join runner and honest "Synced 20 minutes ago", Add to calendar.
+
 ## 0.22.0 released (19 Dec 2026)
 
 - **Released:** https://github.com/plentysoftware/plenty-calendar/releases/tag/v0.22.0 (pre-release, beta), from `main` 64c100c, Release run 50434537852 (its first try hit Maven Central's "Too Many Requests"; the re-run of the failed job passed).
