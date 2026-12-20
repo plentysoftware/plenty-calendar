@@ -4,7 +4,7 @@
 
 ## Working on: 0.23.0 (UI round, outcome letter 1.1.0), branch `ui-0230`
 
-**Checks:** 7a6ddd8: Screens 50560225799 green, Household 50560228218 green, Build 50560223269 red only on Clippy (fixed; 1b969a3's Build 50564425239 green). Next: one Build, Screens and Household on the head.
+**Checks (paused 20 Dec for heat):** 83c62a5: Build 50569119139 green; Screens 50569121321 and Household 50569123811 running. Earlier: 7a6ddd8 Screens and Household green.
 
 **Part one (Core 0.33.0):**
 - **Calendars screen:**
@@ -23,7 +23,7 @@
 
 **Pixel 3a check (20 Dec, debug build of 1b969a3, not joined, uninstalled after):**
 - **Working:** rows and ticks; 35 quick taps (no crash, kept over a force-stop); the QR code; the delete question; Show in other apps both ways; Change web address; Settings' last rows clear the gesture bar (that fault is withdrawn); About; the short title.
-- **Not checked:** receiving by QR (needs a second phone); the Plenty Connect line on a joined phone (unit-tested). **Re-check next build:** New calendar.
+- **Not checked:** receiving by QR (needs a second phone); the Plenty Connect line on a joined phone (unit-tested). New calendar and Edit calendar re-checked on 83c62a5: they finish.
 
 **Waits for Core 0.34.0 (part two):**
 - menus centred with the blur; the top bar's order; the loading bar; Add to calendar; Core's `ListRow` and tick; the layout check;
