@@ -1,0 +1,224 @@
+# Screens check: org.plentysoftware.calendar.debug
+
+## Problems
+
+None.
+
+The app's language: en-AU.
+
+(sideways: Android didn't turn the screen; it's made 2400 × 1080 instead)
+
+## sideways
+
+- `001.png` sideways: first open 1
+- `002.png` sideways: first open 2
+- `003.png` sideways: Join Plenty Connect
+- `004.png` sideways: Join Plenty Connect › why the camera
+  - (Android asked for the camera: Don't allow)
+- `005.png` sideways: Join Plenty Connect, the camera refused or none
+  - Join Plenty Connect: Scan and Paste together; backed out to Plenty Connect
+- `006.png` sideways: main screen
+- `007.png` sideways: Settings
+- `008.png` sideways: Settings › Plenty Connect
+  - Plenty Connect: opened Plenty Connect
+- `009.png` sideways: Settings › Plenty Connect › Join Plenty Connect
+  - Join Plenty Connect: opened Join Plenty Connect (walked on its own above), then back
+- `010.png` sideways: Settings › Other ways to sync
+  - Other ways to sync: opened Other ways to sync
+- `011.png` sideways: Settings › Other ways to sync › Sync with another device, Off
+  - Sync with another device, Off: opened Sync with another device
+- `012.png` sideways: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+  - Pair a device: opened Pair a device
+- `013.png` sideways: Settings › Other ways to sync › Sync through a folder, Off
+  - Sync through a folder, Off: opened Sync through a folder
+  - Choose folder, None: opened another app or Android's own screen
+  - Lock the sync files, With the backup password: did nothing on screen
+- `014.png` sideways: Settings › Your data
+  - Your data: opened Your data
+  - Choose what to export: did nothing on screen
+  - Choose what to import: did nothing on screen
+  - Transfer between devices: did nothing on screen
+- `015.png` sideways: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too
+  - Save events to a file. Pick calendars, events and tasks, and whether past ones go too: opened Save events to a file
+- `016.png` sideways: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Local calendar (switched)
+  - Local calendar: switched on, then back
+- `017.png` sideways: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Events (switched)
+  - Events: switched on, then back
+- `018.png` sideways: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Tasks (switched)
+  - Tasks: switched on, then back
+- `019.png` sideways: Settings › Your data › Save events to a file. Pick calendars, events and tasks, and whether past ones go too › Past ones too (switched)
+  - Past ones too: switched on, then back
+  - Save: opened another app or Android's own screen
+  - Bring in calendar files. One .ics file or many at once: opened another app or Android's own screen
+- `020.png` sideways: Settings › Your data › What's stored (over the page)
+  - What's stored: opened a dialog
+- `021.png` sideways: Settings › Backups
+  - Backups: opened Backups
+  - Backup folder, Not chosen: opened another app or Android's own screen
+- `022.png` sideways: Settings › Backups › How often, Off (over the page)
+  - How often, Off: opened a dialog
+- `023.png` sideways: Settings › Backups › Keep, The newest 7 (over the page)
+  - Keep, The newest 7: opened a dialog
+- `024.png` sideways: Settings › Backups › Password for backups (switched)
+  - Password for backups: switched on, then back
+- `025.png` sideways: Settings › Backups › Cancel (over the page)
+  - Cancel: changed the page
+  - Back up now, Never: did nothing on screen
+- `026.png` sideways: Settings › Recycle bin
+  - Recycle bin: opened Recycle bin
+- `027.png` sideways: Settings › Recycle bin › Use the recycle bin (switched)
+  - Use the recycle bin: switched on, then back
+- `028.png` sideways: Settings › Recycle bin › Cancel (over the page)
+  - Cancel: changed the page
+- `029.png` sideways: Settings › Calendars
+  - Calendars: opened Calendars
+- `030.png` sideways: Settings › Calendars › More options (over the page)
+  - More options: changed the page
+- `031.png` sideways: Settings › Calendars › Show all (over the page)
+  - Show all: changed the page
+- `032.png` sideways: Settings › Calendars › Local calendar, Local · Not synced (switched)
+  - Local calendar, Local · Not synced: switched on, then back
+- `033.png` sideways: Settings › Calendars › More options, Local calendar (over the page)
+  - More options, Local calendar: changed the page
+- `034.png` sideways: Settings › Calendars › Edit (over the page)
+  - Edit: opened a dialog
+- `035.png` sideways: Settings › Calendars › + New calendar (over the page)
+  - + New calendar: opened a dialog
+  - Phone accounts: did nothing on screen
+- `036.png` sideways: Settings › New events and lists
+  - New events and lists: opened New events and lists
+- `037.png` sideways: Settings › New events and lists › Calendar for new events, Last used one (over the page)
+  - Calendar for new events, Last used one: opened a dialog
+  - Starts at, Next full hour: did nothing on screen
+- `038.png` sideways: Settings › New events and lists › Lasts, 1 hour (over the page)
+  - Lasts, 1 hour: opened a dialog
+- `039.png` sideways: Settings › New events and lists › Time zone for each event (switched)
+  - Time zone for each event: switched on, then back
+- `040.png` sideways: Settings › New events and lists › Tasks (switched)
+  - Tasks: switched on, then back
+- `041.png` sideways: Settings › New events and lists › Show past events from, 1 day (over the page)
+  - Show past events from, 1 day: opened a dialog
+- `042.png` sideways: Settings › New events and lists › Dim past events (switched)
+  - Dim past events: switched on, then back
+- `043.png` sideways: Settings › New events and lists › Dim ticked tasks (switched)
+  - Dim ticked tasks: switched on, then back
+- `044.png` sideways: Settings › New events and lists › Show descriptions (switched)
+  - Show descriptions: switched (no change shown), then back
+- `045.png` sideways: Settings › New events and lists › Description instead of place (switched)
+  - Description instead of place: switched on, then back
+- `046.png` sideways: Settings › Shifts
+  - Shifts: opened Shifts
+- `047.png` sideways: Settings › Shifts › Calendar for shifts, Calendar for new events (over the page)
+  - Calendar for shifts, Calendar for new events: opened a dialog
+- `048.png` sideways: Settings › Shifts › Reminder for shifts, Off (over the page)
+  - Reminder for shifts, Off: opened a dialog
+- `049.png` sideways: Settings › Shifts › + New shift
+  - + New shift: opened New shift
+- `050.png` sideways: Settings › Shifts › + New shift › Starts, 9:00 am (over the page)
+  - Starts, 9:00 am: opened a dialog
+- `051.png` sideways: Settings › Shifts › + New shift › Finishes, 5:00 pm (over the page)
+  - Finishes, 5:00 pm: opened a dialog
+- `052.png` sideways: Settings › Shifts › + New shift › Save (over the page)
+  - Save: changed the page
+- `053.png` sideways: Settings › Shifts › + New shift › Calendar, Calendar for shifts (over the page)
+  - Calendar, Calendar for shifts: opened a dialog
+- `054.png` sideways: Settings › Shifts › + New shift › Colour, Calendar's (a list of 18)
+  - Colour, Calendar's: opened a list of 18 choices
+- `055.png` sideways: Settings › Shifts › + New shift › Reminders, Reminder for shifts (over the page)
+  - Reminders, Reminder for shifts: opened a dialog
+  - Views: did nothing on screen
+- `056.png` sideways: Settings › Notifications
+  - Notifications: opened Notification sound and style
+- `057.png` sideways: Settings › Notifications › Same as the last event (switched)
+  - Same as the last event: switched on, then back
+- `058.png` sideways: Settings › Notifications › Plays as, Notifications (over the page)
+  - Plays as, Notifications: opened a dialog
+- `059.png` sideways: Settings › Notifications › Vibrate (switched)
+  - Vibrate: switched on, then back
+- `060.png` sideways: Settings › Notifications › Keep ringing (switched)
+  - Keep ringing: switched (no change shown), then back
+- `061.png` sideways: Settings › Notifications › Always snooze the same time (switched)
+  - Always snooze the same time: switched on, then back
+- `062.png` sideways: Settings › Notifications › Snooze for, 10 minutes (over the page)
+  - Snooze for, 10 minutes: opened a dialog
+  - Notification sound and style: opened another app or Android's own screen
+- `063.png` sideways: Settings › Permissions
+  - Permissions: opened Permissions
+  - Notifications, Allowed. To show your event and task reminders, with Snooze and Mark as done.: opened another app or Android's own screen
+  - Phone calendars, Not allowed. To show the calendars already on this phone (Google, DAVx⁵) and add events to them. Without it, only the calendars kept here show.: opened another app or Android's own screen
+  - Birthdays and anniversaries, Not allowed. To read your contacts' birthdays and anniversaries into a calendar of their own.: opened another app or Android's own screen
+  - App permissions: opened another app or Android's own screen
+- `064.png` sideways: Settings › Make it yours
+  - Make it yours: opened Make it yours
+- `065.png` sideways: Settings › Make it yours › The list widget opens, Day (over the page)
+  - The list widget opens, Day: opened a dialog
+  - Add the month widget: did nothing on screen
+  - Add the list widget: opened another app or Android's own screen
+  - Add the date widget: opened another app or Android's own screen
+  - Add the Quick Settings tile: did nothing on screen
+- `066.png` sideways: Settings › Make it yours › Widget style, Match the app (over the page)
+  - Widget style, Match the app: opened a dialog
+- `067.png` sideways: Settings › Make it yours › Theme, True black (over the page)
+  - Theme, True black: opened a dialog
+- `068.png` sideways: Settings › Make it yours › App colour (a list of 10)
+  - App colour: opened a list of 10 choices
+  - Accent: did nothing on screen
+- `069.png` sideways: Settings › Make it yours › Same colours in every Plenty app (switched)
+  - Same colours in every Plenty app: switched on, then back
+- `070.png` sideways: Settings › Make it yours › Home Assistant colour (over the page)
+  - Home Assistant colour: opened a dialog
+- `071.png` sideways: Settings › Make it yours › Style, Plenty (over the page)
+  - Style, Plenty: opened a dialog
+- `072.png` sideways: Settings › Make it yours › Corners, Round (over the page)
+  - Corners, Round: opened a dialog
+  - Spacing, Normal: did nothing on screen
+- `073.png` sideways: Settings › Make it yours › Names under the tabs, Always (over the page)
+  - Names under the tabs, Always: opened a dialog
+  - Accessibility: did nothing on screen
+- `074.png` sideways: Settings › Language and region
+  - Language and region: opened Language and region
+- `075.png` sideways: Settings › Language and region › Language, English (over the page)
+  - Language, English: opened a dialog
+- `076.png` sideways: Settings › Language and region › Region, As the phone: Australia (over the page)
+  - Region, As the phone: Australia: opened a dialog
+- `077.png` sideways: Settings › Language and region › Format
+  - Format: opened Format
+- `078.png` sideways: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+  - Units, Region default: Metric: opened a dialog
+  - Temperature, Region default: Celsius (°C): did nothing on screen
+- `079.png` sideways: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
+  - Currency, Region default: AUD: opened a dialog
+- `080.png` sideways: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+  - Thousands marks, $1,234.00: opened a dialog
+  - Energy, Region default: Kilojoules (kJ): did nothing on screen
+- `081.png` sideways: Settings › Language and region › Format › Date format, Region default: 20/12/2026 (over the page)
+  - Date format, Region default: 20/12/2026: opened a dialog
+  - Time format, Region default: 12-hour: did nothing on screen
+- `082.png` sideways: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+  - First day of the week, Region default: Monday: opened a dialog
+  - Format: did nothing on screen
+- `083.png` sideways: Settings › Privacy and security
+  - Privacy and security: opened Privacy and security
+- `084.png` sideways: Settings › Privacy and security › App lock, Off (a list of 12)
+  - App lock, Off: opened a list of 12 choices
+- `085.png` sideways: Settings › Privacy and security › Hide from screenshots (switched)
+  - Hide from screenshots: switched on, then back
+- `086.png` sideways: Settings › Privacy and security › Offline mode (switched)
+  - Offline mode: switched on, then back
+- `087.png` sideways: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+  - Use a proxy or Tor, Off: opened a dialog
+- `088.png` sideways: Settings › Privacy and security › What this app sent. Nothing this month
+  - What this app sent. Nothing this month: opened What this app sent
+- `089.png` sideways: Settings › Help (over the page)
+  - Help: opened a dialog
+- `090.png` sideways: Settings › About
+  - About: opened About
+- `091.png` sideways: Settings › About › App version, 0.22.0 (over the page)
+  - App version, 0.22.0: changed the page
+- `092.png` sideways: Settings › About › Core version, 0.33.0 (over the page)
+  - Core version, 0.33.0: changed the page
+  - Made by, Plenty Software: opened another app or Android's own screen
+  - What's new: opened another app or Android's own screen
+  - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
+  - Privacy: opened another app or Android's own screen
+  - Plenty Software: opened another app or Android's own screen
