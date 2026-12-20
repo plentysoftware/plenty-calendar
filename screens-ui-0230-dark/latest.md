@@ -1,20 +1,15 @@
 # screens-ui-0230-dark: success
 
-- commit: 7a6ddd8e6a3c1cfde00ae89b949ae6303a512f7e
+- commit: 83c62a5c6857be1121063b70095694848bcb2d91
 - ref: ui-0230
-- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/50560225799
-- time: 2026-12-20T01:26:53Z
+- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/50569121321
+- time: 2026-12-20T03:08:21Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-walk: dark: Settings › Other ways to sync › Sync with another device, Off
-walk: dark: Settings › Other ways to sync › Sync with another device, Off › Pair a device
-walk: dark: Settings › Other ways to sync › Sync through a folder, Off
-walk: dark: Settings › Other ways to sync › Sync through a folder, Off › Choose folder, None
-walk: dark: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password
 walk: dark: Settings › Your data
 walk: dark: Settings › Your data › Choose what to export
 walk: dark: Settings › Your data › Choose what to import
@@ -120,6 +115,11 @@ walk: dark: Settings › Language and region › Format › Time format, Region 
 walk: dark: Settings › Language and region › Format › First day of the week, Region default: Monday
 walk: dark: Settings › Format
 walk: dark: Settings › Privacy and security
+walk: dark: Settings › Privacy and security › App lock, Off
+walk: dark: Settings › Privacy and security › Hide from screenshots
+walk: dark: Settings › Privacy and security › Offline mode
+walk: dark: Settings › Privacy and security › Use a proxy or Tor, Off
+walk: dark: Settings › Privacy and security › What this app sent. Nothing this month
 walk: dark: Settings › Help
 walk: dark: Settings › About
 walk: dark: Settings › About › App version, 0.22.0
@@ -129,5 +129,5 @@ walk: dark: Settings › About › What's new
 walk: dark: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: dark: Settings › About › Privacy
 walk: dark: Settings › Plenty Software
-97 screenshots, 0 problems: out/report.md
+104 screenshots, 0 problems: out/report.md
 ```
