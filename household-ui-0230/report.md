@@ -24,7 +24,7 @@ The app's language: en-AU.
 - `009.png` normal: Settings › Plenty Connect › Calendars and events on this phone (switched)
   - Calendars and events on this phone: switched on, then back
 - `010.png` normal: Settings › Plenty Connect › Calendar's settings (switched)
-  - Calendar's settings: switched (no change shown), then back
+  - Calendar's settings: switched on, then back
 - `011.png` normal: Settings › Other ways to sync
   - Other ways to sync: opened Other ways to sync
 - `012.png` normal: Settings › Other ways to sync › Sync with another device, Off
@@ -121,7 +121,7 @@ The app's language: en-AU.
 - `050.png` normal: Settings › New events and lists › Dim ticked tasks (switched)
   - Dim ticked tasks: switched on, then back
 - `051.png` normal: Settings › New events and lists › Show descriptions (switched)
-  - Show descriptions: switched on, then back
+  - Show descriptions: switched (no change shown), then back
 - `052.png` normal: Settings › New events and lists › Description instead of place (switched)
   - Description instead of place: switched on, then back
   - Shifts: did nothing on screen
@@ -144,7 +144,7 @@ The app's language: en-AU.
 - `061.png` normal: Settings › Views › Week numbers (switched)
   - Week numbers: switched on, then back
 - `062.png` normal: Settings › Views › Grid lines (switched)
-  - Grid lines: switched (no change shown), then back
+  - Grid lines: switched on, then back
 - `063.png` normal: Settings › Notifications
   - Notifications: opened Notification sound and style
 - `064.png` normal: Settings › Notifications › Same as the last event (switched)
@@ -181,15 +181,15 @@ The app's language: en-AU.
   - Theme, True black: opened a dialog
 - `076.png` normal: Settings › Make it yours › App colour (a list of 10)
   - App colour: opened a list of 10 choices
-- `077.png` normal: Settings › Make it yours › Accent (a list of 10)
-  - Accent: opened a list of 10 choices
-- `078.png` normal: Settings › Make it yours › Same colours in every Plenty app (switched)
+  - Accent: did nothing on screen
+- `077.png` normal: Settings › Make it yours › Same colours in every Plenty app (switched)
   - Same colours in every Plenty app: switched on, then back
-- `079.png` normal: Settings › Make it yours › Home Assistant colour (over the page)
+- `078.png` normal: Settings › Make it yours › Home Assistant colour (over the page)
   - Home Assistant colour: opened a dialog
-- `080.png` normal: Settings › Make it yours › Style, Plenty (over the page)
+- `079.png` normal: Settings › Make it yours › Style, Plenty (over the page)
   - Style, Plenty: opened a dialog
-  - Corners, Round: did nothing on screen
+- `080.png` normal: Settings › Make it yours › Corners, Round (over the page)
+  - Corners, Round: opened a dialog
 - `081.png` normal: Settings › Make it yours › Spacing, Normal (over the page)
   - Spacing, Normal: opened a dialog
 - `082.png` normal: Settings › Make it yours › Names under the tabs, Always (over the page)
@@ -435,52 +435,53 @@ The app's language: en-AU.
   - Home Assistant colour: opened a dialog
 - `082.png` normal: Settings › Make it yours › Style, Plenty (over the page)
   - Style, Plenty: opened a dialog
-- `083.png` normal: Settings › Make it yours › Corners, Round (over the page)
-  - Corners, Round: opened a dialog
-- `084.png` normal: Settings › Make it yours › Spacing, Normal (over the page)
+  - Corners, Round: did nothing on screen
+- `083.png` normal: Settings › Make it yours › Spacing, Normal (over the page)
   - Spacing, Normal: opened a dialog
-- `085.png` normal: Settings › Make it yours › Names under the tabs, Always (over the page)
+- `084.png` normal: Settings › Make it yours › Names under the tabs, Always (over the page)
   - Names under the tabs, Always: opened a dialog
   - Accessibility: did nothing on screen
-- `086.png` normal: Settings › Language and region
+- `085.png` normal: Settings › Language and region
   - Language and region: opened Language and region
-- `087.png` normal: Settings › Language and region › Language, English (over the page)
+- `086.png` normal: Settings › Language and region › Language, English (over the page)
   - Language, English: opened a dialog
-- `088.png` normal: Settings › Language and region › Region, As the phone: Australia (a list of 9)
+- `087.png` normal: Settings › Language and region › Region, As the phone: Australia (a list of 9)
   - Region, As the phone: Australia: opened a list of 9 choices
-- `089.png` normal: Settings › Language and region › Format
+- `088.png` normal: Settings › Language and region › Format
   - Format: opened Format
-- `090.png` normal: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+- `089.png` normal: Settings › Language and region › Format › Units, Region default: Metric (over the page)
   - Units, Region default: Metric: opened a dialog
-- `091.png` normal: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
+- `090.png` normal: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
   - Temperature, Region default: Celsius (°C): opened a dialog
-- `092.png` normal: Settings › Language and region › Format › Currency, Region default: AUD (a list of 9)
+- `091.png` normal: Settings › Language and region › Format › Currency, Region default: AUD (a list of 9)
   - Currency, Region default: AUD: opened a list of 9 choices
-- `093.png` normal: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+- `092.png` normal: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
   - Thousands marks, $1,234.00: opened a dialog
-- `094.png` normal: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+- `093.png` normal: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
   - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `095.png` normal: Settings › Language and region › Format › Date format, Region default: 20/12/2026 (a list of 9)
+- `094.png` normal: Settings › Language and region › Format › Date format, Region default: 20/12/2026 (a list of 9)
   - Date format, Region default: 20/12/2026: opened a list of 9 choices
-- `096.png` normal: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+- `095.png` normal: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
-- `097.png` normal: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+- `096.png` normal: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
   - First day of the week, Region default: Monday: opened a dialog
-- `098.png` normal: Settings › Format
+- `097.png` normal: Settings › Format
   - Format: opened Format
-  - Privacy and security: did nothing on screen
-- `099.png` normal: Settings › Help (over the page)
+- `098.png` normal: Settings › Privacy and security
+  - Privacy and security: opened Privacy and security
+- `099.png` normal: Settings › Privacy and security › App lock, Off (a list of 16)
+  - App lock, Off: opened a list of 16 choices
+- `100.png` normal: Settings › Privacy and security › Hide from screenshots (switched)
+  - Hide from screenshots: switched on, then back
+- `101.png` normal: Settings › Privacy and security › Offline mode (switched)
+  - Offline mode: switched on, then back
+- `102.png` normal: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+  - Use a proxy or Tor, Off: opened a dialog
+- `103.png` normal: Settings › Privacy and security › What this app sent. Nothing this month
+  - What this app sent. Nothing this month: opened What this app sent
+- `104.png` normal: Settings › Help (over the page)
   - Help: opened a dialog
-- `100.png` normal: Settings › About
-  - About: opened About
-- `101.png` normal: Settings › About › App version, 0.22.0 (over the page)
-  - App version, 0.22.0: changed the page
-- `102.png` normal: Settings › About › Core version, 0.33.0 (over the page)
-  - Core version, 0.33.0: changed the page
-  - Made by, Plenty Software: opened another app or Android's own screen
-  - What's new: opened another app or Android's own screen
-  - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
-  - Privacy: did nothing on screen
+  - About: did nothing on screen
   - Plenty Software: opened another app or Android's own screen
 
 ## Server log

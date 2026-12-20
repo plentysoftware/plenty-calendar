@@ -1,15 +1,16 @@
 # household-ui-0230: success
 
-- commit: 7a6ddd8e6a3c1cfde00ae89b949ae6303a512f7e
+- commit: 83c62a5c6857be1121063b70095694848bcb2d91
 - ref: ui-0230
-- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/50560228218
-- time: 2026-12-20T02:12:52Z
+- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/50569123811
+- time: 2026-12-20T03:49:14Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+walk: normal: Settings › Other ways to sync › Sync through a folder, Off › Choose folder, None
 walk: normal: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password
 walk: normal: Settings › Your data
 walk: normal: Settings › Your data › Choose what to export
@@ -120,14 +121,13 @@ walk: normal: Settings › Language and region › Format › Time format, Regio
 walk: normal: Settings › Language and region › Format › First day of the week, Region default: Monday
 walk: normal: Settings › Format
 walk: normal: Settings › Privacy and security
+walk: normal: Settings › Privacy and security › App lock, Off
+walk: normal: Settings › Privacy and security › Hide from screenshots
+walk: normal: Settings › Privacy and security › Offline mode
+walk: normal: Settings › Privacy and security › Use a proxy or Tor, Off
+walk: normal: Settings › Privacy and security › What this app sent. Nothing this month
 walk: normal: Settings › Help
 walk: normal: Settings › About
-walk: normal: Settings › About › App version, 0.22.0
-walk: normal: Settings › About › Core version, 0.33.0
-walk: normal: Settings › About › Made by, Plenty Software
-walk: normal: Settings › About › What's new
-walk: normal: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
-walk: normal: Settings › About › Privacy
 walk: normal: Settings › Plenty Software
-102 screenshots, 0 problems: out-reinstall/report.md
+104 screenshots, 0 problems: out-reinstall/report.md
 ```
