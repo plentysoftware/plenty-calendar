@@ -183,52 +183,51 @@ The app's language: en-AU.
   - Home Assistant colour: opened a dialog
 - `078.png` normal: Settings › Make it yours › Style, Plenty (over the page)
   - Style, Plenty: opened a dialog
-- `079.png` normal: Settings › Make it yours › Corners, Round (over the page)
-  - Corners, Round: opened a dialog
-- `080.png` normal: Settings › Make it yours › Spacing, Normal (over the page)
+  - Corners, Round: did nothing on screen
+- `079.png` normal: Settings › Make it yours › Spacing, Normal (over the page)
   - Spacing, Normal: opened a dialog
-- `081.png` normal: Settings › Make it yours › Names under the tabs, Always (over the page)
+- `080.png` normal: Settings › Make it yours › Names under the tabs, Always (over the page)
   - Names under the tabs, Always: opened a dialog
   - Accessibility: did nothing on screen
-- `082.png` normal: Settings › Language and region
+- `081.png` normal: Settings › Language and region
   - Language and region: opened Language and region
-- `083.png` normal: Settings › Language and region › Language, English (over the page)
+- `082.png` normal: Settings › Language and region › Language, English (over the page)
   - Language, English: opened a dialog
-- `084.png` normal: Settings › Language and region › Region, As the phone: Australia (a list of 9)
+- `083.png` normal: Settings › Language and region › Region, As the phone: Australia (a list of 9)
   - Region, As the phone: Australia: opened a list of 9 choices
-- `085.png` normal: Settings › Language and region › Format
+- `084.png` normal: Settings › Language and region › Format
   - Format: opened Format
-- `086.png` normal: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+- `085.png` normal: Settings › Language and region › Format › Units, Region default: Metric (over the page)
   - Units, Region default: Metric: opened a dialog
-- `087.png` normal: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
+- `086.png` normal: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
   - Temperature, Region default: Celsius (°C): opened a dialog
-- `088.png` normal: Settings › Language and region › Format › Currency, Region default: AUD (a list of 9)
+- `087.png` normal: Settings › Language and region › Format › Currency, Region default: AUD (a list of 9)
   - Currency, Region default: AUD: opened a list of 9 choices
-- `089.png` normal: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+- `088.png` normal: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
   - Thousands marks, $1,234.00: opened a dialog
-- `090.png` normal: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+- `089.png` normal: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
   - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `091.png` normal: Settings › Language and region › Format › Date format, Region default: 20/12/2026 (a list of 9)
+- `090.png` normal: Settings › Language and region › Format › Date format, Region default: 20/12/2026 (a list of 9)
   - Date format, Region default: 20/12/2026: opened a list of 9 choices
-- `092.png` normal: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+- `091.png` normal: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
-- `093.png` normal: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+- `092.png` normal: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
   - First day of the week, Region default: Monday: opened a dialog
-- `094.png` normal: Settings › Format
+- `093.png` normal: Settings › Format
   - Format: opened Format
-- `095.png` normal: Settings › Privacy and security
+- `094.png` normal: Settings › Privacy and security
   - Privacy and security: opened Privacy and security
-- `096.png` normal: Settings › Privacy and security › App lock, Off (a list of 16)
+- `095.png` normal: Settings › Privacy and security › App lock, Off (a list of 16)
   - App lock, Off: opened a list of 16 choices
-- `097.png` normal: Settings › Privacy and security › Hide from screenshots (switched)
+- `096.png` normal: Settings › Privacy and security › Hide from screenshots (switched)
   - Hide from screenshots: switched on, then back
-- `098.png` normal: Settings › Privacy and security › Offline mode (switched)
+- `097.png` normal: Settings › Privacy and security › Offline mode (switched)
   - Offline mode: switched on, then back
-- `099.png` normal: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+- `098.png` normal: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
   - Use a proxy or Tor, Off: opened a dialog
-- `100.png` normal: Settings › Privacy and security › What this app sent. Nothing this month
+- `099.png` normal: Settings › Privacy and security › What this app sent. Nothing this month
   - What this app sent. Nothing this month: opened What this app sent
-- `101.png` normal: Settings › Help (over the page)
+- `100.png` normal: Settings › Help (over the page)
   - Help: opened a dialog
   - About: did nothing on screen
   - Plenty Software: opened another app or Android's own screen

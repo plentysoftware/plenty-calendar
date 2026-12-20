@@ -1,9 +1,9 @@
 # screens-ui-0230: success
 
-- commit: 7a6ddd8e6a3c1cfde00ae89b949ae6303a512f7e
+- commit: 83c62a5c6857be1121063b70095694848bcb2d91
 - ref: ui-0230
-- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/50560225799
-- time: 2026-12-20T01:26:48Z
+- run: https://github.com/plentysoftware/plenty-calendar/actions/runs/50569121321
+- time: 2026-12-20T03:04:13Z
 
 ## Errors
 ```
@@ -129,5 +129,5 @@ walk: normal: Settings › Privacy and security › What this app sent. Nothing 
 walk: normal: Settings › Help
 walk: normal: Settings › About
 walk: normal: Settings › Plenty Software
-101 screenshots, 0 problems: out/report.md
+100 screenshots, 0 problems: out/report.md
 ```
