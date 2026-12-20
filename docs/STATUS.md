@@ -4,7 +4,9 @@
 
 ## Working on: 0.23.0 (UI round, outcome letter 1.1.0), branch `ui-0230`
 
-**Part one (Core 0.33.0, done on the branch; waiting for its checks on GitHub):**
+**Paused 20 Dec (laptop heat):** 7a6ddd8 ran Build 50560223269 (red: only Clippy for Android's type-complexity, fixed in 32efa53), Screens 50560225799 and Household 50560228218 (still running when paused). Next: read those two, fix anything they find, then dispatch Build, Screens and Household once on the new head (pushes to `ui-0230` don't start them).
+
+**Part one (Core 0.33.0, done on the branch):**
 - **Calendars screen rebuilt:** each row is the calendar's colour square (a tick when shown; tapping it shows or hides), the name, and "Plenty Connect · Synced 20 minutes ago", "Local · Not synced", "Web address · this phone only" and so on. Rows grow with their words (no more text over text, CAL-01). Groups: Plenty Connect, Shared, Linked calendars, Home Assistant, Phone accounts, Local. "Yours, from another of your phones" is gone (CAL-07's words).
 - **The colour square's crash (CAL-02):** the tapped row flips at once. The choice is kept, and reminders, widgets and sync are updated once, 0.7 s after the last tap. Nothing waits on the lock a sync round holds over the network, and the list is no longer swapped from inside the tapped row.
 - **Only ⋮ opens a calendar's options** (CAL-03). **"Share a public link"** (was "Link for any calendar app") and **"Change web address"** (was "Link settings", only on linked calendars), whose page now changes the address (CAL-04).
