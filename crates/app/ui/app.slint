@@ -1156,7 +1156,9 @@ export component CalendarWindow inherits PlentyWindow {
             brightness-moved(v) => { root.colour-brightness-moved(v); }
             code-typed(t) => { root.colour-code-typed(t); }
         }
-        main => { root.colour-use(); root.dialog = 0; }
+        // closed first: what comes next (New calendar's "Where is it kept?") opens its own dialog, which closing after
+        // shut again at once, so a new or edited calendar was never made (the Pixel 3a check, 20 Dec)
+        main => { root.dialog = 0; root.colour-use(); }
         cancel => { root.dialog = 0; }
     }
 

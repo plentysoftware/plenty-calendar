@@ -328,7 +328,8 @@ pub(crate) fn show_code(win: &CalendarWindow, title: &str, link: &str, hint: &st
     }
     win.set_so_code_label(w("plenty_sync_pair_title").into());
     win.set_so_line(hint.into());
-    win.set_so_another(w("plenty_done").into());
+    // one way out: "Done" (with a share icon) and "Cancel" both only closed it (the Pixel 3a check, 20 Dec)
+    win.set_so_another(SharedString::new());
     win.set_so_done(w("cancel").into());
     win.set_dialog(13);
 }

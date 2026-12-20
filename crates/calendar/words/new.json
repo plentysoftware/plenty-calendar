@@ -63,7 +63,7 @@
     "ca_send_qr": "To another Plenty Calendar nearby (QR code)",
     "ca_send_file": "As a file (.ics), to any app",
     "ca_send_qr_title": "Send “%1$s”",
-    "ca_send_qr_hint": "On the other phone, open Calendar, tap Calendars, then ⋮ and Scan a calendar's code. Both phones need to be on the same Wi-Fi.",
+    "ca_send_qr_hint": "On the other phone, open Calendar, tap Calendars, then the three dots at the top and Scan a calendar's code. Both phones need to be on the same Wi-Fi.",
     "ca_scan_calendar": "Scan a calendar's code",
     "ca_change_web_address": "Change web address",
     "ca_change_web_address_body": "The .ics or webcal:// address this calendar follows. It's fetched again as soon as you save.",
