@@ -4,7 +4,7 @@
 
 ## Working on: 0.23.0 (UI round, outcome letter 1.1.0), branch `ui-0230`
 
-**Checks:** 7a6ddd8: Screens 50560225799 green, Household 50560228218 running, Build 50560223269 red only on Clippy (fixed; 1b969a3's Build 50564425239 green). Next: one Build, Screens and Household on the head.
+**Checks:** 7a6ddd8: Screens 50560225799 green, Household 50560228218 green, Build 50560223269 red only on Clippy (fixed; 1b969a3's Build 50564425239 green). Next: one Build, Screens and Household on the head.
 
 **Part one (Core 0.33.0):**
 - **Calendars screen:**
